@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monocromo — Residence 01 · Costa del Sol</title>
+<style>
+@font-face{font-family:Archivo;src:url(assets/archivo-black.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Inter;src:url(assets/inter-300.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/inter-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/inter-500.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{--night:#0B1424;--paper:#F3EFE8;--taupe:#8B7A69;--taupe2:#A8988A;--ink:#1D1B19;--gold:#E9B872}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--night);color:#fff;font-family:Inter,system-ui,sans-serif;font-weight:300;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.lbl{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 3.2vw;transition:color .4s,background .4s}
+nav .brand{display:flex;gap:12px;align-items:center}
+nav .mark{width:26px;height:26px;border:1.5px solid currentColor;transform:rotate(45deg)}
+nav .brand b{font-family:Archivo;font-weight:400;letter-spacing:.14em;font-size:14px}
+nav .links{display:flex;gap:30px;align-items:center}
+nav .cta{border:1px solid currentColor;padding:10px 18px;border-radius:30px}
+nav.paper{color:var(--ink)}
+@media(max-width:800px){nav .links a:not(.cta){display:none}#crumb,#heroCopy .scroll{display:none!important}}
+
+/* ===== the journey: one pinned stage, hero then walk-through ===== */
+#journey{height:1150vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#000}
+.layer{position:absolute;left:0;top:0;will-change:transform,opacity}
+#hero,#villa{transform-origin:0 0}
+#title,#mirror{position:absolute;left:0;width:100%;text-align:center;font-family:Archivo;font-weight:400;white-space:nowrap;letter-spacing:-.01em;line-height:.8;color:#fff}
+#title{text-shadow:0 10px 60px rgba(0,0,40,.35)}
+#mirror{color:rgba(255,255,255,.34);transform:scaleY(-1);filter:url(#ripple) blur(1.2px);mix-blend-mode:screen}
+#waterclip{position:absolute;left:0;right:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 70%,transparent 100%)}
+#heroCopy{position:absolute;left:3.2vw;right:3.2vw;bottom:5vh;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+#heroCopy p{max-width:360px;font-size:15px;line-height:1.6;color:rgba(255,255,255,.8)}
+#heroCopy .scroll{display:flex;align-items:center;gap:12px}
+#heroCopy .scroll i{display:block;width:1px;height:46px;background:linear-gradient(#fff,transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* walk-through */
+#walk{position:absolute;inset:0;opacity:0}
+#walk video,#walk img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#v2{opacity:0}
+#walk .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 38%),linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 18%)}
+#crumb{position:absolute;left:3.2vw;top:82px;display:flex;gap:10px;align-items:center;opacity:.9}
+#crumb span{opacity:.55}
+#back{position:absolute;right:3.2vw;top:76px;padding:9px 16px;border-radius:30px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#room{position:absolute;left:3.2vw;bottom:9vh;max-width:520px}
+#room .no{font-family:Archivo;font-size:14px;letter-spacing:.2em;color:var(--gold)}
+#room h2{font-family:Archivo;font-weight:400;font-size:clamp(40px,6.2vw,104px);line-height:.92;text-transform:uppercase;margin:10px 0 14px}
+#room p{font-size:16px;line-height:1.6;color:rgba(255,255,255,.85);max-width:420px}
+#room .in{transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
+#room.swap .in{transform:translateY(26px);opacity:0}
+#rail{position:absolute;left:3.2vw;right:3.2vw;bottom:4vh;height:1px;background:rgba(255,255,255,.25)}
+#rail b{position:absolute;left:0;top:0;height:1px;background:#fff;width:0}
+#rail i{position:absolute;top:-3px;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5);margin-left:-3px;cursor:pointer}
+#rail i.on{background:#fff}
+#load{position:absolute;right:3.2vw;bottom:9vh;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+
+/* ===== the dossier: slanted panels travelling sideways ===== */
+#dossier{height:520vh;position:relative;background:var(--paper)}
+#dstage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--paper);color:var(--ink)}
+#track{position:absolute;top:0;left:0;height:100%;display:flex;will-change:transform}
+.pan{position:relative;height:100%;flex:none;width:46vw;margin-right:-7vw;padding:120px 9vw 6vh 9vw;clip-path:polygon(7vw 0,100% 0,calc(100% - 7vw) 100%,0 100%)}
+.pan:first-child{clip-path:polygon(0 0,100% 0,calc(100% - 7vw) 100%,0 100%);padding-left:5vw}
+.pan.w{background:var(--paper)}.pan.t{background:var(--taupe);color:#fff}.pan.t2{background:#DCD3C7}
+.pan .k{color:var(--taupe);margin-bottom:14px}.pan.t .k{color:#F2DEC4}
+.pan h3{font-family:Archivo;font-weight:400;font-size:clamp(34px,3.6vw,62px);line-height:.95;text-transform:uppercase;margin-bottom:22px}
+.pan p{font-size:15.5px;line-height:1.65;max-width:440px}
+.pan .big{font-family:Archivo;font-size:clamp(30px,3vw,48px);line-height:1}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px 18px;margin-top:30px;max-width:520px}
+.stats div{border-top:1px solid rgba(29,27,25,.25);padding-top:10px}
+.stats small{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;opacity:.65;margin-top:6px}
+.pan img.drawing{width:118%;margin-left:-8%;mix-blend-mode:multiply;display:block;margin-top:10px}
+.pan .photo{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:3px;display:block;margin:22px 0 0}
+.mat{display:flex;gap:10px;margin-top:22px}
+.mat div{flex:1}.mat i{display:block;aspect-ratio:1;border-radius:2px}
+.mat small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-top:7px;opacity:.75}
+.thumbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.thumbs img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:2px}
+.list{list-style:none;margin-top:18px;columns:2;column-gap:26px;font-size:14px;line-height:2}
+.list li:before{content:"";display:inline-block;width:12px;height:1px;background:currentColor;vertical-align:middle;margin-right:9px;opacity:.6}
+svg.sun{width:100%;max-width:440px;display:block;margin-top:18px}
+#dprog{position:absolute;left:5vw;right:5vw;bottom:3.4vh;display:flex;gap:26px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(29,27,25,.4)}
+#dprog span.on{color:var(--ink)}
+@media(max-width:800px){.pan{width:92vw;padding:110px 12vw 5vh}}
+
+/* ===== residences ===== */
+#residences{background:var(--night);padding:16vh 3.2vw 12vh}
+#residences .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:6vh;gap:30px}
+#residences h2{font-family:Archivo;font-weight:400;font-size:clamp(40px,6vw,100px);line-height:.9;text-transform:uppercase}
+#residences .head p{max-width:360px;color:rgba(255,255,255,.7);line-height:1.6}
+.cards{display:flex;gap:14px;height:70vh}
+.card{position:relative;flex:1;border-radius:6px;overflow:hidden;cursor:pointer;transition:flex .8s cubic-bezier(.2,.8,.2,1)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,10,20,.85),rgba(5,10,20,0) 55%)}
+.card .txt{position:absolute;left:28px;right:28px;bottom:26px;z-index:2}
+.card h4{font-family:Archivo;font-weight:400;font-size:clamp(26px,2.6vw,44px);text-transform:uppercase;line-height:.95;margin:8px 0}
+.card .meta{font-size:13px;color:rgba(255,255,255,.75);max-height:0;overflow:hidden;transition:max-height .6s}
+.card .go{display:inline-block;margin-top:14px;padding:10px 16px;border:1px solid rgba(255,255,255,.6);border-radius:30px;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.cards:hover .card{flex:.7}.cards .card:hover{flex:2.1}
+.card:hover img{transform:scale(1.05)}.card:hover .meta{max-height:80px}
+.card .here{position:absolute;top:20px;left:24px;z-index:2;background:var(--gold);color:var(--night);padding:6px 12px;border-radius:20px}
+@media(max-width:800px){.cards{flex-direction:column;height:auto}.card{height:46vh;flex:none}.card .meta{max-height:80px}}
+/* ===== close ===== */
+#close{position:relative;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+#close img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+#close .in{position:relative;z-index:2;padding:0 6vw}
+#close h2{font-family:Archivo;font-weight:400;font-size:clamp(40px,7vw,120px);line-height:.9;text-transform:uppercase}
+#close p{margin:22px auto 0;max-width:520px;color:rgba(255,255,255,.85);line-height:1.6}
+#close a{display:inline-block;margin-top:38px;padding:18px 34px;border-radius:40px;background:#fff;color:var(--night);font-weight:500;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+footer{background:#050A14;padding:26px 3.2vw;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="ripple"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.004 0.09" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+
+<nav id="nav">
+  <a class="brand" href="#top"><span class="mark"></span><b>MONOCROMO</b></a>
+  <div class="links lbl"><a href="#journey">Walk through</a><a href="#dossier">The project</a><a href="#residences">Residences</a><a class="cta" href="#close">Price list</a></div>
+</nav>
+
+<section id="journey">
+  <div id="stage">
+    <img id="hero" class="layer" src="assets/hero.webp" alt="Villa Monocromo at dusk">
+    <div id="waterclip"><div id="mirror">MONOCROMO</div></div>
+    <div id="title">MONOCROMO</div>
+    <img id="villa" class="layer" src="assets/villa.webp" alt="">
+    <div id="heroCopy">
+      <p>Residence 01 of 3. Five bedrooms on still water, above the Costa del Sol. Completion 2028, reservations open.</p>
+      <div class="scroll lbl"><i></i>Scroll to walk in</div>
+    </div>
+    <div id="walk">
+      <img class="poster" src="assets/poster.webp" alt="">
+      <video id="v1" muted playsinline preload="auto"></video>
+      <video id="v2" muted playsinline preload="auto"></video>
+      <div class="shade"></div>
+      <div id="crumb" class="lbl">Residence 01 <span>/</span> Villa Monocromo</div>
+      <a id="back" class="lbl" href="#top">Back to the water ↑</a>
+      <div id="room"><div class="in"><div class="no">01 / 09</div><h2>Water garden</h2><p></p></div></div>
+      <div id="load" class="lbl"></div>
+      <div id="rail"><b></b></div>
+    </div>
+  </div>
+</section>
+
+<section id="dossier">
+  <div id="dstage">
+    <div id="track">
+      <div class="pan w">
+        <div class="k lbl">01 · Analysis</div>
+        <h3>The site</h3>
+        <p>A south-west slope 320 metres above the sea, between the olive terraces and the coast. The house turns its back to the road and opens completely to the valley.</p>
+        <div class="stats">
+          <div><span class="big">1,450</span><small>m² plot</small></div>
+          <div><span class="big">520</span><small>m² built</small></div>
+          <div><span class="big">5</span><small>bedrooms</small></div>
+          <div><span class="big">18 m</span><small>infinity pool</small></div>
+          <div><span class="big">SW</span><small>orientation</small></div>
+          <div><span class="big">2028</span><small>completion</small></div>
+        </div>
+      </div>
+      <div class="pan t">
+        <div class="k lbl">02 · Guiding idea</div>
+        <h3>A white volume on still water</h3>
+        <p>One material, one colour, one gesture: pure white blocks that seem to float, doubled by the water at their feet. At night the house becomes a lantern.</p>
+        <img class="photo" src="assets/hero_s.webp" alt="">
+      </div>
+      <div class="pan w">
+        <div class="k lbl">03 · Spatial function</div>
+        <h3>Living below, sleeping above</h3>
+        <img class="drawing" src="assets/axo.webp" alt="Exploded axonometric of the villa">
+        <ul class="list"><li>Double-height great room</li><li>Kitchen and dining</li><li>Floating oak stair</li><li>Gallery over the living</li><li>Master suite with sea view</li><li>Four guest suites</li></ul>
+      </div>
+      <div class="pan t2">
+        <div class="k lbl">04 · Interior</div>
+        <h3>Quiet materials</h3>
+        <div class="thumbs"><img src="assets/room5.webp" alt=""><img src="assets/room2.webp" alt=""><img src="assets/room6.webp" alt=""><img src="assets/room8.webp" alt=""></div>
+        <div class="mat">
+          <div><i style="background:linear-gradient(135deg,#f4f2ee,#d9d6d0 60%,#f0eeea)"></i><small>Calacatta</small></div>
+          <div><i style="background:#C9A57A"></i><small>White oak</small></div>
+          <div><i style="background:#B9B2A8"></i><small>Microcement</small></div>
+          <div><i style="background:#E9E2D6"></i><small>Linen</small></div>
+        </div>
+      </div>
+      <div class="pan w">
+        <div class="k lbl">05 · Environmental response</div>
+        <h3>Built for the sun</h3>
+        <svg class="sun" viewBox="0 0 440 230" fill="none" stroke="#1D1B19">
+          <line x1="20" y1="200" x2="420" y2="200" stroke-width="1"/>
+          <path d="M40 200 Q220 -10 400 200" stroke-width="1" stroke-dasharray="4 5" opacity=".7"/>
+          <path d="M80 200 Q220 70 360 200" stroke-width="1" stroke-dasharray="4 5" opacity=".45"/>
+          <circle cx="220" cy="95" r="12" fill="#E9B872" stroke="none"/>
+          <circle cx="220" cy="136" r="8" fill="#C9A57A" stroke="none" opacity=".7"/>
+          <rect x="150" y="150" width="140" height="50" stroke-width="1.4"/><rect x="190" y="125" width="70" height="25" stroke-width="1.4"/>
+          <line x1="140" y1="150" x2="300" y2="150" stroke-width="3"/>
+          <line x1="220" y1="95" x2="178" y2="150" stroke-width=".8" opacity=".6"/><line x1="220" y1="136" x2="262" y2="178" stroke-width=".8" opacity=".6"/>
+          <text x="226" y="80" font-size="9" font-family="Inter" fill="#1D1B19" stroke="none" letter-spacing="1.5">SUMMER</text>
+          <text x="232" y="122" font-size="9" font-family="Inter" fill="#1D1B19" stroke="none" letter-spacing="1.5">WINTER</text>
+        </svg>
+        <p style="margin-top:16px">Deep overhangs block the high summer sun and let the low winter sun reach the back walls. The pool cools the breeze before it crosses the house, and solar panels hide on the flat roofs.</p>
+      </div>
+    </div>
+    <div id="dprog"><span>Analysis</span><span>Guiding idea</span><span>Spatial function</span><span>Interior</span><span>Environment</span></div>
+  </div>
+</section>
+
+<section id="residences">
+  <div class="head"><h2>Choose your<br>residence</h2><p>Three houses, three landscapes, one architecture. Every residence can be walked through before the first stone is laid.</p></div>
+  <div class="cards">
+    <a class="card" href="#journey"><img src="assets/hero_s.webp" alt=""><span class="here lbl">You are here</span><div class="txt"><div class="lbl">Residence 01</div><h4>Monocromo</h4><div class="meta">5 bedrooms · 520 m² · water garden and 18 m pool</div><span class="go">Walk through again</span></div></a>
+    <a class="card" href="#close"><img src="assets/cliff.webp" alt=""><div class="txt"><div class="lbl">Residence 02</div><h4>Acantilado</h4><div class="meta">4 bedrooms · 460 m² · cantilevered over the sea</div><span class="go">Walk through</span></div></a>
+    <a class="card" href="#close"><img src="assets/desert.webp" alt=""><div class="txt"><div class="lbl">Residence 03</div><h4>Duna</h4><div class="meta">6 bedrooms · 610 m² · rammed earth and courtyard pool</div><span class="go">Walk through</span></div></a>
+  </div>
+</section>
+
+<section id="close">
+  <img src="assets/room8.webp" alt="">
+  <div class="in">
+    <div class="lbl" style="color:var(--gold)">Reservations open</div>
+    <h2 style="margin-top:16px">Wake up here<br>in 2028</h2>
+    <p>Receive the price list, floor plans and availability of all three residences on WhatsApp, in under an hour.</p>
+    <a href="#top">Request the price list</a>
+  </div>
+</section>
+<footer><span>Monocromo Residences · Costa del Sol</span><span>Walk-through generated from plans by Unbuilt</span></footer>
+
+<script>
+(()=>{
+const IW=2400,IH=1340;
+const DOOR={x:.505,y:.585}, WATER=.745, TITLE_BASE=.475;
+const touch=matchMedia('(hover: none)').matches, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+const hero=$('#hero'),villa=$('#villa'),title=$('#title'),mirror=$('#mirror'),wc=$('#waterclip'),heroCopy=$('#heroCopy'),walk=$('#walk');
+let vw,vh,sc,ox,oy,fs;
+function layout(){
+  vw=innerWidth;vh=innerHeight;
+  sc=Math.max(vw/IW,vh/IH);ox=(vw-IW*sc)/2;oy=(vh-IH*sc)/2;
+  for(const p of [hero,villa]){p.style.width=IW*sc+'px';p.style.height=IH*sc+'px';}
+  // fit the name to the width by measuring it
+  title.style.fontSize='100px';const tw=title.scrollWidth>0?measure():0;
+  fs=100*(vw*0.96)/tw;title.style.fontSize=mirror.style.fontSize=fs+'px';
+  // letters stand on the roofline: their lower part disappears behind the house
+  const base=oy+IH*sc*(vw<vh*0.9?0.345:TITLE_BASE);title.style.top=(base-fs*0.8)+'px';
+  const wl=oy+IH*sc*WATER;wc.style.top=wl+'px';wc.style.height=(vh-wl)+'px';
+  mirror.style.top=(wl-base)+'px';
+}
+function measure(){const s=document.createElement('span');s.textContent=title.textContent;s.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font:inherit';title.appendChild(s);const w=s.getBoundingClientRect().width;s.remove();return w}
+layout();addEventListener('resize',layout);document.fonts&&document.fonts.ready.then(layout);
+
+// living water
+let tt=0;const turb=document.getElementById('turb');
+(function ripple(){tt+=0.006;turb.setAttribute('baseFrequency',(0.004+0.0012*Math.sin(tt))+' '+(0.09+0.015*Math.sin(tt*1.3)));if(!reduce)requestAnimationFrame(ripple)})();
+
+// ---------- the walk-through video: fetched whole, scrubbed frame by frame ----------
+const ROOMS=[
+ [0,'Water garden','Arrive over still water, under the palm. The house rises white out of its own reflection.'],
+ [2,'The front door','A five-metre pivot door, and the valley already visible through the house.'],
+ [5,'The great room','Double height, glass on two sides, the hills framed like a painting.'],
+ [8.6,'Infinity pool','Eighteen metres of water that ends in the horizon.'],
+ [12,'The terrace','Shade from the upper floor, and the living room open to the air.'],
+ [14,'Kitchen & dining','A Calacatta island, a table for twelve, morning light from the east.'],
+ [18,'The floating stair','Solid oak treads and a glass balustrade, rising into light.'],
+ [22,'The gallery','A bridge over the great room, between the guest suites.'],
+ [24,'Master suite','Waking up to the sea. Every morning.']
+];
+const v1=$('#v1'),v2=$('#v2'),rail=$('#rail'),railB=rail.querySelector('b'),roomEl=$('#room'),load=$('#load');
+let N=0,fps=24,dur=26,ready=false;
+ROOMS.forEach((r,i)=>{const d=document.createElement('i');d.style.left=(r[0]/26*100)+'%';d.onclick=()=>jumpTo(r[0]/26);rail.appendChild(d)});
+const dots=[...rail.querySelectorAll('i')];
+function setRoom(i){
+  const r=ROOMS[i];roomEl.classList.add('swap');
+  setTimeout(()=>{roomEl.querySelector('.no').textContent=String(i+1).padStart(2,'0')+' / 09';roomEl.querySelector('h2').textContent=r[1];roomEl.querySelector('p').textContent=r[2];roomEl.classList.remove('swap')},350);
+}
+let curRoom=-1;
+if(!touch){
+  const xhr=new XMLHttpRequest();xhr.open('GET','assets/walk.mp4');xhr.responseType='blob';
+  xhr.onprogress=e=>{if(e.lengthComputable)load.textContent='Loading the walk-through '+Math.round(e.loaded/e.total*100)+'%'};
+  xhr.onload=()=>{const u=URL.createObjectURL(xhr.response);v1.src=u;v2.src=u;v1.addEventListener('loadedmetadata',()=>{dur=v1.duration;N=Math.round(dur*fps);ready=true;load.textContent='';$('#walk .poster').style.opacity=0},{once:true})};
+  xhr.send();
+}else{load.textContent='';}
+
+// ---------- scroll ----------
+const journey=$('#journey');let tgt=0,cur=0;
+function jumpTo(f){const r=journey.getBoundingClientRect();const top=scrollY+r.top;const span=journey.offsetHeight-vh;scrollTo({top:top+span*(0.17+f*0.83),behavior:'smooth'})}
+let fa=-1,fb=-1;
+const dstage=$('#dstage'),track=$('#track'),dossier=$('#dossier'),dprog=[...document.querySelectorAll('#dprog span')],nav=$('#nav');
+const posters=ROOMS.map((r,i)=>'assets/room'+i+'.webp');let lastPoster=-1;
+function frame(){
+  const r=journey.getBoundingClientRect(),span=journey.offsetHeight-vh;
+  tgt=Math.min(1,Math.max(0,-r.top/span));
+  cur+= (tgt-cur)*(reduce?1:0.1);
+  // 1) hero: name rises away, camera pushes toward the front door
+  const h=Math.min(1,cur/0.15);const e=h*h*(3-2*h);
+  const z=1+e*2.4;
+  const dx=ox+IW*sc*DOOR.x, dy=oy+IH*sc*DOOR.y;
+  const tx=dx-(dx-ox)*z + (vw/2-dx)*e, ty=dy-(dy-oy)*z + (vh/2-dy)*e;
+  const T='translate3d('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px,0) scale('+z.toFixed(4)+')';
+  hero.style.transform=T;villa.style.transform=T;
+  hero.style.left=villa.style.left='0px';hero.style.top=villa.style.top='0px';
+  title.style.transform='translate3d(0,'+(-e*vh*0.75).toFixed(1)+'px,0)';title.style.opacity=1-e*1.2;
+  wc.style.opacity=1-e*1.6;heroCopy.style.opacity=1-h*3;
+  // 2) hand-over: the door opens onto the walk-through
+  const w=Math.min(1,Math.max(0,(cur-0.12)/0.05));walk.style.opacity=w;
+  // 3) the walk: scroll drives the film
+  const f=Math.min(1,Math.max(0,(cur-0.17)/0.83));
+  railB.style.width=(f*100)+'%';
+  const t=f*dur;let ri=0;ROOMS.forEach((rr,i)=>{if(t>=rr[0]-0.01)ri=i});
+  if(ri!==curRoom){curRoom=ri;setRoom(ri);dots.forEach((d,i)=>d.classList.toggle('on',i<=ri))}
+  if(ready&&w>0){
+    const fr=f*(N-1),fl=Math.floor(fr),k=fr-fl,ib=Math.min(N-1,fl+1);
+    if(fa!==fl&&!v1.seeking){v1.currentTime=(fl+0.5)/fps;fa=fl}
+    if(fb!==ib&&!v2.seeking){v2.currentTime=(ib+0.5)/fps;fb=ib}
+    v2.style.opacity=(fa===fl&&fb===ib&&!v1.seeking&&!v2.seeking)?k.toFixed(3):0;
+  }else if(touch&&ri!==lastPoster){lastPoster=ri;$('#walk .poster').src=posters[ri]}
+  // dossier: the slanted panels travel sideways
+  const dr=dossier.getBoundingClientRect(),dspan=dossier.offsetHeight-vh;
+  const dp=Math.min(1,Math.max(0,-dr.top/dspan));
+  const maxX=track.scrollWidth-vw;track.style.transform='translate3d('+(-dp*maxX).toFixed(1)+'px,0,0)';
+  const di=Math.min(4,Math.floor(dp*5));dprog.forEach((s,i)=>s.classList.toggle('on',i===di));
+  nav.classList.toggle('paper',dr.top<=40&&dr.bottom>40);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
