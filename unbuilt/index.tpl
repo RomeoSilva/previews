@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unbuilt — Walk through it before it's built</title>
 <meta name="description" content="Unbuilt turns floor plans into scroll-through websites and walkthrough films for off-plan developers.">
-<link rel="preload" as="image" href="../../monocromo/assets/seq.webp">
+<link rel="preload" as="image" href="WALKDIR/seq.webp">
 <style>
-@font-face{font-family:Archivo;src:url(../assets/archivo-black.woff2) format('woff2');font-display:swap}
-@font-face{font-family:Inter;src:url(../assets/inter-300.woff2) format('woff2');font-weight:300;font-display:swap}
-@font-face{font-family:Inter;src:url(../assets/inter-400.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url(../assets/inter-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Archivo;src:url(assets/archivo-black.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Inter;src:url(assets/inter-300.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/inter-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/inter-500.woff2) format('woff2');font-weight:500;font-display:swap}
 :root{--bg:#0a0c10;--bg2:#10141b;--ink:#f3f1ec;--mute:#9aa0aa;--line:rgba(255,255,255,.13);--acc:#d2a86a;--paper:#efe9dd;--pink:#16181a}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -28,12 +28,12 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 nav .links{display:flex;gap:28px;align-items:center}nav .links a.t{opacity:.75}nav .btn{padding:10px 16px}
 @media(max-width:760px){nav .links a.t{display:none}}
 /* ===== journey ===== */
-#journey{height:720vh;position:relative}
+#journey{height:620vh;position:relative}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
 #stage canvas,#stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #stage .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72) 0,rgba(0,0,0,0) 42%),linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 20%)}
 #intro{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 11vh;background:linear-gradient(0deg,rgba(10,12,16,.9),rgba(10,12,16,.25) 60%,rgba(10,12,16,.5))}
-#intro h1{font-size:clamp(34px,7.2vw,116px);margin:16px 0 22px}
+#intro h1{font-size:clamp(28px,7.2vw,116px);margin:16px 0 22px}
 #intro h1 span{display:block;overflow:hidden}#intro h1 i{display:block;font-style:normal;transform:translateY(105%);animation:up 1.1s cubic-bezier(.2,.8,.2,1) forwards}
 #intro h1 span:nth-child(2) i{animation-delay:.12s}
 @keyframes up{to{transform:none}}
@@ -137,7 +137,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:12px;color:var(
 .rv{opacity:0;transform:translateY(26px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}#intro h1 i{animation:none;transform:none}.mq div{animation:none}}
 </style></head><body>
-<nav id="nav"><div class="wrap"><a href="#top" class="lg"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="../assets/f0.webp 10V2h8M18 2h8v8../assets/f0.webp6 18v8h-8M10 26H2v-8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="10" width="8" height="8" fill="currentColor"/></svg>UNBUILT</a>
+<nav id="nav"><div class="wrap"><a href="#top" class="lg"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 10V2h8M18 2h8v8M26 18v8h-8M10 26H2v-8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="10" width="8" height="8" fill="currentColor"/></svg>UNBUILT</a>
 <div class="links lbl"><a class="t" href="#p2p">Plan to place</a><a class="t" href="#method">Method</a><a class="t" href="#explore">Explore</a><a class="t" href="#process">Process</a><a class="btn" href="#contact">Free preview</a></div></div></nav>
 
 <section id="journey"><div id="top"></div>
@@ -161,24 +161,24 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:12px;color:var(
 
 <section id="p2p"><div class="wrap">
   <div class="head rv"><h2>From plan<br><span class="acc">to place</span></h2><p>Drag the line. On the left, what you send us. On the right, what your buyers see.</p></div>
-  <div class="cmp rv" id="cmp"><img src="../assets/f3.webp" alt="Finished interior"><div class="plan"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet" fill="none" stroke="#16181a"><defs><pattern id="g0" width="20" height="20" patternUnits="userSpaceOnUse"><path d="../assets/f0.webp0 0H0V20" stroke="#16181a" stroke-opacity=".12" stroke-width=".6"/></pattern></defs><rect width="600" height="400" fill="url(#g0)" stroke="none"/><rect x="40" y="40" width="520" height="320" stroke-width="5"/><rect x="40" y="40" width="250" height="190" stroke-width="2.2"/><text x="50" y="60" fill="#16181a" stroke="none" font-family="Inter,sans-serif" font-size="9" letter-spacing="1.6">LIVING</text><text x="50" y="73" fill="#16181a" fill-opacity=".55" stroke="none" font-family="Inter,sans-serif" font-size="8">86 m²</text><rect x="290" y="40" width="170" height="190" stroke-width="2.2"/><text x="300" y="60" fill="#16181a" stroke="none" font-family="Inter,sans-serif" font-size="9" letter-spacing="1.6">KITCHEN</text><text x="300" y="73" fill="#16181a" fill-opacity=".55" stroke="none" font-family="Inter,sans-serif" font-size="8">54 m²</text><rect x="40" y="230" width="420" height="130" stroke-width="2.2"/><text x="50" y="250" fill="#16181a" stroke="none" font-family="Inter,sans-serif" font-size="9" letter-spacing="1.6">TERRACE</text><text x="50" y="263" fill="#16181a" fill-opacity=".55" stroke="none" font-family="Inter,sans-serif" font-size="8">120 m²</text><rect x="460" y="40" width="100" height="130" stroke-width="2.2"/><text x="470" y="60" fill="#16181a" stroke="none" font-family="Inter,sans-serif" font-size="9" letter-spacing="1.6">STAIR</text><text x="470" y="73" fill="#16181a" fill-opacity=".55" stroke="none" font-family="Inter,sans-serif" font-size="8">Solid oak</text><rect x="460" y="170" width="100" height="190" stroke-width="2.2"/><text x="470" y="190" fill="#16181a" stroke="none" font-family="Inter,sans-serif" font-size="9" letter-spacing="1.6">SUITE</text><text x="470" y="203" fill="#16181a" fill-opacity=".55" stroke="none" font-family="Inter,sans-serif" font-size="8">48 m²</text><path d="../assets/f0.webp90 150a34 34 0 0 1 34 34../assets/f4.webp60 110a30 30 0 0 0-30 30../assets/f0.webp00 230a30 30 0 0 1 30-30" stroke-width="1"/><path d="../assets/f4.webp0 378h520../assets/f4.webp0 372v12../assets/f2.webp60 372v12../assets/f0.webp2 40v320M16 40h12M16 360h12" stroke-width="1"/><text x="300" y="393" text-anchor="middle" fill="#16181a" stroke="none" font-family="Inter,sans-serif" font-size="8" letter-spacing="2">GROUND FLOOR · INDICATIVE</text></svg></div><div class="bar"></div><span class="tag l lbl">Your floor plan</span><span class="tag r lbl">Their first visit</span></div>
+  <div class="cmp rv" id="cmp"><img src="P2PIMG" alt="Finished interior"><div class="plan">PLANSVG</div><div class="bar"></div><span class="tag l lbl">Your floor plan</span><span class="tag r lbl">Their first visit</span></div>
 </div></section>
 
 <section id="nums"><div class="wrap"><div class="ng rv">
   <div><b data-n="1">0</b><span>floor plan is all we need to start. A brochure PDF is enough.</span></div>
   <div><b data-n="0">0</b><span>cuts. The whole home is one continuous take, the way a visit feels.</span></div>
-  <div><b data-n="6">0</b><span>spaces in this walk, each with the facts a buyer asks for.</span></div>
+  <div><b data-n="NROOMS">0</b><span>spaces in this walk, each with the facts a buyer asks for.</span></div>
   <div><b>Free</b><span>is what the first preview of your own residence costs.</span></div>
 </div></div></section>
 
 <section id="method"><div id="mstage">
   <div id="mhead"><div class="wrap"><div class="lbl">How a plan becomes a place</div><div class="lbl" id="mcount">01 / 05</div></div></div>
   <div id="track">
-    <div class="sheet pl"><div class="inn"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet" fill="none" stroke="#efe9dd"><defs><pattern id="g1" width="20" height="20" patternUnits="userSpaceOnUse"><path d="../assets/f0.webp0 0H0V20" stroke="#efe9dd" stroke-opacity=".12" stroke-width=".6"/></pattern></defs><rect width="600" height="400" fill="url(#g1)" stroke="none"/><rect x="40" y="40" width="520" height="320" stroke-width="5"/><rect x="40" y="40" width="250" height="190" stroke-width="2.2"/><text x="50" y="60" fill="#efe9dd" stroke="none" font-family="Inter,sans-serif" font-size="9" letter-spacing="1.6">LIVING</text><text x="50" y="73" fill="#efe9dd" fill-opacity=".55" stroke="none" font-family="Inter,sans-serif" font-size="8">86 m²</text><rect x="290" y="40" width="170" height="190" stroke-width="2.2"/><text x="300" y="60" fill="#efe9dd" stroke="none" font-family="Inter,sans-serif" font-size="9" letter-spacing="1.6">KITCHEN</text><text x="300" y="73" fill="#efe9dd" fill-opacity=".55" stroke="none" font-family="Inter,sans-serif" font-size="8">54 m²</text><rect x="40" y="230" width="420" height="130" stroke-width="2.2"/><text x="50" y="250" fill="#efe9dd" stroke="none" font-family="Inter,sans-serif" font-size="9" letter-spacing="1.6">TERRACE</text><text x="50" y="263" fill="#efe9dd" fill-opacity=".55" stroke="none" font-family="Inter,sans-serif" font-size="8">120 m²</text><rect x="460" y="40" width="100" height="130" stroke-width="2.2"/><text x="470" y="60" fill="#efe9dd" stroke="none" font-family="Inter,sans-serif" font-size="9" letter-spacing="1.6">STAIR</text><text x="470" y="73" fill="#efe9dd" fill-opacity=".55" stroke="none" font-family="Inter,sans-serif" font-size="8">Solid oak</text><rect x="460" y="170" width="100" height="190" stroke-width="2.2"/><text x="470" y="190" fill="#efe9dd" stroke="none" font-family="Inter,sans-serif" font-size="9" letter-spacing="1.6">SUITE</text><text x="470" y="203" fill="#efe9dd" fill-opacity=".55" stroke="none" font-family="Inter,sans-serif" font-size="8">48 m²</text><path d="../assets/f0.webp90 150a34 34 0 0 1 34 34../assets/f4.webp60 110a30 30 0 0 0-30 30../assets/f0.webp00 230a30 30 0 0 1 30-30" stroke-width="1"/><path d="../assets/f4.webp0 378h520../assets/f4.webp0 372v12../assets/f2.webp60 372v12../assets/f0.webp2 40v320M16 40h12M16 360h12" stroke-width="1"/><text x="300" y="393" text-anchor="middle" fill="#efe9dd" stroke="none" font-family="Inter,sans-serif" font-size="8" letter-spacing="2">GROUND FLOOR · INDICATIVE</text></svg></div><div class="tx"><div class="lbl acc">01 · Reading</div><h3>We read the plan</h3><p>Walls, openings, areas and levels are taken from your drawing, so the home we build has your proportions and not a generic one.</p></div></div>
-    <div class="sheet"><div class="inn"><img src="../assets/f0.webp" alt=""></div><div class="tx"><div class="lbl acc">02 · Volume</div><h3>The house in 3D</h3><p>The plan is raised into a full model. Every later image comes from it, which is why a sofa stays where it was two rooms ago.</p></div></div>
-    <div class="sheet"><div class="inn"><img src="../assets/f1.webp" alt=""></div><div class="tx"><div class="lbl acc">03 · Atmosphere</div><h3>Light and materials</h3><p>Finishes, furniture and daylight follow your brochure and your market. Tell us the buyer, we set the mood.</p></div></div>
-    <div class="sheet"><div class="inn"><img src="../assets/f4.webp" alt=""></div><div class="tx"><div class="lbl acc">04 · Film</div><h3>One single take</h3><p>The camera enters once and never cuts, pausing where a visitor would: the view, the kitchen, the bedroom window.</p></div></div>
-    <div class="sheet"><div class="inn"><img src="../assets/f2.webp" alt=""></div><div class="tx"><div class="lbl acc">05 · Website</div><h3>A link buyers scroll</h3><p>The film is tied to the scroll and wrapped in your brand, your room data and your enquiry button. Ready to send to brokers.</p></div></div>
+    <div class="sheet pl"><div class="inn">PLANSVG2</div><div class="tx"><div class="lbl acc">01 · Reading</div><h3>We read the plan</h3><p>Walls, openings, areas and levels are taken from your drawing, so the home we build has your proportions and not a generic one.</p></div></div>
+    <div class="sheet"><div class="inn"><img src="M2" alt=""></div><div class="tx"><div class="lbl acc">02 · Volume</div><h3>The house in 3D</h3><p>The plan is raised into a full model. Every later image comes from it, which is why a sofa stays where it was two rooms ago.</p></div></div>
+    <div class="sheet"><div class="inn"><img src="M3" alt=""></div><div class="tx"><div class="lbl acc">03 · Atmosphere</div><h3>Light and materials</h3><p>Finishes, furniture and daylight follow your brochure and your market. Tell us the buyer, we set the mood.</p></div></div>
+    <div class="sheet"><div class="inn"><img src="M4" alt=""></div><div class="tx"><div class="lbl acc">04 · Film</div><h3>One single take</h3><p>The camera enters once and never cuts, pausing where a visitor would: the view, the kitchen, the bedroom window.</p></div></div>
+    <div class="sheet"><div class="inn"><img src="M5" alt=""></div><div class="tx"><div class="lbl acc">05 · Website</div><h3>A link buyers scroll</h3><p>The film is tied to the scroll and wrapped in your brand, your room data and your enquiry button. Ready to send to brokers.</p></div></div>
     <div style="flex:0 0 22vw"></div>
   </div>
   <div id="mprog"><div class="wrap lbl"><span>Reading</span><span>Volume</span><span>Atmosphere</span><span>Film</span><span>Website</span></div></div>
@@ -188,7 +188,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:12px;color:var(
   <div class="head rv"><h2>Every room<br><span class="acc">answers back</span></h2><p>Tap a room on the plan. This is how your buyers explore a residence on the websites we build.</p></div>
   <div class="ex rv">
     <div class="pv" id="pv"><div class="cap"><div class="lbl acc" id="pvn"></div><h3 id="pvt"></h3><dl id="pvd"></dl></div></div>
-    <div class="pn"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet"><rect x="40" y="40" width="520" height="320" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="4"/><rect class="rm" x="40" y="40" width="250" height="190"/><text x="50" y="60">Living</text><circle class="dot" cx="165.0" cy="135.0" r="3"/><circle class="pulse" cx="165.0" cy="135.0" r="3"/><rect class="rm" x="290" y="40" width="170" height="190"/><text x="300" y="60">Kitchen</text><circle class="dot" cx="375.0" cy="135.0" r="3"/><circle class="pulse" cx="375.0" cy="135.0" r="3"/><rect class="rm" x="40" y="230" width="420" height="130"/><text x="50" y="250">Terrace</text><circle class="dot" cx="250.0" cy="295.0" r="3"/><circle class="pulse" cx="250.0" cy="295.0" r="3"/><rect class="rm" x="460" y="40" width="100" height="130"/><text x="470" y="60">Stair</text><circle class="dot" cx="510.0" cy="105.0" r="3"/><circle class="pulse" cx="510.0" cy="105.0" r="3"/><rect class="rm" x="460" y="170" width="100" height="190"/><text x="470" y="190">Suite</text><circle class="dot" cx="510.0" cy="265.0" r="3"/><circle class="pulse" cx="510.0" cy="265.0" r="3"/></svg><div class="foot lbl"><span>Demo residence</span><span>Tap a room</span></div></div>
+    <div class="pn">EXSVG<div class="foot lbl"><span>RESNAME</span><span>Tap a room</span></div></div>
   </div>
 </div></section>
 
@@ -203,11 +203,11 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:12px;color:var(
 <div class="mq"><div><span>Villas</span><b>◆</b><span>Apartments</span><b>◆</b><span>Penthouses</span><b>◆</b><span>Townhouses</span><b>◆</b><span>Towers</span><b>◆</b><span>Sales galleries</span><b>◆</b><span>Broker packs</span><b>◆</b><span>Villas</span><b>◆</b><span>Apartments</span><b>◆</b><span>Penthouses</span><b>◆</b><span>Townhouses</span><b>◆</b><span>Towers</span><b>◆</b><span>Sales galleries</span><b>◆</b><span>Broker packs</span><b>◆</b></div></div>
 </section>
 
-<section id="contact"><img src="../assets/f5.webp" alt=""><div class="wrap rv">
+<section id="contact"><img src="ENDIMG" alt=""><div class="wrap rv">
   <div class="lbl acc">Free preview</div>
   <h2>Your project,<br>walked through</h2>
   <p>Send one floor plan. We send back a preview of your own residence.</p>
-  <div class="cta"><a class="btn mag" href="mailto:info.romeosilva@gmail.com?subject=Free%20preview%20of%20our%20project">Email a floor plan</a><a class="btn ghost mag" href="#top">Walk through again</a></div>
+  <div class="cta"><a class="btn mag" href="mailto:info.romeosilva@gmail.com?subject=Free%20preview%20of%20our%20project">Email a floor plan</a><a class="btn ghost mag" href="../monocromo/">See a villa demo</a></div>
   <a class="mail" href="mailto:info.romeosilva@gmail.com">info.romeosilva@gmail.com</a>
 </div></section>
 <footer><div class="wrap"><span class="lg" style="font-size:15px">UNBUILT</span><span>Websites and film from floor plans · Dubai</span></div></footer>
@@ -216,7 +216,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:12px;color:var(
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const touch=matchMedia('(hover:none)').matches,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const D={"dir": "../../monocromo/assets/", "dur": 36, "sn": 108, "rooms": [{"t": 0, "n": "Arrival", "d": "Over still water, under the palm.", "a": "520 m\u00b2 home", "o": "South"}, {"t": 6, "n": "The great room", "d": "Double height, glass on two sides.", "a": "86 m\u00b2", "o": "South-west"}, {"t": 11.5, "n": "Infinity pool", "d": "Eighteen metres that end in the horizon.", "a": "18 \u00d7 5 m", "o": "West"}, {"t": 19, "n": "Kitchen & dining", "d": "A marble island and a table for twelve.", "a": "54 m\u00b2", "o": "East"}, {"t": 25, "n": "The floating stair", "d": "Solid oak, rising into light.", "a": "Double height", "o": "North light"}, {"t": 33, "n": "Master suite", "d": "Waking up to the hills.", "a": "48 m\u00b2", "o": "South-east"}], "ex": [{"k": "Living", "n": "The great room", "img": "../assets/f1.webp", "f": [["Area", "86 m\u00b2"], ["Faces", "South-west"], ["Ceiling", "6.2 m"]]}, {"k": "Kitchen", "n": "Kitchen & dining", "img": "../assets/f3.webp", "f": [["Area", "54 m\u00b2"], ["Faces", "East"], ["Island", "3.4 m marble"]]}, {"k": "Terrace", "n": "Terrace & pool", "img": "../assets/f2.webp", "f": [["Area", "120 m\u00b2"], ["Faces", "West"], ["Pool", "18 m"]]}, {"k": "Stair", "n": "The floating stair", "img": "../assets/f4.webp", "f": [["Treads", "Solid oak"], ["Guard", "Frameless glass"], ["Light", "North"]]}, {"k": "Suite", "n": "Master suite", "img": "../assets/f5.webp", "f": [["Area", "48 m\u00b2"], ["Faces", "South-east"], ["View", "Hills"]]}]};
+const D=DATAJSON;
 // ---------- reveal ----------
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 $$('.rv').forEach(el=>io.observe(el));
