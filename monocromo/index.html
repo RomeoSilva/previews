@@ -40,7 +40,7 @@ nav.paper{color:var(--ink)}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 /* walk-through */
 #walk{position:absolute;inset:0;opacity:0}
-#walk video,#walk img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#walk video,#walk img.poster,#walk canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #v2{opacity:0}
 #walk .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 38%),linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 18%)}
 #crumb{position:absolute;left:3.2vw;top:82px;display:flex;gap:10px;align-items:center;opacity:.9}
@@ -128,6 +128,7 @@ footer{background:#050A14;padding:26px 3.2vw;display:flex;justify-content:space-
     </div>
     <div id="walk">
       <img class="poster" src="assets/poster.webp" alt="">
+      <canvas id="seq" width="384" height="216"></canvas>
       <video id="v1" muted playsinline preload="auto"></video>
       <video id="v2" muted playsinline preload="auto"></video>
       <div class="shade"></div>
@@ -260,6 +261,11 @@ function setRoom(i){
   setTimeout(()=>{roomEl.querySelector('.no').textContent=String(i+1).padStart(2,'0')+' / 09';roomEl.querySelector('h2').textContent=r[1];roomEl.querySelector('p').textContent=r[2];roomEl.classList.remove('swap')},350);
 }
 let curRoom=-1;
+// instant low-res frame sequence: the walk responds to the scroll before the film has downloaded (and on touch devices)
+const seq=$('#seq'),sctx=seq.getContext('2d'),sprite=new Image();let seqReady=false,lastCell=-1;const SN=108,SC=12;
+sprite.onload=()=>{seqReady=true};sprite.src='assets/seq.webp';
+function drawSeq(f){if(!seqReady)return;const i=Math.round(f*(SN-1));if(i===lastCell)return;lastCell=i;sctx.drawImage(sprite,(i%SC)*384,Math.floor(i/SC)*216,384,216,0,0,384,216)}
+
 if(!touch){
   const xhr=new XMLHttpRequest();xhr.open('GET','assets/walk.mp4');xhr.responseType='blob';
   xhr.onprogress=e=>{if(e.lengthComputable)load.textContent='Loading the walk-through '+Math.round(e.loaded/e.total*100)+'%'};
@@ -294,6 +300,7 @@ function frame(){
   railB.style.width=(f*100)+'%';
   const t=f*dur;let ri=0;ROOMS.forEach((rr,i)=>{if(t>=rr[0]-0.01)ri=i});
   if(ri!==curRoom){curRoom=ri;setRoom(ri);dots.forEach((d,i)=>d.classList.toggle('on',i<=ri))}
+  if((!ready||touch)&&w>0)drawSeq(f);
   if(ready&&w>0){
     const fr=f*(N-1),fl=Math.floor(fr),k=fr-fl,ib=Math.min(N-1,fl+1);
     if(fa!==fl&&!v1.seeking){v1.currentTime=(fl+0.5)/fps;fa=fl}
