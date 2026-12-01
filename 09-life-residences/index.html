@@ -4,17 +4,109 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Concept preview by Unbuilt</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../app.css">
+<title>09 Life Residences · Concept preview for Deniz Properties</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F6F2EA;--ink:#14202E;--gold:#A28B64;--goldd:#7C6842;--line:#D9D0BF;--soft:#5B6470}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.pf{font-family:'Playfair Display',Georgia,serif;font-weight:400}
+nav{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(18px,4vw,56px);background:rgba(246,242,234,.92);border-bottom:1px solid var(--line)}
+nav img{height:38px;display:block}
+nav a{color:var(--ink);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.16em;margin-left:28px}
+nav a.cta{background:var(--gold);color:#fff;padding:11px 18px}
+nav a:not(.cta){display:none}
+@media(min-width:760px){nav a:not(.cta){display:inline}}
+.open{height:460vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.title{position:absolute;left:clamp(18px,4vw,56px);top:clamp(96px,17vh,150px);max-width:min(560px,86vw);z-index:1}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.24em;color:var(--goldd);text-transform:uppercase;margin-bottom:18px}
+h1{margin:0;font-size:clamp(52px,8.6vw,118px);line-height:.95;letter-spacing:-.01em}
+h1 em{color:var(--gold)}
+.title p{margin:22px 0 0;font-size:clamp(16px,1.7vw,19px);line-height:1.6;color:var(--soft);max-width:38ch}
+.win{position:absolute;right:0;bottom:0;overflow:hidden;background:#1B2A3C;will-change:width,height}
+.win video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.win::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,32,46,.72),rgba(20,32,46,0) 45%);opacity:var(--sh,0)}
+.note{position:absolute;left:clamp(18px,4vw,56px);bottom:clamp(70px,12vh,110px);z-index:2;color:#fff;max-width:min(620px,86vw);opacity:0;transform:translateY(24px);pointer-events:none}
+.note .eyebrow{color:#E5D3AE}
+.note h2{margin:0;font-size:clamp(36px,5.6vw,72px);line-height:1.02}
+.note p{margin:14px 0 0;font-size:clamp(15px,1.6vw,18px);line-height:1.6;max-width:42ch;color:#E9EDF2}
+.inc{padding:16vh clamp(18px,4vw,56px) 10vh;max-width:1180px;margin:0 auto}
+.inc h2{margin:0 0 8vh;font-size:clamp(40px,6vw,84px);line-height:1;max-width:13ch}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 18px;align-items:baseline;padding:22px 0;border-top:1px solid var(--line);position:relative}
+.row::before{content:"";position:absolute;left:0;top:-1px;height:1px;background:var(--gold);width:var(--w,0%);transition:width 1s ease}
+.row.in{--w:100%}
+.row small{font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--goldd)}
+.row b{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(24px,3.4vw,42px);line-height:1.1;display:block}
+.row span{grid-column:2;color:var(--soft);font-size:15px;line-height:1.55;max-width:54ch}
+.wide{height:78vh;overflow:hidden;position:relative;background:#1B2A3C}
+.wide img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;will-change:transform}
+.wide div{position:absolute;left:clamp(18px,4vw,56px);bottom:8vh;color:#fff;max-width:520px}
+.wide h3{margin:0;font-size:clamp(30px,4.6vw,60px);line-height:1.04}
+.end{padding:16vh clamp(18px,4vw,56px) 20vh;text-align:center}
+.end h2{margin:0 auto;font-size:clamp(38px,6vw,80px);line-height:1;max-width:15ch}
+.btn{display:inline-block;margin-top:30px;background:var(--ink);color:var(--ivory);font:600 13px 'Manrope',sans-serif;letter-spacing:.18em;padding:18px 28px;border:0;cursor:pointer;text-decoration:none}
+.end p{color:var(--soft);font-size:14px;max-width:54ch;margin:22px auto 0;line-height:1.6}
+.band{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--ink);color:#C9D0D9;font-size:11px;letter-spacing:.14em;text-align:center;padding:9px 12px}
+</style>
 </head>
 <body>
+<nav>
+  <img src="https://www.denizae.com/wp-content/uploads/2025/12/Deniz-Logo-Color.png" alt="Deniz Properties">
+  <span><a href="#building">THE BUILDING</a><a href="#included">WHAT IS INCLUDED</a><a class="cta" href="#enquire">ENQUIRE NOW</a></span>
+</nav>
+<section class="open" id="building">
+  <div class="stage">
+    <div class="title" id="title">
+      <div class="eyebrow">Dubai Land Residence Complex</div>
+      <h1 class="pf">09 Life <em>Residences</em></h1>
+      <p>Homes that arrive finished. Scroll and the building opens up.</p>
+    </div>
+    <div class="win" id="win"><video id="v" muted playsinline preload="auto" src="https://www.denizae.com/wp-content/uploads/2026/11/11243.mp4"></video></div>
+    <div class="note"><div class="eyebrow">The building</div><h2 class="pf">Nine residential floors above the podium.</h2><p>Studios and one, two and three-bedroom apartments in a single, carefully drawn tower.</p></div>
+    <div class="note"><div class="eyebrow">The idea</div><h2 class="pf">Move in with a suitcase.</h2><p>Every home is delivered fully furnished and fitted with a smart-home system.</p></div>
+  </div>
+</section>
+<section class="inc" id="included">
+  <div class="eyebrow">What is included</div>
+  <h2 class="pf">Nothing left to buy.</h2>
+  <div id="rows"></div>
+</section>
+<section class="wide"><img id="par" src="https://www.denizae.com/wp-content/uploads/2025/12/09-Life-Slider-1.jpg" alt="09 Life Residences facade"><div><div class="eyebrow" style="color:#E5D3AE">The facade</div><h3 class="pf">A building you recognise from the street.</h3></div></section>
+<section class="end" id="enquire">
+  <div class="eyebrow">09 Life Residences</div>
+  <h2 class="pf">See your floor before it is built.</h2>
+  <button class="btn" type="button" id="enq">ENQUIRE NOW</button>
+  <p id="msg">This is a concept preview. In the finished site this button opens your enquiry form and your WhatsApp line.</p>
+</section>
+<div class="band">Concept preview prepared for Deniz Properties by Unbuilt</div>
 <script>
-window.PREVIEW={"developer":"DENIZ PROPERTIES","developerName":"Deniz Properties","project":"09 Life Residences","place":"Dubai Land Residence Complex","floors":12,"towers":1,"towerLabel":"09 LIFE","cntLabel":"/ G + 2P + 9","lede":"Furnished smart homes in DLRC. Read the building like the architect drew it.","structureTitle":"Nine residential floors over the podium.","stats":[["Structure","G + 2P + 9"],["Homes","Studio to 3 bed"],["Delivered","Fully furnished"],["Handover","2027"]],"amenities":["Swimming pool","Gym","Barbecue area","Social spaces","Table games","Meeting room","Concierge service","24/7 security"],"toppedTitle":"Move-in ready in 2027.","resText":"Studios and one, two and three-bedroom apartments, fully furnished and fitted with a smart-home system.","typesTitle":"Four ways to live here.","types":[["Studio","apartments"],["1","bedroom"],["2","bedroom"],["3","bedroom"]],"locTitle":"Everything is already inside.","times":[],"pay":[["",""]],"endTitle":"09 Life Residences, drawn floor by floor."};
-</script>
-<script src="../app.js"></script>
-<script>
-document.querySelector('#location .lab').lastElementChild.textContent='Amenities';document.getElementById('bars').innerHTML=["Swimming pool","Gym","Barbecue area and social spaces","Table games and sitting areas","Meeting room","Concierge service","24/7 security","Smart-home system in every unit"].map(function(a){return '<div class="bar"><span>'+a+'<i style="width:100%"></i></span><em></em></div>'}).join('');document.getElementById('cntl').textContent="/ G + 2P + 9";document.getElementById('payH').closest('.sheet').remove();
+const ROWS=[['Fully furnished','Delivered with the furniture in place, ready to live in or to rent from the first day.'],['Smart-home system','Fitted in every apartment as standard.'],['Swimming pool','Shared by residents, inside the building.'],['Gym','Part of the building, not a membership.'],['Barbecue and social spaces','Places to host without leaving home.'],['Meeting room','A room for work that is not your living room.'],['Concierge and 24/7 security','Someone at the door, at any hour.']];
+const rows=document.getElementById('rows');
+ROWS.forEach((r,i)=>{const d=document.createElement('div');d.className='row';d.innerHTML='<small>'+String(i+1).padStart(2,'0')+'</small><b>'+r[0]+'</b><span>'+r[1]+'</span>';rows.appendChild(d)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.4});
+[...rows.children].forEach(c=>io.observe(c));
+document.getElementById('enq').addEventListener('click',()=>{document.getElementById('msg').style.color='#14202E'});
+const sec=document.querySelector('.open'),win=document.getElementById('win'),v=document.getElementById('v'),title=document.getElementById('title'),notes=[...document.querySelectorAll('.note')],par=document.getElementById('par'),wide=document.querySelector('.wide');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,dur=0,last=-1;
+v.addEventListener('loadedmetadata',()=>{dur=v.duration||0});
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
+function tick(){
+  const r=sec.getBoundingClientRect(),t=clamp(-r.top/(r.height-innerHeight),0,1);
+  cur=reduce?t:cur+(t-cur)*0.08;if(Math.abs(t-cur)<0.0005)cur=t;
+  const g=ease(clamp(cur/0.3,0,1)),mob=innerWidth<900;
+  win.style.width=mix(mob?86:46,100,g)+'vw';win.style.height=mix(mob?44:70,100,g)+'vh';
+  win.style.right=mix(mob?7:4,0,g)+'vw';win.style.bottom=mix(mob?9:9,0,g)+'vh';
+  win.style.setProperty('--sh',g);
+  title.style.opacity=1-clamp(cur/0.18,0,1);title.style.transform='translateY('+(-cur*120)+'px)';
+  if(dur&&v.readyState>=2){const want=Math.round(cur*(dur-0.1)*24)/24;if(Math.abs(want-last)>0.03&&!v.seeking){v.currentTime=want;last=want}}
+  const seg=cur<0.36?-1:cur<0.68?0:1;
+  notes.forEach((n,i)=>{const on=i===seg,o=parseFloat(n.dataset.o||0),k=reduce?(on?1:0):o+((on?1:0)-o)*(on?0.1:0.3);n.dataset.o=k;n.style.opacity=k;n.style.transform='translateY('+((1-k)*24)+'px)'});
+  const w=wide.getBoundingClientRect();if(w.top<innerHeight&&w.bottom>0){par.style.transform='translateY('+((w.top/innerHeight)*-9)+'%)'}
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
 </script>
 </body>
 </html>
