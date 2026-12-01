@@ -86,11 +86,6 @@ svg.sun{width:100%;max-width:440px;display:block;margin-top:18px}
 #dprog span.on{color:var(--ink)}
 @media(max-width:800px){.pan{width:92vw;padding:110px 12vw 5vh}}
 
-/* ===== residences ===== */
-#residences{background:var(--night);padding:16vh 3.2vw 12vh}
-#residences .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:6vh;gap:30px}
-#residences h2{font-family:Archivo;font-weight:400;font-size:clamp(40px,6vw,100px);line-height:.9;text-transform:uppercase}
-#residences .head p{max-width:360px;color:rgba(255,255,255,.7);line-height:1.6}
 .cards{display:flex;gap:14px;height:70vh}
 .card{position:relative;flex:1;border-radius:6px;overflow:hidden;cursor:pointer;transition:flex .8s cubic-bezier(.2,.8,.2,1)}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
@@ -118,7 +113,7 @@ footer{background:#050A14;padding:26px 3.2vw;display:flex;justify-content:space-
 
 <nav id="nav">
   <a class="brand" href="#top"><span class="mark"></span><b>MONOCROMO</b></a>
-  <div class="links lbl"><a href="#journey">Walk through</a><a href="#dossier">The project</a><a href="#residences">Residences</a><a class="cta" href="#close">Price list</a></div>
+  <div class="links lbl"><a href="#journey">Walk through</a><a href="#dossier">The project</a><a class="cta" href="#close">Price list</a></div>
 </nav>
 
 <section id="journey">
@@ -128,7 +123,7 @@ footer{background:#050A14;padding:26px 3.2vw;display:flex;justify-content:space-
     <div id="title">MONOCROMO</div>
     <img id="villa" class="layer" src="assets/villa.webp" alt="">
     <div id="heroCopy">
-      <p>Residence 01 of 3. Five bedrooms on still water, above the Costa del Sol. Completion 2028, reservations open.</p>
+      <p>Five bedrooms on still water, above the Costa del Sol. Completion 2028, reservations open.</p>
       <div class="scroll lbl"><i></i>Scroll to walk in</div>
     </div>
     <div id="walk">
@@ -206,21 +201,12 @@ footer{background:#050A14;padding:26px 3.2vw;display:flex;justify-content:space-
   </div>
 </section>
 
-<section id="residences">
-  <div class="head"><h2>Choose your<br>residence</h2><p>Three houses, three landscapes, one architecture. Every residence can be walked through before the first stone is laid.</p></div>
-  <div class="cards">
-    <a class="card" href="#journey"><img src="assets/hero_s.webp" alt=""><span class="here lbl">You are here</span><div class="txt"><div class="lbl">Residence 01</div><h4>Monocromo</h4><div class="meta">5 bedrooms · 520 m² · water garden and 18 m pool</div><span class="go">Walk through again</span></div></a>
-    <a class="card" href="#close"><img src="assets/cliff.webp" alt=""><div class="txt"><div class="lbl">Residence 02</div><h4>Acantilado</h4><div class="meta">4 bedrooms · 460 m² · cantilevered over the sea</div><span class="go">Walk through</span></div></a>
-    <a class="card" href="#close"><img src="assets/desert.webp" alt=""><div class="txt"><div class="lbl">Residence 03</div><h4>Duna</h4><div class="meta">6 bedrooms · 610 m² · rammed earth and courtyard pool</div><span class="go">Walk through</span></div></a>
-  </div>
-</section>
-
 <section id="close">
   <img src="assets/room8.webp" alt="">
   <div class="in">
     <div class="lbl" style="color:var(--gold)">Reservations open</div>
     <h2 style="margin-top:16px">Wake up here<br>in 2028</h2>
-    <p>Receive the price list, floor plans and availability of all three residences on WhatsApp, in under an hour.</p>
+    <p>Receive the price list, floor plans and availability on WhatsApp, in under an hour.</p>
     <a href="#top">Request the price list</a>
   </div>
 </section>
@@ -257,17 +243,17 @@ let tt=0;const turb=document.getElementById('turb');
 const ROOMS=[
  [0,'Water garden','Arrive over still water, under the palm. The house rises white out of its own reflection.'],
  [2,'The front door','A five-metre pivot door, and the valley already visible through the house.'],
- [5,'The great room','Double height, glass on two sides, the hills framed like a painting.'],
- [8.6,'Infinity pool','Eighteen metres of water that ends in the horizon.'],
- [12,'The terrace','Shade from the upper floor, and the living room open to the air.'],
- [14,'Kitchen & dining','A Calacatta island, a table for twelve, morning light from the east.'],
- [18,'The floating stair','Solid oak treads and a glass balustrade, rising into light.'],
- [22,'The gallery','A bridge over the great room, between the guest suites.'],
- [24,'Master suite','Waking up to the sea. Every morning.']
+ [6,'The great room','Double height, glass on two sides, the hills framed like a painting.'],
+ [11.5,'Infinity pool','Eighteen metres of water that ends in the horizon.'],
+ [14.5,'The terrace','Stone underfoot, and the kitchen wing open to the air.'],
+ [19,'Kitchen & dining','A Calacatta island, a table for twelve, the garden at the end of the room.'],
+ [25,'The floating stair','Solid oak treads and a glass balustrade, rising into light.'],
+ [30.5,'The landing','Oak underfoot, sunlight on white walls, the suites beyond.'],
+ [33,'Master suite','Waking up to the hills. Every morning.']
 ];
 const v1=$('#v1'),v2=$('#v2'),rail=$('#rail'),railB=rail.querySelector('b'),roomEl=$('#room'),load=$('#load');
-let N=0,fps=24,dur=26,ready=false;
-ROOMS.forEach((r,i)=>{const d=document.createElement('i');d.style.left=(r[0]/26*100)+'%';d.onclick=()=>jumpTo(r[0]/26);rail.appendChild(d)});
+let N=0,fps=24,dur=36,ready=false;
+ROOMS.forEach((r,i)=>{const d=document.createElement('i');d.style.left=(r[0]/36*100)+'%';d.onclick=()=>jumpTo(r[0]/36);rail.appendChild(d)});
 const dots=[...rail.querySelectorAll('i')];
 function setRoom(i){
   const r=ROOMS[i];roomEl.classList.add('swap');
