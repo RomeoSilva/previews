@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bellavion · Concept preview for Sunrise Capital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10161C;--ink2:#0B1015;--line:#1B242D;--rule:#44505B;--mute:#8D98A3;--paper:#F2EFE8;--soft:#C9C4B8;--acc:#E8792B}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:'IBM Plex Mono',ui-monospace,monospace;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px}
+main{position:relative;z-index:1}
+.serif{font-family:'Fraunces',Georgia,serif;font-weight:300}
+.lab{font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.acc{color:var(--acc)}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,56px);font-size:12px;letter-spacing:.14em;background:var(--ink);border-bottom:1px solid var(--line)}
+nav a{color:var(--paper);text-decoration:none;margin-left:28px}
+nav a:hover{color:var(--acc)}
+nav .links a:not(.cta){display:none}
+@media(min-width:760px){nav .links a:not(.cta){display:inline}}
+nav .cta{color:var(--acc)}
+/* scene */
+.scene{height:420vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr;align-items:center;padding:84px clamp(18px,4vw,56px) 70px}
+@media(min-width:900px){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}}
+.copy{position:relative;min-height:300px}
+.step{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:18px;opacity:0;transform:translateY(24px);pointer-events:none}
+.step.on{pointer-events:auto}
+h1{margin:0;font-size:clamp(64px,11vw,132px);line-height:.92;letter-spacing:-.03em}
+h2{margin:0;font-size:clamp(38px,6vw,76px);line-height:1;letter-spacing:-.02em}
+.lede{margin:0;font-size:clamp(18px,2.2vw,26px);line-height:1.35;color:var(--soft);max-width:30ch}
+.btn{display:inline-block;background:var(--acc);color:var(--ink);text-decoration:none;font-size:13px;letter-spacing:.12em;padding:16px 24px;align-self:flex-start;border:0;font-family:inherit;cursor:pointer}
+.btn:hover{background:#f39a56}
+.draw{position:relative;height:min(52vh,460px);display:flex;align-items:flex-end;justify-content:center;perspective:1400px}
+@media(max-width:899px){.stage{grid-template-rows:auto 1fr;align-items:start}.copy{min-height:250px}.draw{height:34vh;align-self:end}}
+.rig{position:relative;height:100%;aspect-ratio:1/1;max-width:100%;transform-style:preserve-3d;will-change:transform}
+.tower{position:absolute;bottom:0;width:38%;height:100%;border:1.5px solid var(--rule);display:flex;flex-direction:column-reverse}
+.tower.a{left:4%}.tower.b{right:4%}
+.fl{flex:1;border-top:1.5px solid var(--paper);opacity:.12;background-image:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 20%);transition:opacity .35s,background-color .35s}
+.fl.lit{opacity:1}
+.fl.cur{background-color:rgba(232,121,43,.28)}
+.pod{position:absolute;left:42%;width:16%;bottom:0;height:15%;border-top:1.5px solid var(--paper);border-bottom:0}
+.ground{position:absolute;left:-6%;right:-6%;bottom:-1px;border-top:1.5px solid var(--acc)}
+.tag{position:absolute;top:-26px;font-size:11px;letter-spacing:.12em;color:var(--soft)}
+.tower.a .tag{left:0}.tower.b .tag{left:0}
+.counter{position:absolute;left:clamp(18px,4vw,56px);bottom:26px;font-size:12px;letter-spacing:.14em;color:var(--mute)}
+.counter b{color:var(--acc);font-weight:500;font-size:20px;margin-right:8px}
+.prog{position:absolute;left:0;bottom:0;height:2px;background:var(--acc);width:100%;transform-origin:left;transform:scaleX(0)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;border-top:1px solid var(--rule);padding-top:14px}
+.stats div span{display:block;color:var(--mute);font-size:11px;letter-spacing:.1em}
+.stats div b{font-weight:400;font-size:clamp(17px,2vw,22px)}
+ul.am{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;font-size:14px;color:var(--soft)}
+ul.am li{border-top:1px solid var(--rule);padding-top:8px}
+/* sheets */
+.sheets{padding:14vh clamp(18px,4vw,56px) 10vh;display:flex;flex-direction:column;gap:9vh;perspective:1600px}
+.sheet{background:var(--paper);color:var(--ink);padding:clamp(22px,4vw,48px);max-width:980px;width:100%;transform-origin:left center;will-change:transform;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.sheet:nth-child(even){align-self:flex-end;transform-origin:right center}
+.sheet .lab{color:#8A4A1C;display:flex;justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:22px}
+.sheet h3{margin:0 0 16px;font-size:clamp(30px,4.6vw,56px);line-height:1.02;letter-spacing:-.02em}
+.sheet p{margin:0;font-size:15px;line-height:1.6;max-width:62ch;color:#2C343B}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:26px}
+.cols div{border-top:1px solid var(--ink);padding-top:10px;font-size:13px;letter-spacing:.04em}
+.cols b{display:block;font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:36px;line-height:1.1}
+.bars{margin-top:26px;display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:13px}
+.bar i{display:block;height:2px;background:var(--ink);transform-origin:left;margin-top:6px}
+.bar em{font-style:normal;text-align:right}
+.split{display:flex;height:54px;margin-top:26px;font-size:13px;letter-spacing:.06em}
+.split div{display:flex;align-items:center;padding:0 14px}
+.split .c{background:var(--ink);color:var(--paper);width:45%}
+.split .h{background:var(--acc);color:var(--ink);width:55%}
+.end{padding:12vh clamp(18px,4vw,56px) 18vh;display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.note{font-size:13px;color:var(--mute);max-width:56ch;line-height:1.6}
+.band{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--ink2);color:#A9B3BC;font-size:11px;letter-spacing:.12em;text-align:center;padding:9px 12px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.step{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<div class="grid" aria-hidden="true"></div>
+<nav>
+  <span id="dev"></span>
+  <span class="links"><a href="#project">PROJECT</a><a href="#sheets">SHEETS</a><a href="#location">LOCATION</a><a class="cta" href="#enquire">ENQUIRE</a></span>
+</nav>
+<main>
+<section class="scene" id="project">
+  <div class="stage">
+    <div class="copy">
+      <div class="step" data-at="0">
+        <div class="lab acc" id="sheet0"></div>
+        <h1 class="serif" id="name"></h1>
+        <p class="lede serif" id="lede"></p>
+        <div class="lab" style="color:var(--mute)">Scroll to build it ↓</div>
+      </div>
+      <div class="step" data-at="1">
+        <div class="lab acc">Sheet 02 · The structure</div>
+        <h2 class="serif" id="h2a"></h2>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="step" data-at="2">
+        <div class="lab acc">Sheet 03 · Inside</div>
+        <h2 class="serif">Every floor has a reason.</h2>
+        <ul class="am" id="am"></ul>
+      </div>
+      <div class="step" data-at="3">
+        <div class="lab acc">Sheet 04 · Topped out</div>
+        <h2 class="serif" id="h2c"></h2>
+        <a class="btn" href="#enquire">REGISTER YOUR INTEREST</a>
+      </div>
+    </div>
+    <div class="draw" aria-hidden="true">
+      <div class="rig" id="rig">
+        <div class="tower a"><span class="tag">BUILDING A</span></div>
+        <div class="tower b"><span class="tag">BUILDING B</span></div>
+        <div class="pod"></div><div class="ground"></div>
+      </div>
+    </div>
+    <div class="counter"><b id="cnt">00</b><span id="cntl"></span></div>
+    <div class="prog" id="prog"></div>
+  </div>
+</section>
+<section class="sheets" id="sheets">
+  <article class="sheet">
+    <div class="lab"><span>Plan sheet A</span><span>Residences</span></div>
+    <h3 class="serif">Three ways to live here.</h3>
+    <p id="resP"></p>
+    <div class="cols" id="types"></div>
+  </article>
+  <article class="sheet" id="location">
+    <div class="lab"><span>Plan sheet B</span><span>Location</span></div>
+    <h3 class="serif" id="locH"></h3>
+    <div class="bars" id="bars"></div>
+  </article>
+  <article class="sheet">
+    <div class="lab"><span>Plan sheet C</span><span>Payment plan</span></div>
+    <h3 class="serif" id="payH"></h3>
+    <div class="split"><div class="c" id="payC"></div><div class="h" id="payHn"></div></div>
+    <div class="cols" id="pay"></div>
+  </article>
+</section>
+<section class="end" id="enquire">
+  <div class="lab acc">Final sheet</div>
+  <h2 class="serif" id="endH"></h2>
+  <button class="btn" id="enq" type="button">REGISTER YOUR INTEREST</button>
+  <p class="note" id="enqNote">This is a concept preview. In the finished site this button opens your enquiry form and WhatsApp line.</p>
+</section>
+</main>
+<div class="band" id="band"></div>
+<script>
+/* ---- All project content lives here. Swap this object to produce a new preview. ---- */
+const D={
+  developer:'SUNRISE CAPITAL', developerName:'Sunrise Capital', project:'Bellavion',
+  place:'Wasl Gate, Jebel Ali', floors:12,
+  lede:'Two buildings. Twelve floors. Read it like the architect drew it.',
+  structureTitle:'Two buildings rise together.',
+  stats:[['Residences','255'],['Buildings','2'],['Floors each','12'],['Completion','Q4 2027']],
+  amenities:['Temperature-controlled pool','Kids’ pool','Gym and yoga space','Indoor and outdoor cinema','Co-working spaces','Sauna','Children’s play area','Game room'],
+  toppedTitle:'Complete in Q4 2027.',
+  resText:'One, two and three-bedroom homes with floor-to-ceiling windows and high-end finishes, across two twelve-storey buildings.',
+  types:[['1','bedroom'],['2','bedroom'],['3','bedroom']],
+  locTitle:'Two minutes from the metro.',
+  times:[['Energy Metro Station',2],['IKEA Jebel Ali',2],['Dubai Marina',10],['Palm Jebel Ali',15],['Mall of the Emirates',18],['Dubai Mall',20],['Al Maktoum International Airport',24],['Dubai International Airport',26]],
+  payTitle:'45 : 55',
+  payC:'45% during construction', payH:'55% on handover',
+  pay:[['10%','on booking'],['35%','in instalments'],['55%','on handover']],
+  endTitle:'Bellavion, drawn floor by floor.'
+};
+const $=id=>document.getElementById(id), el=(t,h)=>{const e=document.createElement(t);e.innerHTML=h;return e};
+$('dev').textContent=D.developer; $('name').textContent=D.project; $('lede').textContent=D.lede;
+$('sheet0').textContent='Sheet 01 · '+D.place; $('h2a').textContent=D.structureTitle; $('h2c').textContent=D.toppedTitle;
+$('cntl').textContent='/ '+D.floors+' FLOORS'; $('resP').textContent=D.resText; $('locH').textContent=D.locTitle;
+$('payH').textContent=D.payTitle; $('payC').textContent=D.payC; $('payHn').textContent=D.payH; $('endH').textContent=D.endTitle;
+$('band').textContent='Concept preview prepared for '+D.developerName+' by Unbuilt';
+D.stats.forEach(s=>$('stats').appendChild(el('div','<span>'+s[0].toUpperCase()+'</span><b>'+s[1]+'</b>')));
+D.amenities.forEach(a=>$('am').appendChild(el('li',a)));
+D.types.forEach(t=>$('types').appendChild(el('div','<b>'+t[0]+'</b>'+t[1])));
+D.pay.forEach(t=>$('pay').appendChild(el('div','<b>'+t[0]+'</b>'+t[1])));
+const maxT=Math.max(...D.times.map(t=>t[1]));
+D.times.forEach(t=>{const b=el('div','<span>'+t[0]+'<i style="width:'+Math.round(t[1]/maxT*100)+'%"></i></span><em>'+t[1]+' min</em>');b.className='bar';$('bars').appendChild(b)});
+const floors=[];document.querySelectorAll('.tower').forEach(tw=>{const a=[];for(let i=0;i<D.floors;i++){const f=document.createElement('div');f.className='fl';tw.appendChild(f);a.push(f)}floors.push(a)});
+$('enq').addEventListener('click',()=>{$('enqNote').style.color='#F2EFE8'});
+
+/* ---- Scroll engine: one rAF loop, lerped progress ---- */
+const scene=document.querySelector('.scene'),steps=[...document.querySelectorAll('.step')],sheets=[...document.querySelectorAll('.sheet')],rig=$('rig'),prog=$('prog'),cnt=$('cnt');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,lastLit=-1;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function target(){const r=scene.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight),0,1)}
+function frame(){
+  const t=target();cur=reduce?t:cur+(t-cur)*0.09;if(Math.abs(t-cur)<0.0004)cur=t;
+  prog.style.transform='scaleX('+cur+')';
+  const built=clamp((cur-0.08)/0.72,0,1),lit=Math.round(built*D.floors);
+  if(lit!==lastLit){floors.forEach(a=>a.forEach((f,i)=>{f.classList.toggle('lit',i<lit);f.classList.toggle('cur',i===lit-1&&lit<D.floors)}));cnt.textContent=String(lit).padStart(2,'0');lastLit=lit}
+  rig.style.transform='rotateY('+(-22+cur*30)+'deg) rotateX('+(6-cur*4)+'deg)';
+  const seg=cur<0.12?0:cur<0.45?1:cur<0.8?2:3;
+  steps.forEach((s,i)=>{const on=i===seg;const o=parseFloat(s.dataset.o||0),n=reduce?(on?1:0):o+((on?1:0)-o)*(on?0.1:0.3);s.dataset.o=n;s.style.opacity=n;s.style.transform='translateY('+((1-n)*24)+'px)';s.classList.toggle('on',on)});
+  sheets.forEach((s,i)=>{const r=s.getBoundingClientRect(),p=clamp((innerHeight-r.top)/(innerHeight*0.75),0,1),dir=i%2?-1:1;const c=parseFloat(s.dataset.p||0),n=reduce?1:c+(p-c)*0.1;s.dataset.p=n;s.style.transform='rotateY('+(dir*(1-n)*24)+'deg) translateY('+((1-n)*60)+'px)';s.style.opacity=0.25+n*0.75});
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
