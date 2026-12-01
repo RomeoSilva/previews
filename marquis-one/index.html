@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Marquis One · Concept preview for Marquis Developers</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Figtree:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B293E;--night:#111B2A;--gold:#BC9850;--goldl:#D9BE86;--paper:#F5F1E8;--mist:#AEB7C4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--paper);font-family:'Figtree',system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.bd{font-family:'Bodoni Moda',Georgia,serif;font-weight:400}
+nav{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(18px,4vw,56px)}
+.mark{font-family:'Bodoni Moda',serif;font-size:22px;letter-spacing:.32em;color:var(--paper)}
+.mark small{display:block;font-family:'Figtree',sans-serif;font-size:9px;letter-spacing:.5em;color:var(--goldl);margin-top:2px}
+nav a{color:var(--paper);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.2em;margin-left:28px}
+nav a.cta{border:1px solid var(--gold);color:var(--goldl);padding:11px 18px}
+nav a:not(.cta){display:none}
+@media(min-width:760px){nav a:not(.cta){display:inline}}
+.tour{height:720vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--night)}
+.ph{position:absolute;inset:0;opacity:0;will-change:opacity,transform,clip-path}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,27,42,.88) 0%,rgba(17,27,42,.55) 38%,rgba(17,27,42,0) 70%),linear-gradient(0deg,rgba(17,27,42,.6),transparent 35%)}
+@media(max-width:760px){.veil{background:linear-gradient(0deg,rgba(17,27,42,.94) 0%,rgba(17,27,42,.6) 48%,rgba(17,27,42,.1) 80%)}}
+.card{position:absolute;left:clamp(18px,5vw,72px);bottom:clamp(70px,13vh,130px);width:min(460px,calc(100vw - 36px));padding:28px 28px 30px;border:1px solid rgba(188,152,80,.55);background:rgba(17,27,42,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.card .top{display:flex;justify-content:space-between;font-size:11px;font-weight:600;letter-spacing:.28em;color:var(--goldl);text-transform:uppercase}
+.card h2{margin:22px 0 0;font-size:clamp(32px,4.2vw,54px);line-height:1.04}
+.card h2 em{color:var(--goldl)}
+.card p{margin:14px 0 0;font-size:16px;line-height:1.6;color:#DCE1E8}
+.card .bar{margin-top:24px;height:1px;background:rgba(188,152,80,.25);position:relative}
+.card .bar i{position:absolute;left:0;top:0;height:1px;background:var(--gold);width:0}
+.txt{transition:opacity .35s}
+.club{background:var(--paper);color:var(--navy);padding:16vh clamp(18px,5vw,72px)}
+.club .k{font-size:12px;font-weight:600;letter-spacing:.28em;color:#8C6F35;text-transform:uppercase}
+.club h3{margin:18px 0 8vh;font-size:clamp(40px,6.4vw,88px);line-height:.98;max-width:12ch}
+.list{columns:2 260px;column-gap:56px}
+.list div{break-inside:avoid;display:flex;gap:18px;align-items:baseline;padding:18px 0;border-top:1px solid #D8CFBE;opacity:0;transform:translateX(-18px);transition:opacity .6s,transform .6s}
+.list div.in{opacity:1;transform:none}
+.list small{font-size:11px;font-weight:600;letter-spacing:.2em;color:#8C6F35;width:28px;flex:none}
+.list b{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(22px,2.6vw,32px)}
+.end{padding:18vh clamp(18px,5vw,72px) 22vh;text-align:center;background:var(--navy)}
+.end h2{margin:18px auto 0;font-size:clamp(40px,6vw,84px);line-height:1;max-width:14ch}
+.btn{display:inline-block;margin-top:30px;background:var(--gold);color:var(--night);font:600 13px 'Figtree',sans-serif;letter-spacing:.2em;padding:18px 28px;border:0;cursor:pointer}
+.end p{color:var(--mist);font-size:14px;max-width:54ch;margin:22px auto 0;line-height:1.6}
+.band{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--night);color:var(--mist);font-size:11px;letter-spacing:.14em;text-align:center;padding:9px 12px;border-top:1px solid rgba(188,152,80,.25)}
+</style>
+</head>
+<body>
+<nav>
+  <div class="mark">MARQUIS<small>DEVELOPERS</small></div>
+  <span><a href="#tour">THE TOUR</a><a href="#club">THE CLUB</a><a class="cta" href="#enquire">ENQUIRE</a></span>
+</nav>
+<section class="tour" id="tour">
+  <div class="stage">
+    <div id="photos"></div>
+    <div class="veil"></div>
+    <div class="card">
+      <div class="top"><span id="kick"></span><span id="num"></span></div>
+      <div class="txt" id="txt"><h2 class="bd" id="h"></h2><p id="p"></p></div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+  </div>
+</section>
+<section class="club" id="club">
+  <div class="k">One Membership Club</div>
+  <h3 class="bd">Arjan's first members' club.</h3>
+  <div class="list" id="list"></div>
+</section>
+<section class="end" id="enquire">
+  <div class="k" style="color:var(--goldl);font-size:12px;font-weight:600;letter-spacing:.28em">MARQUIS ONE · ARJAN</div>
+  <h2 class="bd">Membership comes with the keys.</h2>
+  <button class="btn" type="button" id="enq">REQUEST AN INVITATION</button>
+  <p id="msg">This is a concept preview. In the finished site this button opens your enquiry form and your WhatsApp line.</p>
+</section>
+<div class="band">Concept preview prepared for Marquis Developers by Unbuilt</div>
+<script>
+const B='https://www.marquisdevelopers.com/admin-panel/uploads/collection_inner/images/';
+const CH=[
+ ['68f7321d6a656_1761030685.jpg','Arjan','Marquis <em>One</em>','A 22-storey address with 488 residences. Scroll to walk in.'],
+ ['68dfac32caf90_1759489074.png','The arrival','Membership starts at the door.','A lobby that receives you like a private club, because the building is one.'],
+ ['68dfaed1397a4_1759489745.png','The deck','Water, gardens, and the view.','An outdoor pool set into landscaped terraces, with a lounge that looks out over Arjan.'],
+ ['68dfa09f652e2_1759486111.jpg','Wellness','Hammam. Ice baths. Quiet.','A wellness and recovery floor with sound healing and quiet rooms, inside your own building.'],
+ ['68f7303d80ebe_1761030205.png','Evenings','The theatre is downstairs.','Art and theatre rooms, private dining and regular community events for residents.'],
+ ['68dfa09f6537c_1759486111.jpg','Your home','Studios that convert. Two-bedrooms that breathe.','From studios with convertible layouts to expansive two-bedroom residences.']
+];
+const photos=document.getElementById('photos');
+CH.forEach((c,i)=>{const d=document.createElement('div');d.className='ph';d.innerHTML='<img src="'+B+c[0]+'" alt="" '+(i>1?'loading="lazy"':'')+'>';photos.appendChild(d)});
+const LIST=['Outdoor pool','Lounge with views','Private dining rooms','Hammam','Ice baths','Sound healing','Quiet rooms','Wellness and recovery area','Art and theatre rooms','Greenhouse','Workshops','Comedy club nights'];
+const list=document.getElementById('list');
+LIST.forEach((t,i)=>{const d=document.createElement('div');d.innerHTML='<small>'+String(i+1).padStart(2,'0')+'</small><b>'+t+'</b>';list.appendChild(d)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=[...list.children].indexOf(e.target);setTimeout(()=>e.target.classList.add('in'),(i%6)*80);io.unobserve(e.target)}}),{threshold:.3});
+[...list.children].forEach(c=>io.observe(c));
+document.getElementById('enq').addEventListener('click',()=>{document.getElementById('msg').style.color='#F5F1E8'});
+const tour=document.getElementById('tour'),ph=[...document.querySelectorAll('.ph')],kick=document.getElementById('kick'),num=document.getElementById('num'),h=document.getElementById('h'),p=document.getElementById('p'),bar=document.getElementById('bar'),txt=document.getElementById('txt');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const N=CH.length;let cur=0,shown=-1;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+function setText(i){txt.style.opacity=0;setTimeout(()=>{kick.textContent=CH[i][1];num.textContent=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');h.innerHTML=CH[i][2];p.textContent=CH[i][3];txt.style.opacity=1},reduce?0:220)}
+function tick(){
+  const r=tour.getBoundingClientRect(),t=clamp(-r.top/(r.height-innerHeight),0,1);
+  cur=reduce?t:cur+(t-cur)*0.085;if(Math.abs(t-cur)<0.0004)cur=t;
+  const x=cur*(N-1),idx=Math.min(N-1,Math.round(x));
+  ph.forEach((el,i)=>{
+    const d=x-i;
+    if(d<-1||d>1.0001){el.style.opacity=0;return}
+    if(d<=0){const k=1+d;el.style.opacity=1;el.style.clipPath='inset('+((1-k)*100).toFixed(2)+'% 0 0 0)';el.style.transform='scale('+(1.18-0.12*k).toFixed(4)+')';el.style.zIndex=2}
+    else{el.style.opacity=1;el.style.clipPath='inset(0 0 0 0)';el.style.transform='scale('+(1.06-0.06*d).toFixed(4)+')';el.style.zIndex=1}
+  });
+  if(idx!==shown){shown=idx;setText(idx)}
+  bar.style.width=(cur*100)+'%';
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
