@@ -38,7 +38,7 @@ star = '<svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12
 stats = ''.join(f'<div class="rv{" d"+str(min(k,2)) if k else ""}"><b>{e(s[0])}</b><span>{e(s[1])}</span></div>' for k, s in enumerate(C['stats']))
 dl = ''.join(f'<div><dt>{e(h[0])}</dt><dd>{e(h[1])}</dd></div>' for h in C['hours']) + f'<div><dt>Dirección</dt><dd>{e(C["address"])}</dd></div>'
 rep = {'{{NAME}}': e(C['name']), '{{URL}}': url, '{{OGDESC}}': e(C['ogdesc']), '{{ACC}}': C['acc'], '{{PAPER}}': C['paper'], '{{INK}}': C['ink'], '{{BG}}': C['dark'],
-       '{{H1}}': C['h1'], '{{TAG}}': e(C['tag']), '{{NAVA}}': e(C['navA']), '{{CTA}}': e(C['cta']),
+       '{{H1}}': C['h1'], '{{TAG}}': e(C['tag']), '{{NAVA}}': e(C['navA']), '{{CTA}}': e(C['cta']), '{{CTAS}}': e(C.get('ctas') or {'Reservar mesa':'Reservar','Hacer un encargo':'Encargar'}.get(C['cta'], C['cta'].split()[-1].capitalize())),
        '{{ABOUTLBL}}': e(C['aboutlbl']), '{{ABOUT}}': C['about'], '{{STATS}}': stats,
        '{{NPICK}}': str(max(1, len(C['picks']))), '{{PICKLBL}}': e(C['picklbl']), '{{PICKH2}}': e(C['pickh2']),
        '{{GALH2}}': C['galh2'], '{{GALP}}': e(C['galp']), '{{GALLERY}}': gal,
@@ -49,6 +49,12 @@ rep = {'{{NAME}}': e(C['name']), '{{URL}}': url, '{{OGDESC}}': e(C['ogdesc']), '
        '{{WA}}': C['wa'], '{{WATEXT}}': urllib.parse.quote(f"Hola Romeo, he visto la propuesta de web para {C['name']}"),
        '__PICKS__': json.dumps([dict(p, img='a/'+p['src']+'.webp') for p in C['picks']], ensure_ascii=False),
        '__SCENES__': json.dumps(C['scenes'], ensure_ascii=False), '__DUR__': f'{dur:.2f}', '__NF__': str(NF), '__DW__': str(DW), '__DH__': str(DH), '__MW__': str(MW), '__MH__': str(MH)}
+if C.get('ba'):
+    B=C['ba']
+    for kk in ('before','after'): shutil.copy(B[kk], a+'ba_'+kk+'.webp')
+    rep['{{BAHTML}}']=f'<div class="wrap"><div class="top"><div><div class="lbl rv">{e(B["lbl"])}</div><h2 class="rv d1">{B["h2"]}</h2></div><p class="rv d2">{e(B["p"])}</p></div><div class="cmp rv"><img src="a/ba_before.webp" alt="Antes"><img class="af" src="a/ba_after.webp" alt="Después"><span class="tag l">Antes</span><span class="tag r">Después</span><div class="hd"><b></b></div></div></div>'
+else:
+    T=T.replace('<section id="ba" class="pad" style="padding-top:4vh">{{BAHTML}}</section>\n','')
 for k, v in rep.items():
     assert k in T, k; T = T.replace(k, v)
 import re
