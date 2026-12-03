@@ -71,13 +71,27 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:12px;color:var(
 #scene{bottom:auto;top:50%;transform:translateY(-50%)}#scene h2{font-style:italic}
 #journey{height:520vh}
 nav .nm{mix-blend-mode:difference;color:#fff}#pick{padding-bottom:16vh}.show p{bottom:0;z-index:2}.show img{height:88%;top:44%}
+
+:root{--ink:#2a1f18;--mute:rgba(42,31,24,.66);--line:rgba(42,31,24,.14)}
+html,body{background:var(--paper);color:var(--ink)}
+#journey{background:var(--paper)}#stage{color:#fff;transform-origin:50% 45%;will-change:transform,border-radius}
+#intro{display:none}#scene .no,#scene p{display:none}
+#scene{top:auto!important;bottom:9vh!important;transform:none!important}#scene h2{font-size:clamp(26px,3vw,44px)!important;margin:0!important}
+#stage .shade{background:linear-gradient(0deg,rgba(0,0,0,.38),rgba(0,0,0,0) 32%)!important}
+#hint0{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#fff;transition:opacity .5s}
+#rail{opacity:0}
+nav{color:#fff;transition:color .4s}nav.lite{color:var(--ink)}nav .nm{mix-blend-mode:normal!important;color:inherit!important;opacity:0;transition:opacity .6s}nav .btn{opacity:0;pointer-events:none;transition:opacity .6s}nav.on .nm,nav.on .btn{opacity:1;pointer-events:auto}
+nav.lite .btn{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#proof,footer{background:var(--paper)}#proof .score{color:var(--ink)}
+#cta{background:var(--acc);color:var(--ink)}#cta .lbl{color:var(--ink)!important;opacity:.6}#cta h2 em{color:#fff}#cta p{color:rgba(42,31,24,.75)}
+footer{color:var(--mute)}
 </style></head><body>
 <nav><div class="wrap"><span class="nm">{{NAME}}</span><a class="btn" style="padding:10px 16px" href="#cta">Quiero esta web</a></div></nav>
 <section id="journey" style="padding:0"><div id="stage">
   <canvas id="seq" width="640" height="360"></canvas><video id="v1" muted playsinline preload="auto"></video><video id="v2" muted playsinline preload="auto"></video><div class="shade"></div>
   <div id="intro"><div class="wrap"><div class="lbl acc">Una propuesta de web hecha para vosotros</div><h1>{{H1}}</h1><p>{{INTRO}}</p><div class="hint lbl"><i></i>Desliza hacia abajo</div></div></div>
   <div id="scene"><div class="wrap"><div class="in"><div class="lbl acc no"></div><h2></h2><p></p></div></div></div>
-  <div id="rail"><b></b></div>
+  <div id="rail"><b></b></div><div id="hint0">Desliza</div>
 </div></section>
 
 <section id="proof"><div class="wrap"><div class="grid">
@@ -106,11 +120,13 @@ const DUR=__DUR__,SN=48,SC=12,fps=24;const v1=$('#v1'),v2=$('#v2'),seq=$('#seq')
 sp.onload=()=>{sr=true;draw(0)};sp.src='a/seq.webp';
 function draw(f){if(!sr)return;const i=Math.round(f*(SN-1));if(i===lc)return;lc=i;ctx.drawImage(sp,(i%SC)*640,Math.floor(i/SC)*360,640,360,0,0,640,360)}
 if(!touch){const x=new XMLHttpRequest();x.open('GET','a/walk.mp4');x.responseType='blob';x.onload=()=>{const u=URL.createObjectURL(x.response);v1.src=u;v2.src=u;v1.addEventListener('loadedmetadata',()=>{N=Math.round(v1.duration*fps);ready=true},{once:true})};x.send()}
-const J=$('#journey'),intro=$('#intro'),scene=$('#scene'),rail=$('#rail'),rb=rail.querySelector('b');let cur=0,fa=-1,fb=-1,cr=-1;const I0=.14;
+const stg=$('#stage'),nv=document.querySelector('nav'),hint=$('#hint0'),J=$('#journey'),intro=$('#intro'),scene=$('#scene'),rail=$('#rail'),rb=rail.querySelector('b');let cur=0,fa=-1,fb=-1,cr=-1;const I0=.14;
 function setScene(i){scene.classList.add('swap');setTimeout(()=>{scene.querySelector('.no').textContent='0'+(i+1)+' / 0'+SC_.length;scene.querySelector('h2').textContent=SC_[i][1];scene.querySelector('p').textContent=SC_[i][2];scene.classList.remove('swap')},320)}
 (function frame(){const vh=innerHeight,r=J.getBoundingClientRect(),span=J.offsetHeight-vh;const tgt=Math.min(1,Math.max(0,-r.top/span));cur+=(tgt-cur)*.1;
- const k=Math.min(1,cur/I0);intro.style.opacity=1-k;const ui=Math.min(1,Math.max(0,(cur-I0*.7)/(I0*.5)));scene.style.opacity=rail.style.opacity=ui;
- const f=Math.min(1,Math.max(0,(cur-I0)/(1-I0)));rb.style.width=(f*100)+'%';const t=f*DUR;let ri=0;SC_.forEach((x,i)=>{if(t>=x[0])ri=i});if(ri!==cr){cr=ri;setScene(ri)}
+ const f=cur;const ui=Math.min(1,Math.max(0,(f-.1)/.08))*Math.min(1,Math.max(0,(.86-f)/.06));scene.style.opacity=ui;rail.style.opacity=Math.min(1,f*8)*Math.min(1,Math.max(0,(.9-f)/.05))*.8;
+ rb.style.width=(f*100)+'%';const t=f*DUR;let ri=0;SC_.forEach((x,i)=>{if(t>=x[0])ri=i});if(ri!==cr){cr=ri;setScene(ri)}
+ const end=Math.min(1,Math.max(0,(f-.84)/.16)),ee=end*end*(3-2*end);stg.style.transform=`scale(${1-.12*ee})`;stg.style.borderRadius=(30*ee)+'px';
+ nv.classList.toggle('on',f>.55||r.bottom<vh*.5);nv.classList.toggle('lite',r.bottom<64);hint.style.opacity=f<.04?.85:0;
  if(r.bottom>0){if(!ready||touch)draw(f);if(ready){const fr=f*(N-1),fl=Math.floor(fr),kk=fr-fl,ib=Math.min(N-1,fl+1);if(fa!==fl&&!v1.seeking){v1.currentTime=(fl+.5)/fps;fa=fl}if(fb!==ib&&!v2.seeking){v2.currentTime=(ib+.5)/fps;fb=ib}v2.style.opacity=(fa===fl&&fb===ib&&!v1.seeking&&!v2.seeking)?kk.toFixed(3):0}}
  requestAnimationFrame(frame)})();})();
 (()=>{const $=s=>document.querySelector(s);const PK={{PICKS}};const chips=$('#chips'),si=$('#si'),w2=$('#w2'),sp=$('#sp'),pick=$('#pick');let pk=-1;
