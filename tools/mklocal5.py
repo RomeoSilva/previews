@@ -17,7 +17,7 @@ dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 
 NF = C.get('nf', 96); DW, DH, MW, MH = 1440, 810, 608, 1080
 for sub, vf, q in (('d', f'scale={DW}:{DH}:flags=lanczos', C.get('dq',72)), ('m', f'crop=ih*9/16:ih:(iw-ih*9/16)*{C.get("mx",0.5)}:0,scale={MW}:{MH}:flags=lanczos', 74)):
     shutil.rmtree(a+sub, ignore_errors=True); os.makedirs(a+sub)
-    run('ffmpeg', '-v', 'error', '-y', '-i', tmp+'walk.mp4', '-vf', f'fps={NF}/{dur},{vf},unsharp=5:5:0.45', '-frames:v', str(NF),
+    run('ffmpeg', '-v', 'error', '-y', '-i', tmp+'walk.mp4', '-vf', f'fps={NF}/{dur},{C.get("pre","")}{vf},unsharp=5:5:0.45', '-frames:v', str(NF),
         '-c:v', 'libwebp', '-quality', str(q), '-compression_level', '4', '-start_number', '0', a+sub+'/%03d.webp')
     assert len(os.listdir(a+sub)) == NF, (sub, len(os.listdir(a+sub)))
 import shutil
