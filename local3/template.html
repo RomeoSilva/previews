@@ -129,7 +129,7 @@ function setScene(i){scene.classList.add('swap');setTimeout(()=>{scene.querySele
  nv.classList.toggle('on',f>.55||r.bottom<vh*.5);nv.classList.toggle('lite',r.bottom<64);hint.style.opacity=f<.04?.85:0;
  if(r.bottom>0){if(!ready||touch)draw(f);if(ready){const fr=f*(N-1),fl=Math.floor(fr),kk=fr-fl,ib=Math.min(N-1,fl+1);if(fa!==fl&&!v1.seeking){v1.currentTime=(fl+.5)/fps;fa=fl}if(fb!==ib&&!v2.seeking){v2.currentTime=(ib+.5)/fps;fb=ib}v2.style.opacity=(fa===fl&&fb===ib&&!v1.seeking&&!v2.seeking)?kk.toFixed(3):0}}
  requestAnimationFrame(frame)})();})();
-(()=>{const $=s=>document.querySelector(s);const PK={{PICKS}};const chips=$('#chips'),si=$('#si'),w2=$('#w2'),sp=$('#sp'),pick=$('#pick');let pk=-1;
+(()=>{const $=s=>document.querySelector(s);const PK={{PICKS}};if(!PK.length){document.getElementById('pick').remove();return}const chips=$('#chips'),si=$('#si'),w2=$('#w2'),sp=$('#sp'),pick=$('#pick');let pk=-1;
 function setPick(k){if(k===pk)return;pk=k;const c=PK[k];[...chips.children].forEach((b,j)=>b.classList.toggle('on',j===k));pick.style.setProperty('--pbg',c.bg);pick.style.setProperty('--pink',c.ink);pick.style.setProperty('--pword',c.wc);
  si.classList.add('out');setTimeout(()=>{si.src=c.img;w2.textContent=c.word;sp.textContent=c.text;requestAnimationFrame(()=>si.classList.remove('out'))},300)}
 PK.forEach((c,k)=>{const b=document.createElement('button');b.className='chip';b.textContent=c.title;b.onclick=()=>setPick(k);chips.appendChild(b)});setPick(0);
