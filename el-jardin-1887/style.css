@@ -186,3 +186,16 @@ footer .g{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr}
 .list li{flex-direction:column;gap:2px}.apt .ph{min-height:240px}
 }
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hero .bg img.on{animation:none}}
+/* language */
+.lang{position:relative}
+.lang>button{display:flex;align-items:center;gap:7px;background:none;border:1px solid currentColor;border-radius:999px;color:inherit;font:600 .72rem var(--sans);letter-spacing:.1em;padding:8px 13px;cursor:pointer;opacity:.9}
+.lang>button svg{width:15px;height:15px}
+.lang ul{position:absolute;right:0;top:calc(100% + 10px);background:var(--paper);color:var(--ink);list-style:none;border-radius:8px;box-shadow:0 20px 50px -20px rgba(0,0,0,.45);padding:8px;min-width:200px;max-height:70vh;overflow:auto;display:none;z-index:70;border:1px solid var(--line)}
+.lang.open ul{display:block}
+.lang li{padding:9px 12px;border-radius:5px;cursor:pointer;font-size:.88rem;display:flex;justify-content:space-between;gap:12px}
+.lang li:hover{background:var(--cream)}.lang li.on{background:var(--ink);color:var(--paper)}
+.lang li small{opacity:.55;font-size:.72rem;letter-spacing:.08em}
+.nav .tools{display:flex;align-items:center;gap:12px}
+@media(max-width:900px){.lang>button span{display:none}.lang>button{padding:8px 10px}}
+
+body.xl::after{content:'';position:fixed;top:0;left:0;height:2px;width:100%;background:linear-gradient(90deg,transparent,var(--rose),transparent);animation:xl 1s linear infinite;z-index:99}@keyframes xl{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
