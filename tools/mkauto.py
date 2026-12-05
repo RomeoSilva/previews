@@ -264,7 +264,7 @@ CFG['buran-clinica'] = dict(
 def build(slug):
     c = CFG[slug]
     keys = ['title','sub','panel','doct','stats','steps','save','savebig','savetxt','kpis','docs','chat','wa']
-    js = json.dumps({k: c[k] for k in keys}, ensure_ascii=False).replace('</', '<\\/')
+    js = json.dumps({k: c[k] for k in keys}, ensure_ascii=False).replace(' €', '\u00a0€').replace('</', '<\\/')
     out = (TPL.replace('__CONFIG__', js)
               .replace('__TITLE__', html.escape(c['name'] + ' · ' + c['title']['es'].rstrip('.')))
               .replace('__DESC__', html.escape(c['desc']))
