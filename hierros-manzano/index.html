@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hierros Manzano · Presupuestos y pedidos por WhatsApp, sin coger el teléfono</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Boceto de Nokoko: presupuestos y pedidos por WhatsApp para Hierros Manzano.">
+<meta property="og:title" content="Hierros Manzano · Presupuestos y pedidos por WhatsApp, sin coger el teléfono">
+<meta property="og:description" content="Boceto de Nokoko: presupuestos y pedidos por WhatsApp para Hierros Manzano.">
+<meta name="theme-color" content="#1d2d63">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#1d2d63;--accent:#d6332f;--ink:#14161a;--mute:#5d6470;--line:#e7e8ec;--bg:#f7f6f3;--card:#fff;--wa:#075e54;--wabg:#efe7dd;--bub:#ffffff;--bubme:#d9fdd3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;overflow-x:hidden}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;background:rgba(247,246,243,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brandmark{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;min-width:0}
+.brandmark .dot{width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.brandmark span.n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:11px;font-weight:600;color:var(--mute);border:1px solid var(--line);padding:4px 9px;border-radius:99px;white-space:nowrap}
+.langs{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;flex:none}
+.langs button{font:600 12px Inter,sans-serif;padding:6px 11px;border:0;background:transparent;cursor:pointer;color:var(--mute)}
+.langs button.on{background:var(--ink);color:#fff}
+.hero{position:relative;padding:64px 0 28px;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.28;pointer-events:none}
+.b1{width:520px;height:520px;background:var(--brand);top:-200px;right:-120px;animation:float 14s ease-in-out infinite}
+.b2{width:380px;height:380px;background:var(--accent);bottom:-200px;left:-120px;animation:float 18s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,30px) scale(1.08)}}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.kicker:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 0 var(--brand);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--brand) 60%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+h1{font-size:clamp(34px,5.4vw,64px);line-height:1.02;margin:14px 0 16px;max-width:900px}
+.lede{font-size:clamp(16px,1.6vw,19px);color:var(--mute);max-width:720px}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;min-width:150px}
+.stat b{display:block;white-space:nowrap;font-size:26px;letter-spacing:-.02em;color:var(--brand)}
+.stat small{color:var(--mute);font-size:12.5px}
+.demo{padding:26px 0 40px}
+.grid{display:grid;grid-template-columns:380px 1fr;gap:28px;align-items:start}
+.phone{width:100%;max-width:380px;margin:0 auto;background:#111;border-radius:42px;padding:11px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);position:sticky;top:78px}
+.screen{border-radius:32px;overflow:hidden;background:var(--wabg);height:640px;display:flex;flex-direction:column}
+.wahead{background:var(--wa);color:#fff;display:flex;align-items:center;gap:10px;padding:34px 14px 10px}
+.wahead .av{width:36px;height:36px;border-radius:50%;background:var(--brand);display:grid;place-items:center;font-weight:700;font-size:14px;border:2px solid rgba(255,255,255,.6);flex:none}
+.wahead .nm{font-weight:600;font-size:15px;line-height:1.2}
+.wahead .st{font-size:12px;opacity:.85}
+.chat{flex:1;overflow-y:auto;padding:12px 10px 16px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
+.chat::-webkit-scrollbar{width:0}
+.msg{max-width:84%;min-width:70px;padding:7px 10px 18px;border-radius:10px;font-size:14px;line-height:1.38;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:pop .28s ease-out both;white-space:pre-line;word-wrap:break-word}
+.msg .tm{position:absolute;right:8px;bottom:3px;font-size:10.5px;color:#667781}
+.msg.c{align-self:flex-end;background:var(--bubme);border-top-right-radius:2px}
+.msg.b{align-self:flex-start;background:var(--bub);border-top-left-radius:2px}
+.msg.c .tm:after{content:" ✓✓";color:#53bdeb}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.sep{align-self:center;background:#e1f2fb;color:#3b4a54;font-size:11.5px;padding:4px 10px;border-radius:8px;margin:6px 0;animation:pop .3s both}
+.photo{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.05);border-radius:8px;padding:10px;margin-bottom:2px}
+.photo i{width:46px;height:46px;border-radius:6px;background:linear-gradient(135deg,#c9c3b8,#8e877c);display:block;flex:none}
+.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 12px;display:flex;gap:4px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.typing span{width:7px;height:7px;border-radius:50%;background:#9aa3a8;animation:bl 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px;margin-top:4px}
+.card .ch{background:var(--brand);color:#fff;padding:8px 11px;font-weight:600;font-size:12.5px;display:flex;justify-content:space-between;gap:8px}
+.card table{width:100%;border-collapse:collapse}
+.card td{padding:6px 11px;border-top:1px solid var(--line);vertical-align:top}
+.card td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.card tr.tot td{font-weight:700;background:color-mix(in srgb,var(--brand) 8%,#fff)}
+.card .cn{padding:7px 11px;color:var(--mute);font-size:11.5px;border-top:1px solid var(--line)}
+.wafoot{background:#f0f2f5;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.wafoot .in{flex:1;background:#fff;border-radius:20px;padding:9px 14px;color:#8696a0;font-size:14px}
+.wafoot .mic{width:40px;height:40px;border-radius:50%;background:#00a884;flex:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 20px 50px -30px rgba(0,0,0,.25)}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}
+.ph h3{font-size:15px}
+.live{font-size:11.5px;font-weight:600;color:#0a8a4a;display:flex;align-items:center;gap:6px}
+.live:before{content:"";width:7px;height:7px;border-radius:50%;background:#16b364;animation:pulse 2s infinite}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.kpi{padding:16px 20px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0}
+.kpi b{font-size:28px;letter-spacing:-.02em;display:block;transition:color .3s}
+.kpi b.bump{color:var(--brand);animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.12)}}
+.kpi small{color:var(--mute);font-size:12px}
+.pbody{display:grid;grid-template-columns:1fr 1fr;min-height:420px}
+.feed{padding:16px 20px;border-right:1px solid var(--line)}
+.feed h4,.docw h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:12px}
+.fi{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);animation:slide .4s ease-out both;font-size:13.5px}
+.fi:last-child{border-bottom:0}
+.fi .ic{width:28px;height:28px;border-radius:8px;background:color-mix(in srgb,var(--brand) 12%,#fff);color:var(--brand);display:grid;place-items:center;flex:none;font-size:13px}
+.fi small{display:block;color:var(--mute);font-size:11.5px}
+@keyframes slide{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.empty{color:var(--mute);font-size:13px;padding:20px 0}
+.docw{padding:16px 20px;background:#fbfbfa}
+.docw .card{font-size:13.5px;animation:pop .45s both;box-shadow:0 10px 30px -18px rgba(0,0,0,.3)}
+.replay{margin:14px auto 0;display:flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 16px;cursor:pointer}
+section.blk{padding:56px 0}
+h2{font-size:clamp(28px,3.6vw,44px);line-height:1.08;margin-bottom:22px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;counter-increment:s;opacity:0;transform:translateY(16px);transition:.6s}
+.step.in{opacity:1;transform:none}
+.step:before{content:"0" counter(s);font:italic 34px "Instrument Serif",serif;color:var(--brand);display:block;margin-bottom:8px}
+.step h3{font-size:17px;margin-bottom:6px}
+.step p{color:var(--mute);font-size:14.5px}
+.save{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch}
+.save .box{background:var(--ink);color:#fff;border-radius:24px;padding:28px}
+.save .box .big{font:400 clamp(44px,6vw,72px)/1 "Instrument Serif",serif;color:#fff}
+.save .box p{color:#c9ccd3;margin-top:10px;font-size:14.5px}
+.save ul{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
+.save li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.save li:last-child{border-bottom:0}
+.save li b{white-space:nowrap}
+.cta{background:var(--brand);color:#fff;border-radius:28px;padding:44px 32px;text-align:center;position:relative;overflow:hidden}
+.cta h2{color:#fff;margin-bottom:10px}
+.cta p{opacity:.9;max-width:620px;margin:0 auto 22px}
+.btn{display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;padding:14px 22px;border-radius:99px;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.note{font-size:12.5px;color:var(--mute);text-align:center;padding:26px 0 40px}
+.note b{color:var(--ink)}
+@media (max-width:980px){.grid{grid-template-columns:1fr}.phone{position:relative;top:0}.pbody{grid-template-columns:1fr}.feed{border-right:0;border-bottom:1px solid var(--line)}.steps{grid-template-columns:1fr}.save{grid-template-columns:1fr}}
+@media (max-width:560px){.wrap{padding:0 16px}.tag{display:none}.hero{padding:40px 0 18px}.stat{flex:1 1 140px;min-width:0}.stat b{font-size:21px}.screen{height:560px}.kpi{padding:12px}.kpi b{font-size:22px}.kpi small{font-size:11px}.cta{padding:34px 20px}.msg{font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="brandmark"><div class="dot">HM</div><span class="n">Hierros Manzano</span></div>
+  <span class="tag" data-es="Boceto preparado por Nokoko" data-en="Mock-up prepared by Nokoko"></span>
+  <div class="langs"><button data-l="es" class="on">ES</button><button data-l="en">EN</button></div>
+</div></nav>
+
+<header class="hero"><div class="blob b1"></div><div class="blob b2"></div><div class="wrap" style="position:relative">
+  <div class="kicker" data-es="Boceto para Hierros Manzano" data-en="Mock-up for Hierros Manzano"></div>
+  <h1 class="serif" data-k="title"></h1>
+  <p class="lede" data-k="sub"></p>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<section class="demo"><div class="wrap">
+  <div class="grid">
+    <div>
+      <div class="phone"><div class="screen">
+        <div class="wahead"><div class="av">HM</div><div><div class="nm">Hierros Manzano</div><div class="st" data-es="en línea · asistente" data-en="online · assistant"></div></div></div>
+        <div class="chat" id="chat"></div>
+        <div class="wafoot"><div class="in" data-es="Mensaje" data-en="Message"></div><div class="mic"></div></div>
+      </div></div>
+      <button class="replay" id="replay">↻ <span data-es="Ver otra vez" data-en="Play again"></span></button>
+    </div>
+    <div class="panel">
+      <div class="ph"><h3 data-k="panel"></h3><span class="live" data-es="En directo" data-en="Live"></span></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="pbody">
+        <div class="feed"><h4 data-es="Lo que va pasando" data-en="What's happening"></h4><div id="feed"><div class="empty" data-es="Esperando al primer mensaje…" data-en="Waiting for the first message…"></div></div></div>
+        <div class="docw"><h4 data-k="doct"></h4><div id="doc"><div class="empty" data-es="Aquí aparece en cuanto se genera." data-en="It shows up here as soon as it's generated."></div></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="blk"><div class="wrap">
+  <h2 class="serif" data-es="Cómo funcionaría en vuestro día a día" data-en="How it would work day to day"></h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="blk" style="padding-top:0"><div class="wrap">
+  <h2 class="serif" data-es="Lo que os ahorraría (estimación)" data-en="What it would save you (estimate)"></h2>
+  <div class="save">
+    <div class="box"><div class="big" data-k="savebig"></div><p data-k="savetxt"></p></div>
+    <ul id="savelist"></ul>
+  </div>
+</div></section>
+
+<section class="blk" style="padding-top:0"><div class="wrap">
+  <div class="cta"><div class="blob b1" style="opacity:.25;background:#fff"></div>
+    <h2 class="serif" data-es="¿Lo vemos con vuestros datos reales?" data-en="Shall we see it with your real data?"></h2>
+    <p data-es="Esto es un boceto con datos de ejemplo. Si os encaja, lo adaptamos a vuestros precios, vuestra agenda y vuestros programas, y os pasamos un presupuesto cerrado sin compromiso." data-en="This is a mock-up with sample data. If it fits, we adapt it to your prices, your calendar and your software, and send you a fixed quote with no commitment."></p>
+    <a class="btn" id="wa" target="_blank" rel="noopener"><span data-es="Escribir a Romeo por WhatsApp" data-en="Message Romeo on WhatsApp"></span> →</a>
+  </div>
+  <p class="note"><b>Nokoko</b> · <span data-es="Automatizaciones y software a medida con IA" data-en="Automations and custom AI software"></span> · nokoko.es<br><span data-es="Boceto ilustrativo: nombres, precios y citas son de ejemplo." data-en="Illustrative mock-up: names, prices and bookings are sample data."></span></p>
+</div></section>
+
+<script>
+const C={"title": {"es": "Presupuestos y pedidos por WhatsApp, sin coger el teléfono.", "en": "Quotes and orders on WhatsApp, without picking up the phone."}, "sub": {"es": "El cliente pide por WhatsApp; el asistente saca el precio de vuestra tarifa, manda el presupuesto y, si lo acepta, deja preparado el pedido, el porte con grúa y la factura. En Alhaurín y en Vélez.", "en": "Customers order on WhatsApp; the assistant prices it from your list, sends the quote and, if accepted, prepares the order, the crane delivery and the invoice. In Alhaurín and in Vélez."}, "panel": {"es": "Panel de pedidos · Hierros Manzano", "en": "Orders dashboard · Hierros Manzano"}, "doct": {"es": "Último documento", "en": "Latest document"}, "stats": [{"v": {"es": "≈80 h/mes", "en": "≈80 h/mo"}, "l": {"es": "de teléfono, WhatsApp y presupuestos", "en": "of phone, WhatsApp and quoting"}}, {"v": {"es": "≈1.600 €/mes", "en": "≈€1,600/mo"}, "l": {"es": "lo que cuesta media jornada de oficina", "en": "about a half-time office role"}}, {"v": {"es": "2 sedes", "en": "2 sites"}, "l": {"es": "un mismo asistente para Alhaurín y Vélez", "en": "one assistant for Alhaurín and Vélez"}}], "steps": [{"h": {"es": "Pide como siempre, por WhatsApp", "en": "They ask as usual, on WhatsApp"}, "p": {"es": "El mismo número de Alhaurín o de Vélez. El asistente entiende medidas, fotos y notas de voz, y pregunta lo que falte (altura, esquinas, porte).", "en": "Same Alhaurín or Vélez number. The assistant understands measurements, photos and voice notes, and asks for what's missing (height, corners, delivery)."}}, {"h": {"es": "Precio de vuestra tarifa, al momento", "en": "Your price list, instantly"}, "p": {"es": "Calcula rollos, postes y accesorios, aplica vuestros precios y descuentos de cliente y manda el presupuesto en PDF. Lo raro o grande os lo pasa a vosotros.", "en": "It works out rolls, posts and fittings, applies your prices and customer discounts and sends a PDF quote. Anything odd or large is passed to you."}}, {"h": {"es": "Pedido, porte y factura solos", "en": "Order, delivery and invoice handled"}, "p": {"es": "Si lo acepta, crea el pedido para el almacén, reserva el porte con grúa, emite la factura y la pasa a contabilidad.", "en": "If accepted, it creates the warehouse order, books the crane delivery, issues the invoice and passes it to accounting."}}], "save": [{"l": {"es": "Horas de teléfono, WhatsApp y presupuestos", "en": "Phone, WhatsApp and quoting hours"}, "v": {"es": "≈80 h/mes", "en": "≈80 h/mo"}}, {"l": {"es": "Equivale a", "en": "Equivalent to"}, "v": {"es": "media jornada de oficina", "en": "a half-time office role"}}, {"l": {"es": "Coste de ese tiempo (≈20 €/h)", "en": "Cost of that time (≈€20/h)"}, "v": {"es": "≈1.600 €/mes", "en": "≈€1,600/mo"}}, {"l": {"es": "Presupuestos que antes se quedaban sin contestar", "en": "Quotes that used to go unanswered"}, "v": {"es": "respondidos en 1 min", "en": "answered in 1 min"}}], "savebig": {"es": "≈80 h/mes", "en": "≈80 h/mo"}, "savetxt": {"es": "Calculado con ~20 consultas al día entre las dos sedes y ~10 minutos de media por consulta (atender, calcular, mandar y facturar).", "en": "Based on ~20 enquiries a day across both sites and ~10 minutes each (answer, price, send and invoice)."}, "kpis": [{"v": 14, "l": {"es": "Presupuestos hoy", "en": "Quotes today"}}, {"v": 6, "l": {"es": "Pedidos cerrados", "en": "Orders closed"}}, {"v": 3, "l": {"es": "Portes con grúa mañana", "en": "Crane deliveries tomorrow"}}], "docs": {"q": {"h": {"es": "Presupuesto HM-0917", "en": "Quote HM-0917"}, "h2": {"es": "Vallado", "en": "Fencing"}, "rows": [{"a": {"es": "Malla simple torsión 1,5 m · 4 rollos de 25 m", "en": "Chain-link mesh 1.5 m · 4 rolls of 25 m"}, "b": "152,00 €"}, {"a": {"es": "Postes intermedios 48 mm × 1,5 m · 29 ud", "en": "Line posts 48 mm × 1.5 m · 29 pcs"}, "b": "275,50 €"}, {"a": {"es": "Postes de esquina con tornapuntas · 4 ud", "en": "Corner posts with braces · 4 pcs"}, "b": "88,00 €"}, {"a": {"es": "Alambre tensor, tensores y grapas", "en": "Tension wire, tensioners and clips"}, "b": "24,00 €"}, {"a": {"es": "Porte a Cártama con camión grúa", "en": "Crane-truck delivery to Cártama"}, "b": "45,00 €"}, {"a": {"es": "Total (+ IVA)", "en": "Total (+ VAT)"}, "b": "584,50 €", "t": 1}], "n": {"es": "Precios de ejemplo. Saldrían de vuestra tarifa y stock reales.", "en": "Sample prices. They would come from your real price list and stock."}}, "f": {"h": {"es": "Factura FA-2291", "en": "Invoice FA-2291"}, "h2": {"es": "Enviada", "en": "Sent"}, "rows": [{"a": {"es": "Cliente", "en": "Customer"}, "b": "Construcciones Ruiz S.L."}, {"a": {"es": "Pedido", "en": "Order"}, "b": "HM-0917"}, {"a": {"es": "Entrega", "en": "Delivery"}, "b": {"es": "mañana 9–13 h · Cártama", "en": "tomorrow 9am–1pm · Cártama"}}, {"a": {"es": "Total con IVA", "en": "Total incl. VAT"}, "b": "707,25 €", "t": 1}], "n": {"es": "Pasada automáticamente a contabilidad.", "en": "Passed to accounting automatically."}}}, "chat": [{"f": "c", "tm": "7:52", "t": {"es": "Buenas, necesito malla de simple torsión para cerrar una parcela. Unos 85 metros, 1,5 de alto. ¿Precio?", "en": "Hi, I need chain-link mesh to fence a plot. About 85 metres, 1.5 high. Price?"}, "feed": {"i": "✉", "t": {"es": "Consulta nueva · vallado", "en": "New enquiry · fencing"}, "s": {"es": "7:52 · antes de abrir", "en": "7:52 · before opening"}}}, {"f": "b", "tm": "7:52", "t": {"es": "¡Buenas! Soy el asistente de Hierros Manzano. Para 85 m a 1,5 m: ¿cuántas esquinas tiene la parcela? ¿Lo recoges o te lo llevamos?", "en": "Morning! I'm Hierros Manzano's assistant. For 85 m at 1.5 m: how many corners does the plot have? Collecting or shall we deliver?"}}, {"f": "c", "tm": "7:53", "t": {"es": "4 esquinas. Llevadlo a Cártama", "en": "4 corners. Deliver to Cártama"}}, {"f": "b", "tm": "7:53", "t": {"es": "Aquí lo tienes, con todo lo necesario para montarlo:", "en": "Here you go, with everything you need to put it up:"}, "card": "q", "feed": {"i": "€", "t": {"es": "Presupuesto HM-0917 enviado", "en": "Quote HM-0917 sent"}, "s": {"es": "584,50 € + IVA · en 1 minuto", "en": "€584.50 + VAT · in 1 minute"}}, "k": [[0, 1]]}, {"f": "b", "tm": "7:53", "t": {"es": "Entrega en 24–48 h con camión grúa. ¿Te lo confirmo?", "en": "Delivery in 24–48 h by crane truck. Shall I confirm it?"}}, {"f": "c", "tm": "7:58", "t": {"es": "Sí, venga. Factura a nombre de Construcciones Ruiz", "en": "Yes, go ahead. Invoice to Construcciones Ruiz"}, "feed": {"i": "✓", "t": {"es": "Pedido aceptado → almacén Alhaurín", "en": "Order accepted → Alhaurín warehouse"}, "s": {"es": "Preparación asignada", "en": "Picking assigned"}}, "k": [[1, 1]]}, {"f": "b", "tm": "7:58", "t": {"es": "Pedido confirmado ✅ Te llega mañana entre 9 y 13 h. ¿Me pasas el CIF para la factura?", "en": "Order confirmed ✅ It arrives tomorrow between 9am and 1pm. Can you send me the tax ID for the invoice?"}, "feed": {"i": "🚚", "t": {"es": "Porte con grúa · mañana 9–13 h", "en": "Crane delivery · tomorrow 9am–1pm"}, "s": "Cártama"}, "k": [[2, 1]]}, {"f": "c", "tm": "7:59", "t": "B12345678"}, {"f": "b", "tm": "7:59", "t": {"es": "Listo. Te he enviado la factura FA-2291 a tu correo 📄 ¡Gracias!", "en": "Done. Invoice FA-2291 is in your inbox 📄 Thanks!"}, "doc": "f", "feed": {"i": "📄", "t": {"es": "Factura FA-2291 → contabilidad", "en": "Invoice FA-2291 → accounting"}, "s": {"es": "707,25 € con IVA", "en": "€707.25 incl. VAT"}}}], "wa": {"es": "Hola Romeo, he visto el boceto de presupuestos y pedidos por WhatsApp para Hierros Manzano. Me interesa verlo con nuestra tarifa.", "en": "Hi Romeo, I saw the WhatsApp quotes & orders mock-up for Hierros Manzano. I'd like to see it with our price list."}};
+let L='es';
+const $=s=>document.querySelector(s);
+const T=o=>o==null?'':(typeof o==='string'?o:(o[L]??o.es));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function applyText(){
+  document.documentElement.lang=L;
+  document.querySelectorAll('[data-es]').forEach(e=>e.textContent=e.dataset[L]||e.dataset.es);
+  document.querySelectorAll('[data-k]').forEach(e=>e.textContent=T(C[e.dataset.k]));
+  $('#stats').innerHTML=C.stats.map(s=>`<div class="stat"><b>${esc(T(s.v))}</b><small>${esc(T(s.l))}</small></div>`).join('');
+  $('#steps').innerHTML=C.steps.map(s=>`<div class="step in"><h3>${esc(T(s.h))}</h3><p>${esc(T(s.p))}</p></div>`).join('');
+  $('#savelist').innerHTML=C.save.map(s=>`<li><span>${esc(T(s.l))}</span><b>${esc(T(s.v))}</b></li>`).join('');
+  $('#wa').href='https://wa.me/34625494511?text='+encodeURIComponent(T(C.wa));
+  document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+}
+function cardHTML(d){
+  const rows=(d.rows||[]).map(r=>`<tr${r.t?' class="tot"':''}><td>${esc(T(r.a))}</td><td>${esc(T(r.b))}</td></tr>`).join('');
+  return `<div class="card"><div class="ch"><span>${esc(T(d.h))}</span><span>${esc(T(d.h2||''))}</span></div><table>${rows}</table>${d.n?`<div class="cn">${esc(T(d.n))}</div>`:''}</div>`;
+}
+let run=0,kv=[];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function renderKpis(){ $('#kpis').innerHTML=C.kpis.map((k,i)=>`<div class="kpi"><b id="k${i}">${esc(typeof kv[i]==='number'?kv[i]:T(k.v))}</b><small>${esc(T(k.l))}</small></div>`).join(''); }
+async function play(){
+  const my=++run; const chat=$('#chat');
+  chat.innerHTML=''; $('#feed').innerHTML=''; $('#doc').innerHTML=`<div class="empty">${esc(L==='en'?"It shows up here as soon as it's generated.":'Aquí aparece en cuanto se genera.')}</div>`;
+  kv=C.kpis.map(k=>typeof k.v==='number'?k.v:null); renderKpis();
+  for(const s of C.chat){
+    await sleep(s.w||(s.f==='c'?1100:700)); if(my!==run)return;
+    if(s.f==='sep'){chat.insertAdjacentHTML('beforeend',`<div class="sep">${esc(T(s.t))}</div>`);}
+    else{
+      if(s.f==='b'){const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<span></span><span></span><span></span>';chat.appendChild(ty);chat.scrollTop=chat.scrollHeight;await sleep(Math.min(1600,500+T(s.t).length*9));ty.remove();if(my!==run)return;}
+      const m=document.createElement('div');m.className='msg '+s.f;
+      m.innerHTML=(s.photo?`<div class="photo"><i></i><span>${esc(T(s.photo))}</span></div>`:'')+esc(T(s.t))+(s.card?cardHTML(C.docs[s.card]):'')+`<span class="tm">${esc(s.tm||'')}</span>`;
+      chat.appendChild(m);
+    }
+    chat.scrollTop=chat.scrollHeight;
+    if(s.card||s.doc){$('#doc').innerHTML=cardHTML(C.docs[s.doc||s.card]);}
+    if(s.feed){const e=$('#feed .empty');if(e)e.remove();$('#feed').insertAdjacentHTML('afterbegin',`<div class="fi"><div class="ic">${s.feed.i||'•'}</div><div>${esc(T(s.feed.t))}<small>${esc(T(s.feed.s||''))}</small></div></div>`);}
+    if(s.k){s.k.forEach(([i,inc])=>{if(typeof kv[i]==='number'){kv[i]+=inc;const b=$('#k'+i);b.textContent=kv[i];b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');}});}
+  }
+}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{L=b.dataset.l;applyText();play();});
+$('#replay').onclick=()=>play();
+try{const q=new URLSearchParams(location.search).get('lang');if(q==='en')L='en';}catch(e){}
+applyText();
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){io.disconnect();play();}})},{threshold:.25});
+io.observe($('.phone'));
+</script>
+</body>
+</html>
