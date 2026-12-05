@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Francisco · Fontanero y electricista 24 h en Marbella — Boceto</title>
+<meta name="description" content="Boceto de Nokoko para Francisco, fontanero y electricista 24 h en Marbella: diagnóstico por foto, aviso de llegada y mantenimiento automático.">
+<meta name="theme-color" content="#17181A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317181A'/%3E%3Cpath d='M22 14h22M22 14v36M22 30h14' stroke='%23C8743A' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3Cpath d='M46 30l-6 10h6l-5 10' stroke='%23FFC21A' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--carb:#17181A;--carb2:#232427;--hueso:#EFEBE3;--papel:#F8F6F1;--cobre:#C8743A;--cobre2:#A65A26;--agua:#2E7FD1;--chispa:#FFC21A;--mute:#6F6B64;--line:#DED8CD;--lineD:#34363A;
+--h:'Sora',system-ui,sans-serif;--b:'Public Sans',system-ui,sans-serif;--m:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--papel);color:var(--carb);font-family:var(--b);font-size:17px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}a{color:inherit;text-decoration:none}
+svg{display:block}
+.wrap{width:min(1200px,100% - 44px);margin-inline:auto}
+h1,h2,h3{font-family:var(--h);font-weight:800;line-height:1.02;letter-spacing:-.035em}
+h2{font-size:clamp(34px,4.8vw,64px)}
+h3{font-size:21px;letter-spacing:-.015em}
+.k{font-family:var(--m);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--cobre2);display:inline-flex;gap:8px;align-items:center}
+.k i{width:8px;height:8px;border-radius:2px;background:currentColor;display:inline-block}
+.lead{font-size:clamp(16.5px,1.35vw,19px);color:#4C4943;max-width:56ch}
+.pad{padding:clamp(84px,10vw,136px) 0}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:12px;padding:15px 22px;font-weight:700;font-size:16px;transition:transform .2s,background .2s}
+.btn svg{width:18px;height:18px}
+.btn-c{background:var(--cobre);color:#fff}.btn-c:hover{background:var(--cobre2);transform:translateY(-2px)}
+.btn-g{border:1.5px solid rgba(255,255,255,.35);color:#fff}.btn-g:hover{background:rgba(255,255,255,.08)}
+.btn-d{background:var(--carb);color:#fff}.btn-d:hover{background:#000}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}
+.dark{background:var(--carb);color:var(--hueso)}
+.dark .lead{color:#B8B3AA}.dark .k{color:var(--cobre)}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s}
+.nav.solid{background:rgba(23,24,26,.94);backdrop-filter:blur(10px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:14px;color:#fff}
+.logo{display:flex;align-items:center;gap:11px}
+.logo svg{width:40px;height:40px;flex:none}
+.logo b{font-family:var(--h);font-weight:800;font-size:19px;letter-spacing:-.03em;display:block;line-height:1}
+.logo small{display:block;font-family:var(--m);font-size:10px;letter-spacing:.06em;color:#A9A49B;margin-top:4px;text-transform:uppercase}
+.nav nav{display:flex;gap:24px;font-weight:500;font-size:15px;color:#D9D4CB}
+.nav nav a:hover{color:#fff}
+.nr{display:flex;gap:10px;align-items:center}
+.lang{display:flex;border:1.5px solid rgba(255,255,255,.3);border-radius:9px;padding:2px;font-family:var(--m);font-size:11px}
+.lang button{padding:5px 8px;border-radius:7px;color:#fff}.lang button.on{background:#fff;color:var(--carb)}
+.nav .btn{padding:10px 16px;font-size:14px}
+
+/* HERO */
+.hero{position:relative;background:var(--carb);color:#fff;min-height:100svh;display:flex;align-items:center;padding:110px 0 60px;overflow:hidden}
+.pipes{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.flow{stroke-dasharray:10 18;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-56}}
+.spark{animation:spark 2.6s linear infinite}
+@keyframes spark{0%{offset-distance:0%;opacity:0}8%{opacity:1}92%{opacity:1}100%{offset-distance:100%;opacity:0}}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,94px)}
+.hero h1 em{font-style:normal;color:var(--cobre)}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(40px);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.hero .lead{color:#C9C4BB;margin:22px 0 30px;opacity:0;animation:fd .8s .6s forwards}
+@keyframes fd{to{opacity:1}}
+.hcta{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fd .8s .75s forwards}
+.proof{display:flex;gap:26px;margin-top:38px;flex-wrap:wrap;opacity:0;animation:fd .8s .9s forwards}
+.proof b{font-family:var(--h);font-size:30px;display:block;line-height:1}
+.proof small{font-size:13px;color:#A9A49B}
+.stars{display:inline-flex;gap:2px;color:var(--chispa);vertical-align:middle}.stars svg{width:15px;height:15px}
+.live{background:var(--carb2);border:1px solid var(--lineD);border-radius:22px;padding:22px;position:relative}
+.live .top{display:flex;justify-content:space-between;align-items:center;font-family:var(--m);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#A9A49B}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3DDC84;margin-right:8px;animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.3}}
+.eta{display:flex;align-items:baseline;gap:10px;margin:18px 0 4px}
+.eta b{font-family:var(--h);font-size:72px;line-height:.9;color:#fff}
+.eta span{font-size:16px;color:#C9C4BB}
+.route{margin:16px 0 14px;height:110px;position:relative}
+.route svg{width:100%;height:100%}
+.van{offset-path:path("M10 80 C 80 20, 150 100, 220 50 S 330 30, 370 60");animation:drive 9s ease-in-out infinite}
+@keyframes drive{0%{offset-distance:0%}85%,100%{offset-distance:100%}}
+.jobs{display:grid;gap:8px}
+.job{display:flex;justify-content:space-between;gap:10px;font-size:14px;background:rgba(255,255,255,.04);border-radius:10px;padding:9px 12px}
+.job small{font-family:var(--m);font-size:11px;color:#A9A49B}
+.tag{font-family:var(--m);font-size:10.5px;border-radius:6px;padding:2px 7px;background:rgba(200,116,58,.18);color:#F0A877;white-space:nowrap}
+.tag.y{background:rgba(255,194,26,.15);color:var(--chispa)}
+.tag.b{background:rgba(46,127,209,.2);color:#8DC2F5}
+
+/* marquee */
+.mq{background:var(--cobre);color:#fff;overflow:hidden;padding:15px 0}
+.mq .t{display:flex;width:max-content;animation:mq 34s linear infinite;font-family:var(--h);font-weight:700;font-size:20px;white-space:nowrap}
+.mq .t span{display:inline-flex;align-items:center;gap:22px;padding-right:22px}
+.mq .t span:after{content:"";width:9px;height:9px;background:var(--chispa);transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* WIZARD */
+.wz{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;margin-top:46px;align-items:start}
+.wcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
+.step{margin-bottom:22px}
+.step>small{font-family:var(--m);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:block;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opts.two{grid-template-columns:repeat(3,minmax(0,1fr))}
+.op{border:1.5px solid var(--line);border-radius:14px;padding:12px 10px;text-align:left;font-size:14.5px;font-weight:600;display:flex;flex-direction:column;gap:8px;transition:.2s;background:var(--papel);min-width:0}
+.op svg{width:24px;height:24px;color:var(--cobre)}
+.op:hover{border-color:var(--cobre)}
+.op.on{background:var(--carb);color:#fff;border-color:var(--carb)}.op.on svg{color:var(--chispa)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--line);border-radius:99px;padding:7px 13px;font-size:14px;font-weight:500;background:var(--papel)}
+.chips button.on{background:var(--cobre);color:#fff;border-color:var(--cobre)}
+.photo{display:flex;gap:12px;align-items:center;border:1.5px dashed var(--line);border-radius:14px;padding:12px;font-size:14.5px;width:100%;text-align:left}
+.photo .th{width:52px;height:52px;border-radius:10px;background:var(--hueso);display:grid;place-items:center;flex:none;color:var(--mute)}
+.photo.on{border-style:solid;border-color:var(--agua);background:#EEF5FD}
+.photo.on .th{background:linear-gradient(135deg,#8DC2F5,#2E7FD1);color:#fff}
+.out{background:var(--carb);color:var(--hueso);border-radius:22px;padding:26px;position:sticky;top:96px}
+.out .k{color:var(--cobre)}
+.out h3{font-size:26px;margin:10px 0 6px;color:#fff}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:14px 0}
+.price b{font-family:var(--h);font-size:clamp(30px,3vw,40px);color:#fff;white-space:nowrap}
+.price small{color:#A9A49B}
+.tip{background:rgba(255,194,26,.1);border-left:3px solid var(--chispa);border-radius:8px;padding:12px 14px;font-size:14.5px;margin:12px 0}
+.tip b{color:var(--chispa);font-family:var(--m);font-size:11px;letter-spacing:.05em;text-transform:uppercase;display:block;margin-bottom:4px}
+.wamsg{background:#DCF8C6;color:var(--carb);border-radius:12px;border-top-right-radius:3px;padding:12px 14px;font-size:14px;margin:14px 0;white-space:pre-line}
+.wamsg small{display:block;text-align:right;font-size:10.5px;color:#6A7A64;margin-top:4px}
+.out .note{font-size:12.5px;color:#8D887F;margin-top:12px}
+
+/* HOW */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.hw{border-top:2px solid var(--carb);padding-top:18px}
+.hw .n{font-family:var(--m);font-size:12px;color:var(--cobre2)}
+.hw h3{margin:10px 0 8px;font-size:24px}
+.hw p{color:#4C4943;font-size:16px}
+.hw blockquote{margin-top:14px;font-size:14.5px;color:var(--mute);border-left:2px solid var(--cobre);padding-left:12px}
+
+/* AUTOMATION */
+.agrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:54px;align-items:center}
+.feed{display:grid;gap:10px}
+.ev{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;background:var(--carb2);border:1px solid var(--lineD);border-radius:14px;padding:12px 14px;opacity:.35;transform:translateX(12px);transition:.5s}
+.ev.on{opacity:1;transform:none}
+.ev .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(200,116,58,.16);color:var(--cobre)}
+.ev .ic svg{width:20px;height:20px}
+.ev b{font-size:15px;color:#fff;display:block}
+.ev span{font-size:13.5px;color:#A9A49B}
+.ev time{font-family:var(--m);font-size:11px;color:#8D887F}
+.pts{list-style:none;display:grid;gap:14px;margin-top:26px}
+.pts li{display:flex;gap:12px}
+.pts li:before{content:"";width:10px;height:10px;margin-top:8px;background:var(--cobre);transform:rotate(45deg);flex:none}
+.pts b{color:#fff}
+
+/* REVIEWS */
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.rc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.rc p{font-size:16px}
+.rc small{font-family:var(--m);font-size:11px;color:var(--mute);text-transform:uppercase;margin-top:auto}
+.rc.big{grid-column:span 2;background:var(--carb);color:#fff;border-color:var(--carb)}
+.rc.big p{font-family:var(--h);font-size:clamp(22px,2.3vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.rc.big small{color:#A9A49B}
+.score{display:flex;gap:16px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.score b{font-family:var(--h);font-size:56px;line-height:1}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.words span{font-family:var(--m);font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 9px;background:#fff}
+
+/* ZONES */
+.zgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;margin-top:40px}
+.coast{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px}
+.coast svg{width:100%;height:auto}
+.town{cursor:pointer}
+.town circle{fill:var(--carb);transition:.2s}
+.town.on circle{fill:var(--cobre)}
+.town text{font-family:var(--m);font-size:11px;fill:var(--carb)}
+.zinfo{background:var(--hueso);border-radius:22px;padding:24px}
+.zinfo b{font-family:var(--h);font-size:44px;display:block;line-height:1}
+.zinfo p{color:#4C4943;margin-top:8px}
+.hrs{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.hrs span{background:#fff;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
+
+/* FAQ */
+.faq{max-width:860px;margin:36px auto 0}
+.q{border-top:1px solid var(--line)}.q:last-child{border-bottom:1px solid var(--line)}
+.q button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:18px;padding:20px 0;font-family:var(--h);font-size:20px;font-weight:700;letter-spacing:-.02em}
+.q button i{font-style:normal;width:28px;height:28px;border-radius:8px;background:var(--carb);color:#fff;display:grid;place-items:center;flex:none;transition:.3s}
+.q.op button i{transform:rotate(45deg);background:var(--cobre)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}.q.op .a{grid-template-rows:1fr}
+.q .a>div{overflow:hidden}.q .a p{padding-bottom:20px;color:#4C4943;max-width:70ch}
+
+/* PROP */
+.prop{background:var(--carb);color:#fff;border-radius:28px;padding:clamp(28px,5vw,60px);position:relative;overflow:hidden}
+.prop .k{color:var(--cobre)}
+.prop h2{font-size:clamp(30px,4vw,54px);max-width:20ch;margin-top:14px}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px}
+.pg div{border:1px solid var(--lineD);border-radius:16px;padding:16px;background:var(--carb2)}
+.pg b{display:block;font-family:var(--h);font-size:17px;margin-bottom:6px}
+.pg span{font-size:14px;color:#B8B3AA}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.nums div{border-top:2px solid var(--cobre);padding-top:12px}
+.nums b{font-family:var(--h);font-size:clamp(34px,4vw,52px);display:block;line-height:1}
+.nums span{font-size:14px;color:#B8B3AA}
+.prop .btn{margin-top:30px}
+footer{padding:36px 0 110px;color:var(--mute);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+footer p{max-width:72ch}
+.badge{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:12px;background:#fff;color:var(--carb);border:1px solid var(--line);border-radius:14px;padding:7px 7px 7px 14px;font-size:13px;box-shadow:0 14px 30px -12px rgba(0,0,0,.35)}
+.badge b{font-weight:600}
+.badge a{background:var(--cobre);color:#fff;border-radius:9px;padding:8px 13px;font-weight:700}
+
+@media (max-width:1040px){
+ .nav nav{display:none}
+ .hgrid,.wz,.agrid,.zgrid{grid-template-columns:1fr}
+ .out{position:relative;top:0}
+ .how{grid-template-columns:1fr}
+ .rgrid{grid-template-columns:1fr 1fr}
+ .pg{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+ body{font-size:16px}
+ .wrap{width:calc(100% - 34px)}
+ .nav .btn{display:none}
+ .hero{padding-top:94px}
+ .proof{gap:18px}.proof b{font-size:24px}
+ .eta b{font-size:56px}
+ .opts,.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rgrid,.nums,.pg{grid-template-columns:1fr}
+ .rc.big{grid-column:auto}
+ .wcard,.out,.live{padding:18px}
+ .badge{left:10px;right:10px;bottom:10px;justify-content:space-between;font-size:12px}
+ .q button{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv,.hero h1 .w,.hero .lead,.hcta,.proof{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav"><div class="wrap">
+ <a href="#top" class="logo" aria-label="Francisco"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#232427" stroke="#34363A"/><path d="M16 11h17M16 11v27M16 23h11" stroke="#C8743A" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M35 23l-5 8h5l-4 8" stroke="#FFC21A" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <span><b>Francisco</b><small data-t="lgs">Fontanería · Electricidad · 24 h</small></span></a>
+ <nav><a href="#diagnostico" data-t="n1">Cuéntame qué pasa</a><a href="#como" data-t="n2">Cómo trabajo</a><a href="#opiniones" data-t="n3">Opiniones</a><a href="#zonas" data-t="n4">Zonas</a></nav>
+ <div class="nr"><div class="lang"><button data-lang="es" class="on">ES</button><button data-lang="en">EN</button></div><a href="#diagnostico" class="btn btn-c" data-t="cta">Urgencia</a></div>
+</div></header>
+
+<main id="top">
+<section class="hero">
+ <svg class="pipes" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M-20 760 H420 Q460 760 460 720 V560 Q460 520 500 520 H1460" stroke="#2A2B2F" stroke-width="26"/>
+   <path d="M-20 760 H420 Q460 760 460 720 V560 Q460 520 500 520 H1460" stroke="#C8743A" stroke-width="3" opacity=".55"/>
+   <path class="flow" d="M-20 760 H420 Q460 760 460 720 V560 Q460 520 500 520 H1460" stroke="#2E7FD1" stroke-width="5" opacity=".75"/>
+   <path d="M1100 -20 V300 Q1100 340 1140 340 H1460" stroke="#2A2B2F" stroke-width="18"/>
+   <path class="flow" d="M1100 -20 V300 Q1100 340 1140 340 H1460" stroke="#2E7FD1" stroke-width="4" opacity=".55"/>
+   <path id="cable" d="M-20 140 C 300 200, 520 60, 820 130 S 1200 240, 1460 180" stroke="#3A3B3F" stroke-width="3"/>
+  </g>
+  <circle r="5" fill="#FFC21A" class="spark" style="offset-path:path('M-20 140 C 300 200, 520 60, 820 130 S 1200 240, 1460 180');filter:drop-shadow(0 0 8px #FFC21A)"/>
+  <circle cx="460" cy="640" r="16" fill="#232427" stroke="#C8743A" stroke-width="3"/><path d="M452 640h16M460 632v16" stroke="#C8743A" stroke-width="3"/>
+ </svg>
+ <div class="wrap hgrid">
+  <div>
+   <span class="k"><i></i><span data-t="hk">Marbella y Costa del Sol · también festivos</span></span>
+   <h1 style="margin-top:18px" id="h1"></h1>
+   <p class="lead" data-t="hl">Fontanería y electricidad de confianza. Me mandas una foto o un vídeo, te digo qué es y cuánto cuesta antes de ir, y si es urgente salgo ya.</p>
+   <div class="hcta">
+    <a href="#diagnostico" class="btn btn-c"><span data-t="hc1">Cuéntame qué te pasa</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#como" class="btn btn-g" data-t="hc2">Cómo trabajo</a>
+   </div>
+   <div class="proof">
+    <div><b>5,0 <span class="stars" id="st1"></span></b><small data-t="p1">374 reseñas en Google</small></div>
+    <div><b>24 h</b><small data-t="p2">urgencias, festivos incluidos</small></div>
+    <div><b>14 min</b><small data-t="p3">su récord, según una clienta</small></div>
+   </div>
+  </div>
+  <div class="live rv in">
+   <div class="top"><span><span class="dot"></span><span data-t="lv1">Ahora mismo</span></span><span>FRANCISCO · VAN 01</span></div>
+   <div class="eta"><b id="eta">14</b><span data-t="lv2">min para llegar a tu casa</span></div>
+   <div class="route"><svg viewBox="0 0 380 110" aria-hidden="true"><path d="M10 80 C 80 20, 150 100, 220 50 S 330 30, 370 60" stroke="#34363A" stroke-width="3" fill="none" stroke-dasharray="4 7"/><circle cx="370" cy="60" r="9" fill="#C8743A"/><circle cx="370" cy="60" r="16" fill="none" stroke="#C8743A" opacity=".4"/><text x="300" y="95" fill="#A9A49B" font-family="IBM Plex Mono" font-size="10" id="dest">NUEVA ANDALUCÍA</text><g class="van"><rect x="-11" y="-7" width="22" height="14" rx="4" fill="#FFC21A"/><circle cx="-5" cy="8" r="2.5" fill="#17181A"/><circle cx="5" cy="8" r="2.5" fill="#17181A"/></g></svg></div>
+   <div class="jobs" id="jobs"></div>
+  </div>
+ </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="t" id="mq"></div></div>
+
+<!-- DIAGNOSTICO -->
+<section class="pad" id="diagnostico">
+ <div class="wrap">
+  <span class="k rv"><i></i><span data-t="dk">Diagnóstico antes de ir</span></span>
+  <h2 class="rv d1" style="margin-top:14px;max-width:17ch" data-t="dh">Cuéntame qué te pasa. Te digo qué es antes de mover la furgoneta.</h2>
+  <p class="lead rv d2" style="margin-top:16px" data-t="dl">Así trabaja Francisco desde siempre: primero mira la foto o el vídeo, y no te cobra una visita solo para ver el problema. Ahora, en tres toques.</p>
+  <div class="wz">
+   <div class="wcard rv">
+    <div class="step"><small data-t="s1">1 · ¿Qué pasa?</small><div class="opts" id="probs"></div></div>
+    <div class="step"><small data-t="s2">2 · ¿Para cuándo?</small><div class="chips" id="urg"></div></div>
+    <div class="step"><small data-t="s3">3 · ¿Dónde?</small><div class="chips" id="zon"></div></div>
+    <div class="step" style="margin-bottom:0"><small data-t="s4">4 · Foto o vídeo (opcional)</small><button class="photo" id="photo" type="button"><span class="th"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span id="phT"></span></button></div>
+   </div>
+   <div class="out rv d1" id="out" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<!-- COMO -->
+<section class="pad" id="como" style="padding-top:0">
+ <div class="wrap">
+  <span class="k rv"><i></i><span data-t="ck">Cómo trabajo</span></span>
+  <h2 class="rv d1" style="margin-top:14px" data-t="ch">Rápido, claro y sin sorpresas.</h2>
+  <div class="how" id="how"></div>
+ </div>
+</section>
+
+<!-- AUTOMATIZACION -->
+<section class="pad dark">
+ <div class="wrap agrid">
+  <div>
+   <span class="k rv"><i></i><span data-t="ak">Mientras Francisco trabaja</span></span>
+   <h2 class="rv d1" style="margin-top:14px" data-t="ah">El móvil se contesta solo. Él sigue con las manos en la avería.</h2>
+   <p class="lead rv d2" style="margin-top:16px" data-t="al">Hoy, cada llamada que entra en mitad de un trabajo es una urgencia que se pierde o un cliente que espera. Un asistente por WhatsApp recoge el aviso, pide la foto, da precio orientativo y avisa al cliente cuando la furgoneta sale.</p>
+   <ul class="pts rv" id="apts"></ul>
+  </div>
+  <div class="feed rv" id="feed"></div>
+ </div>
+</section>
+
+<!-- OPINIONES -->
+<section class="pad" id="opiniones">
+ <div class="wrap">
+  <span class="k rv"><i></i><span data-t="ok">374 opiniones, todas en Google</span></span>
+  <div class="score rv d1"><b>5,0</b><span class="stars" id="st2"></span><div class="words" id="words"></div></div>
+  <div class="rgrid" id="revs"></div>
+ </div>
+</section>
+
+<!-- ZONAS -->
+<section class="pad" id="zonas" style="padding-top:0">
+ <div class="wrap">
+  <span class="k rv"><i></i><span data-t="zk">Dónde trabajo</span></span>
+  <h2 class="rv d1" style="margin-top:14px" data-t="zh">De Estepona a Fuengirola.</h2>
+  <div class="zgrid">
+   <div class="coast rv"><svg viewBox="0 0 600 220" id="coast" aria-label="Mapa de zonas"></svg></div>
+   <div class="zinfo rv d1"><span class="k" id="zN"></span><b id="zT"></b><p id="zP"></p><div class="hrs"><span data-t="h1">Lunes a domingo</span><span data-t="h2">Urgencias 24 h</span><span data-t="h3">Festivos también</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="pad" style="padding-top:0">
+ <div class="wrap">
+  <span class="k rv"><i></i><span data-t="fk">Preguntas</span></span>
+  <h2 class="rv d1" style="margin-top:14px" data-t="fh">Antes de llamar</h2>
+  <div class="faq" id="faq"></div>
+ </div>
+</section>
+
+<section class="pad" style="padding-top:0" id="propuesta">
+ <div class="wrap"><div class="prop rv">
+  <span class="k"><i></i><span data-t="xk">Boceto preparado por Nokoko para Francisco</span></span>
+  <h2 data-t="xh">374 clientes contentos y ninguna web. Esto es lo que te traerían los siguientes.</h2>
+  <div class="pg">
+   <div><b data-t="x1">Web propia ES/EN</b><span data-t="x1s">Para que quien te busca en Google te encuentre y te escriba, también en inglés.</span></div>
+   <div><b data-t="x2">Diagnóstico por foto</b><span data-t="x2s">El aviso te llega ordenado: qué pasa, dónde, cuándo y con foto.</span></div>
+   <div><b data-t="x3">Asistente de WhatsApp</b><span data-t="x3s">Contesta, da precio orientativo y avisa «salgo para allá» mientras trabajas.</span></div>
+   <div><b data-t="x4">Mantenimientos que vuelven</b><span data-t="x4s">Revisión anual del termo y reseña en Google, sin acordarte tú.</span></div>
+  </div>
+  <div class="nums">
+   <div><b>≈25 h</b><span data-t="y1">al mes de llamadas y mensajes contestados por ti en mitad de un trabajo</span></div>
+   <div><b>0</b><span data-t="y2">urgencias perdidas por no poder coger el teléfono</span></div>
+   <div><b>+1</b><span data-t="y3">fuente de trabajo fijo: revisiones de termos y contratos con empresas</span></div>
+  </div>
+  <a class="btn btn-c" id="waBtn" href="#" target="_blank" rel="noopener"><span data-t="xc">Hablarlo con Romeo por WhatsApp</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+ </div></div>
+</section>
+</main>
+
+<footer><div class="wrap"><p data-t="ft"></p><p>© Nokoko · nokoko.es</p></div></footer>
+<div class="badge"><b data-t="bd">Boceto de propuesta · por Nokoko</b><a href="#propuesta" data-t="bdc">Me interesa</a></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let L="es";try{L=localStorage.getItem("fran-lang")||"es"}catch(e){}
+const IC={
+agua:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>',
+luz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+termo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="5"/><path d="M12 7v7"/><circle cx="12" cy="16" r="2"/></svg>',
+grifo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h9a4 4 0 0 1 4 4v1M8 9V5M5 5h6"/><path d="M17 18v2"/></svg>',
+llave:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2M15 8l2 2"/></svg>',
+enchufe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 10v2M14 10v2M9 15h6"/></svg>',
+chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12z"/></svg>',
+cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+eur:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 6a7 7 0 1 0 0 12M4 10h10M4 14h10"/></svg>',
+van:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>',
+star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.5 5.7 21l1.6-7L2 9.3l7-.7z"/></svg>',
+cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'};
+const I={
+es:{lgs:"Fontanería · Electricidad · 24 h",n1:"Cuéntame qué pasa",n2:"Cómo trabajo",n3:"Opiniones",n4:"Zonas",cta:"Urgencia",
+hk:"Marbella y Costa del Sol · también festivos",h1:["Cuéntame","qué te pasa.","<em>Lo arreglo hoy.</em>"],
+hl:"Fontanería y electricidad de confianza. Me mandas una foto o un vídeo, te digo qué es y cuánto cuesta antes de ir, y si es urgente salgo ya.",
+hc1:"Cuéntame qué te pasa",hc2:"Cómo trabajo",p1:"374 reseñas en Google",p2:"urgencias, festivos incluidos",p3:"su récord, según una clienta",
+lv1:"Ahora mismo",lv2:"min para llegar a tu casa",
+J:[["Termo eléctrico sin agua caliente","San Pedro · 09:40","Hecho","t"],["Sin luz en toda la casa","Nueva Andalucía · 11:05","En camino","y"],["Cisterna que no para","Marbella centro · 12:30","Foto recibida","b"]],
+mq:["Fugas de agua","Termos eléctricos","Cisternas y grifos","Averías eléctricas","Cuadros y diferenciales","Cerraduras","Desatascos","Instalaciones antiguas","Urgencias 24 h"],
+dk:"Diagnóstico antes de ir",dh:"Cuéntame qué te pasa. Te digo qué es antes de mover la furgoneta.",
+dl:"Así trabaja Francisco desde siempre: primero mira la foto o el vídeo, y no te cobra una visita solo para ver el problema. Ahora, en tres toques.",
+s1:"1 · ¿Qué pasa?",s2:"2 · ¿Para cuándo?",s3:"3 · ¿Dónde?",s4:"4 · Foto o vídeo (opcional)",
+P:{agua:["Fuga de agua","Fuga de agua","90–180 €","Cierra la llave de paso general (suele estar junto al contador o bajo el fregadero) y seca la zona.","Localizar la fuga, cambiar la pieza y comprobar presión."],
+luz:["Sin luz","Sin luz o salta el diferencial","60–150 €","No toques cables ni enchufes mojados. Baja todos los automáticos y súbelos uno a uno: así sabremos qué circuito falla.","Revisar el cuadro, localizar el circuito con fallo y repararlo."],
+termo:["Termo","Termo sin agua caliente","70–160 €","Apaga el termo desde su interruptor o el automático del cuadro y no lo vacíes tú.","Revisar resistencia y termostato; si no compensa, cambio de termo con presupuesto cerrado."],
+grifo:["Cisterna o grifo","Cisterna o grifo que gotea","50–110 €","Cierra la llave de escuadra que hay junto a la cisterna o bajo el lavabo.","Cambio de mecanismo o grifo; si quieres, llevo la pieza."],
+llave:["Cerradura","No puedo abrir la puerta","60–140 €","Si es la puerta de casa y estás fuera, dime si hay niños o algo al fuego dentro: entonces es prioridad.","Apertura sin romper siempre que se pueda y cambio de bombín si hace falta."],
+enchufe:["Enchufe o punto de luz","Enchufe, interruptor o lámpara","40–90 €","Baja el automático de esa zona antes de tocar nada.","Cambio de mecanismo o nuevo punto de luz."]},
+U:{ya:"Ahora mismo",hoy:"Hoy",sem:"Esta semana"},Z:["Marbella","Nueva Andalucía","San Pedro","Estepona","Benahavís","Fuengirola","Mijas"],
+phOff:"Toca para añadir una foto (en el boceto se simula)",phOn:"foto_averia.jpg · 1 foto adjunta",
+oK:"Tu aviso",oP:"Precio orientativo",oPs:"mano de obra + desplazamiento · piezas aparte",oTip:"Mientras llego",oWhat:"Lo que haré",oWa:"Este mensaje le llega a Francisco",oBtn:"Enviar por WhatsApp",
+oNote:"Precios de ejemplo para el boceto; se ponen los de Francisco. Si es una emergencia con riesgo (olor a gas, chispas, agua en el cuadro eléctrico), llama al 112.",
+waL:(p,u,z,ph)=>`Hola Francisco 👋\n${p} · ${z}\nUrgencia: ${u}${ph?"\n📎 1 foto adjunta":""}`,
+eta:{ya:"Salgo en cuanto confirmes · llegada aprox. 20–40 min",hoy:"Te doy hora para hoy en menos de 1 h",sem:"Te propongo dos huecos esta semana"},
+ck:"Cómo trabajo",ch:"Rápido, claro y sin sorpresas.",
+H:[["01","Primero, la foto","Me enseñas el problema por WhatsApp y te digo qué es. Si se puede arreglar sin ir, te explico cómo.","«Primero analiza el problema por mensaje o vídeo: te ahorras que tenga que venir a verlo y cobrártelo.» — André"],
+["02","Precio antes de empezar","Antes de tocar nada sabes lo que cuesta. Si aparece algo más, te lo enseño y decides tú.","«Rápido, puntual y eficaz. Trabajo limpio y buen asesoramiento.» — Antonio J."],
+["03","Y si es urgente, voy","Sin luz, una fuga o una puerta que no abre no esperan al lunes. Festivos y otras poblaciones también.","«Le llamé porque no teníamos luz desde la noche: llegó en 14 minutos y lo arregló todo.» — Ravit"]],
+ak:"Mientras Francisco trabaja",ah:"El móvil se contesta solo. Él sigue con las manos en la avería.",
+al:"Hoy, cada llamada que entra en mitad de un trabajo es una urgencia que se pierde o un cliente que espera. Un asistente por WhatsApp recoge el aviso, pide la foto, da precio orientativo y avisa al cliente cuando la furgoneta sale.",
+A:["<b>Contesta al momento</b>, en español o en inglés, con tus precios y tus zonas.","<b>Ordena las urgencias</b>: sin luz y fugas primero; un grifo puede esperar a mañana.","<b>Avisa «salgo para allá»</b> con la hora de llegada, para que nadie te llame preguntando.","<b>Vuelve solo al año</b>: revisión del termo y petición de reseña en Google."],
+F:[["chat","Aviso nuevo · San Pedro","«No tenemos agua caliente desde esta mañana»","09:12"],["cam","Foto recibida","Termo de 80 L · Francisco ve que es la resistencia","09:14"],["eur","Precio orientativo enviado","Cambio de resistencia: 70–110 € · aceptado","09:15"],["van","«Salgo para allá»","Llegada 09:40 · aviso automático al cliente","09:21"],["star","Trabajo terminado","Factura por WhatsApp y petición de reseña","10:30"],["cal","Dentro de 12 meses","Recordatorio de revisión del termo","—"]],
+ok:"374 opiniones, todas en Google",W:["honesto · 25","eficiente · 19","eficaz · 14","electricidad · 13","termo · 11","sábado · 6"],
+R:[["Le llamé porque no teníamos luz desde la noche. Sin preguntar nada, dijo que venía: llegó en 14 minutos y lo arregló todo.","Ravit · Google",1],["Me atendió con urgencia y me lo solucionó en unas horas, siendo festivo y en otra población.","Esther · Google"],["Cambió el termo y solucionó varios problemas de la instalación antigua. Trabajo limpio y buen asesoramiento.","Antonio J. · Google"],["Primero analiza el problema por mensaje o vídeo: te ahorras que venga a verlo y te lo cobre.","André · Google"],["No podíamos abrir la puerta. Nos dijo que si al rato no lo conseguíamos, venía, aunque fuera tarde.","Isabel · Google"],["Tenemos una empresa de mantenimiento y al día siguiente ya nos estaba informando de todo.","Nieves · Google"]],
+zk:"Dónde trabajo",zh:"De Estepona a Fuengirola.",zMain:"Base",zNear:"Cerca",zP:"Para urgencias, la llegada depende de dónde esté en ese momento: el asistente te da la hora real.",
+fk:"Preguntas",fh:"Antes de llamar",
+Q:[["¿Cobras por venir a ver el problema?","Primero lo vemos por foto o vídeo. Muchas veces así se sabe qué es y cuánto cuesta sin desplazamiento."],["¿Trabajas en festivos y fines de semana?","Sí, para urgencias. El asistente te dice al momento si puede ir hoy y a qué hora."],["¿Haces factura?","Sí, por WhatsApp o email al terminar el trabajo."],["¿Trabajas para empresas y comunidades?","Sí: mantenimientos, comunidades y empresas de servicios, con aviso prioritario."],["Do you speak English?","The WhatsApp assistant answers in English, and so does the website."]],
+xk:"Boceto preparado por Nokoko para Francisco",xh:"374 clientes contentos y ninguna web. Esto es lo que te traerían los siguientes.",
+x1:"Web propia ES/EN",x1s:"Para que quien te busca en Google te encuentre y te escriba, también en inglés.",x2:"Diagnóstico por foto",x2s:"El aviso te llega ordenado: qué pasa, dónde, cuándo y con foto.",x3:"Asistente de WhatsApp",x3s:"Contesta, da precio orientativo y avisa «salgo para allá» mientras trabajas.",x4:"Mantenimientos que vuelven",x4s:"Revisión anual del termo y reseña en Google, sin acordarte tú.",
+y1:"al mes de llamadas y mensajes contestados por ti en mitad de un trabajo",y2:"urgencias perdidas por no poder coger el teléfono",y3:"fuente de trabajo fijo: revisiones de termos y contratos con empresas",xc:"Hablarlo con Romeo por WhatsApp",
+ft:"Boceto ilustrativo hecho por Nokoko sin acceso a tus sistemas. No es la web oficial de Francisco. Los precios, avisos, rutas y horarios son de ejemplo; las opiniones resumen reseñas públicas de Google y la frase «cuéntanos qué te pasa» sale de su ficha.",
+bd:"Boceto de propuesta · por Nokoko",bdc:"Me interesa",wa:"Hola Romeo, he visto el boceto para Francisco, el fontanero, y me gustaría hablarlo."},
+en:{lgs:"Plumbing · Electrics · 24 h",n1:"Tell me the problem",n2:"How I work",n3:"Reviews",n4:"Areas",cta:"Emergency",
+hk:"Marbella & Costa del Sol · bank holidays too",h1:["Tell me","what's wrong.","<em>I'll fix it today.</em>"],
+hl:"Plumbing and electrics you can trust. Send me a photo or a video, I'll tell you what it is and what it costs before I come, and if it's urgent I'm on my way.",
+hc1:"Tell me what's wrong",hc2:"How I work",p1:"374 Google reviews",p2:"emergencies, holidays included",p3:"his record, says one client",
+lv1:"Right now",lv2:"min to your door",
+J:[["Water heater, no hot water","San Pedro · 09:40","Done","t"],["No power in the house","Nueva Andalucía · 11:05","On the way","y"],["Toilet won't stop running","Marbella centre · 12:30","Photo received","b"]],
+mq:["Water leaks","Electric water heaters","Toilets & taps","Electrical faults","Fuse boxes & RCDs","Locks","Unblocking","Old installations","24 h emergencies"],
+dk:"Diagnosis before I come",dh:"Tell me what's wrong. I'll tell you what it is before the van moves.",
+dl:"That's how Francisco has always worked: he looks at the photo or video first, so you don't pay a call-out just to see the problem. Now in three taps.",
+s1:"1 · What's wrong?",s2:"2 · When?",s3:"3 · Where?",s4:"4 · Photo or video (optional)",
+P:{agua:["Water leak","Water leak","€90–180","Turn off the main stopcock (usually by the meter or under the sink) and dry the area.","Find the leak, replace the part and check the pressure."],
+luz:["No power","No power or RCD keeps tripping","€60–150","Don't touch wet cables or sockets. Switch all breakers off and back on one by one, so we know which circuit fails.","Check the fuse box, find the faulty circuit and repair it."],
+termo:["Water heater","Water heater, no hot water","€70–160","Switch the heater off at its switch or breaker and don't drain it yourself.","Check element and thermostat; if not worth it, a new heater with a fixed quote."],
+grifo:["Toilet or tap","Dripping toilet or tap","€50–110","Close the small valve next to the toilet or under the basin.","Replace the mechanism or tap; I can bring the part."],
+llave:["Lock","I can't open the door","€60–140","If you're locked out, tell me if there are children or something cooking inside: then it's top priority.","Non-destructive opening whenever possible, new cylinder if needed."],
+enchufe:["Socket or light","Socket, switch or light","€40–90","Switch off that area's breaker before touching anything.","Replace the fitting or add a new light point."]},
+U:{ya:"Right now",hoy:"Today",sem:"This week"},Z:["Marbella","Nueva Andalucía","San Pedro","Estepona","Benahavís","Fuengirola","Mijas"],
+phOff:"Tap to add a photo (simulated in this draft)",phOn:"fault_photo.jpg · 1 photo attached",
+oK:"Your request",oP:"Estimated price",oPs:"labour + call-out · parts extra",oTip:"Until I arrive",oWhat:"What I'll do",oWa:"This message reaches Francisco",oBtn:"Send on WhatsApp",
+oNote:"Sample prices for the draft; Francisco's own would go here. In a dangerous emergency (gas smell, sparks, water in the fuse box) call 112.",
+waL:(p,u,z,ph)=>`Hi Francisco 👋\n${p} · ${z}\nWhen: ${u}${ph?"\n📎 1 photo attached":""}`,
+eta:{ya:"On my way once you confirm · approx. 20–40 min",hoy:"You'll get a time for today within 1 h",sem:"I'll offer you two slots this week"},
+ck:"How I work",ch:"Fast, clear, no surprises.",
+H:[["01","Photo first","Show me the problem on WhatsApp and I'll tell you what it is. If it can be fixed without a visit, I'll explain how.","“He analyses the problem by message or video first: he doesn't need to come and charge you just to look.” — André"],
+["02","Price before starting","You know the cost before anything is touched. If something else turns up, I show you and you decide.","“Fast, punctual and effective. Clean work and good advice.” — Antonio J."],
+["03","Urgent? I'm coming","No power, a leak or a door that won't open can't wait for Monday. Holidays and other towns too.","“We had no power since the night before: he arrived in 14 minutes and fixed everything.” — Ravit"]],
+ak:"While Francisco works",ah:"The phone answers itself. His hands stay on the job.",
+al:"Today every call that comes in mid-job is an emergency lost or a client kept waiting. A WhatsApp assistant takes the request, asks for a photo, gives an estimate and tells the client when the van leaves.",
+A:["<b>Replies instantly</b>, in Spanish or English, with your prices and areas.","<b>Sorts emergencies</b>: no power and leaks first; a tap can wait until tomorrow.","<b>Sends “on my way”</b> with arrival time, so nobody calls to ask.","<b>Comes back on its own</b>: yearly heater service and a Google review request."],
+F:[["chat","New request · San Pedro","“No hot water since this morning”","09:12"],["cam","Photo received","80 L heater · Francisco sees it's the element","09:14"],["eur","Estimate sent","New element: €70–110 · accepted","09:15"],["van","“On my way”","Arrival 09:40 · client notified automatically","09:21"],["star","Job done","Invoice on WhatsApp and review request","10:30"],["cal","In 12 months","Heater service reminder","—"]],
+ok:"374 reviews, all on Google",W:["honest · 25","efficient · 19","effective · 14","electrics · 13","water heater · 11","saturday · 6"],
+R:[["We had no power since the night before. Without asking anything he said he was coming: he arrived in 14 minutes and fixed it all.","Ravit · Google",1],["He came urgently and sorted it in a few hours, on a bank holiday and in another town.","Esther · Google"],["Replaced the water heater and fixed several issues in the old installation. Clean work and good advice.","Antonio J. · Google"],["He analyses the problem by message or video first: you avoid paying for a visit just to look.","André · Google"],["We couldn't open the door. He said that if we hadn't managed in a while he'd come, even late.","Isabel · Google"],["We run a maintenance company and the very next day he was keeping us informed of everything.","Nieves · Google"]],
+zk:"Where I work",zh:"From Estepona to Fuengirola.",zMain:"Base",zNear:"Nearby",zP:"For emergencies, arrival depends on where he is at that moment: the assistant gives you the real time.",
+fk:"Questions",fh:"Before you call",
+Q:[["Do you charge to come and look?","We look at a photo or video first. Often that's enough to know what it is and the cost, without a call-out."],["Do you work weekends and holidays?","Yes, for emergencies. The assistant tells you straight away if he can come today and when."],["Do you give invoices?","Yes, by WhatsApp or email when the job is done."],["Do you work for companies and communities?","Yes: maintenance firms, residential communities and service companies, with priority call-outs."],["¿Habláis español?","Sí, claro. Francisco atiende en español."]],
+xk:"Draft prepared by Nokoko for Francisco",xh:"374 happy clients and no website. This is what would bring the next ones.",
+x1:"Your own ES/EN website",x1s:"So people searching on Google find you and message you, in English too.",x2:"Photo diagnosis",x2s:"Requests arrive organised: what, where, when and with a photo.",x3:"WhatsApp assistant",x3s:"Replies, gives estimates and sends “on my way” while you work.",x4:"Jobs that come back",x4s:"Yearly heater service and Google reviews, without you remembering.",
+y1:"per month of calls and messages answered mid-job",y2:"emergencies lost because you couldn't pick up",y3:"steady income stream: heater services and company contracts",xc:"Talk it over with Romeo on WhatsApp",
+ft:"Illustrative draft made by Nokoko without access to your systems. Not Francisco's official website. Prices, requests, routes and times are examples; reviews summarise public Google reviews and the phrase “tell us what's wrong” comes from his listing.",
+bd:"Proposal draft · by Nokoko",bdc:"I'm interested",wa:"Hi Romeo, I've seen the draft for Francisco the plumber and I'd like to talk about it."}};
+const T=k=>I[L][k];
+let prob="luz",urg="ya",zon="Nueva Andalucía",ph=false;
+
+function h1(){$("#h1").innerHTML=T("h1").map((w,i)=>`<span class="w" style="animation-delay:${i*.12}s">${w}</span>`).join("<br>");}
+function stars(){$$(".stars").forEach(s=>s.innerHTML=IC.star.repeat(5));}
+function jobs(){$("#jobs").innerHTML=T("J").map(j=>`<div class="job"><div>${j[0]}<br><small>${j[1]}</small></div><span class="tag ${j[3]}">${j[2]}</span></div>`).join("");}
+function mq(){const h=T("mq").map(x=>`<span>${x}</span>`).join("");$("#mq").innerHTML=h+h;}
+function wizard(){const P=T("P");
+ $("#probs").innerHTML=Object.keys(P).map(k=>`<button type="button" class="op ${k===prob?"on":""}" data-k="${k}">${IC[k]}${P[k][0]}</button>`).join("");
+ $("#urg").innerHTML=Object.entries(T("U")).map(([k,v])=>`<button type="button" data-k="${k}" class="${k===urg?"on":""}">${v}</button>`).join("");
+ $("#zon").innerHTML=T("Z").map(z=>`<button type="button" data-k="${z}" class="${z===zon?"on":""}">${z}</button>`).join("");
+ $$("#probs .op").forEach(b=>b.onclick=()=>{prob=b.dataset.k;wizard();});
+ $$("#urg button").forEach(b=>b.onclick=()=>{urg=b.dataset.k;wizard();});
+ $$("#zon button").forEach(b=>b.onclick=()=>{zon=b.dataset.k;wizard();});
+ $("#photo").classList.toggle("on",ph);$("#phT").textContent=ph?T("phOn"):T("phOff");
+ const p=P[prob];const msg=T("waL")(p[1],T("U")[urg],zon,ph);
+ const link="https://wa.me/34625494511?text="+encodeURIComponent(msg);
+ $("#out").innerHTML=`<span class="k"><i></i>${T("oK")}</span><h3>${p[1]}</h3><div style="font-family:var(--m);font-size:12px;color:#A9A49B">${zon} · ${T("eta")[urg]}</div>
+ <div class="price"><b>${p[2]}</b><small>${T("oPs")}</small></div>
+ <div class="tip"><b>${T("oTip")}</b>${p[3]}</div>
+ <div style="font-size:14.5px;color:#C9C4BB"><b style="color:#fff">${T("oWhat")}:</b> ${p[4]}</div>
+ <div style="font-family:var(--m);font-size:11px;color:#8D887F;margin-top:16px;text-transform:uppercase;letter-spacing:.05em">${T("oWa")}</div>
+ <div class="wamsg">${msg.replace(/</g,"&lt;")}<small>✓✓</small></div>
+ <a class="btn btn-c" href="${link}" target="_blank" rel="noopener">${T("oBtn")}</a><p class="note">${T("oNote")}</p>`;}
+$("#photo").onclick=()=>{ph=!ph;wizard();};
+function how(){$("#how").innerHTML=T("H").map(h=>`<div class="hw rv in"><span class="n">${h[0]}</span><h3>${h[1]}</h3><p>${h[2]}</p><blockquote>${h[3]}</blockquote></div>`).join("");}
+function auto(){$("#apts").innerHTML=T("A").map(a=>`<li><span>${a}</span></li>`).join("");
+ $("#feed").innerHTML=T("F").map(f=>`<div class="ev"><span class="ic">${IC[f[0]]}</span><div><b>${f[1]}</b><span>${f[2]}</span></div><time>${f[3]}</time></div>`).join("");}
+let fi=0,ft=null;function runFeed(){clearInterval(ft);fi=0;const ev=$$(".ev");ev.forEach(e=>e.classList.remove("on"));ft=setInterval(()=>{if(fi<ev.length){ev[fi].classList.add("on");fi++;}else{fi=0;ev.forEach(e=>e.classList.remove("on"));}},1100);}
+function revs(){$("#words").innerHTML=T("W").map(w=>`<span>${w}</span>`).join("");
+ $("#revs").innerHTML=T("R").map(r=>`<div class="rc ${r[2]?"big":""}"><span class="stars">${IC.star.repeat(5)}</span><p>${r[0]}</p><small>${r[1]}</small></div>`).join("");}
+const TOWNS=[["Estepona",70,150],["Benahavís",170,70],["San Pedro",205,140],["Nueva Andalucía",265,95],["Marbella",330,130],["Mijas",470,60],["Fuengirola",530,120]];let town="Marbella";
+function coast(){const s=$("#coast");
+ s.innerHTML=`<path d="M0 175 C 120 160, 200 170, 300 150 S 480 140, 600 135 V220 H0Z" fill="#DCEBF8"/><path d="M0 175 C 120 160, 200 170, 300 150 S 480 140, 600 135" fill="none" stroke="#2E7FD1" stroke-width="2"/><text x="20" y="205" font-family="IBM Plex Mono" font-size="11" fill="#2E7FD1">MEDITERRÁNEO</text>`+
+ TOWNS.map(([n,x,y])=>`<g class="town ${n===town?"on":""}" data-n="${n}"><circle cx="${x}" cy="${y}" r="${n==="Marbella"?10:7}"/><text x="${x+12}" y="${y+4}">${n}</text></g>`).join("");
+ $$(".town").forEach(g=>g.onclick=()=>{town=g.dataset.n;coast();});
+ const mins={Estepona:"25–35",Benahavís:"20–30","San Pedro":"15–20","Nueva Andalucía":"10–15",Marbella:"10–15",Mijas:"30–40",Fuengirola:"30–40"}[town];
+ $("#zN").innerHTML=`<i></i>${town==="Marbella"?T("zMain"):T("zNear")} · ${town}`;$("#zT").textContent=mins+" min";$("#zP").textContent=T("zP");}
+function faq(){$("#faq").innerHTML=T("Q").map(q=>`<div class="q"><button type="button">${q[0]}<i>+</i></button><div class="a"><div><p>${q[1]}</p></div></div></div>`).join("");$$(".q button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("op"));}
+let e=14;setInterval(()=>{e=e<=6?14:e-1;$("#eta").textContent=e;},2200);
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}}),{threshold:.15});$$(".rv").forEach(x=>io.observe(x));
+const io2=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){runFeed();io2.disconnect();}}),{threshold:.3});io2.observe($("#feed"));
+addEventListener("scroll",()=>$("#nav").classList.toggle("solid",scrollY>30),{passive:true});
+function apply(){document.documentElement.lang=L;$$("[data-t]").forEach(el=>{const v=I[L][el.dataset.t];if(typeof v==="string")el.innerHTML=v;});
+ $$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===L));$("#waBtn").href="https://wa.me/34625494511?text="+encodeURIComponent(T("wa"));
+ h1();stars();jobs();mq();wizard();how();auto();revs();coast();faq();if(ft)runFeed();try{localStorage.setItem("fran-lang",L)}catch(x){}}
+$$(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.lang;apply();});apply();
+})();
+</script>
+</body>
+</html>
