@@ -123,7 +123,7 @@ mark::after{content:"";position:absolute;left:-.08em;right:-.08em;bottom:.06em;h
 .how{padding:120px 0;background:var(--mint);position:relative}
 .road{position:relative;height:1400px}
 .rsvg{position:absolute;inset:0;width:100%;height:100%}
-.rtruck{position:absolute;left:0;top:0;font-size:46px;transform:translate(-50%,-50%) scaleX(-1);z-index:3;filter:drop-shadow(0 8px 10px rgba(0,0,0,.2));transition:transform .2s}
+.rtruck{position:absolute;left:0;top:0;font-size:46px;transform:translate(-50%,-50%);z-index:3;filter:drop-shadow(0 8px 10px rgba(0,0,0,.2));transition:transform .2s}
 .st{position:absolute;width:46%;display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;background:#fff;border-radius:24px;padding:14px 22px 14px 14px;box-shadow:0 16px 40px rgba(18,55,42,.1);opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}
 .st.in{opacity:1;transform:none}
 .st img{width:150px;height:120px;object-fit:cover;border-radius:16px}
@@ -251,3 +251,17 @@ details p{margin-top:10px;color:#3d544a}
 .prop h2 mark::after{height:100%;bottom:0;left:0;right:0;border-radius:.18em}
 @media(max-width:600px){.cards{height:360px}.team{padding:90px 0}}
 @media(max-width:600px){.cards{height:auto;display:grid;gap:14px}.rc{position:relative;width:100%;transform:none!important;opacity:1!important;z-index:auto!important}}
+
+/* icon set */
+.ic,.bi,.it .e{fill:none;stroke:#12372A;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+symbol .f{fill:#FFD93B}symbol .k{fill:#e9c58f}symbol .t{stroke:#b98a4c;stroke-width:3}symbol .w{stroke-width:1.8;opacity:.7}
+.it .e{width:52px;height:52px;margin:0 auto}
+.it.bump .e{transform:scale(1.18) rotate(-6deg)}
+.sg i{width:52px;height:52px;display:block}.sg i .ic{width:100%;height:100%}
+.sg .big .ic{stroke:#fff}
+.fc i{width:30px;height:30px;display:block}.fc i .ic{width:100%;height:100%}
+.ex button{display:inline-flex;align-items:center;gap:8px}
+.bi{width:22px;height:22px;flex:none}
+.ex button.on .bi{stroke:#fff}
+.rtruck{width:70px;font-size:0}.rtruck svg{width:70px;height:44px;fill:none;stroke:#12372A;stroke-width:2.2;stroke-linejoin:round}
+.rtruck,.rtruck svg{width:88px;height:56px}

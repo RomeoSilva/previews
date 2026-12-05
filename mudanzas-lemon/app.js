@@ -12,12 +12,12 @@ addEventListener('scroll',()=>$('#nav').classList.toggle('s',scrollY>30),{passiv
 
 /* inventory */
 const ITEMS=[
- ['sofa','🛋️','Sofá','Sofa',2.2,1],['bed','🛏️','Cama','Bed',1.8,1],['ward','🚪','Armario','Wardrobe',2,1],['table','🍽️','Mesa + sillas','Table + chairs',1.5,1],
- ['fridge','🧊','Nevera','Fridge',1,1],['wash','🌀','Lavadora','Washer',.7,1],['tv','📺','TV / mueble','TV unit',.8,1],['box','📦','Cajas','Boxes',.08,15]];
+ ['sofa','sofa','Sofá','Sofa',2.2,1],['bed','bed','Cama','Bed',1.8,1],['ward','ward','Armario','Wardrobe',2,1],['table','table','Mesa + sillas','Table + chairs',1.5,1],
+ ['fridge','fridge','Nevera','Fridge',1,1],['wash','wash','Lavadora','Washer',.7,1],['tv','tv','TV / mueble','TV unit',.8,1],['box','box','Cajas','Boxes',.08,15]];
 const qty={};ITEMS.forEach(i=>qty[i[0]]=i[5]);
 const SIZE=[{sofa:1,bed:1,ward:1,table:0,fridge:1,wash:0,tv:1,box:8},{sofa:1,bed:1,ward:1,table:1,fridge:1,wash:1,tv:1,box:15},{sofa:1,bed:3,ward:3,table:1,fridge:1,wash:1,tv:2,box:30},{sofa:2,bed:4,ward:4,table:2,fridge:1,wash:1,tv:2,box:45}];
 function renderItems(){
-  $('#items').innerHTML=ITEMS.map(([k,e,es,en])=>`<div class="it ${qty[k]?'on':''}" data-k="${k}"><span class="e">${e}</span><p>${EN?en:es}</p><div class="c"><button type="button" data-d="-1" aria-label="-">−</button><b>${qty[k]}</b><button type="button" data-d="1" aria-label="+">+</button></div></div>`).join('');
+  $('#items').innerHTML=ITEMS.map(([k,e,es,en])=>`<div class="it ${qty[k]?'on':''}" data-k="${k}"><svg class="e"><use href="#i-${e}"/></svg><p>${EN?en:es}</p><div class="c"><button type="button" data-d="-1" aria-label="-">−</button><b>${qty[k]}</b><button type="button" data-d="1" aria-label="+">+</button></div></div>`).join('');
 }
 $('#items').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const it=b.closest('.it'),k=it.dataset.k;const step=k==='box'?5:1;qty[k]=Math.max(0,Math.min(k==='box'?120:9,qty[k]+step*+b.dataset.d));it.querySelector('b').textContent=qty[k];it.classList.toggle('on',qty[k]>0);it.classList.add('bump');setTimeout(()=>it.classList.remove('bump'),250);calc()});
 const fl={o:2,d:1};
@@ -59,7 +59,7 @@ function roadStep(){
   const pt=rp.getPointAtLength(L*p),pt2=rp.getPointAtLength(Math.min(L,L*p+4));
   const sx=r.width/1000,sy=r.height/1400;
   tr.style.left=pt.x*sx+'px';tr.style.top=pt.y*sy+'px';
-  tr.style.transform=`translate(-50%,-50%) scaleX(${pt2.x<pt.x?1:-1})`;
+  tr.style.transform=`translate(-50%,-50%) scaleX(${pt2.x<pt.x?-1:1})`;
 }
 addEventListener('scroll',roadStep,{passive:true});addEventListener('resize',()=>{L=0;roadStep()});
 
