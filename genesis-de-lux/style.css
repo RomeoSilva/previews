@@ -202,3 +202,8 @@ h2 em,h1 em,.c-lines em{font-style:italic;color:var(--gold)}
  .qq{min-height:260px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.cg>*,.vg>*,.tg>*,.lg>*{min-width:0}
+@media(max-width:1000px){.lg,.tg,.cg,.vg{grid-template-columns:minmax(0,1fr)}.l-head:after{content:"Desliza →";display:block;margin-top:12px;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--champ)}}
+html[lang=en] .l-head:after{content:"Swipe →"}
+@media(max-width:620px){.quotes{padding:80px 0}}
+@media(max-width:620px){.sw button span{white-space:nowrap;font-size:.52rem;letter-spacing:.06em;left:-6px;right:-6px;text-align:center}}

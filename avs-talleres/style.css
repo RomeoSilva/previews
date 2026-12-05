@@ -334,4 +334,13 @@ body.menu .drawer{transform:none}
  .hero-foot .dashes{display:none}
  .pill span{max-width:150px;overflow:hidden;text-overflow:ellipsis}
 }
+@media(max-width:620px){
+ .strip{width:auto;transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 7vw 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .strip::-webkit-scrollbar{display:none}
+ .strip figure{width:80vw;scroll-snap-align:center;aspect-ratio:4/5!important;margin-top:0!important}
+ .strip img{transform:none!important}
+ .detail .row-head:after{content:"Desliza →";font:600 .66rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--sig);margin-top:14px}
+ .phone{height:470px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html[lang=en] .detail .row-head:after{content:"Swipe →"}

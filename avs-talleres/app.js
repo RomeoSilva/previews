@@ -142,7 +142,7 @@ $('#bform').onsubmit=e=>{e.preventDefault();const d=$('#days .day.on');const ok=
 const strip=$('#strip'),det=$('.detail'),pl=$('#pfill'),proc=$('.process'),PL=$$('.pro li'),shopI=$('[data-par]'),stm=$('.statement');
 function tick(){const vh=innerHeight;
  if(W.length){const r=stm.getBoundingClientRect(),p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height*.75)));const n=Math.round(p*W.length);W.forEach((w,i)=>w.classList.toggle('on',i<n));}
- {const r=det.getBoundingClientRect();const p=Math.min(1,Math.max(0,(vh-r.top)/(r.height+vh)));const max=strip.scrollWidth-innerWidth+innerWidth*.08;strip.style.transform=`translate3d(${-p*max}px,0,0)`;
+ if(innerWidth>620){const r=det.getBoundingClientRect();const p=Math.min(1,Math.max(0,(vh-r.top)/(r.height+vh)));const max=strip.scrollWidth-innerWidth+innerWidth*.08;strip.style.transform=`translate3d(${-p*max}px,0,0)`;
   strip.querySelectorAll('img').forEach((im,i)=>im.style.transform=`scale(1.15) translate3d(${(p-.5)*-40}px,0,0)`);}
  {const r=proc.getBoundingClientRect();const p=Math.min(1,Math.max(0,(vh*.8-r.top)/(r.height*.6)));pl.style.width=(p*100)+'%';PL.forEach((li,i)=>li.classList.toggle('on',p>=i/(PL.length-1)-.02));}
  if(shopI){const r=shopI.parentElement.getBoundingClientRect();shopI.style.transform=`translate3d(0,${(r.top+r.height/2-vh/2)*-.12}px,0)`;}

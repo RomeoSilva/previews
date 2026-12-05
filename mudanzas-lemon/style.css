@@ -250,3 +250,4 @@ details p{margin-top:10px;color:#3d544a}
 .prop h2 mark{color:var(--g);padding:0 .12em}
 .prop h2 mark::after{height:100%;bottom:0;left:0;right:0;border-radius:.18em}
 @media(max-width:600px){.cards{height:360px}.team{padding:90px 0}}
+@media(max-width:600px){.cards{height:auto;display:grid;gap:14px}.rc{position:relative;width:100%;transform:none!important;opacity:1!important;z-index:auto!important}}

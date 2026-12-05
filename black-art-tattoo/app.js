@@ -16,6 +16,7 @@ $$('a,button,figure,.z,label').forEach(el=>{el.addEventListener('mouseenter',()=
 
 /* hero ink spotlight */
 const hero=$('.hero'),ink=$('#hink');let hx=.7,hy=.45,tx=.7,ty=.45,auto=true,t0=performance.now();
+hero.addEventListener('touchmove',e=>{const t=e.touches[0],r=hero.getBoundingClientRect();tx=(t.clientX-r.left)/r.width;ty=(t.clientY-r.top)/r.height;auto=false;clearTimeout(hero._t);hero._t=setTimeout(()=>auto=true,2500)},{passive:true});
 hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;auto=false;clearTimeout(hero._t);hero._t=setTimeout(()=>auto=true,2500)});
 
 /* reveal */

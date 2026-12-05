@@ -255,4 +255,10 @@ h2 em,h1 em,.big em,.fbig em{font-style:italic;color:var(--blood)}
  .pill{right:50%;transform:translateX(50%);font-size:.68rem;bottom:12px}
  .rq{min-height:260px}
 }
+.h-hint.t{display:none}
+@media(hover:none){.h-hint{display:none}.h-hint.t{display:block}}
+.rq blockquote{transition:opacity .45s,transform .45s}
+.rq blockquote.on{transition:opacity .9s .5s,transform .9s .5s}
+@media(max-width:1000px){.ps{opacity:1}}
+@media(max-width:620px){.body{width:min(210px,55vw)}.h-hint{bottom:14px;width:90%;text-align:center}.revs{padding:90px 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
