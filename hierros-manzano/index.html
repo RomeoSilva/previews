@@ -204,6 +204,36 @@ select{width:100%;height:44px;border:1.5px solid var(--rule);background:#fff;pad
 .own.in .bars i{height:var(--h)}
 .bars+div{display:flex;justify-content:space-between;font:400 11px var(--mono);color:var(--ink2);margin-top:6px}
 
+.vz{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--rule)}
+.vcol{padding:28px 28px 30px 0;display:flex;flex-direction:column;gap:14px}
+.vcol.dark{background:var(--forge);color:#eee;padding:28px;border-left:2px solid var(--rule)}
+.chat{display:flex;flex-direction:column;gap:10px;background:#ECE5DD;border:2px solid var(--rule);padding:14px}
+.vnote{display:flex;align-items:center;gap:10px;background:#fff;padding:10px 12px;max-width:88%;border:1.5px solid var(--rule)}
+.vnote .pl{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:10px;flex:none}
+.vnote .wv{display:flex;align-items:center;gap:2px;flex:1;height:24px}
+.vnote .wv i{flex:1;height:var(--h);background:var(--navy);opacity:.75}
+.vz.in .vnote .wv i{animation:wvb 1s ease-in-out var(--d) infinite alternate}
+@keyframes wvb{to{transform:scaleY(.35)}}
+.vnote small{font:500 11px var(--mono);color:var(--ink2)}
+.tx{background:#fff;border:1.5px dashed var(--hair);padding:10px 12px}
+.tx p{font-style:italic;font-size:14px;color:var(--ink2);margin-top:6px}
+.lines{width:100%;border-collapse:collapse;background:#fff;border:1.5px solid var(--rule);font-size:13.5px}
+.lines td{padding:8px 10px;border-bottom:1px solid var(--hair)}
+.lines td:first-child{font:500 11px var(--mono);color:var(--ink2);white-space:nowrap}
+.lines td:nth-child(3),.lines td:nth-child(4){font:500 12.5px var(--mono);text-align:right;white-space:nowrap}
+.lines tr{opacity:0;transform:translateX(-8px);transition:opacity .5s var(--e),transform .5s var(--e)}
+.vz.in .lines tr{opacity:1;transform:none}
+.vz.in .lines tr:nth-child(2){transition-delay:.25s}.vz.in .lines tr:nth-child(3){transition-delay:.5s}.vz.in .lines tr:nth-child(4){transition-delay:.75s}
+.reply{align-self:flex-end;background:#DCF8C6;border:1.5px solid var(--rule);padding:10px 12px;max-width:90%;font-size:14px;opacity:0;transition:opacity .6s 1.1s var(--e)}
+.vz.in .reply{opacity:1}
+.alert{border:1.5px solid var(--yel);color:var(--yel);padding:10px 12px;font:500 12.5px/1.5 var(--mono)}
+.sup{background:#fff;color:var(--forge);border-left:4px solid #25D366;padding:14px 16px;font-size:14px;line-height:1.55;opacity:0;transform:translateY(10px);transition:opacity .6s 1.5s var(--e),transform .6s 1.5s var(--e)}
+.vz.in .sup{opacity:1;transform:none}
+.sup .lbl{color:#0a7a48}
+.sup p{margin:8px 0}
+.sup .rd{font:500 11.5px var(--mono);color:#2b8fd6}
+.vzl{list-style:none;display:grid;gap:10px;margin-top:6px;font-size:14px;color:#cfcfc8}
+.vzl li{display:flex;gap:10px}.vzl li:before{content:"→";color:var(--yel);font-family:var(--mono)}
 /* close */
 .close{background:linear-gradient(90deg,rgba(29,45,99,.97) 35%,rgba(29,45,99,.82)),url(img/tubes.webp) center/cover;color:#fff;border-bottom:2px solid var(--rule)}
 .close .c{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;padding:90px 0}
@@ -252,6 +282,9 @@ footer .c{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .del{grid-template-columns:1fr}
   .del .img{min-height:320px;border-right:0;border-bottom:2px solid var(--rule)}
   .del .tl{padding:28px 0}
+  .vz{grid-template-columns:1fr}
+  .vcol{padding-right:0}
+  .vcol.dark{border-left:0;margin-inline:-20px;padding:24px 20px}
   .own{grid-template-columns:1fr}
   .own>div+div{padding-left:0;border-left:0;border-top:2px solid var(--rule)}
   .close .c{grid-template-columns:1fr}
@@ -274,6 +307,9 @@ footer .c{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .hero .r-side{margin-inline:-14px;min-height:380px}
   .feed ul{height:90px}
   .tot .big{font-size:38px}
+  .vcol.dark{margin-inline:-14px;padding:22px 14px}
+  .lines td{padding:7px 6px}
+  .lines td:first-child{display:none}
   .bar{position:relative}
   .ptable{overflow:visible}
   table.p{min-width:0}
@@ -389,8 +425,29 @@ footer .c{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </section>
 
+  <section id="voz">
+    <div class="sh rv"><span class="n">04 /</span><h2 class="x" data-t="vzh">Pedidos por nota de voz</h2><p data-t="vzp">El herrero que está en la obra no escribe: manda un audio por WhatsApp. El sistema lo transcribe, saca cada producto con su referencia y su precio y deja el pedido hecho. Y si algo se queda corto en la nave, el pedido al fabricante sale igual: por WhatsApp y con referencia.</p></div>
+    <div class="vz rv" id="vzBox">
+      <div class="vcol">
+        <span class="lbl" style="color:var(--red)" data-t="vz1k">Cliente → Hierros Manzano</span>
+        <div class="chat">
+          <div class="vnote"><span class="pl">▶</span><span class="wv"><i style="--d:0.0s;--h:6px"></i><i style="--d:0.1s;--h:17px"></i><i style="--d:0.2s;--h:14px"></i><i style="--d:0.3s;--h:11px"></i><i style="--d:0.4s;--h:8px"></i><i style="--d:0.5s;--h:19px"></i><i style="--d:0.6s;--h:16px"></i><i style="--d:0.7s;--h:13px"></i><i style="--d:0.8s;--h:10px"></i><i style="--d:0.0s;--h:7px"></i><i style="--d:0.1s;--h:18px"></i><i style="--d:0.2s;--h:15px"></i><i style="--d:0.3s;--h:12px"></i><i style="--d:0.4s;--h:9px"></i><i style="--d:0.5s;--h:6px"></i><i style="--d:0.6s;--h:17px"></i><i style="--d:0.7s;--h:14px"></i><i style="--d:0.8s;--h:11px"></i><i style="--d:0.0s;--h:8px"></i><i style="--d:0.1s;--h:19px"></i><i style="--d:0.2s;--h:16px"></i><i style="--d:0.3s;--h:13px"></i><i style="--d:0.4s;--h:10px"></i><i style="--d:0.5s;--h:7px"></i><i style="--d:0.6s;--h:18px"></i><i style="--d:0.7s;--h:15px"></i><i style="--d:0.8s;--h:12px"></i><i style="--d:0.0s;--h:9px"></i><i style="--d:0.1s;--h:6px"></i><i style="--d:0.2s;--h:17px"></i></span><small>0:31</small></div>
+          <div class="tx"><small class="lbl" data-t="vzT">Transcripción</small><p data-t="vzQ">«Buenas, soy Paco, de Herrería Cártama. Para mañana necesito veinte tubos de cuarenta por cuarenta de dos, seis angulares de cincuenta y cuatro chapas galvanizadas de uno. Me lo lleváis a la obra de Cártama con la grúa.»</p></div>
+          <table class="lines"><tr><td>REF 1000</td><td data-t="vl1">Tubo 40×40×2 · 6 m</td><td>×20</td><td data-t="vp1">498,00 €</td></tr><tr><td>REF 1035</td><td data-t="vl2">Angular L 50×5 · 6 m</td><td>×6</td><td data-t="vp2">202,80 €</td></tr><tr><td>REF 1126</td><td data-t="vl3">Chapa galv. 2000×1000×1</td><td>×4</td><td data-t="vp3">138,00 €</td></tr><tr><td>—</td><td data-t="vl4">Porte con grúa · Cártama</td><td></td><td data-t="vp4">45,00 €</td></tr></table>
+          <div class="reply" data-t="vzR">Hecho, Paco ✅ Pedido <b>HM-0925</b> · 883,80 € + IVA (tu tarifa de taller). Sale mañana a primera hora hacia la obra de Cártama.</div>
+        </div>
+      </div>
+      <div class="vcol dark">
+        <span class="lbl" style="color:var(--yel)" data-t="vz2k">Hierros Manzano → Fabricante</span>
+        <div class="alert" data-t="vzA">⚠ Con este pedido, el tubo 40×40×2 en Vélez baja de 20 barras (mínimo fijado).</div>
+        <div class="sup"><small class="lbl" data-t="vzS">WhatsApp enviado al fabricante de tubo</small><p data-t="vzM">Pedido <b>PC-26-118</b> · Hierros Manzano S.L.<br>· Tubo 40×40×2 · 6 m — 150 barras<br>· Tubo 50×50×2 · 6 m — 80 barras<br>Entrega: nave de Vélez-Málaga (C/ Puebla de Sanabria)</p><span class="rd" data-t="vzRd">✓✓ Leído · confirmado para el miércoles</span></div>
+        <ul class="vzl"><li data-t="vzl1">Cada pedido al proveedor lleva su referencia y queda ligado a la venta que lo provocó.</li><li data-t="vzl2">Cuando el proveedor confirma, la entrada en la nave ya está prevista en el stock.</li><li data-t="vzl3">Vuestro equipo también puede dictar los pedidos: «pide 200 rollos de malla verde de metro y medio».</li></ul>
+      </div>
+    </div>
+  </section>
+
   <section>
-    <div class="sh rv"><span class="n">04 /</span><h2 class="x" data-t="c4h">Lo que veis vosotros</h2><p data-t="c4p">El mismo sistema por dentro: stock de las dos naves, los pedidos que siguen llegando por WhatsApp y lo que se vende cada día.</p></div>
+    <div class="sh rv"><span class="n">05 /</span><h2 class="x" data-t="c4h">Lo que veis vosotros</h2><p data-t="c4p">El mismo sistema por dentro: stock de las dos naves, los pedidos que siguen llegando por WhatsApp y lo que se vende cada día.</p></div>
     <div class="own rv" id="own">
       <div><span class="lbl" style="color:var(--red)" data-t="o1k">Stock en las dos naves</span><h3 class="x" data-t="o1h">Al día, sin recuentos</h3><p data-t="o1p">Cada venta, entrada y traspaso entre Alhaurín y Vélez se registra solo. Si algo baja del mínimo, el pedido al proveedor queda preparado.</p>
         <div class="mini"><div class="r"><span data-t="o1t">PRODUCTO</span><span>ALH.</span><span>VÉL.</span></div><div class="r"><span data-t="o1a">Tubo 40×40×2</span><span>214</span><span>96</span></div><div class="r"><span data-t="o1b">Malla s/t 1,5 galv.</span><span>38</span><span style="color:var(--red)">4 ↓</span></div><div class="r"><span data-t="o1c">Panel sándwich 30</span><span>120</span><span>64</span></div></div></div>
@@ -402,7 +459,7 @@ footer .c{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </section>
 
   <section>
-    <div class="sh rv"><span class="n">05 /</span><h2 class="x" data-t="c5h">Preguntas</h2><p></p></div>
+    <div class="sh rv"><span class="n">06 /</span><h2 class="x" data-t="c5h">Preguntas</h2><p></p></div>
     <div class="faq" id="faq"></div>
   </section>
 </main>
@@ -422,7 +479,7 @@ footer .c{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <script>
 (()=>{
 const D={
-es:{uOpen:"Portal abierto 24 h · almacenes desde las 8:00",fimg:"Malla y postes en stock",uDel:"Entrega máx. 48 h · camión basculante o grúa",since:"ALMACÉN DE HIERROS · DESDE 1996",sLbl:"Catálogo",sPh:"Tubo 40×40, malla simple torsión, panel sándwich…",cart:"Pedido",
+es:{vzh:"Pedidos por nota de voz",vp4:"45,00 €",vp3:"138,00 €",vp2:"202,80 €",vp1:"498,00 €",vzp:"El herrero que está en la obra no escribe: manda un audio por WhatsApp. El sistema lo transcribe, saca cada producto con su referencia y su precio y deja el pedido hecho. Y si algo se queda corto en la nave, el pedido al fabricante sale igual: por WhatsApp y con referencia.",vz1k:"Cliente → Hierros Manzano",vzT:"Transcripción",vzQ:"«Buenas, soy Paco, de Herrería Cártama. Para mañana necesito veinte tubos de cuarenta por cuarenta de dos, seis angulares de cincuenta y cuatro chapas galvanizadas de uno. Me lo lleváis a la obra de Cártama con la grúa.»",vl1:"Tubo 40×40×2 · 6 m",vl2:"Angular L 50×5 · 6 m",vl3:"Chapa galv. 2000×1000×1",vl4:"Porte con grúa · Cártama",vzR:"Hecho, Paco ✅ Pedido <b>HM-0925</b> · 883,80 € + IVA (tu tarifa de taller). Sale mañana a primera hora hacia la obra de Cártama.",vz2k:"Hierros Manzano → Fabricante",vzA:"⚠ Con este pedido, el tubo 40×40×2 en Vélez baja de 20 barras (mínimo fijado).",vzS:"WhatsApp enviado al fabricante de tubo",vzM:"Pedido <b>PC-26-118</b> · Hierros Manzano S.L.<br>· Tubo 40×40×2 · 6 m — 150 barras<br>· Tubo 50×50×2 · 6 m — 80 barras<br>Entrega: nave de Vélez-Málaga (C/ Puebla de Sanabria)",vzRd:"✓✓ Leído · confirmado para el miércoles",vzl1:"Cada pedido al proveedor lleva su referencia y queda ligado a la venta que lo provocó.",vzl2:"Cuando el proveedor confirma, la entrada en la nave ya está prevista en el stock.",vzl3:"Vuestro equipo también puede dictar los pedidos: «pide 200 rollos de malla verde de metro y medio».",uOpen:"Portal abierto 24 h · almacenes desde las 8:00",fimg:"Malla y postes en stock",uDel:"Entrega máx. 48 h · camión basculante o grúa",since:"ALMACÉN DE HIERROS · DESDE 1996",sLbl:"Catálogo",sPh:"Tubo 40×40, malla simple torsión, panel sándwich…",cart:"Pedido",
 hk:"Boceto · Portal profesional de pedidos",h1a:"El almacén,",h1b:"abierto",h1c:"las 24 horas.",hp:"Herreros, constructores y particulares ven vuestra tarifa, el stock de Alhaurín y de Vélez y piden desde la obra a cualquier hora. El pedido llega preparado al almacén, con el porte en grúa ya reservado y la factura hecha.",
 ha1:"Ver el catálogo",ha2:"Configurar un vallado",sp1:"almacenes con stock en directo",sp2:"plazo máximo de entrega",sp3:"sirviendo a la construcción en Málaga",fH:"PEDIDOS DE HOY",
 c1h:"Catálogo con vuestra tarifa",c1p:"Lo que hoy está «próximamente» en vuestra web: cada perfil con su medida, su peso, su precio para ese cliente y el stock real de cada almacén.",t1:"Producto",t2:"Medida",t3:"Precio",t4:"Cantidad",
@@ -441,7 +498,7 @@ wa:"Hola Romeo, he visto el boceto del portal de pedidos para Hierros Manzano. M
 add:"AÑADIR",added:"✓ AÑADIDO",noRes:"Sin resultados. Prueba con «tubo», «malla» o «panel».",toast:"añadido al pedido",ud:"ud",m:"m",rolls:"rollos de 25 m",pickup:"Recoger en",crane:"Porte con grúa a",free:"gratis",capT:"Alzado · escala aproximada",
 bom:["Malla simple torsión","Postes intermedios Ø48","Postes de esquina con tornapuntas","Alambre tensor (rollo 100 m)","Tensores y grapas","Puerta","Porte"],doorN:{"1":"peatonal 1×{h} m","3":"doble 3×{h} m"},sub:"Con IVA: ",days:"Entrega en 24–48 h",
 cats:["Tubos y perfiles","Vallado","Puertas","Panel sándwich","Chapas","Tramex y deployé"],catFoot:"Precios de ejemplo. En la versión real, cada cliente ve su tarifa y sus descuentos al entrar con su usuario."},
-en:{uOpen:"Portal open 24/7 · warehouses from 8:00",fimg:"Mesh and posts in stock",uDel:"Delivery within 48 h · tipper or crane truck",since:"STEEL WAREHOUSE · SINCE 1996",sLbl:"Catalogue",sPh:"Tube 40×40, chain-link mesh, sandwich panel…",cart:"Order",
+en:{vzh:"Orders by voice note",vp4:"€45.00",vp3:"€138.00",vp2:"€202.80",vp1:"€498.00",vzp:"The fabricator on site doesn't type: he sends a WhatsApp voice note. The system transcribes it, picks out each product with its reference and price and creates the order. And when stock runs short, the order to the manufacturer goes out the same way: on WhatsApp, with a reference.",vz1k:"Customer → Hierros Manzano",vzT:"Transcript",vzQ:"\"Hi, it's Paco from Herrería Cártama. For tomorrow I need twenty 40 by 40 by 2 tubes, six 50 angles and four 1 mm galvanised sheets. Deliver to the Cártama site, with the crane truck.\"",vl1:"Tube 40×40×2 · 6 m",vl2:"Angle L 50×5 · 6 m",vl3:"Galv. sheet 2000×1000×1",vl4:"Crane delivery · Cártama",vzR:"Done, Paco ✅ Order <b>HM-0925</b> · €883.80 + VAT (your trade price). Leaves first thing tomorrow for the Cártama site.",vz2k:"Hierros Manzano → Manufacturer",vzA:"⚠ After this order, 40×40×2 tube in Vélez drops below 20 bars (set minimum).",vzS:"WhatsApp sent to the tube manufacturer",vzM:"Order <b>PC-26-118</b> · Hierros Manzano S.L.<br>· Tube 40×40×2 · 6 m — 150 bars<br>· Tube 50×50×2 · 6 m — 80 bars<br>Delivery: Vélez-Málaga warehouse (C/ Puebla de Sanabria)",vzRd:"✓✓ Read · confirmed for Wednesday",vzl1:"Every supplier order has its reference and is linked to the sale that triggered it.",vzl2:"Once the supplier confirms, the incoming stock is already expected in the system.",vzl3:"Your team can dictate orders too: \"order 200 rolls of green mesh, metre and a half\".",uOpen:"Portal open 24/7 · warehouses from 8:00",fimg:"Mesh and posts in stock",uDel:"Delivery within 48 h · tipper or crane truck",since:"STEEL WAREHOUSE · SINCE 1996",sLbl:"Catalogue",sPh:"Tube 40×40, chain-link mesh, sandwich panel…",cart:"Order",
 hk:"Mock-up · Trade ordering portal",h1a:"The warehouse,",h1b:"open",h1c:"around the clock.",hp:"Fabricators, builders and homeowners see your prices, the stock in Alhaurín and Vélez, and order from site at any hour. The order reaches the warehouse ready, with the crane delivery booked and the invoice done.",
 ha1:"See the catalogue",ha2:"Configure a fence",sp1:"warehouses with live stock",sp2:"maximum delivery time",sp3:"serving construction in Málaga",fH:"TODAY'S ORDERS",
 c1h:"Catalogue with your prices",c1p:"What your website currently lists as \"coming soon\": every profile with its size, weight, that customer's price and real stock in each warehouse.",t1:"Product",t2:"Size",t3:"Price",t4:"Quantity",
