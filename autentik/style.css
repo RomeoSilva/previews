@@ -175,3 +175,4 @@ em{font-style:normal;color:var(--mocha)}
 .logo .lw{display:block}
 .hint-t{display:none}
 @media(hover:none){.hint-d{display:none}.hint-t{display:block}}
+.eye-card{background:#fff}
