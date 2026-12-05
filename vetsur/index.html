@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VetSur · Clínicas veterinarias en Fuengirola y Torremolinos — Boceto</title>
+<meta name="description" content="Boceto de Nokoko para VetSur: triaje de urgencias, cita online, cartilla digital con recordatorios y WhatsApp 24/7.">
+<meta name="theme-color" content="#0F5257">
+<meta property="og:image" content="img/vs-dog-sm.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%230F5257'/%3E%3Ccircle cx='32' cy='38' r='10' fill='%23F28C5B'/%3E%3Ccircle cx='20' cy='24' r='5' fill='%23CDEBE3'/%3E%3Ccircle cx='32' cy='18' r='5' fill='%23CDEBE3'/%3E%3Ccircle cx='44' cy='24' r='5' fill='%23CDEBE3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0F5257;--teal2:#1B7A80;--mint:#CDEBE3;--sand:#F4EFE6;--coral:#F28C5B;--ink:#10282B;--mute:#5E7275;--line:#DCE3DD;--red:#D9483B;--amber:#E9A23B;--green:#3E9B6C;
+--s:'Young Serif',Georgia,serif;--f:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--sand);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--s);font-weight:400;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(36px,5vw,66px)}
+h2 i,h1 i{font-style:normal;color:var(--coral)}
+.k{font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal2)}
+.lead{font-size:clamp(16.5px,1.35vw,19px);color:#3D5457;max-width:54ch}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:15px 22px;font-weight:700;font-size:16px;transition:transform .3s,background .3s}
+.btn-c{background:var(--coral);color:#fff}.btn-c:hover{transform:translateY(-2px);background:#E57843}
+.btn-t{background:var(--teal);color:#fff}.btn-t:hover{background:var(--ink)}
+.btn-o{border:2px solid currentColor}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.pad{padding:clamp(80px,10vw,140px) 0}
+
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s}
+.nav.solid{background:rgba(244,239,230,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:40px;height:40px}
+.logo b{font-family:var(--s);font-weight:400;font-size:24px;line-height:1;display:block}
+.logo small{display:block;font-size:11px;color:var(--mute);font-weight:600}
+.nav nav{display:flex;gap:24px;font-weight:600;font-size:15px}
+.nr{display:flex;gap:10px;align-items:center}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:99px;padding:3px;font-weight:700;font-size:12px;background:#fff}
+.lang button{padding:5px 10px;border-radius:99px}.lang button.on{background:var(--teal);color:#fff}
+.nav .btn{padding:10px 16px;font-size:14px}
+.on-hero .nav:not(.solid){color:#fff}
+.on-hero .nav:not(.solid) .logo small{color:#CDEBE3}
+.on-hero .nav:not(.solid) .lang{background:transparent;border-color:rgba(255,255,255,.4)}
+.on-hero .nav:not(.solid) .lang button.on{background:#fff;color:var(--teal)}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;border-radius:0 0 44px 44px}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.1);animation:kb 16s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,82,87,.95) 0%,rgba(15,82,87,.5) 45%,rgba(16,40,43,.15) 75%,rgba(16,40,43,.45))}
+.hero .wrap{position:relative;padding-bottom:9vh;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(48px,7.2vw,110px)}
+.hero h1 span{display:block;opacity:0;transform:translateY(40px);animation:up 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(2){animation-delay:.15s}
+@keyframes up{to{opacity:1;transform:none}}
+.hero p{color:#DDEFEA;margin:20px 0 26px;max-width:46ch;opacity:0;animation:up 1s .45s forwards}
+.hcta{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:up 1s .6s forwards}
+.urg{background:rgba(255,255,255,.12);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:24px;padding:20px;opacity:0;animation:up 1s .8s forwards}
+.urg .live{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.urg .live:before{content:"";width:9px;height:9px;border-radius:50%;background:#6EE7A8;box-shadow:0 0 0 0 rgba(110,231,168,.7);animation:pl 1.8s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 10px rgba(110,231,168,0)}100%{box-shadow:0 0 0 0 rgba(110,231,168,0)}}
+.urg b{display:block;font-family:var(--s);font-weight:400;font-size:26px;margin:8px 0 4px}
+.urg small{color:#CDEBE3;font-size:14px}
+
+/* TRIAGE */
+.tg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.chat{background:#fff;border-radius:30px;border:1px solid var(--line);overflow:hidden;box-shadow:0 30px 60px -36px rgba(16,40,43,.45)}
+.ch{background:var(--teal);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.ch .av{width:40px;height:40px;border-radius:50%;background:var(--mint);display:grid;place-items:center}
+.ch .av svg{width:24px;height:24px}
+.ch b{display:block;font-weight:700}.ch small{color:#CDEBE3;font-size:12.5px}
+.cbody{padding:16px;display:flex;flex-direction:column;gap:10px;min-height:440px;background:#F6F8F5}
+.m{max-width:85%;padding:10px 13px;border-radius:18px;font-size:15px;animation:pop .4s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.m.b{background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+.m.u{background:#DCF3E8;align-self:flex-end;border-bottom-right-radius:5px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:1.5px solid var(--teal2);color:var(--teal);border-radius:99px;padding:8px 14px;font-weight:600;font-size:14.5px;background:#fff;transition:all .25s}
+.opts button:hover{background:var(--teal);color:#fff}
+.meter{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;animation:pop .4s}
+.meter .bar{height:12px;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--amber),var(--red));position:relative;margin:10px 0 6px}
+.meter .pin{position:absolute;top:-5px;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--ink);margin-left:-11px;transition:left 1s cubic-bezier(.3,1.3,.5,1);left:0}
+.meter .lv{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mute)}
+.meter b{font-family:var(--s);font-weight:400;font-size:22px}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.act a,.act button{font-size:14px;padding:10px 14px}
+.steps{margin-top:30px;display:grid;gap:14px}
+.steps div{display:flex;gap:14px;align-items:flex-start}
+.steps span.n{flex:none;width:40px;height:40px;border-radius:14px;background:var(--mint);color:var(--teal);display:grid;place-items:center;font-family:var(--s);font-size:20px}
+.steps b{display:block}
+.steps p{color:#3D5457;font-size:15.5px}
+
+/* TWO CLINICS */
+.two{background:var(--teal);color:#fff;border-radius:44px;position:relative;overflow:hidden}
+.two .k{color:var(--mint)}
+.two .lead{color:#CDEBE3}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:50px;align-items:center;margin-top:20px}
+.map svg{width:100%;height:auto}
+.map .coast{fill:none;stroke:rgba(205,235,227,.35);stroke-width:2}
+.map .sea{fill:rgba(255,255,255,.04)}
+.map .paw{fill:var(--coral);opacity:0;transition:opacity .3s}
+.map .paw.on{opacity:1}
+.map .pin circle{fill:#fff}.map .pin text{fill:#fff;font-family:var(--f);font-weight:700;font-size:15px}
+.map .pin .sub{fill:#CDEBE3;font-weight:500;font-size:12.5px}
+.cl{display:grid;gap:16px}
+.cc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:22px}
+.cc h3{font-size:28px}
+.cc .row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:8px;font-size:14.5px;color:#CDEBE3}
+.cc .open{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;margin-top:10px;padding:5px 10px;border-radius:99px;background:rgba(110,231,168,.15);color:#9BF0C4}
+.cc .open.cl0{background:rgba(242,140,91,.18);color:#FFB892}
+.team{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.team span{background:rgba(255,255,255,.1);border-radius:99px;padding:7px 14px;font-size:14px}
+.team b{font-weight:700}
+
+/* PASSPORT */
+.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.card3d{perspective:1400px;max-width:480px;width:100%;margin:auto}
+.cardin{position:relative;transition:transform 1s cubic-bezier(.3,1.1,.4,1);transform-style:preserve-3d;aspect-ratio:1.42}
+.card3d.flip .cardin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:22px;overflow:hidden}
+.front{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.front .ph{position:absolute;right:-30px;top:-20px;width:58%;height:120%;background:url(img/vs-dog-sm.webp) 35% 40%/cover;border-radius:50%;opacity:.9;mask-image:radial-gradient(circle at 40% 50%,#000 55%,transparent 72%);-webkit-mask-image:radial-gradient(circle at 40% 50%,#000 55%,transparent 72%)}
+.front small{font-weight:700;letter-spacing:.14em;font-size:11px;color:var(--mint)}
+.front b{font-family:var(--s);font-weight:400;font-size:38px;display:block;line-height:1}
+.front .chip{display:flex;gap:16px;font-size:13px;color:#DDEFEA;position:relative}
+.front .chip span b{font-family:var(--f);font-weight:700;font-size:14px;color:#fff}
+.back{background:#fff;border:1px solid var(--line);transform:rotateY(180deg);display:flex;flex-direction:column;gap:8px}
+.back h4{font-family:var(--s);font-weight:400;font-size:22px}
+.vx{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:14px;border-bottom:1px dashed var(--line);padding:6px 0}
+.vx i{width:10px;height:10px;border-radius:50%;font-style:normal}
+.vx em{font-style:normal;font-weight:700;font-size:12.5px}
+.ppside .rem{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 16px;font-size:15px;display:flex;gap:12px;align-items:flex-start}
+.rem .w{flex:none;width:36px;height:36px;border-radius:50%;background:#25D366;display:grid;place-items:center;color:#fff;font-weight:700}
+.rem small{display:block;color:var(--mute);font-size:12px;font-weight:600}
+
+/* PHOTO BAND */
+.band{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:0;border-radius:36px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.band .im{min-height:460px;background:url(img/vs-cat.webp) center/cover}
+.band .tx{padding:clamp(26px,4vw,50px);display:flex;flex-direction:column;justify-content:center}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.stats div{background:var(--sand);border-radius:18px;padding:16px}
+.stats b{font-family:var(--s);font-weight:400;font-size:40px;display:block;line-height:1;color:var(--teal)}
+.stats span{font-size:14px;color:var(--mute)}
+
+/* NIGHT */
+.night{position:relative;border-radius:40px;overflow:hidden;min-height:76vh;display:flex;align-items:center;color:#fff}
+.night img{position:absolute;inset:0;width:100%;height:118%;object-fit:cover;will-change:transform}
+.night:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,40,43,.9),rgba(16,40,43,.35) 70%)}
+.night .in{position:relative;z-index:1;padding:clamp(26px,5vw,64px);max-width:640px}
+.night h2 i{color:#FFB892}
+.night p{color:#DDEFEA;margin-top:14px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:24px}
+.wk div{border-radius:12px;padding:8px 4px;text-align:center;font-size:12px;font-weight:700;background:rgba(255,255,255,.1)}
+.wk div small{display:block;font-weight:500;color:#CDEBE3;font-size:10.5px}
+.wk div.u{background:var(--coral)}
+
+.faq details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:10px}
+.faq summary{list-style:none;cursor:pointer;font-family:var(--s);font-size:clamp(18px,1.9vw,22px);position:relative;padding-right:36px;display:block}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:0;top:-3px;font-size:26px;color:var(--coral);transition:transform .3s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{color:#3D5457;margin-top:8px}
+
+.prop{background:var(--ink);color:#fff;border-radius:40px;padding:clamp(28px,5vw,64px)}
+.prop .k{color:var(--coral)}
+.prop h2{margin:14px 0 28px;max-width:20ch}
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pg div{border-top:2px solid var(--coral);padding-top:12px;font-size:15px;color:#C9D7D6}
+.pg b{display:block;color:#fff;margin-bottom:4px}
+.imp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:30px 0}
+.imp div{background:rgba(255,255,255,.06);border-radius:18px;padding:18px}
+.imp b{font-family:var(--s);font-weight:400;font-size:44px;display:block;line-height:1;color:var(--mint)}
+.imp span{font-size:14px;color:#C9D7D6}
+.fine{font-size:13px;color:#9FB2B1;margin-top:18px;max-width:80ch}
+footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.fab{position:fixed;right:14px;bottom:14px;z-index:40;display:none;transition:opacity .3s}
+
+@media(max-width:1000px){
+ .nav nav{display:none}
+ .hero .wrap{grid-template-columns:1fr;gap:22px}
+ .tg,.tgrid,.pp{grid-template-columns:1fr;gap:36px}
+ .band{grid-template-columns:1fr}.band .im{min-height:300px}
+ .pg{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+ body{font-size:16px}
+ .wrap{width:calc(100% - 36px)}
+ .nav .btn,.logo small{display:none}
+ .hero{border-radius:0 0 30px 30px}
+ .hero .wrap{padding-bottom:6vh}
+ .urg{padding:16px}.urg b{font-size:22px}
+ .cbody{min-height:400px}
+ .two,.night{border-radius:28px}
+ .two{margin:0 8px}
+ .map .pin text{font-size:20px}.map .pin .sub{font-size:16px}
+ .cc{padding:18px}.cc h3{font-size:24px}
+ .front b{font-size:30px}
+ .face{padding:18px}
+ .vx{font-size:13px}
+ .night{min-height:86svh;align-items:flex-end}
+ .night:after{background:linear-gradient(0deg,rgba(16,40,43,.94) 50%,rgba(16,40,43,.3))}
+ .wk{gap:4px}.wk div{font-size:10.5px;padding:6px 2px}
+ .stats b{font-size:32px}
+ .pg,.imp{grid-template-columns:1fr}
+ .fab{display:inline-flex}.fab.hide{opacity:0;pointer-events:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.hero h1 span,.hero p,.hcta,.urg{opacity:1;transform:none}}
+</style>
+</head>
+<body class="on-hero">
+<header class="nav" id="nav"><div class="wrap">
+ <a href="#top" class="logo" aria-label="VetSur"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#0F5257"/><circle cx="24" cy="29" r="8" fill="#F28C5B"/><circle cx="14" cy="18" r="4" fill="#CDEBE3"/><circle cx="24" cy="13" r="4" fill="#CDEBE3"/><circle cx="34" cy="18" r="4" fill="#CDEBE3"/></svg><span><b>VetSur</b><small data-t="lsub">Fuengirola · Torremolinos</small></span></a>
+ <nav><a href="#triaje" data-t="n1">¿Es urgente?</a><a href="#clinicas" data-t="n2">Clínicas</a><a href="#cartilla" data-t="n3">Cartilla</a><a href="#faq" data-t="n4">Preguntas</a></nav>
+ <div class="nr"><div class="lang" role="group" aria-label="Idioma"><button data-lang="es" class="on">ES</button><button data-lang="en">EN</button></div><a href="#triaje" class="btn btn-c" data-t="nb">Pedir cita</a></div>
+</div></header>
+
+<main id="top">
+<section class="hero">
+ <div class="bg"><img src="img/vs-dog.webp" srcset="img/vs-dog-sm.webp 728w, img/vs-dog.webp 1456w" sizes="100vw" alt="Perro tranquilo en la mesa de exploración mientras la veterinaria lo ausculta"></div>
+ <div class="wrap">
+  <div>
+   <div class="k" style="color:var(--mint)" data-t="hk">Perros y gatos · desde hace más de 15 años</div>
+   <h1><span data-t="h1a">Dos clínicas.</span><span><i data-t="h1b">Una sola familia.</i></span></h1>
+   <p data-t="hp">Medicina preventiva, cirugía, traumatología y medicina interna en Fuengirola y Torremolinos. Y urgencias de día también los fines de semana.</p>
+   <div class="hcta"><a href="#triaje" class="btn btn-c"><span data-t="hb1">¿Le pasa algo? Empieza aquí</span> →</a><a href="#cartilla" class="btn btn-o" data-t="hb2">Ver la cartilla digital</a></div>
+  </div>
+  <div class="urg"><span class="live" id="openLbl" data-t="open">Abierto ahora</span><b id="openTxt">Fuengirola · hasta las 21:00</b><small data-t="urgS">Urgencias de día sábados, domingos y festivos en Fuengirola.</small></div>
+ </div>
+</section>
+
+<section class="pad" id="triaje"><div class="wrap tg">
+ <div class="rv">
+  <div class="k" data-t="tk">Triaje en 30 segundos</div>
+  <h2 style="margin-top:10px" data-t="tH">¿Es urgente <i>o puede esperar</i>?</h2>
+  <p class="lead" style="margin-top:16px" data-t="tP">Es la pregunta que más llega por WhatsApp. Un asistente con vuestros criterios la responde al momento: si es urgente, manda a la clínica abierta y avisa al equipo; si no, ofrece cita con los huecos reales.</p>
+  <div class="steps">
+   <div><span class="n">1</span><p><b data-t="s1b">El dueño cuenta qué pasa</b><span data-t="s1">Con botones, en su idioma, también a las 23:00.</span></p></div>
+   <div><span class="n">2</span><p><b data-t="s2b">El sistema mide la urgencia</b><span data-t="s2">Con las preguntas que vosotros hacéis por teléfono.</span></p></div>
+   <div><span class="n">3</span><p><b data-t="s3b">Cita o urgencia, ya resuelto</b><span data-t="s3">Y el veterinario recibe la ficha antes de que llegue.</span></p></div>
+  </div>
+ </div>
+ <div class="chat rv" id="chat">
+  <div class="ch"><div class="av"><svg viewBox="0 0 48 48"><circle cx="24" cy="29" r="8" fill="#F28C5B"/><circle cx="14" cy="18" r="4" fill="#0F5257"/><circle cx="24" cy="13" r="4" fill="#0F5257"/><circle cx="34" cy="18" r="4" fill="#0F5257"/></svg></div><div><b>VetSur</b><small data-t="online">en línea · responde al momento</small></div></div>
+  <div class="cbody" id="cbody"></div>
+ </div>
+</div></section>
+
+<section class="two pad" id="clinicas"><div class="wrap">
+ <div class="k rv" data-t="ck">Dónde estamos</div>
+ <h2 class="rv" style="margin-top:10px" data-t="cH">De Los Pacos al Sanatorio Marítimo.</h2>
+ <div class="tgrid">
+  <div class="map rv">
+   <svg viewBox="0 0 520 380" aria-label="Mapa de las dos clínicas">
+    <path class="sea" d="M0 260 C120 240 240 230 330 200 C410 175 470 140 520 110 V380 H0Z"/>
+    <path class="coast" d="M0 260 C120 240 240 230 330 200 C410 175 470 140 520 110"/>
+    <g id="paws"></g>
+    <g class="pin" transform="translate(110 215)"><circle r="9"/><text x="0" y="-22" text-anchor="middle">Fuengirola</text><text class="sub" x="0" y="34" text-anchor="middle">Avda. Los Pacos 4</text></g>
+    <g class="pin" transform="translate(420 140)"><circle r="9"/><text x="0" y="-22" text-anchor="middle">Torremolinos</text><text class="sub" x="0" y="34" text-anchor="middle" data-t="tsub">Sanatorio Marítimo 3</text></g>
+   </svg>
+  </div>
+  <div class="cl">
+   <div class="cc rv"><h3>Fuengirola</h3><div class="row"><span data-t="fh">L–V 8:00–21:00</span><span>952 660 596</span></div><div class="row"><span data-t="fu">Urgencias sáb. 17–20 h · dom. y festivos 10–13 y 17–20 h</span></div><span class="open" id="o1"></span></div>
+   <div class="cc rv"><h3>Torremolinos</h3><div class="row"><span data-t="th">L–M 8–15 y 17–20 · X–V 8:00–20:30 · S 9:00–13:30</span><span>952 635 433</span></div><span class="open" id="o2"></span></div>
+  </div>
+ </div>
+ <div class="team rv"><span><b>Dr. Ariel</b> · <span data-t="r1">fundador, cirugía y traumatología</span></span><span><b>Dra. Marina Duque</b> · <span data-t="r2">tejidos blandos</span></span><span><b>Dra. Rosa</b> · <span data-t="r3">medicina interna</span></span><span><b>Esther, Cintia, Alicia, Angie</b> · <span data-t="r4">auxiliares</span></span></div>
+</div></section>
+
+<section class="pad" id="cartilla"><div class="wrap pp">
+ <div class="card3d rv" id="card"><div class="cardin">
+  <div class="face front"><div class="ph"></div><div style="position:relative"><small data-t="pk">CARTILLA DIGITAL · VETSUR</small><b>Thor</b><span style="font-size:14px;color:#DDEFEA" data-t="pbreed">Golden retriever · 4 años</span></div><div class="chip"><span><span data-t="pchip">Microchip</span><br><b>941 000 024 ···</b></span><span><span data-t="pnext">Próxima vacuna</span><br><b data-t="pnd">12 enero</b></span></div></div>
+  <div class="face back"><h4 data-t="pbH">Historial de Thor</h4><div id="vx"></div></div>
+ </div></div>
+ <div class="ppside rv">
+  <div class="k" data-t="ppk">Cartilla digital</div>
+  <h2 style="margin-top:10px" data-t="ppH">Nadie se vuelve a <i>olvidar</i> una vacuna.</h2>
+  <p class="lead" style="margin-top:16px" data-t="ppP">Vacunas, desparasitaciones y revisiones de cada mascota en el móvil del dueño. Una semana antes, le llega el aviso por WhatsApp con un botón para reservar. Toca la tarjeta para darle la vuelta.</p>
+  <div class="rem"><span class="w">✓</span><div><small data-t="remS">WHATSAPP · 5 ENE · 10:00</small><span data-t="remT">Hola Laura 🐾 A Thor le toca la vacuna anual el 12 de enero. ¿Te reservo el sábado a las 10:30 en Fuengirola?</span></div></div>
+ </div>
+</div></section>
+
+<section class="pad" style="padding-top:0"><div class="wrap">
+ <div class="band rv"><div class="im" role="img" aria-label="Gato asomándose de su transportín en el mostrador de recepción"></div><div class="tx">
+  <div class="k" data-t="bk">Recepción</div>
+  <h2 style="margin-top:10px;font-size:clamp(32px,3.8vw,52px)" data-t="bH">Menos teléfono, <i>más mimos.</i></h2>
+  <p class="lead" style="margin-top:14px" data-t="bP">Las citas que hoy se confirman "en menos de 24 horas" se confirman solas al momento. Recepción deja de perseguir llamadas y se dedica a quien está en el mostrador.</p>
+  <div class="stats"><div><b>5.000+</b><span data-t="st1">mascotas atendidas</span></div><div><b>2</b><span data-t="st2">clínicas con una sola agenda</span></div></div>
+ </div></div>
+</div></section>
+
+<section class="pad" style="padding-top:0"><div class="wrap">
+ <div class="night rv" id="night"><img id="nightImg" src="img/vs-night.webp" srcset="img/vs-night-sm.webp 728w, img/vs-night.webp 1456w" sizes="100vw" alt="Clínica veterinaria iluminada al anochecer con una mujer llegando con su perro en brazos" loading="lazy">
+  <div class="in"><div class="k" style="color:#FFB892" data-t="nk">Domingo, 18:40</div><h2 style="margin-top:10px" data-t="nH">Las urgencias del finde, <i>sin llamar a ciegas.</i></h2><p data-t="nP">El dueño ve en la web qué clínica está abierta en ese momento, el asistente le prepara la ficha y la veterinaria de guardia recibe el aviso antes de que aparque.</p>
+   <div class="wk" id="wk"></div></div>
+ </div>
+</div></section>
+
+<section class="pad" style="padding-top:0" id="faq"><div class="wrap" style="max-width:880px">
+ <div class="k rv" data-t="fk">Preguntas frecuentes</div><h2 class="rv" style="margin:10px 0 24px" data-t="fH">Antes de venir</h2>
+ <div class="faq">
+  <details class="rv"><summary data-t="f1q">¿Atendéis otras especies además de perros y gatos?</summary><p data-t="f1a">Nuestra especialidad son perros y gatos. Para otras especies, escríbenos y te decimos si podemos ayudarte.</p></details>
+  <details class="rv"><summary data-t="f2q">¿Dónde voy si es urgente el fin de semana?</summary><p data-t="f2a">Las urgencias de día de sábados, domingos y festivos están en Fuengirola. Escríbenos antes al 650 176 854 para que te estemos esperando.</p></details>
+  <details class="rv"><summary data-t="f3q">¿Puedo pedir cita por WhatsApp?</summary><p data-t="f3a">Sí, y con el nuevo sistema te ofrecemos los huecos libres al momento y te confirmamos sin esperar.</p></details>
+  <details class="rv"><summary data-t="f4q">¿Habláis inglés?</summary><p data-t="f4a">Sí. El asistente y la cartilla funcionan en español e inglés.</p></details>
+ </div>
+</div></section>
+
+<section class="pad" style="padding-top:0" id="propuesta"><div class="wrap"><div class="prop rv">
+ <div class="k" data-t="pk2">Boceto preparado por Nokoko para VetSur</div>
+ <h2 data-t="pH">Dos clínicas que funcionan como una, y una recepción que no vive al teléfono.</h2>
+ <div class="pg">
+  <div><b data-t="g1b">Triaje por WhatsApp 24/7</b><span data-t="g1">Urgente o cita, con vuestros criterios y en el idioma del dueño.</span></div>
+  <div><b data-t="g2b">Una agenda para las dos</b><span data-t="g2">Huecos reales de Fuengirola y Torremolinos, confirmación al momento.</span></div>
+  <div><b data-t="g3b">Cartilla y recordatorios</b><span data-t="g3">Vacunas, desparasitaciones y revisiones que se reservan solas.</span></div>
+  <div><b data-t="g4b">Web nueva ES/EN</b><span data-t="g4">Con quién abre ahora mismo y cómo llegar.</span></div>
+ </div>
+ <div class="imp"><div><b>≈50 h</b><span data-t="i1">al mes de llamadas y WhatsApps que deja de contestar recepción</span></div><div><b>+20 %</b><span data-t="i2">de vacunas y revisiones que vuelven a tiempo (estimación)</span></div><div><b>&lt;1 min</b><span data-t="i3">para confirmar una cita, en lugar de "menos de 24 horas"</span></div></div>
+ <a class="btn btn-c" id="waBtn" href="#" target="_blank" rel="noopener"><span data-t="pBtn">Hablarlo con Romeo por WhatsApp</span> →</a>
+ <p class="fine" data-t="pFine">Boceto ilustrativo hecho sin acceso a vuestros sistemas: las imágenes están creadas con IA, y las mascotas, dueños y conversaciones son de ejemplo. Los datos de las clínicas y del equipo salen de vuestra web.</p>
+</div></div></section>
+</main>
+<footer><div class="wrap"><span>VetSur · Avda. Los Pacos 4, Fuengirola · Cam. del Sanatorio Marítimo 3, Torremolinos</span><span>Nokoko · nokoko.es</span></div></footer>
+<a href="#triaje" class="btn btn-c fab hide" id="fab" data-t="nb">Pedir cita</a>
+
+<script>
+(()=>{
+const I={
+es:{lsub:"Fuengirola · Torremolinos",n1:"¿Es urgente?",n2:"Clínicas",n3:"Cartilla",n4:"Preguntas",nb:"Pedir cita",hk:"Perros y gatos · desde hace más de 15 años",h1a:"Dos clínicas.",h1b:"Una sola familia.",hp:"Medicina preventiva, cirugía, traumatología y medicina interna en Fuengirola y Torremolinos. Y urgencias de día también los fines de semana.",hb1:"¿Le pasa algo? Empieza aquí",hb2:"Ver la cartilla digital",open:"Abierto ahora",closed:"Cerrado ahora",urgS:"Urgencias de día sábados, domingos y festivos en Fuengirola.",
+tk:"Triaje en 30 segundos",tH:"¿Es urgente <i>o puede esperar</i>?",tP:"Es la pregunta que más llega por WhatsApp. Un asistente con vuestros criterios la responde al momento: si es urgente, manda a la clínica abierta y avisa al equipo; si no, ofrece cita con los huecos reales.",s1b:"El dueño cuenta qué pasa",s1:"Con botones, en su idioma, también a las 23:00.",s2b:"El sistema mide la urgencia",s2:"Con las preguntas que vosotros hacéis por teléfono.",s3b:"Cita o urgencia, ya resuelto",s3:"Y el veterinario recibe la ficha antes de que llegue.",online:"en línea · responde al momento",
+ck:"Dónde estamos",cH:"De Los Pacos al Sanatorio Marítimo.",tsub:"Sanatorio Marítimo 3",fh:"L–V 8:00–21:00",fu:"Urgencias sáb. 17–20 h · dom. y festivos 10–13 y 17–20 h",th:"L–M 8–15 y 17–20 · X–V 8:00–20:30 · S 9:00–13:30",r1:"fundador, cirugía y traumatología",r2:"tejidos blandos",r3:"medicina interna",r4:"auxiliares",
+pk:"CARTILLA DIGITAL · VETSUR",pbreed:"Golden retriever · 4 años",pchip:"Microchip",pnext:"Próxima vacuna",pnd:"12 enero",pbH:"Historial de Thor",ppk:"Cartilla digital",ppH:"Nadie se vuelve a <i>olvidar</i> una vacuna.",ppP:"Vacunas, desparasitaciones y revisiones de cada mascota en el móvil del dueño. Una semana antes, le llega el aviso por WhatsApp con un botón para reservar. Toca la tarjeta para darle la vuelta.",remS:"WHATSAPP · 5 ENE · 10:00",remT:"Hola Laura 🐾 A Thor le toca la vacuna anual el 12 de enero. ¿Te reservo el sábado a las 10:30 en Fuengirola?",
+VX:[["var(--green)","Rabia","12 ene 2026","Hecha"],["var(--green)","Polivalente (DHPPi+L)","12 ene 2026","Hecha"],["var(--amber)","Desparasitación interna","3 ene 2027","En 4 sem."],["var(--red)","Vacuna anual","12 ene 2027","Reservar"],["var(--green)","Revisión dental","2 oct 2026","OK"]],
+bk:"Recepción",bH:"Menos teléfono, <i>más mimos.</i>",bP:"Las citas que hoy se confirman \"en menos de 24 horas\" se confirman solas al momento. Recepción deja de perseguir llamadas y se dedica a quien está en el mostrador.",st1:"mascotas atendidas",st2:"clínicas con una sola agenda",
+nk:"Domingo, 18:40",nH:"Las urgencias del finde, <i>sin llamar a ciegas.</i>",nP:"El dueño ve en la web qué clínica está abierta en ese momento, el asistente le prepara la ficha y la veterinaria de guardia recibe el aviso antes de que aparque.",
+WK:[["L","8–21"],["M","8–21"],["X","8–21"],["J","8–21"],["V","8–21"],["S","Urg. 17–20"],["D","Urg. 10–13 · 17–20"]],
+fk:"Preguntas frecuentes",fH:"Antes de venir",f1q:"¿Atendéis otras especies además de perros y gatos?",f1a:"Nuestra especialidad son perros y gatos. Para otras especies, escríbenos y te decimos si podemos ayudarte.",f2q:"¿Dónde voy si es urgente el fin de semana?",f2a:"Las urgencias de día de sábados, domingos y festivos están en Fuengirola. Escríbenos antes al 650 176 854 para que te estemos esperando.",f3q:"¿Puedo pedir cita por WhatsApp?",f3a:"Sí, y con el nuevo sistema te ofrecemos los huecos libres al momento y te confirmamos sin esperar.",f4q:"¿Habláis inglés?",f4a:"Sí. El asistente y la cartilla funcionan en español e inglés.",
+pk2:"Boceto preparado por Nokoko para VetSur",pH:"Dos clínicas que funcionan como una, y una recepción que no vive al teléfono.",g1b:"Triaje por WhatsApp 24/7",g1:"Urgente o cita, con vuestros criterios y en el idioma del dueño.",g2b:"Una agenda para las dos",g2:"Huecos reales de Fuengirola y Torremolinos, confirmación al momento.",g3b:"Cartilla y recordatorios",g3:"Vacunas, desparasitaciones y revisiones que se reservan solas.",g4b:"Web nueva ES/EN",g4:"Con quién abre ahora mismo y cómo llegar.",i1:"al mes de llamadas y WhatsApps que deja de contestar recepción",i2:"de vacunas y revisiones que vuelven a tiempo (estimación)",i3:"para confirmar una cita, en lugar de \"menos de 24 horas\"",pBtn:"Hablarlo con Romeo por WhatsApp",pFine:"Boceto ilustrativo hecho sin acceso a vuestros sistemas: las imágenes están creadas con IA, y las mascotas, dueños y conversaciones son de ejemplo. Los datos de las clínicas y del equipo salen de vuestra web.",
+wa:"Hola Romeo, he visto el boceto de triaje y cartilla digital para VetSur. Me gustaría hablarlo.",
+openF:(o,t)=>o?`Fuengirola · hasta las ${t}`:`Fuengirola · abre ${t}`,oNow:"Abierto ahora",oClosed:"Cerrado ahora",
+C:{hi:"¡Hola! Soy el asistente de VetSur 🐾 ¿Qué le pasa a tu mascota?",q:["Ha vomitado varias veces","Cojea de una pata","Le toca vacuna","Ha comido algo raro"],
+r:[{u:"Ha vomitado varias veces",a:"¿Desde cuándo y cuántas veces? ¿Está decaído o bebe agua?",o:["Hoy, 4 veces y está decaído","Una vez, está normal"]},
+{u:"Cojea de una pata",a:"¿Apoya la pata o la lleva levantada?",o:["La apoya un poco","No la apoya nada"]},
+{u:"Le toca vacuna",a:"Perfecto. Tengo estos huecos en Fuengirola:",o:["Sáb 10:30","Lun 18:00"]},
+{u:"Ha comido algo raro",a:"¿Sabes qué ha comido? Chocolate, uvas, medicamentos o veneno son urgentes.",o:["Chocolate","Un trozo de juguete"]}],
+lvl:{"Hoy, 4 veces y está decaído":[82,"Urgente hoy","Ven ahora a Fuengirola (abierta hasta las 21:00). He avisado a la Dra. Rosa con tu ficha."],"Una vez, está normal":[25,"Puede esperar","Dieta blanda y agua. Si vuelve a vomitar, escríbeme. ¿Te dejo cita mañana por si acaso?"],"La apoya un poco":[40,"Cita esta semana","Te ofrezco cita con el Dr. Ariel (traumatología): jueves a las 17:30 en Torremolinos."],"No la apoya nada":[70,"Hoy mismo","Mejor verla hoy. Hueco a las 19:15 en Fuengirola con el Dr. Ariel."],"Chocolate":[92,"Urgente ya","Ve ahora mismo a Fuengirola. Ya saben que vas y qué ha comido."],"Un trozo de juguete":[60,"Hoy mismo","Vigila si vomita o no hace caca. Te reservo a las 18:45 para una radiografía."],"Sáb 10:30":[5,"Cita reservada","Listo ✓ Sábado 10:30 en Fuengirola. Te recordaré el viernes."],"Lun 18:00":[5,"Cita reservada","Listo ✓ Lunes 18:00 en Fuengirola. Te recordaré el domingo."]},
+lv:["Puede esperar","Hoy","Urgente"],book:"Reservar",go:"Cómo llegar",again:"Empezar otra consulta"}},
+en:{lsub:"Fuengirola · Torremolinos",n1:"Is it urgent?",n2:"Clinics",n3:"Pet passport",n4:"FAQ",nb:"Book",hk:"Dogs and cats · for over 15 years",h1a:"Two clinics.",h1b:"One family.",hp:"Preventive medicine, surgery, orthopaedics and internal medicine in Fuengirola and Torremolinos. Plus daytime emergencies at weekends.",hb1:"Something wrong? Start here",hb2:"See the digital pet passport",open:"Open now",closed:"Closed now",urgS:"Daytime emergencies on Saturdays, Sundays and holidays in Fuengirola.",
+tk:"30-second triage",tH:"Is it urgent <i>or can it wait</i>?",tP:"It's the question you get most on WhatsApp. An assistant with your own criteria answers it instantly: if it's urgent, it sends them to the open clinic and alerts the team; if not, it offers real appointment slots.",s1b:"The owner says what's wrong",s1:"With buttons, in their language, even at 11 pm.",s2b:"The system rates urgency",s2:"With the questions you ask on the phone.",s3b:"Appointment or emergency, sorted",s3:"And the vet gets the file before they arrive.",online:"online · replies instantly",
+ck:"Where we are",cH:"From Los Pacos to the Sanatorio Marítimo.",tsub:"Sanatorio Marítimo 3",fh:"Mon–Fri 8:00–21:00",fu:"Emergencies Sat 17–20 · Sun & holidays 10–13 and 17–20",th:"Mon–Tue 8–15 & 17–20 · Wed–Fri 8:00–20:30 · Sat 9:00–13:30",r1:"founder, surgery and orthopaedics",r2:"soft tissue surgery",r3:"internal medicine",r4:"vet nurses",
+pk:"DIGITAL PET PASSPORT · VETSUR",pbreed:"Golden retriever · 4 years",pchip:"Microchip",pnext:"Next vaccine",pnd:"12 January",pbH:"Thor's history",ppk:"Digital pet passport",ppH:"Nobody <i>forgets</i> a vaccine again.",ppP:"Vaccines, deworming and check-ups for every pet on the owner's phone. A week before, a WhatsApp reminder arrives with a button to book. Tap the card to flip it.",remS:"WHATSAPP · 5 JAN · 10:00",remT:"Hi Laura 🐾 Thor's annual vaccine is due on 12 January. Shall I book Saturday 10:30 in Fuengirola?",
+VX:[["var(--green)","Rabies","12 Jan 2026","Done"],["var(--green)","Combined (DHPPi+L)","12 Jan 2026","Done"],["var(--amber)","Internal deworming","3 Jan 2027","In 4 wks"],["var(--red)","Annual vaccine","12 Jan 2027","Book"],["var(--green)","Dental check","2 Oct 2026","OK"]],
+bk:"Reception",bH:"Less phone, <i>more cuddles.</i>",bP:"Appointments that today get confirmed \"within 24 hours\" confirm themselves instantly. Reception stops chasing calls and focuses on whoever is at the desk.",st1:"pets cared for",st2:"clinics, one shared diary",
+nk:"Sunday, 18:40",nH:"Weekend emergencies, <i>without calling blind.</i>",nP:"Owners see on the website which clinic is open right now, the assistant prepares the file, and the vet on duty is alerted before they park.",
+WK:[["M","8–21"],["T","8–21"],["W","8–21"],["T","8–21"],["F","8–21"],["S","ER 17–20"],["S","ER 10–13 · 17–20"]],
+fk:"FAQ",fH:"Before you come",f1q:"Do you see species other than dogs and cats?",f1a:"Dogs and cats are our speciality. For other species, message us and we'll tell you if we can help.",f2q:"Where do I go for a weekend emergency?",f2a:"Daytime emergencies on Saturdays, Sundays and holidays are in Fuengirola. Message 650 176 854 first so we're expecting you.",f3q:"Can I book on WhatsApp?",f3a:"Yes, and with the new system you get free slots instantly and confirmation without waiting.",f4q:"Do you speak English?",f4a:"Yes. The assistant and the pet passport work in Spanish and English.",
+pk2:"Mock-up prepared by Nokoko for VetSur",pH:"Two clinics working as one, and a reception that doesn't live on the phone.",g1b:"24/7 WhatsApp triage",g1:"Urgent or appointment, with your criteria and in the owner's language.",g2b:"One diary for both",g2:"Real Fuengirola and Torremolinos slots, instant confirmation.",g3b:"Passport and reminders",g3:"Vaccines, deworming and check-ups that book themselves.",g4b:"New ES/EN website",g4:"Showing who's open right now and how to get there.",i1:"a month of calls and WhatsApps reception no longer answers",i2:"more vaccines and check-ups back on time (estimate)",i3:"to confirm an appointment, instead of \"within 24 hours\"",pBtn:"Talk it over with Romeo on WhatsApp",pFine:"Illustrative mock-up made without access to your systems: images are AI-generated, and pets, owners and conversations are examples. Clinic and team details come from your website.",
+wa:"Hi Romeo, I've seen the triage and pet passport mock-up for VetSur. I'd like to talk about it.",
+openF:(o,t)=>o?`Fuengirola · until ${t}`:`Fuengirola · opens ${t}`,oNow:"Open now",oClosed:"Closed now",
+C:{hi:"Hi! I'm the VetSur assistant 🐾 What's wrong with your pet?",q:["Vomited several times","Limping on one leg","Vaccine is due","Ate something odd"],
+r:[{u:"Vomited several times",a:"Since when and how many times? Is it lethargic or drinking water?",o:["Today, 4 times and lethargic","Once, seems fine"]},
+{u:"Limping on one leg",a:"Does it put weight on the leg or hold it up?",o:["Puts some weight on it","Won't use it at all"]},
+{u:"Vaccine is due",a:"Great. I have these slots in Fuengirola:",o:["Sat 10:30","Mon 18:00"]},
+{u:"Ate something odd",a:"Do you know what? Chocolate, grapes, medication or poison are urgent.",o:["Chocolate","A piece of toy"]}],
+lvl:{"Today, 4 times and lethargic":[82,"Urgent today","Come now to Fuengirola (open until 21:00). I've alerted Dr. Rosa with your file."],"Once, seems fine":[25,"Can wait","Bland diet and water. If it vomits again, message me. Shall I book tomorrow just in case?"],"Puts some weight on it":[40,"This week","I can offer Dr. Ariel (orthopaedics): Thursday 17:30 in Torremolinos."],"Won't use it at all":[70,"Today","Best seen today. Slot at 19:15 in Fuengirola with Dr. Ariel."],"Chocolate":[92,"Urgent now","Go to Fuengirola right now. They know you're coming and what it ate."],"A piece of toy":[60,"Today","Watch for vomiting or no stools. I'll book 18:45 for an X-ray."],"Sat 10:30":[5,"Booked","Done ✓ Saturday 10:30 in Fuengirola. I'll remind you on Friday."],"Mon 18:00":[5,"Booked","Done ✓ Monday 18:00 in Fuengirola. I'll remind you on Sunday."]},
+lv:["Can wait","Today","Urgent"],book:"Book",go:"Directions",again:"Start another query"}}
+};
+let L="es";try{const q=new URLSearchParams(location.search).get("lang");const s=localStorage.getItem("vs-lang");if(q==="en"||q==="es")L=q;else if(s)L=s;}catch(e){}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],T=k=>I[L][k];
+
+/* open now (Spain time) */
+function spainNow(){try{const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{d:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(g("weekday")),m:+g("hour")*60+ +g("minute")};}catch(e){const n=new Date();return{d:(n.getDay()+6)%7,m:n.getHours()*60+n.getMinutes()};}}
+const HF=[[[480,1260]],[[480,1260]],[[480,1260]],[[480,1260]],[[480,1260]],[[1020,1200]],[[600,780],[1020,1200]]];
+const HT=[[[480,900],[1020,1200]],[[480,900],[1020,1200]],[[480,1230]],[[480,1230]],[[480,1230]],[[540,810]],[]];
+const fmt=m=>Math.floor(m/60)+":"+String(m%60).padStart(2,"0");
+function status(H){const n=spainNow();const today=H[n.d];for(const [a,b] of today){if(n.m>=a&&n.m<b)return{o:true,t:fmt(b)};}
+ for(const [a] of today){if(a>n.m)return{o:false,t:fmt(a)};}for(let k=1;k<8;k++){const d=(n.d+k)%7;if(H[d].length){const dn=(L==="es"?["lun","mar","mié","jue","vie","sáb","dom"]:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"])[d];return{o:false,t:dn+" "+fmt(H[d][0][0])};}}return{o:false,t:"—"};}
+function renderOpen(){const f=status(HF),t=status(HT);$("#openLbl").textContent=f.o?T("oNow"):T("oClosed");$("#openTxt").textContent=T("openF")(f.o,f.t);
+ [[$("#o1"),f],[$("#o2"),t]].forEach(([el,s])=>{el.textContent=(s.o?"● "+T("oNow")+" · → "+s.t:"● "+T("oClosed")+" · "+s.t);el.className="open"+(s.o?"":" cl0");});}
+
+/* chat */
+function addM(html,cls){const d=document.createElement("div");d.className=cls;d.innerHTML=html;$("#cbody").appendChild(d);return d;}
+function opts(list,cb){const d=addM("","opts");list.forEach(o=>{const b=document.createElement("button");b.type="button";b.textContent=o;b.onclick=()=>{d.remove();cb(o);};d.appendChild(b);});}
+function startChat(){$("#cbody").innerHTML="";const C=T("C");addM(C.hi,"m b");opts(C.q,q=>{addM(q,"m u");const r=C.r.find(x=>x.u===q);setTimeout(()=>{addM(r.a,"m b");opts(r.o,a=>{addM(a,"m u");setTimeout(()=>result(a),500);});},500);});}
+function result(a){const C=T("C");const [v,lab,txt]=C.lvl[a];const d=addM(`<b>${lab}</b><div class="bar"><span class="pin"></span></div><div class="lv">${C.lv.map(x=>`<span>${x}</span>`).join("")}</div><p style="margin-top:8px;font-size:14.5px">${txt}</p><div class="act"><button type="button" class="btn btn-t" id="cAgain">${C.again}</button></div>`,"meter");
+ requestAnimationFrame(()=>setTimeout(()=>d.querySelector(".pin").style.left=v+"%",60));d.querySelector("#cAgain").onclick=startChat;}
+
+/* passport */
+function renderVX(){$("#vx").innerHTML=T("VX").map(v=>`<div class="vx"><i style="background:${v[0]}"></i><span>${v[1]}<br><small style="color:var(--mute)">${v[2]}</small></span><em style="color:${v[0]}">${v[3]}</em></div>`).join("");}
+$("#card").onclick=()=>$("#card").classList.toggle("flip");
+
+/* paws path */
+function buildPaws(){const g=$("#paws");g.innerHTML="";const N=12;for(let i=0;i<N;i++){const t=i/(N-1);const x=110+(420-110)*t,y=215+(140-215)*t-Math.sin(t*Math.PI)*40;const side=i%2?6:-6;const el=document.createElementNS("http://www.w3.org/2000/svg","g");el.setAttribute("class","paw");el.setAttribute("transform",`translate(${x} ${y+side}) rotate(${-14})`);el.innerHTML='<ellipse cx="0" cy="3" rx="5" ry="4"/><circle cx="-5" cy="-3" r="2"/><circle cx="0" cy="-5" r="2"/><circle cx="5" cy="-3" r="2"/>';g.appendChild(el);}}
+function onPaws(){const s=$("#clinicas").getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight-s.top)/(innerHeight+s.height*.4)));$$(".paw").forEach((e,i,a)=>e.classList.toggle("on",i/(a.length)<p*1.4-0.15));}
+function renderWK(){const n=spainNow();$("#wk").innerHTML=T("WK").map((w,i)=>`<div class="${i>=5?"u":""}" style="${i===n.d?"outline:2px solid #fff":""}">${w[0]}<small>${w[1]}</small></div>`).join("");}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");if(e.target.id==="card")setTimeout(()=>e.target.classList.add("flip"),1400);io.unobserve(e.target);}),{threshold:.25});
+$$(".rv").forEach(e=>io.observe(e));
+let lastY=0;function onScroll(){const y=scrollY;$("#nav").classList.toggle("solid",y>innerHeight*.75);onPaws();
+ const r=$("#night").getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)$("#nightImg").style.transform=`translateY(${(r.top/innerHeight)*-10-6}%)`;
+ const t=$("#triaje").getBoundingClientRect();$("#fab").classList.toggle("hide",y<innerHeight*.7||(t.top<innerHeight&&t.bottom>0)||y>lastY);lastY=y;}
+addEventListener("scroll",onScroll,{passive:true});
+
+function applyLang(){document.documentElement.lang=L;$$("[data-t]").forEach(el=>{const v=I[L][el.dataset.t];if(typeof v==="string")el.innerHTML=v;});
+ $$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===L));$("#waBtn").href="https://wa.me/34625494511?text="+encodeURIComponent(T("wa"));
+ renderOpen();startChat();renderVX();renderWK();try{localStorage.setItem("vs-lang",L)}catch(e){}}
+$$(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.lang;applyLang();});
+buildPaws();applyLang();onScroll();setInterval(renderOpen,60000);
+})();
+</script>
+</body>
+</html>

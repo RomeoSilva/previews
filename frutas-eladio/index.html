@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Frutas y Verduras Eladio · Pedidos para cocinas — Boceto</title>
+<meta name="description" content="Boceto de Nokoko para Frutas y Verduras Eladio: app de pedidos para chefs con precios del día, pedido por nota de voz y seguimiento del reparto.">
+<meta name="theme-color" content="#1F3B2D">
+<meta property="og:image" content="img/el-crates-sm.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3B2D'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23F3B33D' font-family='Georgia' font-style='italic'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--leaf:#1F3B2D;--leaf2:#2E5A43;--paper:#F5F0E4;--tomato:#E0452B;--yolk:#F3B33D;--ink:#141A16;--mute:#68705F;--line:#DCD4C1;--kraft:#C9A877;
+--d:'DM Serif Display',Georgia,serif;--s:'Schibsted Grotesk',system-ui,sans-serif;--m:'Space Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font-family:var(--s);font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}a{color:inherit;text-decoration:none}
+.wrap{width:min(1220px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1;letter-spacing:-.01em}
+h2{font-size:clamp(40px,5.6vw,80px)}
+h2 em,h1 em{color:var(--tomato)}
+.k{font-family:var(--m);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--leaf2)}
+.lead{font-size:clamp(16.5px,1.35vw,19px);color:#3F473C;max-width:56ch}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:12px;padding:15px 22px;font-weight:600;font-size:16px;transition:transform .25s,background .25s}
+.btn-t{background:var(--tomato);color:#fff}.btn-t:hover{transform:translateY(-2px);background:#C93A22}
+.btn-l{background:var(--leaf);color:#fff}.btn-l:hover{background:var(--ink)}
+.btn-o{border:1.5px solid currentColor}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.pad{padding:clamp(80px,10vw,140px) 0}
+
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s}
+.nav.solid{background:rgba(245,240,228,.93);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:42px;height:42px}
+.logo b{font-family:var(--d);font-weight:400;font-size:24px;line-height:1;display:block}
+.logo small{font-family:var(--m);font-size:9.5px;letter-spacing:.18em;color:var(--mute)}
+.nav nav{display:flex;gap:24px;font-weight:500;font-size:15px}
+.nr{display:flex;gap:10px;align-items:center}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:10px;padding:3px;font-family:var(--m);font-size:11px;background:#fff}
+.lang button{padding:5px 9px;border-radius:7px}.lang button.on{background:var(--leaf);color:#fff}
+.nav .btn{padding:10px 16px;font-size:14px}
+.on-hero .nav:not(.solid){color:#fff}
+.on-hero .nav:not(.solid) .logo small{color:#D9E4D0}
+.on-hero .nav:not(.solid) .lang{background:transparent;border-color:rgba(255,255,255,.35)}
+.on-hero .nav:not(.solid) .lang button.on{background:#fff;color:var(--leaf)}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;color:#fff;overflow:hidden;display:flex;align-items:flex-end}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:scale(1.12);animation:kb 18s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,26,22,.95) 0%,rgba(20,26,22,.55) 40%,rgba(20,26,22,.2) 70%,rgba(20,26,22,.5))}
+.hero .wrap{position:relative;padding-bottom:8vh}
+.clock{font-family:var(--m);font-size:13px;letter-spacing:.14em;color:var(--yolk);display:flex;align-items:center;gap:10px}
+.clock b{font-size:34px;letter-spacing:0;color:#fff;font-weight:700}
+.hero h1{font-size:clamp(54px,9vw,150px);margin:14px 0 18px;max-width:12ch}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom}
+.hero h1 .w span{display:inline-block;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{transform:none;opacity:1}}
+.hrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:26px}
+.hrow p{max-width:48ch;color:#E2E6DA;opacity:0;animation:up 1s .7s forwards;transform:translateY(20px)}
+.hcta{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:up 1s .9s forwards;transform:translateY(20px)}
+.ticker{background:var(--yolk);color:var(--ink);overflow:hidden;white-space:nowrap;font-family:var(--m);font-size:13px;font-weight:700;padding:13px 0}
+.ticker div{display:inline-block;animation:tk 45s linear infinite}
+.ticker span{margin:0 22px}.ticker i{font-style:normal;color:var(--tomato)}.ticker s{text-decoration:none;color:var(--leaf2)}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+/* NUMBERS */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.nums div{padding:30px 22px;border-left:1.5px solid var(--ink)}
+.nums div:first-child{border-left:0;padding-left:0}
+.nums b{font-family:var(--d);font-weight:400;font-size:clamp(42px,4.4vw,64px);display:block;line-height:1}
+.nums span{font-size:14.5px;color:var(--mute)}
+
+/* APP */
+.app{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}
+.shop{background:#fff;border:1.5px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:10px 10px 0 var(--leaf)}
+.sh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1.5px solid var(--ink);gap:10px;flex-wrap:wrap}
+.sh b{font-family:var(--d);font-weight:400;font-size:24px;display:block;line-height:1.1}
+.sh small{font-family:var(--m);font-size:11px;color:var(--mute)}
+.cut{font-family:var(--m);font-size:11.5px;background:#FFF3D6;color:#8A5B00;border-radius:8px;padding:6px 10px;font-weight:700}
+.cats{display:flex;gap:6px;padding:12px 18px;overflow-x:auto;border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch}
+.cats button{flex:none;border:1.5px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13.5px;font-weight:600}
+.cats button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plist{max-height:380px;overflow-y:auto}
+.pr{display:grid;grid-template-columns:42px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:11px 18px;border-bottom:1px solid #EEE8DA}
+.pr .em{width:42px;height:42px;border-radius:12px;background:var(--paper);display:grid;place-items:center;font-size:22px}
+.pr b{font-weight:600;font-size:15px;display:block}
+.pr small{font-size:12.5px;color:var(--mute)}
+.pr .tag{font-family:var(--m);font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:middle}
+.tag.k0{background:#E3EED9;color:var(--leaf2)}.tag.up{background:#FDE3DE;color:var(--tomato)}.tag.dn{background:#E3EED9;color:var(--leaf2)}
+.pr .p{font-family:var(--m);font-size:14px;font-weight:700;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:30px;height:30px;border-radius:9px;background:var(--paper);font-weight:700}
+.qty span{min-width:26px;text-align:center;font-family:var(--m);font-size:13px;font-weight:700}
+.cart{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--leaf);color:#fff;gap:10px;flex-wrap:wrap}
+.cart small{font-family:var(--m);font-size:11px;color:#C7D8BD;display:block}
+.cart b{font-family:var(--d);font-weight:400;font-size:30px}
+.cart .btn{padding:11px 16px;font-size:14.5px}
+.done{display:none;padding:22px 18px;text-align:center}
+.shop.ok .done{display:block}.shop.ok .plist,.shop.ok .cats,.shop.ok .cart{display:none}
+.done b{font-family:var(--d);font-weight:400;font-size:30px;display:block}
+.done .ref{font-family:var(--m);font-size:13px;color:var(--mute);margin:6px 0 14px}
+.feats{margin-top:28px;display:grid;gap:14px}
+.feats div{display:grid;grid-template-columns:46px 1fr;gap:14px;border-top:1.5px solid var(--ink);padding-top:14px}
+.feats b{display:block;font-weight:700}
+.feats p{color:#3F473C;font-size:15.5px}
+.feats i{font-style:normal;font-size:30px}
+
+/* VOICE */
+.voice{background:var(--leaf);color:#fff;border-radius:40px;margin:0 16px}
+.voice .k{color:var(--yolk)}
+.voice .lead{color:#D2DECB}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center;margin-top:30px}
+.vn{background:#0F2219;border-radius:22px;padding:18px}
+.vrow{display:flex;align-items:center;gap:14px}
+.play{width:52px;height:52px;border-radius:50%;background:var(--yolk);color:var(--ink);display:grid;place-items:center;font-size:20px;flex:none}
+.wave{flex:1;display:flex;align-items:center;gap:3px;height:46px}
+.wave i{flex:1;background:#5C7E68;border-radius:3px;transition:background .2s}
+.wave i.on{background:var(--yolk)}
+.vn small{font-family:var(--m);font-size:11px;color:#8FAA98;display:block;margin-top:8px}
+.tr{margin-top:14px;font-size:15.5px;color:#E2E6DA;min-height:72px}
+.tr em{font-style:normal;background:rgba(243,179,61,.22);border-radius:4px;padding:0 3px}
+.parsed{background:var(--paper);color:var(--ink);border-radius:22px;padding:18px}
+.parsed h4{font-family:var(--d);font-weight:400;font-size:24px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.parsed h4 small{font-family:var(--m);font-size:11px;color:var(--mute)}
+.li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);align-items:center;opacity:0;transform:translateX(-10px);transition:all .45s}
+.li.in{opacity:1;transform:none}
+.li .q{font-family:var(--m);font-weight:700;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+.li .sw{font-size:12px;color:var(--tomato);font-weight:600;display:block}
+.li b{font-family:var(--m);font-size:13.5px}
+.ptot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-weight:700}
+.ptot b{font-family:var(--d);font-weight:400;font-size:28px}
+
+/* ROUTE */
+.route{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:50px;align-items:center}
+.rimg{border-radius:28px;overflow:hidden;position:relative;aspect-ratio:16/10}
+.rimg img{width:100%;height:120%;object-fit:cover;will-change:transform}
+.track{background:#fff;border:1.5px solid var(--ink);border-radius:22px;padding:18px;margin-top:22px}
+.tl{position:relative;padding-left:26px}
+.tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .st{position:relative;padding:8px 0;color:var(--mute);font-size:15px;transition:color .4s}
+.tl .st:before{content:"";position:absolute;left:-24px;top:13px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--line);transition:all .4s}
+.tl .st.on{color:var(--ink)}
+.tl .st.on:before{background:var(--leaf2);border-color:var(--leaf2)}
+.tl .st.now:before{background:var(--yolk);border-color:var(--yolk);box-shadow:0 0 0 6px rgba(243,179,61,.25)}
+.tl time{font-family:var(--m);font-size:12px;margin-right:8px;color:var(--leaf2);font-weight:700}
+
+/* CHEF */
+.chef{position:relative;border-radius:36px;overflow:hidden;min-height:74vh;display:flex;align-items:flex-end;color:#fff}
+.chef img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.chef:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,26,22,.92) 0%,rgba(20,26,22,.5) 50%,rgba(20,26,22,0))}
+.chef .in{position:relative;z-index:1;padding:clamp(26px,5vw,60px);max-width:620px}
+.chef h2 em{color:var(--yolk)}
+.chef p{color:#E2E6DA;margin-top:14px}
+.calma{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.calma span{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:6px 12px;font-size:13.5px}
+
+/* MADRID */
+.mad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.mad div{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:22px}
+.mad b{font-family:var(--d);font-weight:400;font-size:28px;display:block;line-height:1.1;margin-bottom:6px}
+.mad p{color:#3F473C;font-size:15.5px}
+
+.faq details{border-top:1.5px solid var(--ink);padding:20px 0}
+.faq details:last-child{border-bottom:1.5px solid var(--ink)}
+.faq summary{list-style:none;cursor:pointer;font-family:var(--d);font-size:clamp(20px,2vw,26px);position:relative;padding-right:40px;display:block}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:0;top:-4px;font-size:30px;color:var(--tomato);transition:transform .3s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{color:#3F473C;margin-top:10px;max-width:70ch}
+
+.prop{background:var(--tomato);color:#fff;border-radius:36px;padding:clamp(28px,5vw,64px)}
+.prop .k{color:#FFE2A6}
+.prop h2{margin:14px 0 28px;max-width:20ch}
+.prop h2 em{color:var(--ink)}
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pg div{border-top:2px solid rgba(255,255,255,.6);padding-top:12px;font-size:15px;color:#FFE9E3}
+.pg b{display:block;color:#fff;margin-bottom:4px}
+.imp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:30px 0}
+.imp div{background:var(--paper);color:var(--ink);border-radius:18px;padding:18px}
+.imp b{font-family:var(--d);font-weight:400;font-size:44px;display:block;line-height:1}
+.imp span{font-size:14px;color:#3F473C}
+.prop .btn{background:var(--ink);color:#fff}
+.fine{font-size:13px;color:#FFE2DA;margin-top:18px;max-width:80ch}
+footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.fab{position:fixed;right:14px;bottom:14px;z-index:40;display:none;transition:opacity .3s}
+
+@media(max-width:1000px){
+ .nav nav{display:none}
+ .app,.vgrid,.route{grid-template-columns:1fr;gap:36px}
+ .nums{grid-template-columns:1fr 1fr}
+ .nums div:nth-child(3){border-left:0;padding-left:0}
+ .nums div:nth-child(n+3){border-top:1.5px solid var(--ink)}
+ .mad{grid-template-columns:1fr}
+ .pg{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+ body{font-size:16px}
+ .wrap{width:calc(100% - 36px)}
+ .nav .btn,.logo small{display:none}
+ .clock b{font-size:26px}
+ .nums div{padding:22px 14px}
+ .shop{box-shadow:6px 6px 0 var(--leaf)}
+ .pr{grid-template-columns:36px minmax(0,1fr) auto;gap:10px;padding:11px 14px}
+ .pr .em{width:36px;height:36px;font-size:19px}
+ .pr .p{grid-column:2;grid-row:2;font-size:13px}
+ .pr .qty{grid-column:3;grid-row:1/3}
+ .voice{margin:0 8px;border-radius:28px}
+ .chef{min-height:86svh;border-radius:26px}
+ .chef:after{background:linear-gradient(0deg,rgba(20,26,22,.95) 50%,rgba(20,26,22,.2))}
+ .pg,.imp{grid-template-columns:1fr}
+ .fab{display:inline-flex}.fab.hide{opacity:0;pointer-events:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.hero h1 .w span,.hrow p,.hcta{opacity:1;transform:none}}
+</style>
+</head>
+<body class="on-hero">
+<header class="nav" id="nav"><div class="wrap">
+ <a href="#top" class="logo" aria-label="Frutas y Verduras Eladio"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1F3B2D"/><path d="M24 12c-6 0-11 6-11 14s5 12 11 12 11-4 11-12-5-14-11-14z" fill="#E0452B"/><path d="M24 12c1-4 4-6 8-6-1 4-4 6-8 6z" fill="#7FB069"/></svg><span><b>Eladio</b><small data-t="lsub">FRUTAS Y VERDURAS · DESDE LOS 80</small></span></a>
+ <nav><a href="#pedido" data-t="n1">App de pedidos</a><a href="#voz" data-t="n2">Nota de voz</a><a href="#reparto" data-t="n3">Reparto</a><a href="#madrid" data-t="n4">Madrid</a></nav>
+ <div class="nr"><div class="lang" role="group" aria-label="Idioma"><button data-lang="es" class="on">ES</button><button data-lang="en">EN</button></div><a href="#pedido" class="btn btn-t" data-t="nb">Hacer pedido</a></div>
+</div></header>
+
+<main id="top">
+<section class="hero">
+ <div class="bg"><img src="img/el-crates.webp" srcset="img/el-crates-sm.webp 728w, img/el-crates.webp 1456w" sizes="100vw" alt="Cajas de madera llenas de tomates, mangos, aguacates y chirimoyas en la nave de madrugada"></div>
+ <div class="wrap">
+  <div class="clock"><b id="clk">04:12</b><span data-t="clk">MERCAMÁLAGA · NAVES D Y E</span></div>
+  <h1 id="h1"></h1>
+  <div class="hrow">
+   <p data-t="hp">Cuarenta años llevando el Guadalhorce a las cocinas de la Costa. Ahora, cada chef pide desde el móvil a la hora que quiera, con los precios del día, y sabe a qué hora llega su furgoneta.</p>
+   <div class="hcta"><a href="#pedido" class="btn btn-t"><span data-t="hb1">Probar la app de pedidos</span> →</a><a href="#voz" class="btn btn-o" data-t="hb2">Pedir con una nota de voz</a></div>
+  </div>
+ </div>
+</section>
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<section class="pad" style="padding-bottom:40px"><div class="wrap">
+ <div class="nums rv"><div><b>30,7 M€</b><span data-t="u1">facturados en 2024 (+8,6 %)</span></div><div><b>160.000</b><span data-t="u2">entregas al año</span></div><div><b>1.100</b><span data-t="u3">referencias de producto</span></div><div><b>24 h</b><span data-t="u4">abiertos de lunes a viernes</span></div></div>
+</div></section>
+
+<section class="pad" id="pedido" style="padding-top:60px"><div class="wrap app">
+ <div class="rv">
+  <div class="k" data-t="ak">App de pedidos para cocinas</div>
+  <h2 style="margin-top:10px" data-t="aH">El pedido de las <em>23:40</em>, sin llamar a nadie.</h2>
+  <p class="lead" style="margin-top:16px" data-t="aP">Hoy los pedidos entran por teléfono, por WhatsApp y por email, y alguien los teclea. Con la app, cada cliente ve su tarifa, repite el pedido de ayer con un toque y sabe hasta qué hora puede cambiarlo.</p>
+  <div class="feats">
+   <div><i>🔁</i><p><b data-t="f1b">"Lo de siempre" en un toque</b><span data-t="f1">El pedido habitual de cada restaurante ya preparado, solo hay que ajustar.</span></p></div>
+   <div><i>📈</i><p><b data-t="f2b">Precios del día</b><span data-t="f2">Su tarifa pactada, con avisos cuando algo sube o baja de verdad.</span></p></div>
+   <div><i>🌱</i><p><b data-t="f3b">Calma Eladio, destacado</b><span data-t="f3">Km 0 con el nombre del agricultor, para que el chef lo venda en carta.</span></p></div>
+  </div>
+ </div>
+ <div class="shop rv" id="shop">
+  <div class="sh"><div><b data-t="shT">Restaurante La Cala</b><small data-t="shS">Marbella · cliente desde 2014</small></div><span class="cut" id="cut">CIERRE 02:00 · 2h 18m</span></div>
+  <div class="cats" id="cats"></div>
+  <div class="plist" id="plist"></div>
+  <div class="cart"><div><small data-t="cTot">TOTAL PEDIDO · IVA INCL.</small><b id="ctot">0,00 €</b></div><button type="button" class="btn btn-t" id="send" data-t="send">Enviar pedido</button></div>
+  <div class="done"><b data-t="okT">Pedido recibido ✓</b><div class="ref" id="ref">PED-1206-0418</div><p style="color:var(--mute);font-size:15px" data-t="okP">Ruta 7 · Marbella Oeste. Llegada prevista entre las 7:10 y las 7:30. Te avisamos cuando salga la furgoneta.</p><button type="button" class="btn btn-l" id="again" style="margin-top:14px" data-t="again">Volver al catálogo</button></div>
+ </div>
+</div></section>
+
+<section class="voice pad" id="voz"><div class="wrap">
+ <div class="k rv" data-t="vk">Pedido por nota de voz</div>
+ <h2 class="rv" style="margin-top:10px;max-width:17ch" data-t="vH">El chef habla. El pedido <em style="color:var(--yolk)">se escribe solo.</em></h2>
+ <p class="lead rv" style="margin-top:16px" data-t="vP">A medianoche, recogiendo cocina, nadie quiere teclear. Manda un audio al WhatsApp de Eladio y el sistema lo convierte en pedido con referencias, cantidades y precio. Si algo no queda, propone un sustituto.</p>
+ <div class="vgrid">
+  <div class="vn rv">
+   <div class="vrow"><button class="play" id="vplay" type="button" aria-label="Reproducir">▶</button><div class="wave" id="wave"></div></div>
+   <small data-t="vmeta">CHEF JAVI · LA CALA · 23:41 · 0:19</small>
+   <div class="tr" id="tr"></div>
+  </div>
+  <div class="parsed rv"><h4><span data-t="pT">Pedido detectado</span><small id="pref">PED-1206-0419</small></h4><div id="plines"></div><div class="ptot"><span data-t="pTot">Total</span><b id="ptot">—</b></div></div>
+ </div>
+</div></section>
+
+<section class="pad" id="reparto"><div class="wrap route">
+ <div class="rimg rv" id="rimg"><img id="rimgI" src="img/el-truck.webp" srcset="img/el-truck-sm.webp 728w, img/el-truck.webp 1456w" sizes="(max-width:1000px) 100vw, 55vw" alt="Camión refrigerado por la carretera de la costa al amanecer" loading="lazy"></div>
+ <div class="rv">
+  <div class="k" data-t="rk">Seguimiento del reparto</div>
+  <h2 style="margin-top:10px" data-t="rH">"¿Por dónde va <em>mi fruta</em>?"</h2>
+  <p class="lead" style="margin-top:16px" data-t="rP">La llamada más repetida de cada mañana. El cliente recibe un WhatsApp cuando sale su ruta y otro cuando quedan diez minutos. El conductor solo marca "entregado".</p>
+  <div class="track"><div class="tl" id="tl"></div></div>
+ </div>
+</div></section>
+
+<section class="pad" style="padding-top:0"><div class="wrap">
+ <div class="chef rv"><img src="img/el-chef.webp" srcset="img/el-chef-sm.webp 728w, img/el-chef.webp 1456w" sizes="100vw" alt="Chef abriendo una caja de microbrotes, flores comestibles y verduras baby" loading="lazy">
+  <div class="in"><div class="k" style="color:var(--yolk)" data-t="ck">Calma Eladio</div><h2 style="margin-top:10px" data-t="cH">Del campo de Pepe en Coín <em>a la carta.</em></h2><p data-t="cP">Cada caja Calma lleva el nombre del agricultor. En la app, el chef ve quién lo ha cultivado y cuándo se recogió, y puede descargar la ficha para su sala.</p>
+   <div class="calma"><span data-t="c1">Tomate rosado de Coín</span><span data-t="c2">Chirimoya de la Axarquía</span><span data-t="c3">Flores comestibles</span><span data-t="c4">Gazpacho sin alérgenos</span></div></div>
+ </div>
+</div></section>
+
+<section class="pad" style="padding-top:0" id="madrid"><div class="wrap">
+ <div class="k rv" data-t="mk">Preparados para Madrid</div>
+ <h2 class="rv" style="margin-top:10px;max-width:18ch" data-t="mH">Crecer sin multiplicar <em>la oficina.</em></h2>
+ <div class="mad">
+  <div class="rv"><b data-t="m1b">Mismo sistema, otra ciudad</b><p data-t="m1">La app, las tarifas y las rutas de Madrid salen del mismo panel. Los nuevos clientes se dan de alta solos.</p></div>
+  <div class="rv"><b data-t="m2b">Cobros y facturas solas</b><p data-t="m2">Albarán firmado en el móvil del conductor, factura al cierre de mes y recordatorio de pago automático.</p></div>
+  <div class="rv"><b data-t="m3b">Comercial con datos</b><p data-t="m3">Qué cliente ha bajado pedidos, quién no prueba Calma, a quién llamar esta semana.</p></div>
+ </div>
+</div></section>
+
+<section class="pad" style="padding-top:0"><div class="wrap" style="max-width:900px">
+ <div class="k rv" data-t="qk">Preguntas</div><h2 class="rv" style="margin:10px 0 26px" data-t="qH">Lo que preguntaría un chef</h2>
+ <div class="faq">
+  <details class="rv"><summary data-t="q1">¿Puedo seguir pidiendo por teléfono?</summary><p data-t="a1">Claro. La app y el audio son opciones más rápidas; lo que entra por teléfono se mete en el mismo sistema y sale en la misma ruta.</p></details>
+  <details class="rv"><summary data-t="q2">¿Veo mis precios o los generales?</summary><p data-t="a2">Los tuyos. Cada cliente ve su tarifa pactada y los avisos de temporada que le afectan.</p></details>
+  <details class="rv"><summary data-t="q3">¿Y si falta un producto?</summary><p data-t="a3">El sistema te propone un sustituto equivalente antes de cerrar el pedido, y tú decides si lo aceptas.</p></details>
+  <details class="rv"><summary data-t="q4">¿Funciona en inglés para cocinas internacionales?</summary><p data-t="a4">Sí, la app y los audios funcionan en español e inglés.</p></details>
+ </div>
+</div></section>
+
+<section class="pad" style="padding-top:0" id="propuesta"><div class="wrap"><div class="prop rv">
+ <div class="k" data-t="pk">Boceto preparado por Nokoko para Frutas y Verduras Eladio</div>
+ <h2 data-t="pH">160.000 entregas al año, <em>sin teclear</em> un solo pedido.</h2>
+ <div class="pg">
+  <div><b data-t="g1b">App de pedidos B2B</b><span data-t="g1">Tarifa de cada cliente, repetir pedido, hora de cierre y sustitutos.</span></div>
+  <div><b data-t="g2b">Pedidos por audio y WhatsApp</b><span data-t="g2">Transcripción a referencias y cantidades, listo para preparar.</span></div>
+  <div><b data-t="g3b">Aviso de reparto</b><span data-t="g3">El cliente sabe cuándo sale y cuándo llega su furgoneta.</span></div>
+  <div><b data-t="g4b">Panel para Madrid</b><span data-t="g4">Altas, rutas, facturas y comercial en un solo sitio.</span></div>
+ </div>
+ <div class="imp"><div><b>≈300 h</b><span data-t="i1">al mes de pedidos tecleados y llamadas de "¿por dónde va?" (estimación)</span></div><div><b>−70 %</b><span data-t="i2">de errores de pedido por mala transcripción</span></div><div><b>24/7</b><span data-t="i3">pedidos de la noche entrando solos para la ruta de la mañana</span></div></div>
+ <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener"><span data-t="pBtn">Hablarlo con Romeo por WhatsApp</span> →</a>
+ <p class="fine" data-t="pFine">Boceto ilustrativo hecho sin acceso a vuestros sistemas: las imágenes están creadas con IA, y los clientes, precios, rutas y pedidos son de ejemplo. Las cifras de la empresa salen de información pública.</p>
+</div></div></section>
+</main>
+<footer><div class="wrap"><span>Frutas y Verduras Eladio · Mercamálaga, Naves D y E · Pol. Ind. Nueva Campana, Marbella · 951 12 12 12</span><span>Nokoko · nokoko.es</span></div></footer>
+<a href="#pedido" class="btn btn-t fab hide" id="fab" data-t="nb">Hacer pedido</a>
+
+<script>
+(()=>{
+const I={
+es:{lsub:"FRUTAS Y VERDURAS · DESDE LOS 80",n1:"App de pedidos",n2:"Nota de voz",n3:"Reparto",n4:"Madrid",nb:"Hacer pedido",clk:"MERCAMÁLAGA · NAVES D Y E",h1:"Naturalmente cerca. Ahora, también en el móvil.",
+hp:"Cuarenta años llevando el Guadalhorce a las cocinas de la Costa. Ahora, cada chef pide desde el móvil a la hora que quiera, con los precios del día, y sabe a qué hora llega su furgoneta.",hb1:"Probar la app de pedidos",hb2:"Pedir con una nota de voz",
+ticker:[["TOMATE ROSADO COÍN","2,40 €/kg","dn"],["AGUACATE HASS","3,10 €/kg","up"],["CHIRIMOYA","2,90 €/kg","k0"],["MANGO OSTEEN","2,20 €/kg","dn"],["LIMÓN VERNA","1,15 €/kg",""],["CILANTRO","0,90 €/manojo","k0"],["FLOR DE CALABACÍN","0,60 €/ud",""]],
+u1:"facturados en 2024 (+8,6 %)",u2:"entregas al año",u3:"referencias de producto",u4:"abiertos de lunes a viernes",
+ak:"App de pedidos para cocinas",aH:"El pedido de las <em>23:40</em>, sin llamar a nadie.",aP:"Hoy los pedidos entran por teléfono, por WhatsApp y por email, y alguien los teclea. Con la app, cada cliente ve su tarifa, repite el pedido de ayer con un toque y sabe hasta qué hora puede cambiarlo.",
+f1b:"\"Lo de siempre\" en un toque",f1:"El pedido habitual de cada restaurante ya preparado, solo hay que ajustar.",f2b:"Precios del día",f2:"Su tarifa pactada, con avisos cuando algo sube o baja de verdad.",f3b:"Calma Eladio, destacado",f3:"Km 0 con el nombre del agricultor, para que el chef lo venda en carta.",
+shT:"Restaurante La Cala",shS:"Marbella · cliente desde 2014",cutF:(h,m)=>`CIERRE 02:00 · ${h}h ${m}m`,cTot:"TOTAL PEDIDO · IVA INCL.",send:"Enviar pedido",okT:"Pedido recibido ✓",okP:"Ruta 7 · Marbella Oeste. Llegada prevista entre las 7:10 y las 7:30. Te avisamos cuando salga la furgoneta.",again:"Volver al catálogo",
+cats:["Lo de siempre","Calma km 0","Fruta","Verdura","Hierbas y flores"],
+P:[[0,"🍅","Tomate rosado de Coín","Calma · Finca de Pepe Álvarez","k0",2.40,"kg",8],[0,"🥑","Aguacate Hass","Axarquía · calibre 18","up",3.10,"kg",5],[0,"🍋","Limón Verna","Caja 5 kg","",1.15,"kg",5],[0,"🌿","Cilantro","Manojo","k0",0.90,"ud",6],[1,"🍈","Chirimoya Fino de Jete","Calma · Almuñécar","k0",2.90,"kg",0],[1,"🍅","Tomate cherry pera","Calma · Cártama","k0",3.60,"kg",0],[2,"🥭","Mango Osteen","Vélez-Málaga","dn",2.20,"kg",0],[2,"🍓","Fresa","Bandeja 500 g","",2.10,"ud",0],[3,"🫑","Pimiento italiano","Guadalhorce","dn",1.60,"kg",0],[3,"🥒","Calabacín","Almería","",1.20,"kg",0],[4,"🌸","Flores comestibles","Mix · tarrina","",4.50,"ud",0],[4,"🌱","Microbrotes de rábano","Tarrina 50 g","k0",3.20,"ud",0]],
+tg:{k0:"KM 0",up:"▲ SUBE",dn:"▼ BAJA"},
+vk:"Pedido por nota de voz",vH:"El chef habla. El pedido <em style=\"color:var(--yolk)\">se escribe solo.</em>",vP:"A medianoche, recogiendo cocina, nadie quiere teclear. Manda un audio al WhatsApp de Eladio y el sistema lo convierte en pedido con referencias, cantidades y precio. Si algo no queda, propone un sustituto.",vmeta:"CHEF JAVI · LA CALA · 23:41 · 0:19",
+tr:"Eladio, buenas, soy Javi de La Cala. Para mañana: <em>diez kilos de tomate rosado</em>, <em>cuatro de aguacate</em>, <em>dos cajas de limones</em>, <em>seis manojos de cilantro</em> y <em>tres tarrinas de flores</em>. Y si hay <em>chirimoya</em>, ponme <em>dos kilos</em>. Gracias.",
+pT:"Pedido detectado",pTot:"Total",PL:[["10 kg","Tomate rosado de Coín","24,00 €"],["4 kg","Aguacate Hass","12,40 €"],["10 kg","Limón Verna (2 cajas)","11,50 €"],["6 ud","Cilantro","5,40 €"],["3 ud","Flores comestibles","13,50 €"],["2 kg","Chirimoya Fino de Jete","5,80 €","Última caja de hoy: reservada"]],ptot:"72,60 €",
+rk:"Seguimiento del reparto",rH:"\"¿Por dónde va <em>mi fruta</em>?\"",rP:"La llamada más repetida de cada mañana. El cliente recibe un WhatsApp cuando sale su ruta y otro cuando quedan diez minutos. El conductor solo marca \"entregado\".",
+TL:[["02:00","Pedido cerrado · 6 líneas"],["04:30","Preparado y pesado en Nueva Campana"],["06:15","Sale la ruta 7 · Marbella Oeste"],["07:08","A 10 minutos · WhatsApp al chef"],["07:18","Entregado · albarán firmado en el móvil"]],
+ck:"Calma Eladio",cH:"Del campo de Pepe en Coín <em>a la carta.</em>",cP:"Cada caja Calma lleva el nombre del agricultor. En la app, el chef ve quién lo ha cultivado y cuándo se recogió, y puede descargar la ficha para su sala.",c1:"Tomate rosado de Coín",c2:"Chirimoya de la Axarquía",c3:"Flores comestibles",c4:"Gazpacho sin alérgenos",
+mk:"Preparados para Madrid",mH:"Crecer sin multiplicar <em>la oficina.</em>",m1b:"Mismo sistema, otra ciudad",m1:"La app, las tarifas y las rutas de Madrid salen del mismo panel. Los nuevos clientes se dan de alta solos.",m2b:"Cobros y facturas solas",m2:"Albarán firmado en el móvil del conductor, factura al cierre de mes y recordatorio de pago automático.",m3b:"Comercial con datos",m3:"Qué cliente ha bajado pedidos, quién no prueba Calma, a quién llamar esta semana.",
+qk:"Preguntas",qH:"Lo que preguntaría un chef",q1:"¿Puedo seguir pidiendo por teléfono?",a1:"Claro. La app y el audio son opciones más rápidas; lo que entra por teléfono se mete en el mismo sistema y sale en la misma ruta.",q2:"¿Veo mis precios o los generales?",a2:"Los tuyos. Cada cliente ve su tarifa pactada y los avisos de temporada que le afectan.",q3:"¿Y si falta un producto?",a3:"El sistema te propone un sustituto equivalente antes de cerrar el pedido, y tú decides si lo aceptas.",q4:"¿Funciona en inglés para cocinas internacionales?",a4:"Sí, la app y los audios funcionan en español e inglés.",
+pk:"Boceto preparado por Nokoko para Frutas y Verduras Eladio",pH:"160.000 entregas al año, <em>sin teclear</em> un solo pedido.",g1b:"App de pedidos B2B",g1:"Tarifa de cada cliente, repetir pedido, hora de cierre y sustitutos.",g2b:"Pedidos por audio y WhatsApp",g2:"Transcripción a referencias y cantidades, listo para preparar.",g3b:"Aviso de reparto",g3:"El cliente sabe cuándo sale y cuándo llega su furgoneta.",g4b:"Panel para Madrid",g4:"Altas, rutas, facturas y comercial en un solo sitio.",i1:"al mes de pedidos tecleados y llamadas de \"¿por dónde va?\" (estimación)",i2:"de errores de pedido por mala transcripción",i3:"pedidos de la noche entrando solos para la ruta de la mañana",pBtn:"Hablarlo con Romeo por WhatsApp",pFine:"Boceto ilustrativo hecho sin acceso a vuestros sistemas: las imágenes están creadas con IA, y los clientes, precios, rutas y pedidos son de ejemplo. Las cifras de la empresa salen de información pública.",
+wa:"Hola Romeo, he visto el boceto de la app de pedidos para Frutas Eladio. Me gustaría hablarlo."},
+en:{lsub:"FRUIT & VEG · SINCE THE 80s",n1:"Ordering app",n2:"Voice note",n3:"Delivery",n4:"Madrid",nb:"Place order",clk:"MERCAMÁLAGA · UNITS D & E",h1:"Naturally close. Now on your phone too.",
+hp:"Forty years bringing the Guadalhorce to Costa del Sol kitchens. Now every chef orders from their phone whenever they like, with today's prices, and knows when their van arrives.",hb1:"Try the ordering app",hb2:"Order with a voice note",
+ticker:[["COÍN PINK TOMATO","€2.40/kg","dn"],["HASS AVOCADO","€3.10/kg","up"],["CHERIMOYA","€2.90/kg","k0"],["OSTEEN MANGO","€2.20/kg","dn"],["VERNA LEMON","€1.15/kg",""],["CORIANDER","€0.90/bunch","k0"],["COURGETTE FLOWER","€0.60/ea",""]],
+u1:"turnover in 2024 (+8.6%)",u2:"deliveries a year",u3:"product references",u4:"open Monday to Friday",
+ak:"Ordering app for kitchens",aH:"The <em>11:40 pm</em> order, without calling anyone.",aP:"Today orders come in by phone, WhatsApp and email, and someone types them up. With the app, every client sees their own rates, repeats yesterday's order in one tap and knows until when they can change it.",
+f1b:"\"The usual\" in one tap",f1:"Each restaurant's regular order ready to go, just adjust it.",f2b:"Today's prices",f2:"Their agreed rate, with alerts when something really goes up or down.",f3b:"Calma Eladio, featured",f3:"Km 0 with the grower's name, so the chef can sell it on the menu.",
+shT:"La Cala Restaurant",shS:"Marbella · client since 2014",cutF:(h,m)=>`CUT-OFF 02:00 · ${h}h ${m}m`,cTot:"ORDER TOTAL · VAT INCL.",send:"Send order",okT:"Order received ✓",okP:"Route 7 · Marbella West. Expected between 7:10 and 7:30. We'll let you know when the van leaves.",again:"Back to catalogue",
+cats:["The usual","Calma km 0","Fruit","Veg","Herbs & flowers"],
+P:[[0,"🍅","Coín pink tomato","Calma · Pepe Álvarez farm","k0",2.40,"kg",8],[0,"🥑","Hass avocado","Axarquía · size 18","up",3.10,"kg",5],[0,"🍋","Verna lemon","5 kg box","",1.15,"kg",5],[0,"🌿","Coriander","Bunch","k0",0.90,"ea",6],[1,"🍈","Fino de Jete cherimoya","Calma · Almuñécar","k0",2.90,"kg",0],[1,"🍅","Pear cherry tomato","Calma · Cártama","k0",3.60,"kg",0],[2,"🥭","Osteen mango","Vélez-Málaga","dn",2.20,"kg",0],[2,"🍓","Strawberry","500 g punnet","",2.10,"ea",0],[3,"🫑","Italian pepper","Guadalhorce","dn",1.60,"kg",0],[3,"🥒","Courgette","Almería","",1.20,"kg",0],[4,"🌸","Edible flowers","Mix · tub","",4.50,"ea",0],[4,"🌱","Radish microgreens","50 g tub","k0",3.20,"ea",0]],
+tg:{k0:"KM 0",up:"▲ UP",dn:"▼ DOWN"},
+vk:"Voice-note ordering",vH:"The chef talks. The order <em style=\"color:var(--yolk)\">writes itself.</em>",vP:"At midnight, closing the kitchen, nobody wants to type. Send a voice note to Eladio's WhatsApp and the system turns it into an order with references, quantities and price. If something's out, it suggests a substitute.",vmeta:"CHEF JAVI · LA CALA · 23:41 · 0:19",
+tr:"Eladio, hi, it's Javi from La Cala. For tomorrow: <em>ten kilos of pink tomato</em>, <em>four of avocado</em>, <em>two boxes of lemons</em>, <em>six bunches of coriander</em> and <em>three tubs of flowers</em>. And if there's <em>cherimoya</em>, give me <em>two kilos</em>. Thanks.",
+pT:"Order detected",pTot:"Total",PL:[["10 kg","Coín pink tomato","€24.00"],["4 kg","Hass avocado","€12.40"],["10 kg","Verna lemon (2 boxes)","€11.50"],["6 ea","Coriander","€5.40"],["3 ea","Edible flowers","€13.50"],["2 kg","Fino de Jete cherimoya","€5.80","Last box today: reserved"]],ptot:"€72.60",
+rk:"Delivery tracking",rH:"\"Where's <em>my fruit</em>?\"",rP:"The most repeated call every morning. The client gets a WhatsApp when their route leaves and another at ten minutes away. The driver just taps \"delivered\".",
+TL:[["02:00","Order closed · 6 lines"],["04:30","Picked and weighed at Nueva Campana"],["06:15","Route 7 leaves · Marbella West"],["07:08","10 minutes away · WhatsApp to chef"],["07:18","Delivered · signed on the phone"]],
+ck:"Calma Eladio",cH:"From Pepe's field in Coín <em>to the menu.</em>",cP:"Every Calma box carries the grower's name. In the app the chef sees who grew it and when it was picked, and can download the sheet for front of house.",c1:"Coín pink tomato",c2:"Axarquía cherimoya",c3:"Edible flowers",c4:"Allergen-free gazpacho",
+mk:"Ready for Madrid",mH:"Grow without growing <em>the office.</em>",m1b:"Same system, new city",m1:"The app, rates and Madrid routes run from the same panel. New clients onboard themselves.",m2b:"Self-running billing",m2:"Delivery note signed on the driver's phone, month-end invoice and automatic payment reminder.",m3b:"Sales with data",m3:"Which client is ordering less, who hasn't tried Calma, who to call this week.",
+qk:"Questions",qH:"What a chef would ask",q1:"Can I still order by phone?",a1:"Of course. The app and voice notes are faster options; phone orders go into the same system and the same route.",q2:"Do I see my prices or general ones?",a2:"Yours. Each client sees their agreed rate and the seasonal alerts that affect them.",q3:"What if a product is out?",a3:"The system suggests an equivalent substitute before the order closes, and you decide.",q4:"Does it work in English for international kitchens?",a4:"Yes, the app and voice notes work in Spanish and English.",
+pk:"Mock-up prepared by Nokoko for Frutas y Verduras Eladio",pH:"160,000 deliveries a year, <em>without typing</em> a single order.",g1b:"B2B ordering app",g1:"Each client's rates, repeat order, cut-off time and substitutes.",g2b:"Voice and WhatsApp orders",g2:"Transcribed into references and quantities, ready to pick.",g3b:"Delivery alerts",g3:"Clients know when their van leaves and arrives.",g4b:"Madrid panel",g4:"Onboarding, routes, invoices and sales in one place.",i1:"a month of typed orders and \"where is it?\" calls (estimate)",i2:"order errors from bad transcription",i3:"night orders flowing in by themselves for the morning route",pBtn:"Talk it over with Romeo on WhatsApp",pFine:"Illustrative mock-up made without access to your systems: images are AI-generated, and clients, prices, routes and orders are examples. Company figures come from public information.",
+wa:"Hi Romeo, I've seen the ordering app mock-up for Frutas Eladio. I'd like to talk about it."}
+};
+let L="es";try{const q=new URLSearchParams(location.search).get("lang");const s=localStorage.getItem("el-lang");if(q==="en"||q==="es")L=q;else if(s)L=s;}catch(e){}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],T=k=>I[L][k];
+const eur=n=>L==="es"?n.toFixed(2).replace(".",",")+" €":"€"+n.toFixed(2);
+
+function h1(){let k=0;$("#h1").innerHTML=T("h1").split(" ").map(w=>`<span class="w"><span style="animation-delay:${(k++)*0.07}s">${w}</span></span>`).join(" ");}
+function ticker(){const x=T("ticker").map(t=>`<span>${t[0]} <s>${t[1]}</s> ${t[2]?`<i>${T("tg")[t[2]]}</i>`:""}</span>`).join("·");$("#tick").innerHTML=x+"·"+x;}
+/* clock */
+let cm=4*60+12;setInterval(()=>{cm=(cm+1)%1440;$("#clk").textContent=String(Math.floor(cm/60)).padStart(2,"0")+":"+String(cm%60).padStart(2,"0");},2600);
+
+/* shop */
+let cat=0;const Q={};
+function initQ(){T("P").forEach((p,i)=>{if(Q[i]==null)Q[i]=p[7];});}
+function renderShop(){const P=T("P");$("#cats").innerHTML=T("cats").map((c,i)=>`<button type="button" class="${i===cat?"on":""}" data-i="${i}">${c}</button>`).join("");
+ $$("#cats button").forEach(b=>b.onclick=()=>{cat=+b.dataset.i;renderShop();});
+ $("#plist").innerHTML=P.map((p,i)=>p[0]!==cat?"":`<div class="pr"><span class="em">${p[1]}</span><span><b>${p[2]}${p[4]?`<span class="tag ${p[4]}">${T("tg")[p[4]]}</span>`:""}</b><small>${p[3]}</small></span><span class="p">${eur(p[5])}/${p[6]}</span><span class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="-">−</button><span>${Q[i]}</span><button type="button" data-i="${i}" data-d="1" aria-label="+">+</button></span></div>`).join("");
+ $$(".qty button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;Q[i]=Math.max(0,Q[i]+ +b.dataset.d);renderShop();});
+ const tot=P.reduce((a,p,i)=>a+p[5]*Q[i],0)*1.04;$("#ctot").textContent=eur(tot);}
+$("#send").onclick=()=>{$("#ref").textContent="PED-1206-0"+(400+Math.floor(Math.random()*90));$("#shop").classList.add("ok");};
+$("#again").onclick=()=>$("#shop").classList.remove("ok");
+function cut(){const n=new Date();const mins=(26*60-(n.getHours()*60+n.getMinutes()))%(24*60);$("#cut").textContent=T("cutF")(Math.floor(mins/60),mins%60);}
+
+/* voice */
+const W=[...Array(46)].map((_,i)=>20+Math.abs(Math.sin(i*1.3)*60)+Math.random()*20);
+$("#wave").innerHTML=W.map(h=>`<i style="height:${h}%"></i>`).join("");
+let vt=[];
+function playVoice(){vt.forEach(clearTimeout);vt=[];const bars=$$("#wave i");bars.forEach(b=>b.classList.remove("on"));$("#plines").innerHTML="";$("#ptot").textContent="—";
+ const words=T("tr").split(" ");$("#tr").innerHTML="";
+ bars.forEach((b,i)=>vt.push(setTimeout(()=>b.classList.add("on"),i*85)));
+ words.forEach((w,i)=>vt.push(setTimeout(()=>{$("#tr").innerHTML=words.slice(0,i+1).join(" ");},i*(46*85/words.length))));
+ const PL=T("PL");PL.forEach((l,i)=>vt.push(setTimeout(()=>{const d=document.createElement("div");d.className="li";d.innerHTML=`<span class="q">${l[0]}</span><span>${l[1]}${l[3]?`<span class="sw">${l[3]}</span>`:""}</span><b>${l[2]}</b>`;$("#plines").appendChild(d);requestAnimationFrame(()=>d.classList.add("in"));},46*85+300+i*350)));
+ vt.push(setTimeout(()=>$("#ptot").textContent=T("ptot"),46*85+300+PL.length*350+200));}
+$("#vplay").onclick=playVoice;
+
+/* timeline */
+function renderTL(p){const t=T("TL");$("#tl").innerHTML=t.map((s,i)=>`<div class="st ${i<p?"on":""} ${i===p-1?"now":""}"><time>${s[0]}</time>${s[1]}</div>`).join("");}
+function onTL(){const r=$("#tl").getBoundingClientRect();const p=Math.min(5,Math.max(0,Math.round((innerHeight*.9-r.top)/(innerHeight*.6)*5)));renderTL(p);
+ const im=$("#rimg").getBoundingClientRect();if(im.top<innerHeight&&im.bottom>0)$("#rimgI").style.transform=`translateY(${(im.top/innerHeight)*-10-4}%)`;}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");if(e.target.classList.contains("vn"))setTimeout(playVoice,500);io.unobserve(e.target);}),{threshold:.25});
+$$(".rv").forEach(e=>io.observe(e));
+let lastY=0;function onScroll(){const y=scrollY;$("#nav").classList.toggle("solid",y>innerHeight*.75);onTL();
+ const s=$("#pedido").getBoundingClientRect();$("#fab").classList.toggle("hide",y<innerHeight*.7||(s.top<innerHeight&&s.bottom>0)||y>lastY);lastY=y;}
+addEventListener("scroll",onScroll,{passive:true});
+
+function applyLang(){document.documentElement.lang=L;$$("[data-t]").forEach(el=>{const v=I[L][el.dataset.t];if(typeof v==="string")el.innerHTML=v;});
+ $$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===L));$("#waBtn").href="https://wa.me/34625494511?text="+encodeURIComponent(T("wa"));
+ h1();ticker();initQ();renderShop();cut();onTL();if($(".vn").classList.contains("in"))playVoice();try{localStorage.setItem("el-lang",L)}catch(e){}}
+$$(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.lang;applyLang();});
+applyLang();onScroll();setInterval(cut,60000);
+})();
+</script>
+</body>
+</html>
