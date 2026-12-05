@@ -15,6 +15,15 @@ COMMON_EN = {
 COMMON_EN_PATTERN = ('Lo he preparado sin vuestras fotos ni vuestros textos definitivos: las imágenes son ilustrativas y los datos marcados como «ejemplo» están por confirmar. ',
                      'I made this without your photos or final texts: images are illustrative and anything marked «example» is to be confirmed. ')
 
+FONTS = {
+ 'editorial':'family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700',
+ 'noir':'family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600',
+ 'classic':'family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600;700',
+ 'modern':'family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600',
+ 'bold':'family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600',
+ 'soft':'family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Outfit:wght@300;400;500;600',
+ 'swiss':'family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500',
+}
 class Site:
     def __init__(s, slug, name):
         s.slug, s.name = slug, name
@@ -47,16 +56,16 @@ class Site:
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t0 + .05), '-i', video, '-frames:v', '1', '-vf', 'scale=1200:675,crop=1200:630', s.dir + '/img/share.jpg'], check=True)
         return real
 
-    def write(s, *, title, desc, css_vars, site, body, langs=('es', 'en')):
+    def write(s, *, title, desc, css_vars, site, body, langs=('es', 'en'), theme='editorial', cap=''):
         site = dict(site, name=s.name, langs=list(langs))
         page = f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="https://propuestas.nokoko.es/{s.slug}/img/share.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../pro/pro.css"><style>:root{{{css_vars}}}</style></head>
-<body id="top">
+<link href="https://fonts.googleapis.com/css2?{FONTS[theme]}&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../pro/pro.css"><link rel="stylesheet" href="../pro/themes.css"><style>:root{{{css_vars}}}</style></head>
+<body id="top" class="t-{theme} {cap}">
 {body}
 <script>window.SITE={json.dumps(site, ensure_ascii=False)}</script>
 <script src="../local5/lenis.min.js"></script><script src="../pro/pro.js"></script></body></html>'''
@@ -66,3 +75,34 @@ class Site:
         for k in ('propx', 'fabout', 'hours', 'sub'):
             pass
         json.dump({'en': en}, open(s.dir + '/i18n/t.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+
+def _cover(im, W, H, z, fx, fy):
+    """crop image to WxH at zoom z (>=1) with focus fx,fy in 0..1"""
+    iw, ih = im.size
+    sc = max(W / iw, H / ih) * z
+    cw, ch = W / sc, H / sc
+    x = (iw - cw) * fx; y = (ih - ch) * fy
+    return im.crop((int(x), int(y), int(x + cw), int(y + ch))).resize((W, H), Image.BILINEAR)
+
+def kenburns(s, srcs, n=110, q=62):
+    """scroll 'video' from stills: slow push-in per image + crossfades. srcs: list of (path, fx, fy)."""
+    out = s.dir + '/f'
+    if os.path.exists(out): shutil.rmtree(out)
+    ims = [(Image.open(p).convert('RGB'), fx, fy) for p, fx, fy in srcs]
+    k = len(ims); seg = n / k; fade = seg * .35
+    for sub, (W, H) in (('d', (1280, 720)), ('m', (540, 960))):
+        os.makedirs(f'{out}/{sub}')
+        for i in range(n):
+            j = min(int(i / seg), k - 1); t = (i - j * seg) / seg
+            def fr(idx, tt):
+                im, fx, fy = ims[idx]
+                return _cover(im, W, H, 1.0 + .22 * tt, fx, fy)
+            a = fr(j, t)
+            rem = (j + 1) * seg - i
+            if j < k - 1 and rem < fade:
+                b = fr(j + 1, (fade - rem) / seg * .5)
+                a = Image.blend(a, b, 1 - rem / fade)
+            a.save(f'{out}/{sub}/{i:03d}.webp', quality=q, method=4)
+    _cover(ims[0][0], 1200, 630, 1.0, ims[0][1], ims[0][2]).save(s.dir + '/img/share.jpg', quality=85)
+    return n
+Site.kenburns = kenburns

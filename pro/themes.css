@@ -1,0 +1,70 @@
+/* ===== Theme variants (body class) ===== */
+/* NOIR: dark luxury */
+body.t-noir{--paper:#0f0e0d;--cream:#efe8dd;--ink:#efe8dd;--soft:#a99f92;--line:rgba(255,255,255,.12);--serif:"Playfair Display",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+.t-noir h1,.t-noir h2,.t-noir h3{font-weight:500}
+.t-noir em{color:var(--gold)}
+.t-noir .btn{background:var(--gold);border-color:var(--gold);color:#111}
+.t-noir .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.t-noir .btn.ghost:hover{background:var(--ink);color:#111}
+.t-noir .form,.t-noir .tier{background:#171513;box-shadow:none}
+.t-noir input,.t-noir select,.t-noir textarea{background:#201d1a;color:var(--ink);border-color:var(--line)}
+.t-noir input:focus,.t-noir select:focus,.t-noir textarea:focus{background:#262220}
+.t-noir .chip{border-color:var(--line);color:var(--ink)}
+.t-noir .dark{background:#000}
+.t-noir .faq details{border-color:var(--line)}
+.t-noir .prop{background:#171513}
+/* MODERN: geometric sans, crisp */
+body.t-modern{--serif:"Space Grotesk",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif}
+.t-modern h1,.t-modern h2,.t-modern h3{font-weight:600;letter-spacing:-.035em;line-height:1}
+.t-modern h1{font-size:clamp(2.8rem,8vw,6.4rem)}
+.t-modern em{font-style:normal;color:var(--rose)}
+.t-modern .btn{border-radius:10px;letter-spacing:.06em}
+.t-modern .ph,.t-modern .hz .panel,.t-modern .form,.t-modern .card,.t-modern .strips figure{border-radius:14px}
+.t-modern .lbl{letter-spacing:.14em}
+.t-modern .brand{font-weight:600;letter-spacing:-.03em}
+/* BOLD: color block, heavy grotesk */
+body.t-bold{--serif:"Bricolage Grotesque",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif}
+.t-bold h1,.t-bold h2,.t-bold h3{font-weight:800;letter-spacing:-.045em;line-height:.95}
+.t-bold h1{font-size:clamp(3rem,10vw,8rem)}
+.t-bold em{font-style:normal;color:var(--rose)}
+.t-bold .vhero em{color:var(--blush)}
+.t-bold .btn{border-radius:0;letter-spacing:.1em}
+.t-bold .strip{background:var(--rose)!important;color:#fff}
+.t-bold .ph,.t-bold .hz .panel,.t-bold .form{border-radius:0}
+.t-bold .dark{background:var(--rose)}
+.t-bold .dark em{color:var(--ink)}
+.t-bold .lbl:before{width:22px;height:8px;background:var(--rose)}
+/* SOFT: rounded, warm serif */
+body.t-soft{--serif:"Fraunces",Georgia,serif;--sans:"Outfit",system-ui,sans-serif}
+.t-soft h1,.t-soft h2,.t-soft h3{font-weight:400;letter-spacing:-.02em}
+.t-soft .ph,.t-soft .hz .panel,.t-soft .form,.t-soft .card,.t-soft .strips figure,.t-soft .map{border-radius:28px}
+.t-soft .btn{border-radius:999px}
+.t-soft .dark{border-radius:40px 40px 0 0}
+/* SWISS: tight grotesk + mono labels, hard lines */
+body.t-swiss{--serif:"Inter Tight",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif}
+.t-swiss h1,.t-swiss h2,.t-swiss h3{font-weight:700;letter-spacing:-.04em;line-height:.98}
+.t-swiss em{font-style:normal;color:var(--rose)}
+.t-swiss .lbl{font-family:"JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.t-swiss .btn{border-radius:2px;font-family:"JetBrains Mono",monospace;letter-spacing:.04em}
+.t-swiss .ph,.t-swiss .hz .panel,.t-swiss .form,.t-swiss .strips figure{border-radius:0}
+.t-swiss .strip .in>div{font-family:"JetBrains Mono",monospace;font-size:.76rem}
+/* CLASSIC: high-contrast serif, ivory */
+body.t-classic{--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
+.t-classic h1,.t-classic h2{font-weight:500}
+/* hero caption variants */
+.c-center .vhero .cap{text-align:center}
+.c-center .vhero .cap .row{justify-content:center}
+.c-center .vhero .cap p{margin-left:auto;margin-right:auto}
+.c-right .vhero .cap{text-align:right}
+.c-right .vhero .cap .row{justify-content:flex-end}
+.c-right .vhero .cap p{margin-left:auto}
+/* noir fixes */
+.t-noir .nav.solid{background:rgba(15,14,13,.92);color:var(--ink)}
+.t-noir .nav.solid .btn{background:var(--gold);border-color:var(--gold);color:#111}
+.t-noir .book{background:#151311}
+.t-noir .lang ul{background:#1b1815;color:var(--ink)}
+.t-noir .lang li:hover{background:#2a2622}
+.t-noir .modal .box{background:#1b1815;color:var(--ink)}
+.t-noir .modal .sum{background:#262220;color:var(--ink)}
+.t-noir .prop{background:#1b1815;color:var(--ink)}
+.t-noir .demo{background:rgba(201,164,106,.18);color:var(--gold)}
