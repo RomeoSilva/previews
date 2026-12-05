@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Next Level Barbershop · Barbería en Marbella</title>
+<meta name="description" content="Barbería en Marbella centro con Andrés y Juanes. Fades, barba y cortes para niños. 5,0 en Google con 244 opiniones.">
+<meta property="og:image" content="img/share.jpg"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1311'/%3E%3Cpath d='M16 46V18l16 16 16-16v28' fill='none' stroke='%23C6FF3D' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;100..125,800;125,900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Next Level Barbershop">
+    <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="none" stroke="#C6FF3D" stroke-width="2"/><path d="M9 30V12l11 11 11-11v18" fill="none" stroke="#C6FF3D" stroke-width="3.4" stroke-linejoin="round"/><path d="M9 34h22" stroke="#ECECE4" stroke-width="2"/></svg>
+    <span>NEXT LEVEL<small>BARBERSHOP · MARBELLA</small></span>
+  </a>
+  <nav class="links"><a href="#fade" data-en="Your fade">Tu fade</a><a href="#cola" data-en="Live queue">Cola en directo</a><a href="#equipo" data-en="Barbers">Barberos</a><a href="#cita" data-en="Book">Cita</a></nav>
+  <div class="nr"><button class="lang" id="lang">EN</button><a class="btn sm" href="#cita" data-en="Book">Reservar</a></div>
+</header>
+
+<section class="hero" id="top">
+  <div class="h-img" id="himg"><img src="img/hero.webp" alt="" fetchpriority="high"><div class="spot" id="spot"></div></div>
+  <div class="h-in">
+    <div class="lvl"><span class="lv-t" data-en="LEVEL">NIVEL</span><b id="lvn">0</b><div class="lv-bar"><i id="lvb"></i></div><span class="lv-n" id="lvl">CARGANDO CORTE…</span></div>
+    <h1><span>NEXT</span><span class="out">LEVEL</span></h1>
+    <p class="lead" data-en="Fades, beard and kids' cuts in Marbella centre. Andrés and Juanes take your cut to the next level, fast and without cutting corners.">Fades, barba y cortes para niños en Marbella centro. Andrés y Juanes suben tu corte de nivel, rápido y sin escatimar en detalle.</p>
+    <div class="h-cta"><a class="btn" href="#cita" data-en="Book my cut">Reservar mi corte</a><a class="btn ghost" href="#fade" data-en="Choose my fade">Elegir mi fade</a></div>
+  </div>
+  <ul class="h-stats">
+    <li><b>5,0</b><span data-en="244 Google reviews">244 reseñas en Google</span></li>
+    <li><b>P</b><span data-en="easy parking">fácil aparcar</span></li>
+    <li><b data-en="Kids">Niños</b><span data-en="welcome">bienvenidos</span></li>
+  </ul>
+</section>
+
+<div class="tick"><div class="tk" id="tk">
+  <span>«EL MEJOR BARBERO DE MARBELLA»</span><span>★★★★★</span><span>«MUY RÁPIDOS, MUCHA CALIDAD»</span><span>★★★★★</span><span>«FÁCIL DE APARCAR, MUY BIEN UBICADO»</span><span>★★★★★</span><span>«MUY BUEN TRATO Y PROFESIONALIDAD»</span><span>★★★★★</span>
+  <span>«EL MEJOR BARBERO DE MARBELLA»</span><span>★★★★★</span><span>«MUY RÁPIDOS, MUCHA CALIDAD»</span><span>★★★★★</span><span>«FÁCIL DE APARCAR, MUY BIEN UBICADO»</span><span>★★★★★</span><span>«MUY BUEN TRATO Y PROFESIONALIDAD»</span><span>★★★★★</span>
+</div></div>
+
+<!-- FADE BUILDER -->
+<section class="fade" id="fade">
+  <div class="wrap f-grid">
+    <div class="f-txt">
+      <p class="kick">01 / <span data-en="Your fade">Tu fade</span></p>
+      <h2 data-en="Choose your <em>fade.</em>">Elige tu <em>fade.</em></h2>
+      <p class="ctl" data-en="Fade height">Altura del degradado</p>
+      <div class="seg" id="fh"><button type="button" data-h="low" data-en="Low">Bajo</button><button type="button" data-h="mid" class="on" data-en="Mid">Medio</button><button type="button" data-h="high" data-en="High">Alto</button><button type="button" data-h="skin">Skin</button></div>
+      <p class="ctl" data-en="On top">Arriba</p>
+      <div class="seg" id="ft"><button type="button" data-t="crop" class="on">Crop</button><button type="button" data-t="quiff">Quiff</button><button type="button" data-t="buzz">Buzz</button></div>
+      <p class="ctl" data-en="Extras">Extras</p>
+      <div class="seg" id="fx"><button type="button" data-x="beard" data-en="Beard">Barba</button><button type="button" data-x="line" data-en="Line-up">Perfilado</button><button type="button" data-x="towel" data-en="Hot towel">Toalla caliente</button></div>
+      <div class="f-sum"><div><small data-en="Your cut">Tu corte</small><b id="fname">Mid fade + crop</b></div><div><small data-en="Time">Tiempo</small><b id="ftime">35 min</b></div></div>
+      <a class="btn wide" id="fbook" target="_blank" rel="noopener" href="#" data-en="Book this cut on WhatsApp">Reservar este corte por WhatsApp</a>
+    </div>
+    <div class="head">
+      <svg viewBox="0 0 320 360" aria-hidden="true">
+        <defs>
+          <linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0b0d0c" stop-opacity="0"/><stop id="fs1" offset=".18" stop-color="#0b0d0c" stop-opacity=".25"/><stop id="fs2" offset=".42" stop-color="#0b0d0c" stop-opacity="1"/><stop offset="1" stop-color="#0b0d0c"/></linearGradient>
+          <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#000" opacity=".35"/></pattern>
+        </defs>
+        <path d="M118 270 Q116 320 84 360 H236 Q204 320 202 270Z" fill="#c9a98c"/>
+        <ellipse cx="78" cy="190" rx="13" ry="26" fill="#c9a98c"/><ellipse cx="242" cy="190" rx="13" ry="26" fill="#c9a98c"/>
+        <ellipse cx="160" cy="170" rx="84" ry="110" fill="#d9b99b"/>
+        <ellipse cx="160" cy="170" rx="84" ry="110" fill="url(#fg)"/>
+        <ellipse cx="160" cy="170" rx="84" ry="110" fill="url(#grain)" opacity=".5"/>
+        <path id="top" d="M80 120 Q90 50 160 46 Q232 50 240 120 Q206 86 160 86 Q114 86 80 120Z" fill="#0b0d0c"/>
+        <path id="beard" d="M84 210 Q86 250 104 270 L112 262 Q96 240 94 206Z M236 210 Q234 250 216 270 L208 262 Q224 240 226 206Z" fill="#0b0d0c" opacity="0"/>
+        <path id="lineup" d="M92 128 L100 112 M228 128 L220 112" stroke="#C6FF3D" stroke-width="2.5" opacity="0"/>
+        <g id="steam" opacity="0"><path d="M130 340c-6-10 6-14 0-24M160 340c-6-10 6-14 0-24M190 340c-6-10 6-14 0-24" fill="none" stroke="#ECECE4" stroke-width="2" stroke-linecap="round"/></g>
+      </svg>
+      <span class="h-tag" id="htag">MID</span>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE QUEUE -->
+<section class="cola" id="cola">
+  <div class="wrap c-grid">
+    <div>
+      <p class="kick">02 / <span data-en="Live queue">Cola en directo</span></p>
+      <h2 data-en="No more waiting<br><em>in the shop.</em>">Se acabó esperar<br><em>en la barbería.</em></h2>
+      <p class="sub" data-en="Customers see in real time how long the wait is, join the queue from their phone and get a WhatsApp when it's nearly their turn. Andrés and Juanes keep cutting; the system does the rest.">El cliente ve en tiempo real cuánto hay de espera, se apunta a la cola desde el móvil y le llega un WhatsApp cuando le falta poco. Andrés y Juanes siguen cortando; el sistema hace el resto.</p>
+    </div>
+    <div class="panel">
+      <div class="p-head"><span class="live"><i></i><span data-en="LIVE">EN DIRECTO</span></span><span id="clock">--:--</span></div>
+      <div class="chairs">
+        <div class="ch" id="ch1"><small data-en="CHAIR 1 · ANDRÉS">SILLA 1 · ANDRÉS</small><b id="ch1s">Fade + barba</b><div class="pb"><i id="ch1p"></i></div><span id="ch1t">12 min</span></div>
+        <div class="ch" id="ch2"><small data-en="CHAIR 2 · JUANES">SILLA 2 · JUANES</small><b id="ch2s">Corte niño</b><div class="pb"><i id="ch2p"></i></div><span id="ch2t">5 min</span></div>
+      </div>
+      <div class="wait"><small data-en="Estimated wait">Espera estimada</small><b id="wait">18 min</b><span id="qlen">2 personas en cola</span></div>
+      <button type="button" class="btn wide" id="join" data-en="Join the queue">Apuntarme a la cola</button>
+      <div class="wa" id="wa" hidden><b>Next Level Barbershop</b><span id="watxt" data-en="You're in! You're number 3. We'll message you 10 minutes before your turn 💈">¡Dentro! Eres el número 3. Te escribimos 10 minutos antes de tu turno 💈</span></div>
+      <p class="fine" data-en="Simulation for the draft.">Simulación del boceto.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gal">
+  <div class="g-row">
+    <figure><img src="img/fade.webp" alt="" loading="lazy"><figcaption>MID FADE · CROP</figcaption></figure>
+    <figure><img src="img/clipper.webp" alt="" loading="lazy"><figcaption>SKIN FADE</figcaption></figure>
+    <figure><img src="img/towel.webp" alt="" loading="lazy"><figcaption data-en="HOT TOWEL · BEARD">TOALLA CALIENTE · BARBA</figcaption></figure>
+    <figure><img src="img/navaja.webp" alt="" loading="lazy"><figcaption data-en="RAZOR LINE-UP">PERFILADO A NAVAJA</figcaption></figure>
+  </div>
+</section>
+
+<!-- KIDS + LOYALTY -->
+<section class="kids">
+  <div class="wrap k-grid">
+    <figure class="k-img"><img src="img/kid.webp" alt="" loading="lazy"></figure>
+    <div>
+      <p class="kick">03 / <span data-en="The whole family">Toda la familia</span></p>
+      <h2 data-en="Your kid's barbershop <em>too.</em>">La barbería de tu hijo <em>también.</em></h2>
+      <p class="q" data-en="«My trusted barbershop: I've always brought my son here since they started working. A nice place with good professionals.» — María, Google">«Mi peluquería de confianza: siempre traigo a mi niño a este lugar desde que empezaron a trabajar. Un sitio agradable y con buenos profesionales.» — María, Google</p>
+      <div class="card" id="card">
+        <div class="c-top"><span data-en="LOYALTY CARD">TARJETA DE FIDELIDAD</span><b>NL</b></div>
+        <div class="stamps" id="stamps"></div>
+        <p data-en="The 10th cut is on us. Automatic: no paper card to lose (example).">El 10.º corte va de nuestra parte. Automática: sin tarjeta de papel que perder (ejemplo).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BARBERS -->
+<section class="team" id="equipo">
+  <div class="wrap">
+    <p class="kick">04 / <span data-en="Barbers">Barberos</span></p>
+    <h2 data-en="Two chairs. <em>Zero shortcuts.</em>">Dos sillas. <em>Cero atajos.</em></h2>
+    <div class="t-grid">
+      <article><span class="no">01</span><h3>ANDRÉS</h3><p data-en="«Andrés cut my hair: very attentive and professional. I recommend this place!»">«Andrés me cortó el pelo y es muy atento y profesional. ¡Recomiendo este sitio!»</p><small>Marbella CustomCars · Google</small></article>
+      <article><span class="no">02</span><h3>JUANES</h3><p data-en="The name that comes up most in the 244 reviews. Fast, precise and with good vibes in the chair.">El nombre que más sale en las 244 reseñas. Rápido, preciso y con buen ambiente en la silla.</p><small data-en="Google reviews">Reseñas de Google</small></article>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section class="cita" id="cita">
+  <div class="wrap ci-grid">
+    <form class="bk" id="bk">
+      <p class="kick">05 / <span data-en="Book">Reserva</span></p>
+      <h2 data-en="Your chair is waiting.">Tu silla te espera.</h2>
+      <div class="seg" id="bb"><button type="button" class="on" data-en="Any">Cualquiera</button><button type="button">Andrés</button><button type="button">Juanes</button></div>
+      <div class="days" id="days"></div>
+      <div class="slots" id="slots"></div>
+      <input required placeholder="Nombre" data-ph-en="Name"><input required placeholder="WhatsApp" inputmode="tel">
+      <button class="btn wide" type="submit" data-en="Confirm">Confirmar</button>
+      <p class="ok" id="ok" hidden data-en="Booked! In the final version this goes straight into the diary and you get a WhatsApp reminder.">¡Reservado! En la versión final entra directo en la agenda y te llega un recordatorio por WhatsApp.</p>
+    </form>
+    <div class="map">
+      <iframe title="Mapa" loading="lazy" src="https://www.google.com/maps?q=Traves%C3%ADa%20Huerta%20los%20Cristales%208%2C%2029601%20Marbella&output=embed"></iframe>
+      <div class="m-info"><b>NEXT LEVEL BARBERSHOP</b><span>Tr.ª Huerta los Cristales, 8 · 29601 Marbella</span><a href="https://wa.me/34656275335" target="_blank" rel="noopener">WHATSAPP · +34 656 27 53 35</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="prop">
+  <div class="wrap">
+    <p class="kick" data-en="Website proposal">Propuesta de web</p>
+    <h2 data-en="This is a <em>draft</em>. The final website is yours.">Esto es un <em>boceto</em>. La web final es vuestra.</h2>
+    <p data-en="Prepared without your photos or final texts: images are illustrative and the queue and loyalty card are simulations. With your real cuts, live queue, bookings and automatic loyalty card, it gets much better.">Lo he preparado sin vuestras fotos ni vuestros textos definitivos: las imágenes son ilustrativas y la cola y la tarjeta de fidelidad son simulaciones. Con vuestros cortes reales, cola en directo, reservas y tarjeta de fidelidad automática, queda mucho mejor.</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/34625494511?text=Hola%20Romeo%2C%20he%20visto%20la%20propuesta%20de%20web%20para%20Next%20Level%20Barbershop" data-en="Talk to Romeo on WhatsApp">Hablar con Romeo por WhatsApp</a>
+  </div>
+</section>
+<footer class="foot"><div class="wrap"><p class="f-big">NEXT<br><span>LEVEL</span></p><div class="fb"><span data-en="© Next Level Barbershop · Website draft, not the official site">© Next Level Barbershop · Boceto de propuesta, no es la web oficial</span><span>Propuesta de Nokoko · nokoko.es</span></div></div></footer>
+<div class="pill"><span data-en="Website draft · by Nokoko">Boceto de propuesta · por Nokoko</span><a target="_blank" rel="noopener" href="https://wa.me/34625494511?text=Hola%20Romeo%2C%20he%20visto%20la%20propuesta%20de%20web%20para%20Next%20Level%20Barbershop" data-en="Interested">Me interesa</a></div>
+<script src="app.js?v=1"></script>
+</body>
+</html>
