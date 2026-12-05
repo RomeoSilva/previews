@@ -17,7 +17,7 @@ const ITEMS=[
 const qty={};ITEMS.forEach(i=>qty[i[0]]=i[5]);
 const SIZE=[{sofa:1,bed:1,ward:1,table:0,fridge:1,wash:0,tv:1,box:8},{sofa:1,bed:1,ward:1,table:1,fridge:1,wash:1,tv:1,box:15},{sofa:1,bed:3,ward:3,table:1,fridge:1,wash:1,tv:2,box:30},{sofa:2,bed:4,ward:4,table:2,fridge:1,wash:1,tv:2,box:45}];
 function renderItems(){
-  $('#items').innerHTML=ITEMS.map(([k,e,es,en])=>`<div class="it ${qty[k]?'on':''}" data-k="${k}"><svg class="e"><use href="#i-${e}"/></svg><p>${EN?en:es}</p><div class="c"><button type="button" data-d="-1" aria-label="-">−</button><b>${qty[k]}</b><button type="button" data-d="1" aria-label="+">+</button></div></div>`).join('');
+  $('#items').innerHTML=ITEMS.map(([k,e,es,en])=>`<div class="it ${qty[k]?'on':''}" data-k="${k}"><svg class="e" width="52" height="52" fill="none" stroke="#12372A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-${e}"/></svg><p>${EN?en:es}</p><div class="c"><button type="button" data-d="-1" aria-label="-">−</button><b>${qty[k]}</b><button type="button" data-d="1" aria-label="+">+</button></div></div>`).join('');
 }
 $('#items').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const it=b.closest('.it'),k=it.dataset.k;const step=k==='box'?5:1;qty[k]=Math.max(0,Math.min(k==='box'?120:9,qty[k]+step*+b.dataset.d));it.querySelector('b').textContent=qty[k];it.classList.toggle('on',qty[k]>0);it.classList.add('bump');setTimeout(()=>it.classList.remove('bump'),250);calc()});
 const fl={o:2,d:1};
