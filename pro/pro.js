@@ -43,7 +43,19 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 /* video hero driven by scroll */
-document.querySelectorAll('.vhero').forEach(h=>{const cv=h.querySelector('canvas'),cx=cv.getContext('2d'),mob=innerWidth<760,N=+h.dataset.n,dir=mob?'m':'d',imgs=new Array(N),bar=h.querySelector('.bar'),beats=[...h.querySelectorAll('.beat')],cap=h.querySelector('.cap');let cur=-1,need=0;
+document.querySelectorAll('.vhero[data-mode=video]').forEach(h=>{const v=h.querySelector('video'),mob=innerWidth<760,bar=h.querySelector('.bar'),beats=[...h.querySelectorAll('.beat')],cap=h.querySelector('.cap');v.poster=mob?h.dataset.pm:h.dataset.pd;v.src=mob?h.dataset.m:h.dataset.d;v.muted=true;v.play().catch(()=>{});
+ const tick=()=>{const r=h.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));v.style.transform=`scale(${1+p*.16}) translateY(${p*-3}%)`;bar.style.width=(p*100)+'%';cap.style.opacity=p<.12?1:Math.max(0,1-(p-.12)*8);beats.forEach(b=>{const a=+b.dataset.a,z=+b.dataset.b;b.classList.toggle('on',p>=a&&p<z)});requestAnimationFrame(tick)};requestAnimationFrame(tick)});
+/* cinematic story */
+document.querySelectorAll('.story').forEach(z=>{const F=[...z.querySelectorAll('figure')],I=[...z.querySelectorAll('.it')],R=[...z.querySelectorAll('.rail b')],ci=z.querySelector('.ci'),n=F.length;z.style.height=(n*95+30)+'vh';let last=-1;
+ const t=()=>{const r=z.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),q=p*n;
+  F.forEach((f,i)=>{const e=q-i,rv=i?Math.min(1,Math.max(0,e/.45)):1;f.style.clipPath=`inset(${(1-rv)*100}% 0 0 0)`;f.firstChild.style.transform=`scale(${1.22-.22*Math.min(1,Math.max(0,(e+.1)/1.1))})`});
+  const idx=Math.min(n-1,Math.floor(q));if(idx!==last){I.forEach((x,i)=>x.classList.toggle('on',i===idx));if(ci)ci.textContent=String(idx+1).padStart(2,'0');last=idx}
+  R.forEach((b,i)=>b.style.height=Math.min(1,Math.max(0,q-i))*100+'%');requestAnimationFrame(t)};requestAnimationFrame(t)});
+/* parallax gallery + generic */
+const PGC=[...document.querySelectorAll('.pgal .col')],PX=[...document.querySelectorAll('[data-par]')];
+document.querySelectorAll('.pgal figure').forEach(f=>io.observe(f));
+const ptick=()=>{const vh=innerHeight;PGC.forEach((c,i)=>{const r=c.parentElement.getBoundingClientRect(),o=(r.top+r.height/2-vh/2);c.style.transform=`translateY(${o*[-.1,.06,-.16][i%3]}px)`});PX.forEach(e=>{const r=e.getBoundingClientRect(),o=(r.top+r.height/2-vh/2);e.style.transform=`translateY(${o*(+e.dataset.par)}px) scale(1.12)`});requestAnimationFrame(ptick)};if(PGC.length||PX.length)requestAnimationFrame(ptick);
+document.querySelectorAll('.vhero:not([data-mode=video])').forEach(h=>{const cv=h.querySelector('canvas'),cx=cv.getContext('2d'),mob=innerWidth<760,N=+h.dataset.n,dir=mob?'m':'d',imgs=new Array(N),bar=h.querySelector('.bar'),beats=[...h.querySelectorAll('.beat')],cap=h.querySelector('.cap');let cur=-1,need=0;
  const load=i=>{if(imgs[i])return imgs[i];const im=new Image();im.decoding='async';im.src=`${h.dataset.src}/${dir}/${String(i).padStart(3,'0')}.webp`;im.onload=()=>{if(Math.abs(i-need)<2)draw(need,true)};imgs[i]=im;return im};
  for(let i=0;i<N;i+=8)load(i);setTimeout(()=>{for(let i=0;i<N;i++)load(i)},400);
  const fit=()=>{const r=devicePixelRatio>1?1.5:1;cv.width=cv.clientWidth*r;cv.height=cv.clientHeight*r;draw(need,true)};
