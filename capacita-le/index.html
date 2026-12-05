@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Capacita-le · Neurodesarrollo y aprendizaje en Teatinos — Boceto</title>
+<meta name="description" content="Boceto de Nokoko para Capacita-le: app para familias con sesiones, ejercicios en casa, mensajes y lista de espera automática.">
+<meta name="theme-color" content="#FBF5EA">
+<meta property="og:image" content="img/cap-sensory-sm.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23E9725A'/%3E%3Ctext x='32' y='44' font-size='32' text-anchor='middle' fill='%23FBF5EA' font-family='Arial' font-weight='bold'%3Ec%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF5EA;--coral:#E9725A;--teal:#3FA7A0;--sun:#F2C14E;--ink:#22313A;--lilac:#B9A6E0;--soft:#F3EADB;--mute:#6B767C;--line:#E7DCC8;
+--h:'Bricolage Grotesque',system-ui,sans-serif;--b:'Nunito',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--cream);color:var(--ink);font-family:var(--b);font-size:17px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--h);font-weight:800;line-height:1.02;letter-spacing:-.02em}
+h2{font-size:clamp(36px,5vw,68px)}
+.tag{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--coral)}
+.tag:before{content:"";width:10px;height:10px;border-radius:3px;background:currentColor;transform:rotate(45deg)}
+.lead{font-size:clamp(16.5px,1.4vw,19px);color:#46545C;max-width:54ch}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:16px;padding:15px 22px;font-weight:700;font-size:16px;transition:transform .25s,box-shadow .25s}
+.btn-c{background:var(--coral);color:#fff;box-shadow:0 5px 0 #C2533D}.btn-c:hover{transform:translateY(-2px);box-shadow:0 7px 0 #C2533D}
+.btn-c:active{transform:translateY(3px);box-shadow:0 2px 0 #C2533D}
+.btn-w{background:#fff;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink)}.btn-w:hover{transform:translateY(-2px)}
+.rv{opacity:0;transform:translateY(24px) rotate(-.6deg);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.3,1.4,.5,1)}.rv.in{opacity:1;transform:none}
+.pad{padding:clamp(80px,10vw,140px) 0}
+
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(251,245,234,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--h);font-weight:800;font-size:23px;letter-spacing:-.03em}
+.logo svg{width:40px;height:40px}
+.logo small{display:block;font-family:var(--b);font-weight:600;font-size:11px;letter-spacing:.02em;color:var(--mute);margin-top:2px}
+.nav nav{display:flex;gap:24px;font-weight:600;font-size:15px}
+.nr{display:flex;gap:10px;align-items:center}
+.lang{display:flex;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:2px;font-weight:700;font-size:12px}
+.lang button{padding:5px 9px;border-radius:9px}.lang button.on{background:var(--ink);color:#fff}
+.nav .btn{padding:10px 16px;font-size:14px}
+
+/* HERO */
+.hero{position:relative;padding:130px 0 60px;min-height:100svh;display:flex;align-items:center}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:50px;align-items:center}
+.hero h1{font-size:clamp(46px,6.8vw,96px)}
+.word{display:inline-flex;flex-wrap:wrap}
+.lt{display:inline-block;transform:translateY(-120vh) rotate(var(--r));animation:drop .9s cubic-bezier(.3,1.5,.5,1) forwards;animation-delay:var(--d)}
+.lt.c1{color:var(--coral)}.lt.c2{color:var(--teal)}.lt.c3{color:#D9A21C}.lt.c4{color:#8A72C9}
+@keyframes drop{to{transform:translateY(0) rotate(0)}}
+.hero .lead{margin:22px 0 28px}
+.hcta{display:flex;gap:14px;flex-wrap:wrap}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.pills span{background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:6px 13px;font-size:14px;font-weight:600}
+.hpic{position:relative}
+.hpic .ph{border-radius:36px 36px 36px 120px;overflow:hidden;aspect-ratio:1/1.08;border:3px solid var(--ink);box-shadow:12px 12px 0 var(--teal)}
+.hpic .ph img{width:100%;height:100%;object-fit:cover}
+.sticker{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:10px 14px;font-weight:700;font-size:14px;box-shadow:4px 4px 0 var(--ink);animation:bob 4s ease-in-out infinite}
+.sticker small{display:block;font-weight:600;color:var(--mute);font-size:12px}
+.s1{left:-28px;top:12%;transform:rotate(-4deg)}
+.s2{right:-18px;bottom:14%;animation-delay:-2s;background:var(--sun)}
+@keyframes bob{50%{translate:0 -10px}}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);z-index:-1}
+
+/* AREAS */
+.areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.area{background:#fff;border:2px solid var(--ink);border-radius:24px;padding:22px;transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .3s;box-shadow:0 6px 0 var(--ink);cursor:default}
+.area:hover{transform:translateY(-6px) rotate(-1deg)}
+.area .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px}
+.area .ic svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.area h3{font-size:22px;margin-bottom:6px}
+.area p{font-size:15px;color:#46545C}
+.area ul{list-style:none;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.area li{font-size:12.5px;font-weight:700;background:var(--soft);border-radius:8px;padding:3px 8px}
+
+/* APP */
+.appsec{background:var(--ink);color:#fff;border-radius:48px;margin:0 16px;position:relative;overflow:hidden}
+.appsec .tag{color:var(--sun)}
+.appsec .lead{color:#C9D3D8}
+.agrid{display:grid;grid-template-columns:minmax(0,1fr) 340px minmax(0,1fr);gap:40px;align-items:center;margin-top:50px}
+.feat{display:grid;gap:12px}
+.fb{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:20px;border:2px solid transparent;text-align:left;transition:all .3s;color:#C9D3D8}
+.fb b{display:block;color:#fff;font-family:var(--h);font-size:19px;font-weight:600}
+.fb i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:19px}
+.fb.on{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)}
+.phone{width:340px;border-radius:46px;background:#111;padding:12px;border:2px solid #000;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 8px rgba(255,255,255,.05)}
+.scr{border-radius:36px;background:var(--cream);color:var(--ink);height:640px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.sb{display:flex;justify-content:space-between;font-size:11px;font-weight:700;padding:12px 22px 4px}
+.ah{display:flex;align-items:center;gap:10px;padding:8px 18px 12px}
+.av{width:38px;height:38px;border-radius:12px;background:var(--sun);display:grid;place-items:center;font-family:var(--h);font-weight:800}
+.ah b{font-family:var(--h);font-size:18px;display:block;line-height:1.1}
+.ah small{font-size:12px;color:var(--mute)}
+.view{flex:1;overflow:hidden;padding:0 14px;position:relative}
+.pane{position:absolute;inset:0 14px;opacity:0;transform:translateX(30px);transition:all .45s cubic-bezier(.2,.8,.2,1);pointer-events:none;display:flex;flex-direction:column;gap:10px}
+.pane.on{opacity:1;transform:none;pointer-events:auto}
+.tabbar{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid var(--line);background:#fff;padding:8px 6px 16px}
+.tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:700;color:var(--mute)}
+.tabbar button span{font-size:19px}
+.tabbar button.on{color:var(--coral)}
+.c{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:13px;font-size:13.5px}
+.c h5{font-family:var(--h);font-size:16px;font-weight:600;margin-bottom:2px}
+.c small{font-size:11.5px;color:var(--mute);font-weight:600}
+.next{background:var(--teal);color:#fff;border:0}
+.next small{color:#D9F1EE}
+.next .row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px}
+.next .big{font-family:var(--h);font-weight:800;font-size:34px;line-height:1}
+.mini{display:inline-block;background:rgba(255,255,255,.2);border-radius:9px;padding:6px 10px;font-weight:700;font-size:12px}
+.ex{display:flex;gap:12px;align-items:center}
+.ex .th{width:58px;height:58px;border-radius:14px;flex:none;background:center/cover}
+.ex .done{margin-left:auto;width:30px;height:30px;border-radius:10px;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;color:#fff;transition:all .3s;flex:none}
+.ex .done.y{background:var(--teal);border-color:var(--teal)}
+.streak{display:flex;gap:5px;margin-top:8px}
+.streak i{flex:1;height:26px;border-radius:7px;background:var(--soft);display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700;color:var(--mute)}
+.streak i.y{background:var(--sun);color:var(--ink)}
+.msg{max-width:84%;padding:9px 12px;border-radius:16px;font-size:13px}
+.msg.t{background:#fff;border:1.5px solid var(--line);border-bottom-left-radius:5px}
+.msg.f{background:#DDF1EF;align-self:flex-end;border-bottom-right-radius:5px}
+.msg small{display:block;font-size:10px;color:var(--mute);font-weight:700}
+.prog{display:grid;gap:8px}
+.pb{font-size:12.5px;font-weight:700}
+.pb .bar{height:12px;border-radius:99px;background:var(--soft);margin-top:4px;overflow:hidden}
+.pb .bar i{display:block;height:100%;border-radius:99px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.pane.on .pb .bar i{width:var(--w)}
+.rep{display:flex;justify-content:space-between;align-items:center}
+.rep b{font-size:13px}
+
+/* WAITLIST */
+.wl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:50px;align-items:center}
+.board{background:#fff;border:2px solid var(--ink);border-radius:28px;padding:22px;box-shadow:10px 10px 0 var(--sun)}
+.bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.bh b{font-family:var(--h);font-size:22px}
+.bh span{font-size:13px;font-weight:700;color:var(--mute)}
+.slot{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:16px;padding:12px 14px;margin-bottom:14px;border:2px dashed transparent;transition:all .4s}
+.slot.free{background:#FFF5DA;border-color:#D9A21C}
+.slot.taken{background:#DDF1EF;border-color:var(--teal);border-style:solid}
+.slot b{font-family:var(--h);font-size:17px}
+.slot small{display:block;font-size:12.5px;color:var(--mute);font-weight:600}
+.slot .st{margin-left:auto;font-weight:800;font-size:12px;padding:5px 9px;border-radius:9px;background:#fff;white-space:nowrap}
+.queue{display:grid;gap:8px}
+.fam{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);transition:all .5s;font-size:14.5px}
+.fam .n{width:34px;height:34px;border-radius:11px;background:var(--soft);display:grid;place-items:center;font-weight:800}
+.fam small{display:block;color:var(--mute);font-size:12px;font-weight:600}
+.fam .s{font-size:11.5px;font-weight:800;padding:4px 8px;border-radius:8px;white-space:nowrap}
+.fam.ask{border-color:var(--sun);background:#FFFAEB}
+.fam.ask .s{background:var(--sun)}
+.fam.no{opacity:.45}
+.fam.no .s{background:#eee}
+.fam.yes{border-color:var(--teal);background:#EEF9F7}
+.fam.yes .s{background:var(--teal);color:#fff}
+.wa{margin-top:14px;background:#E7F5E3;border-radius:16px 16px 16px 5px;padding:12px 14px;font-size:14px;min-height:62px;transition:opacity .3s}
+.wa small{display:block;font-size:11px;font-weight:800;color:#3f7a46}
+.wlbtn{margin-top:16px}
+.wsteps{counter-reset:s;display:grid;gap:14px;margin-top:26px}
+.wsteps div{display:flex;gap:14px;align-items:flex-start;font-size:16px;color:#46545C}
+.wsteps div:before{counter-increment:s;content:counter(s);flex:none;width:34px;height:34px;border-radius:11px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-family:var(--h)}
+.wsteps b{color:var(--ink)}
+
+/* ROOM */
+.room{position:relative;border-radius:40px;overflow:hidden;min-height:78vh;display:flex;align-items:flex-end;border:3px solid var(--ink)}
+.room img{position:absolute;inset:0;width:100%;height:115%;object-fit:cover;will-change:transform}
+.room .card{position:relative;margin:28px;background:var(--cream);border:2px solid var(--ink);border-radius:26px;padding:26px;max-width:520px;box-shadow:6px 6px 0 var(--ink)}
+.room .card h2{font-size:clamp(30px,3.6vw,46px)}
+.room .card p{color:#46545C;margin-top:10px}
+
+/* TEAM */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.tm{background:#fff;border:2px solid var(--line);border-radius:24px;padding:22px;display:flex;gap:14px;align-items:flex-start}
+.tm .a{flex:none;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-family:var(--h);font-weight:800;font-size:20px;color:#fff}
+.tm b{font-family:var(--h);font-size:18px;display:block;line-height:1.2}
+.tm span{font-size:14px;color:var(--mute)}
+.tm em{display:block;font-style:normal;font-size:12.5px;font-weight:700;margin-top:6px;color:var(--teal)}
+.quote{margin-top:30px;background:var(--soft);border-radius:24px;padding:26px;font-family:var(--h);font-weight:600;font-size:clamp(20px,2.2vw,28px);line-height:1.3;max-width:900px}
+.quote small{display:block;font-family:var(--b);font-size:14px;font-weight:600;color:var(--mute);margin-top:10px}
+
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.price{border:2px solid var(--ink);border-radius:20px;padding:18px;background:#fff}
+.price b{font-family:var(--h);font-size:34px;display:block;line-height:1.1}
+.price span{font-size:14px;color:var(--mute);font-weight:600}
+
+.faq details{background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:10px}
+.faq summary{list-style:none;cursor:pointer;font-family:var(--h);font-weight:600;font-size:clamp(17px,1.8vw,21px);position:relative;padding-right:36px;display:block}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:0;top:-3px;font-size:26px;color:var(--coral);transition:transform .3s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{color:#46545C;margin-top:8px}
+
+.prop{background:var(--coral);color:#fff;border-radius:40px;padding:clamp(28px,5vw,64px);border:3px solid var(--ink);box-shadow:12px 12px 0 var(--ink)}
+.prop .tag{color:var(--ink)}
+.prop h2{margin:14px 0 28px;max-width:20ch}
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pg div{background:rgba(255,255,255,.14);border-radius:18px;padding:16px;font-size:15px}
+.pg b{display:block;font-family:var(--h);font-size:18px;margin-bottom:4px}
+.imp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0}
+.imp div{background:var(--cream);color:var(--ink);border-radius:18px;padding:18px}
+.imp b{font-family:var(--h);font-size:42px;display:block;line-height:1}
+.imp span{font-size:14px;color:#46545C}
+.prop .btn{background:var(--ink);color:#fff;box-shadow:0 5px 0 #0c1418}
+.fine{font-size:13px;opacity:.9;margin-top:18px;max-width:80ch}
+footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.fab{position:fixed;right:14px;bottom:14px;z-index:40;display:none;transition:opacity .3s}
+
+@media(max-width:1040px){
+ .nav nav{display:none}
+ .hgrid,.wl{grid-template-columns:1fr;gap:40px}
+ .areas{grid-template-columns:1fr 1fr}
+ .agrid{grid-template-columns:1fr;justify-items:center;gap:24px}
+ .agrid .feat{width:100%}
+ .feat.r{display:none}
+ .team,.prices{grid-template-columns:1fr}
+ .pg{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+ body{font-size:16px}
+ .wrap{width:calc(100% - 36px)}
+ .nav .btn,.logo small{display:none}
+ .hero{padding:96px 0 40px}
+ .s1{left:-6px}.s2{right:-6px}
+ .hpic .ph{box-shadow:8px 8px 0 var(--teal)}
+ .areas{grid-template-columns:1fr}
+ .appsec{margin:0 8px;border-radius:32px}
+ .feat.l{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+ .feat.l .fb{flex:0 0 78%;scroll-snap-align:start;border-color:rgba(255,255,255,.12)}
+ .phone{width:min(330px,100%)}
+ .scr{height:600px}
+ .board{padding:16px;box-shadow:6px 6px 0 var(--sun)}
+ .room{min-height:88svh;border-radius:28px}
+ .room .card{margin:14px;padding:20px}
+ .pg,.imp{grid-template-columns:1fr}
+ .prop{box-shadow:6px 6px 0 var(--ink)}
+ .fab{display:inline-flex}.fab.hide{opacity:0;pointer-events:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.lt{transform:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav"><div class="wrap">
+ <a href="#top" class="logo" aria-label="Capacita-le"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="14" fill="#E9725A"/><circle cx="18" cy="20" r="5" fill="#F2C14E"/><rect x="25" y="15" width="10" height="10" rx="3" fill="#3FA7A0"/><path d="M14 33 Q24 40 34 33" stroke="#FBF5EA" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>capacita-le<small data-t="lsub">Neurodesarrollo y aprendizaje</small></span></a>
+ <nav><a href="#areas" data-t="n1">Qué hacemos</a><a href="#app" data-t="n2">App familias</a><a href="#espera" data-t="n3">Lista de espera</a><a href="#equipo" data-t="n4">Equipo</a></nav>
+ <div class="nr"><div class="lang" role="group" aria-label="Idioma"><button data-lang="es" class="on">ES</button><button data-lang="en">EN</button></div><a href="#espera" class="btn btn-c" data-t="nb">Pedir plaza</a></div>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap hgrid">
+ <div>
+  <span class="tag" data-t="hT">Teatinos · Málaga</span>
+  <h1 id="h1" aria-label="Cada niño aprende a su ritmo."></h1>
+  <p class="lead" data-t="hP">Logopedia, psicología, terapia ocupacional y apoyo escolar para niños y adolescentes. Un mismo equipo que habla entre sí, y unas familias que saben en todo momento qué se trabaja y cómo seguir en casa.</p>
+  <div class="hcta"><a href="#espera" class="btn btn-c" data-t="hB1">Pedir valoración</a><a href="#app" class="btn btn-w" data-t="hB2">Ver la app de familias</a></div>
+  <div class="pills"><span>TDAH</span><span data-t="pl1">Dislexia</span><span>TEA</span><span data-t="pl2">Trastornos del lenguaje</span><span data-t="pl3">Integración sensorial</span><span data-t="pl4">Discalculia</span></div>
+ </div>
+ <div class="hpic rv">
+  <div class="ph"><img src="img/cap-therapy.webp" srcset="img/cap-therapy-sm.webp 728w, img/cap-therapy.webp 1456w" sizes="(max-width:1040px) 100vw, 45vw" alt="Terapeuta trabajando con bloques de colores y letras de madera junto a una niña"></div>
+  <div class="sticker s1"><span data-t="st1">⭐ 5,0 en Doctoralia</span><small data-t="st1s">familias verificadas</small></div>
+  <div class="sticker s2"><span data-t="st2">Grupos de máx. 3</span><small data-t="st2s">en apoyo escolar</small></div>
+ </div>
+</div></section>
+
+<section class="pad" id="areas" style="padding-top:40px"><div class="wrap">
+ <span class="tag rv" data-t="aT">Lo que hacemos</span>
+ <h2 class="rv" style="margin-top:10px;max-width:16ch" data-t="aH">Cuatro miradas sobre el mismo niño.</h2>
+ <div class="areas">
+  <div class="area rv"><div class="ic" style="background:var(--coral)"><svg viewBox="0 0 24 24"><path d="M4 12h3l2-5 3 10 2-5h6"/></svg></div><h3 data-t="a1h">Logopedia</h3><p data-t="a1p">Lenguaje, habla, deglución y lectoescritura. Atención temprana y método Sena.</p><ul><li data-t="a1a">Retraso del habla</li><li>TEL</li><li data-t="a1b">Terapia neuroauditiva</li></ul></div>
+  <div class="area rv"><div class="ic" style="background:var(--teal)"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8 21c0-3 2-5 4-5s4 2 4 5"/></svg></div><h3 data-t="a2h">Psicología</h3><p data-t="a2p">Evaluación e intervención con niños, adolescentes y sus familias. Enfoque Gestalt.</p><ul><li data-t="a2a">Evaluación</li><li data-t="a2b">Informes</li><li data-t="a2c">Emociones</li></ul></div>
+  <div class="area rv"><div class="ic" style="background:#D9A21C"><svg viewBox="0 0 24 24"><path d="M7 21V9a5 5 0 0 1 10 0v12"/><path d="M7 14h10"/></svg></div><h3 data-t="a3h">Terapia ocupacional</h3><p data-t="a3p">Integración sensorial, motricidad fina y autonomía en el día a día.</p><ul><li data-t="a3a">Sala sensorial</li><li data-t="a3b">Grafomotricidad</li></ul></div>
+  <div class="area rv"><div class="ic" style="background:#8A72C9"><svg viewBox="0 0 24 24"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h4"/></svg></div><h3 data-t="a4h">Psicopedagogía</h3><p data-t="a4p">Apoyo escolar adaptado en grupos de máximo tres niños. Técnicas de estudio.</p><ul><li data-t="a4a">Dislexia</li><li data-t="a4b">Disgrafía</li><li>TDAH</li></ul></div>
+ </div>
+</div></section>
+
+<section class="appsec pad" id="app"><div class="wrap">
+ <span class="tag rv" data-t="apT">App para familias</span>
+ <h2 class="rv" style="margin-top:10px;max-width:18ch" data-t="apH">Lo que pasa en la sesión, no se queda en la sesión.</h2>
+ <p class="lead rv" style="margin-top:16px" data-t="apP">Cada familia tiene su app con el horario, los ejercicios para casa que deja la terapeuta, mensajes con el equipo y los informes. Las preguntas de pasillo y los papeles sueltos se acaban.</p>
+ <div class="agrid">
+  <div class="feat l" id="featL"></div>
+  <div class="phone"><div class="scr">
+   <div class="sb"><span>9:41</span><span>●●● 4G</span></div>
+   <div class="ah"><div class="av">L</div><div><b data-t="kid">Lucas, 6 años</b><small data-t="kidS">Logopedia · Terapia ocupacional</small></div></div>
+   <div class="view" id="view"></div>
+   <div class="tabbar" id="tabbar"></div>
+  </div></div>
+  <div class="feat r" id="featR"></div>
+ </div>
+</div></section>
+
+<section class="pad" id="espera"><div class="wrap wl">
+ <div class="rv">
+  <span class="tag" data-t="wT">Lista de espera automática</span>
+  <h2 style="margin-top:10px" data-t="wH">Una cancelación ya no es un hueco vacío.</h2>
+  <p class="lead" style="margin-top:16px" data-t="wP">Estáis creciendo y la agenda va llena. Cuando una familia cancela, el sistema ofrece el hueco por WhatsApp a la siguiente de la lista que encaja por horario y especialidad. Quien acepta primero, se lo queda.</p>
+  <div class="wsteps"><div><span><b data-t="ws1b">Se libera un hueco.</b> <span data-t="ws1">Una familia cancela desde la app.</span></span></div><div><span><b data-t="ws2b">Se ofrece en orden.</b> <span data-t="ws2">A quien encaja por día, hora y terapia.</span></span></div><div><span><b data-t="ws3b">Un toque y listo.</b> <span data-t="ws3">La agenda se actualiza sola y recepción no llama a nadie.</span></span></div></div>
+ </div>
+ <div class="board rv" id="wl">
+  <div class="bh"><b data-t="wbH">Logopedia · jueves</b><span data-t="wbS">4 familias esperando</span></div>
+  <div class="slot" id="slot"><div><b>17:30 – 18:15</b><small id="slotS"></small></div><span class="st" id="slotSt"></span></div>
+  <div class="queue" id="queue"></div>
+  <div class="wa" id="wwa"></div>
+  <button class="btn btn-c wlbtn" id="wlRun" type="button" data-t="wlRun">Simular una cancelación</button>
+ </div>
+</div></section>
+
+<section class="pad" style="padding-top:0"><div class="wrap">
+ <div class="room rv" id="room"><img id="roomImg" src="img/cap-sensory.webp" srcset="img/cap-sensory-sm.webp 728w, img/cap-sensory.webp 1456w" sizes="100vw" alt="Sala de integración sensorial con columpio de tela, colchonetas y paneles de texturas" loading="lazy">
+  <div class="card"><span class="tag" data-t="rT">Terapia ocupacional</span><h2 style="margin-top:8px" data-t="rH">Columpio, texturas y piedras de equilibrio.</h2><p data-t="rP">La sala sensorial también entra en la app: la terapeuta marca qué ha funcionado hoy y propone una versión casera para el fin de semana.</p></div>
+ </div>
+</div></section>
+
+<section class="pad" id="equipo" style="padding-top:0"><div class="wrap">
+ <span class="tag rv" data-t="eT">Equipo</span>
+ <h2 class="rv" style="margin-top:10px" data-t="eH">Personas, antes que siglas.</h2>
+ <div class="team">
+  <div class="tm rv"><div class="a" style="background:var(--teal)">MM</div><div><b>María Mellado León</b><span data-t="t1">Psicóloga · Gestalt y método Sena</span><em data-t="t1e">Evaluación e informes</em></div></div>
+  <div class="tm rv"><div class="a" style="background:var(--coral)">AF</div><div><b>Alicia M.ª Fernández Gómez</b><span data-t="t2">Logopeda · Atención temprana</span><em data-t="t2e">Lenguaje y foniatría</em></div></div>
+  <div class="tm rv"><div class="a" style="background:#8A72C9">ER</div><div><b>Emilio R. Romero Corrales</b><span data-t="t3">Psicólogo</span><em data-t="t3e">Niños y adolescentes</em></div></div>
+ </div>
+ <div class="quote rv"><span data-t="q">“Sesiones muy bien estructuradas y planificadas. Los avances se ven poco a poco y la cercanía hace que los niños confíen.”</span><small data-t="qs">Resumen de opiniones verificadas en Doctoralia</small></div>
+ <div class="prices">
+  <div class="price rv"><b>55 €</b><span data-t="pr1">Sesión individual de logopedia (desde)</span></div>
+  <div class="price rv"><b>75 €</b><span data-t="pr2">Sesión de evaluación (desde)</span></div>
+  <div class="price rv"><b>3</b><span data-t="pr3">Niños como máximo por grupo de apoyo escolar</span></div>
+ </div>
+</div></section>
+
+<section class="pad" style="padding-top:0"><div class="wrap" style="max-width:900px">
+ <span class="tag rv" data-t="fT">Preguntas de familias</span><h2 class="rv" style="margin:10px 0 24px" data-t="fH">Antes de la primera visita</h2>
+ <div class="faq">
+  <details class="rv"><summary data-t="f1q">¿Cómo empezamos?</summary><p data-t="f1a">Con una sesión informativa y, si hace falta, una evaluación. Después os proponemos un plan con objetivos claros y las terapias que tienen sentido.</p></details>
+  <details class="rv"><summary data-t="f2q">¿Hacéis informes para el colegio?</summary><p data-t="f2a">Sí: informes psicológicos y de evolución de logopedia. En la app quedan guardados para descargarlos cuando los pida el centro.</p></details>
+  <details class="rv"><summary data-t="f3q">¿Qué pasa si no hay plaza ahora?</summary><p data-t="f3a">Entráis en la lista de espera y en cuanto se libera un hueco que os encaja, os llega por WhatsApp para aceptarlo con un toque.</p></details>
+  <details class="rv"><summary data-t="f4q">¿Dónde estáis?</summary><p data-t="f4a">En el Bulevar Louis Pasteur 5, local 3, en Teatinos, junto a la Universidad.</p></details>
+ </div>
+</div></section>
+
+<section class="pad" style="padding-top:0" id="propuesta"><div class="wrap"><div class="prop rv">
+ <span class="tag" data-t="pT">Boceto preparado por Nokoko para Capacita-le</span>
+ <h2 data-t="pH">Más tiempo para terapia, menos para WhatsApps y papeles.</h2>
+ <div class="pg">
+  <div><b data-t="p1b">App de familias</b><span data-t="p1">Horario, ejercicios para casa, mensajes e informes en un sitio.</span></div>
+  <div><b data-t="p2b">Lista de espera sola</b><span data-t="p2">Los huecos que se liberan se ocupan sin llamar a nadie.</span></div>
+  <div><b data-t="p3b">Recordatorios</b><span data-t="p3">El día antes de cada sesión, con opción de cancelar a tiempo.</span></div>
+  <div><b data-t="p4b">Web nueva</b><span data-t="p4">Con movimiento, ES/EN y pensada para el móvil de las familias.</span></div>
+ </div>
+ <div class="imp"><div><b>≈35 h</b><span data-t="i1">al mes de mensajes, llamadas y cambios de cita que deja de hacer el equipo</span></div><div><b>−40 %</b><span data-t="i2">de huecos vacíos por cancelación (estimación)</span></div><div><b>1</b><span data-t="i3">sitio donde la familia lo tiene todo</span></div></div>
+ <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener"><span data-t="pBtn">Hablarlo con Romeo por WhatsApp</span> →</a>
+ <p class="fine" data-t="pFine">Boceto ilustrativo hecho sin acceso a vuestros sistemas: las imágenes están creadas con IA, y las familias, niños y mensajes son de ejemplo. Los datos del centro y del equipo salen de información pública.</p>
+</div></div></section>
+</main>
+<footer><div class="wrap"><span>Capacita-le · Bulevar Louis Pasteur 5, local 3 · 29010 Málaga · 615 07 82 14</span><span>Nokoko · nokoko.es</span></div></footer>
+<a href="#espera" class="btn btn-c fab hide" id="fab" data-t="nb">Pedir plaza</a>
+
+<script>
+(()=>{
+const I={
+es:{lsub:"Neurodesarrollo y aprendizaje",n1:"Qué hacemos",n2:"App familias",n3:"Lista de espera",n4:"Equipo",nb:"Pedir plaza",h1:"Cada niño aprende|a su ritmo.",
+hT:"Teatinos · Málaga",hP:"Logopedia, psicología, terapia ocupacional y apoyo escolar para niños y adolescentes. Un mismo equipo que habla entre sí, y unas familias que saben en todo momento qué se trabaja y cómo seguir en casa.",hB1:"Pedir valoración",hB2:"Ver la app de familias",pl1:"Dislexia",pl2:"Trastornos del lenguaje",pl3:"Integración sensorial",pl4:"Discalculia",st1:"⭐ 5,0 en Doctoralia",st1s:"familias verificadas",st2:"Grupos de máx. 3",st2s:"en apoyo escolar",
+aT:"Lo que hacemos",aH:"Cuatro miradas sobre el mismo niño.",a1h:"Logopedia",a1p:"Lenguaje, habla, deglución y lectoescritura. Atención temprana y método Sena.",a1a:"Retraso del habla",a1b:"Terapia neuroauditiva",a2h:"Psicología",a2p:"Evaluación e intervención con niños, adolescentes y sus familias. Enfoque Gestalt.",a2a:"Evaluación",a2b:"Informes",a2c:"Emociones",a3h:"Terapia ocupacional",a3p:"Integración sensorial, motricidad fina y autonomía en el día a día.",a3a:"Sala sensorial",a3b:"Grafomotricidad",a4h:"Psicopedagogía",a4p:"Apoyo escolar adaptado en grupos de máximo tres niños. Técnicas de estudio.",a4a:"Dislexia",a4b:"Disgrafía",
+apT:"App para familias",apH:"Lo que pasa en la sesión, no se queda en la sesión.",apP:"Cada familia tiene su app con el horario, los ejercicios para casa que deja la terapeuta, mensajes con el equipo y los informes. Las preguntas de pasillo y los papeles sueltos se acaban.",kid:"Lucas, 6 años",kidS:"Logopedia · Terapia ocupacional",
+F:[["📅","Hoy","Próxima sesión, cambios y recordatorios.","var(--teal)"],["🏠","En casa","Ejercicios de 10 minutos con vídeo de la terapeuta.","var(--coral)"],["💬","Mensajes","Hablad con el equipo sin dar vuestro móvil personal.","#D9A21C"],["📈","Progreso","Objetivos, avances e informes para el cole.","#8A72C9"]],
+tabs:["Hoy","En casa","Mensajes","Progreso"],
+next:"PRÓXIMA SESIÓN",nextT:"Logopedia con Alicia",day:"Jue 17:30",remind:"Recordatorio enviado",moveB:"Cambiar",
+today:"Esta semana",tw:[["Lun","TO"],["Mar",""],["Mié","Log"],["Jue","Log"],["Vie",""]],
+note:"NOTA DE LA SESIÓN",noteT:"Hoy Lucas ha dicho la /r/ en 8 de 10 palabras. ¡Récord! 🎉",
+exH:"Ejercicios de esta semana",ex:[["Soplar burbujas","Respiración · 5 min","cap-materials"],["Cartas de animales","Vocabulario · 10 min","cap-therapy"],["Espejo y lengua","Praxias · 5 min","cap-materials"]],streakH:"Racha en casa",
+msgs:[["t","Hola Marta, hoy Lucas ha trabajado muy bien. Os dejo el ejercicio del espejo para casa 😊","Alicia · 18:20"],["f","¡Genial! ¿Lo hacemos todos los días?","Tú · 18:31"],["t","Con 3 o 4 días es perfecto. Marcadlo en la app y así lo veo.","Alicia · 18:33"]],
+pr:[["Fonema /r/",80,"var(--coral)"],["Vocabulario",65,"var(--teal)"],["Atención en mesa",55,"#D9A21C"],["Motricidad fina",70,"#8A72C9"]],prH:"Objetivos del trimestre",rep:"Informe de evolución · oct.",dl:"Descargar",
+wT:"Lista de espera automática",wH:"Una cancelación ya no es un hueco vacío.",wP:"Estáis creciendo y la agenda va llena. Cuando una familia cancela, el sistema ofrece el hueco por WhatsApp a la siguiente de la lista que encaja por horario y especialidad. Quien acepta primero, se lo queda.",
+ws1b:"Se libera un hueco.",ws1:"Una familia cancela desde la app.",ws2b:"Se ofrece en orden.",ws2:"A quien encaja por día, hora y terapia.",ws3b:"Un toque y listo.",ws3:"La agenda se actualiza sola y recepción no llama a nadie.",
+wbH:"Logopedia · jueves",wbS:"4 familias esperando",wlRun:"Simular una cancelación",wlAgain:"Volver a simular",
+slot0:["Ocupado · Hugo (7 años)","OCUPADO"],slot1:["Hugo ha cancelado desde la app","LIBRE"],slot2:["Reservado para Martina","RESERVADO"],
+Q:[["Familia de Daniela","Solo mañanas","espera"],["Familia de Martina","Jueves por la tarde","espera"],["Familia de Pablo","Lunes y miércoles","espera"],["Familia de Irene","Cualquier tarde","espera"]],
+qst:{wait:"En espera",skip:"No encaja",ask:"Ofrecido",no:"No puede",yes:"Aceptado ✓"},
+wa0:"Aquí aparecerán los mensajes que envía el sistema.",waA:"🟡 Hola, se ha liberado un hueco de logopedia el jueves a las 17:30. ¿Lo queréis para Martina? Responded SÍ y es vuestro.",waB:"✅ ¡Hecho! Martina tiene cita el jueves a las 17:30 con Alicia. Os lo hemos añadido a la app.",waL:"WHATSAPP · AUTOMÁTICO",
+rT:"Terapia ocupacional",rH:"Columpio, texturas y piedras de equilibrio.",rP:"La sala sensorial también entra en la app: la terapeuta marca qué ha funcionado hoy y propone una versión casera para el fin de semana.",
+eT:"Equipo",eH:"Personas, antes que siglas.",t1:"Psicóloga · Gestalt y método Sena",t1e:"Evaluación e informes",t2:"Logopeda · Atención temprana",t2e:"Lenguaje y foniatría",t3:"Psicólogo",t3e:"Niños y adolescentes",
+q:"“Sesiones muy bien estructuradas y planificadas. Los avances se ven poco a poco y la cercanía hace que los niños confíen.”",qs:"Resumen de opiniones verificadas en Doctoralia",pr1:"Sesión individual de logopedia (desde)",pr2:"Sesión de evaluación (desde)",pr3:"Niños como máximo por grupo de apoyo escolar",
+fT:"Preguntas de familias",fH:"Antes de la primera visita",f1q:"¿Cómo empezamos?",f1a:"Con una sesión informativa y, si hace falta, una evaluación. Después os proponemos un plan con objetivos claros y las terapias que tienen sentido.",f2q:"¿Hacéis informes para el colegio?",f2a:"Sí: informes psicológicos y de evolución de logopedia. En la app quedan guardados para descargarlos cuando los pida el centro.",f3q:"¿Qué pasa si no hay plaza ahora?",f3a:"Entráis en la lista de espera y en cuanto se libera un hueco que os encaja, os llega por WhatsApp para aceptarlo con un toque.",f4q:"¿Dónde estáis?",f4a:"En el Bulevar Louis Pasteur 5, local 3, en Teatinos, junto a la Universidad.",
+pT:"Boceto preparado por Nokoko para Capacita-le",pH:"Más tiempo para terapia, menos para WhatsApps y papeles.",p1b:"App de familias",p1:"Horario, ejercicios para casa, mensajes e informes en un sitio.",p2b:"Lista de espera sola",p2:"Los huecos que se liberan se ocupan sin llamar a nadie.",p3b:"Recordatorios",p3:"El día antes de cada sesión, con opción de cancelar a tiempo.",p4b:"Web nueva",p4:"Con movimiento, ES/EN y pensada para el móvil de las familias.",i1:"al mes de mensajes, llamadas y cambios de cita que deja de hacer el equipo",i2:"de huecos vacíos por cancelación (estimación)",i3:"sitio donde la familia lo tiene todo",pBtn:"Hablarlo con Romeo por WhatsApp",pFine:"Boceto ilustrativo hecho sin acceso a vuestros sistemas: las imágenes están creadas con IA, y las familias, niños y mensajes son de ejemplo. Los datos del centro y del equipo salen de información pública.",
+wa:"Hola Romeo, he visto el boceto de la app de familias para Capacita-le. Me gustaría hablarlo."},
+en:{lsub:"Neurodevelopment & learning",n1:"What we do",n2:"Family app",n3:"Waiting list",n4:"Team",nb:"Request a place",h1:"Every child learns|at their own pace.",
+hT:"Teatinos · Málaga",hP:"Speech therapy, psychology, occupational therapy and learning support for children and teenagers. One team that talks to each other, and families who always know what is being worked on and how to continue at home.",hB1:"Request an assessment",hB2:"See the family app",pl1:"Dyslexia",pl2:"Language disorders",pl3:"Sensory integration",pl4:"Dyscalculia",st1:"⭐ 5.0 on Doctoralia",st1s:"verified families",st2:"Groups of max. 3",st2s:"in learning support",
+aT:"What we do",aH:"Four perspectives on the same child.",a1h:"Speech therapy",a1p:"Language, speech, swallowing and literacy. Early intervention and the Sena method.",a1a:"Speech delay",a1b:"Neuro-auditory therapy",a2h:"Psychology",a2p:"Assessment and therapy for children, teenagers and their families. Gestalt approach.",a2a:"Assessment",a2b:"Reports",a2c:"Emotions",a3h:"Occupational therapy",a3p:"Sensory integration, fine motor skills and everyday independence.",a3a:"Sensory room",a3b:"Handwriting",a4h:"Educational psychology",a4p:"Adapted learning support in groups of up to three children. Study skills.",a4a:"Dyslexia",a4b:"Dysgraphia",
+apT:"Family app",apH:"What happens in the session doesn't stay in the session.",apP:"Each family gets an app with the schedule, the home exercises the therapist sets, messages with the team and reports. No more corridor questions or loose papers.",kid:"Lucas, 6",kidS:"Speech · Occupational therapy",
+F:[["📅","Today","Next session, changes and reminders.","var(--teal)"],["🏠","At home","10-minute exercises with a video from the therapist.","var(--coral)"],["💬","Messages","Talk to the team without sharing personal numbers.","#D9A21C"],["📈","Progress","Goals, progress and reports for school.","#8A72C9"]],
+tabs:["Today","At home","Messages","Progress"],
+next:"NEXT SESSION",nextT:"Speech therapy with Alicia",day:"Thu 17:30",remind:"Reminder sent",moveB:"Change",
+today:"This week",tw:[["Mon","OT"],["Tue",""],["Wed","ST"],["Thu","ST"],["Fri",""]],
+note:"SESSION NOTE",noteT:"Today Lucas said the /r/ sound in 8 out of 10 words. A record! 🎉",
+exH:"This week's exercises",ex:[["Blowing bubbles","Breathing · 5 min","cap-materials"],["Animal cards","Vocabulary · 10 min","cap-therapy"],["Mirror and tongue","Oral motor · 5 min","cap-materials"]],streakH:"Home streak",
+msgs:[["t","Hi Marta, Lucas worked really well today. Here's the mirror exercise for home 😊","Alicia · 18:20"],["f","Great! Should we do it every day?","You · 18:31"],["t","3 or 4 days is perfect. Tick it in the app so I can see it.","Alicia · 18:33"]],
+pr:[["/r/ sound",80,"var(--coral)"],["Vocabulary",65,"var(--teal)"],["Table attention",55,"#D9A21C"],["Fine motor",70,"#8A72C9"]],prH:"This term's goals",rep:"Progress report · Oct.",dl:"Download",
+wT:"Automatic waiting list",wH:"A cancellation is no longer an empty slot.",wP:"You're growing and the diary is full. When a family cancels, the system offers the slot on WhatsApp to the next family on the list that fits the time and therapy. Whoever accepts first gets it.",
+ws1b:"A slot opens up.",ws1:"A family cancels from the app.",ws2b:"It's offered in order.",ws2:"To whoever fits the day, time and therapy.",ws3b:"One tap and done.",ws3:"The diary updates itself and reception calls nobody.",
+wbH:"Speech therapy · Thursday",wbS:"4 families waiting",wlRun:"Simulate a cancellation",wlAgain:"Simulate again",
+slot0:["Taken · Hugo (7)","TAKEN"],slot1:["Hugo cancelled from the app","FREE"],slot2:["Booked for Martina","BOOKED"],
+Q:[["Daniela's family","Mornings only","espera"],["Martina's family","Thursday afternoons","espera"],["Pablo's family","Mon & Wed","espera"],["Irene's family","Any afternoon","espera"]],
+qst:{wait:"Waiting",skip:"Doesn't fit",ask:"Offered",no:"Can't",yes:"Accepted ✓"},
+wa0:"Messages sent by the system will appear here.",waA:"🟡 Hi, a speech therapy slot has opened on Thursday at 17:30. Would you like it for Martina? Reply YES and it's yours.",waB:"✅ Done! Martina has an appointment on Thursday at 17:30 with Alicia. It's been added to your app.",waL:"WHATSAPP · AUTOMATIC",
+rT:"Occupational therapy",rH:"Swing, textures and balance stones.",rP:"The sensory room goes into the app too: the therapist notes what worked today and suggests a home version for the weekend.",
+eT:"Team",eH:"People before acronyms.",t1:"Psychologist · Gestalt and Sena method",t1e:"Assessment and reports",t2:"Speech therapist · Early intervention",t2e:"Language and phoniatrics",t3:"Psychologist",t3e:"Children and teenagers",
+q:"“Very well structured and planned sessions. Progress comes little by little, and the warmth makes children trust her.”",qs:"Summary of verified Doctoralia reviews",pr1:"Individual speech therapy session (from)",pr2:"Assessment session (from)",pr3:"Children at most per learning-support group",
+fT:"Family questions",fH:"Before the first visit",f1q:"How do we start?",f1a:"With an information session and, if needed, an assessment. Then we propose a plan with clear goals and the therapies that make sense.",f2q:"Do you write reports for school?",f2a:"Yes: psychological reports and speech therapy progress reports. They stay in the app to download whenever the school asks.",f3q:"What if there's no place right now?",f3a:"You join the waiting list and as soon as a slot that suits you opens, you get it on WhatsApp to accept with one tap.",f4q:"Where are you?",f4a:"Bulevar Louis Pasteur 5, unit 3, in Teatinos, next to the University.",
+pT:"Mock-up prepared by Nokoko for Capacita-le",pH:"More time for therapy, less for WhatsApps and paperwork.",p1b:"Family app",p1:"Schedule, home exercises, messages and reports in one place.",p2b:"Self-running waiting list",p2:"Freed-up slots get filled without calling anyone.",p3b:"Reminders",p3:"The day before every session, with the option to cancel in time.",p4b:"New website",p4:"With motion, ES/EN and built for families' phones.",i1:"a month of messages, calls and rescheduling the team no longer does",i2:"empty slots from cancellations (estimate)",i3:"place where the family has everything",pBtn:"Talk it over with Romeo on WhatsApp",pFine:"Illustrative mock-up made without access to your systems: images are AI-generated, and families, children and messages are examples. Centre and team details come from public information.",
+wa:"Hi Romeo, I've seen the family app mock-up for Capacita-le. I'd like to talk about it."}
+};
+let L="es";try{const q=new URLSearchParams(location.search).get("lang");const s=localStorage.getItem("cap-lang");if(q==="en"||q==="es")L=q;else if(s)L=s;}catch(e){}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],T=k=>I[L][k];
+
+function h1(){const lines=T("h1").split("|");let k=0;const cols=["c1","c2","c3","c4"];
+ $("#h1").innerHTML=lines.map((ln,li)=>`<span style="display:block">${ln.split(" ").map(w=>`<span class="word">${[...w].map(ch=>`<span class="lt ${li===1&&ch!=="."?cols[(k)%4]:""}" style="--d:${(k++)*0.035}s;--r:${(Math.random()*60-30).toFixed(0)}deg">${ch}</span>`).join("")}</span>`).join(" ")}</span>`).join("");
+ $("#h1").setAttribute("aria-label",lines.join(" "));}
+
+/* APP */
+let tab=0,auto=null;
+function panes(){const ex=T("ex");return [
+`<div class="c next"><small>${T("next")}</small><h5>${T("nextT")}</h5><div class="row"><span class="big">${T("day")}</span><span class="mini">${T("moveB")}</span></div><small style="display:block;margin-top:8px">✓ ${T("remind")}</small></div>
+<div class="c"><small>${T("today")}</small><div class="streak">${T("tw").map(d=>`<i class="${d[1]?"y":""}">${d[0]}<br>${d[1]}</i>`).join("")}</div></div>
+<div class="c"><small>${T("note")}</small><p style="margin-top:4px">${T("noteT")}</p></div>`,
+`<div class="c"><h5>${T("exH")}</h5></div>`+ex.map((e,i)=>`<div class="c ex"><div class="th" style="background-image:url(img/${e[2]}-sm.webp)"></div><div><h5>${e[0]}</h5><small>${e[1]}</small></div><button type="button" class="done ${i===0?"y":""}" aria-label="ok">✓</button></div>`).join("")+`<div class="c"><small>${T("streakH")}</small><div class="streak">${["L","M","X","J","V","S","D"].map((d,i)=>`<i class="${i<4?"y":""}">${d}</i>`).join("")}</div></div>`,
+`<div style="display:flex;flex-direction:column;gap:8px;padding-top:4px">${T("msgs").map(m=>`<div class="msg ${m[0]}">${m[1]}<small>${m[2]}</small></div>`).join("")}</div>`,
+`<div class="c"><h5>${T("prH")}</h5><div class="prog" style="margin-top:8px">${T("pr").map(p=>`<div class="pb">${p[0]}<div class="bar"><i style="--w:${p[1]}%;background:${p[2]}"></i></div></div>`).join("")}</div></div><div class="c rep"><div><b>📄 ${T("rep")}</b><br><small>PDF · 2 pág.</small></div><span class="mini" style="background:var(--soft)">${T("dl")}</span></div>`];}
+function renderApp(){const P=panes();$("#view").innerHTML=P.map((p,i)=>`<div class="pane ${i===tab?"on":""}">${p}</div>`).join("");
+ $("#tabbar").innerHTML=T("tabs").map((t,i)=>`<button type="button" class="${i===tab?"on":""}" data-i="${i}"><span>${T("F")[i][0]}</span>${t}</button>`).join("");
+ const F=T("F");const fb=(f,i)=>`<button type="button" class="fb ${i===tab?"on":""}" data-i="${i}"><i style="background:${f[3]}">${f[0]}</i><span><b>${f[1]}</b>${f[2]}</span></button>`;
+ if(innerWidth<=1040){$("#featL").innerHTML=F.map(fb).join("");$("#featR").innerHTML="";}else{$("#featL").innerHTML=F.slice(0,2).map((f,i)=>fb(f,i)).join("");$("#featR").innerHTML=F.slice(2).map((f,i)=>fb(f,i+2)).join("");}
+ $$("#tabbar button,.fb").forEach(b=>b.onclick=()=>{go(+b.dataset.i);stopAuto();});
+ $$(".ex .done").forEach(b=>b.onclick=()=>b.classList.toggle("y"));}
+function go(i){tab=i;$$(".pane").forEach((p,k)=>p.classList.toggle("on",k===i));$$("#tabbar button").forEach((b,k)=>b.classList.toggle("on",k===i));$$(".fb").forEach(b=>b.classList.toggle("on",+b.dataset.i===i));}
+function startAuto(){if(auto)return;auto=setInterval(()=>go((tab+1)%4),3800);}function stopAuto(){clearInterval(auto);auto=true;}
+
+/* WAITLIST */
+let wl=0,wlT=[];
+function renderWL(state){const q=T("Q"),qs=T("qst");const st=state||[];
+ $("#queue").innerHTML=q.map((f,i)=>`<div class="fam ${st[i]||""}"><span class="n">${i+1}</span><span>${f[0]}<small>${f[1]}</small></span><span class="s">${qs[{ask:"ask",no:"no",yes:"yes",skip:"skip"}[st[i]]||"wait"]}</span></div>`).join("");}
+function setSlot(k){const s=T("slot"+k);$("#slotS").textContent=s[0];$("#slotSt").textContent=s[1];$("#slot").className="slot "+(k===1?"free":k===2?"taken":"");}
+function setWA(t){$("#wwa").innerHTML=`<small>${T("waL")}</small>${t}`;}
+function resetWL(){wlT.forEach(clearTimeout);wlT=[];setSlot(0);renderWL();setWA(T("wa0"));$("#wlRun").textContent=T("wlRun");}
+function runWL(){resetWL();const seq=[[400,()=>setSlot(1)],[1500,()=>renderWL(["no"])],[2400,()=>{renderWL(["no","ask"]);setWA(T("waA"));}],[4200,()=>{renderWL(["no","yes"]);setSlot(2);setWA(T("waB"));$("#wlRun").textContent=T("wlAgain");}]];
+ seq.forEach(([t,f])=>wlT.push(setTimeout(f,t)));}
+$("#wlRun").onclick=runWL;
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");if(e.target.id==="wl")setTimeout(runWL,500);io.unobserve(e.target);}),{threshold:.2});
+$$(".rv").forEach(e=>io.observe(e));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)startAuto();}),{threshold:.4});io2.observe($(".phone"));
+
+let lastY=0;function onScroll(){const y=scrollY;$("#nav").classList.toggle("solid",y>30);
+ const r=$("#room").getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)$("#roomImg").style.transform=`translateY(${(r.top/innerHeight)*-10-5}%)`;
+ const w=$("#espera").getBoundingClientRect();$("#fab").classList.toggle("hide",y<innerHeight*.7||(w.top<innerHeight&&w.bottom>0)||y>lastY);lastY=y;}
+addEventListener("scroll",onScroll,{passive:true});
+let lw=innerWidth;addEventListener("resize",()=>{if((lw<=1040)!==(innerWidth<=1040)){lw=innerWidth;renderApp();}});
+
+function applyLang(){document.documentElement.lang=L;$$("[data-t]").forEach(el=>{const v=I[L][el.dataset.t];if(typeof v==="string")el.innerHTML=v;});
+ $$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===L));$("#waBtn").href="https://wa.me/34625494511?text="+encodeURIComponent(T("wa"));
+ h1();renderApp();resetWL();try{localStorage.setItem("cap-lang",L)}catch(e){}}
+$$(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.lang;applyLang();});
+applyLang();onScroll();
+})();
+</script>
+</body>
+</html>
