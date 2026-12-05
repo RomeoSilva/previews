@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Clínica Zaragoza · Podología y fisioterapia en Teatinos — Boceto</title>
+<meta name="description" content="Boceto de Nokoko para Clínica Zaragoza: mapa del dolor, recepción por WhatsApp 24/7 y seguimiento de plantillas.">
+<meta name="theme-color" content="#F5F1E8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2A27'/%3E%3Cpath d='M18 20h28L20 44h26' fill='none' stroke='%23F5F1E8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 14v10M9 19h10' stroke='%23EE7D1E' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800;900&family=Onest:wght@400;500;600;700&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--cal:#F5F1E8;--hueso:#E8E1D3;--ink:#1F2A27;--ink2:#3C4844;--mute:#6E7873;--mand:#EE7D1E;--mand2:#C95F08;--salvia:#8FA89B;--salvia2:#DCE5DF;--white:#FFFDF8;
+--h:'Gabarito',system-ui,sans-serif;--b:'Onest',system-ui,sans-serif;--m:'Martian Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--cal);color:var(--ink);font-family:var(--b);font-size:17px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}a{color:inherit;text-decoration:none}
+svg{display:block}
+.wrap{width:min(1200px,100% - 44px);margin-inline:auto}
+h1,h2,h3{font-family:var(--h);font-weight:800;line-height:1;letter-spacing:-.025em}
+h2{font-size:clamp(36px,5.2vw,70px)}
+h3{font-size:22px;letter-spacing:-.01em}
+.k{font-family:var(--m);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mand2);display:inline-flex;gap:10px;align-items:center}
+.k:before{content:"";width:18px;height:2px;background:currentColor}
+.lead{font-size:clamp(16.5px,1.35vw,19px);color:var(--ink2);max-width:56ch}
+.pad{padding:clamp(84px,10vw,140px) 0}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:15px 24px;font-weight:600;font-size:16px;transition:transform .25s,background .25s}
+.btn svg{width:18px;height:18px}
+.btn-m{background:var(--mand);color:#fff}.btn-m:hover{background:var(--mand2);transform:translateY(-2px)}
+.btn-o{border:1.5px solid var(--ink)}.btn-o:hover{background:var(--ink);color:var(--cal)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(245,241,232,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--hueso)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:14px}
+.logo{display:flex;align-items:center;gap:11px}
+.logo svg{width:42px;height:42px;flex:none}
+.logo b{font-family:var(--h);font-weight:900;font-size:21px;letter-spacing:-.02em;line-height:1;display:block}
+.logo small{display:block;font-family:var(--m);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.nav nav{display:flex;gap:26px;font-weight:500;font-size:15px}
+.nav nav a:hover{color:var(--mand2)}
+.nr{display:flex;gap:10px;align-items:center}
+.lang{display:flex;border:1.5px solid var(--ink);border-radius:99px;padding:2px;font-family:var(--m);font-size:11px}
+.lang button{padding:5px 9px;border-radius:99px}.lang button.on{background:var(--ink);color:var(--cal)}
+.nav .btn{padding:10px 18px;font-size:14px}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 50px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(50px,6.2vw,92px)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln span{display:inline-block;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .ln:nth-child(2) span{animation-delay:.12s}.hero h1 .ln:nth-child(3) span{animation-delay:.24s}
+.hero h1 em{font-style:normal;color:var(--mand)}
+@keyframes up{to{transform:none}}
+.hero .lead{margin:24px 0 30px;opacity:0;animation:fade .9s .5s forwards}
+.hcta{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fade .9s .65s forwards}
+@keyframes fade{to{opacity:1}}
+.hstats{display:flex;gap:30px;margin-top:40px;flex-wrap:wrap;opacity:0;animation:fade .9s .8s forwards}
+.hstats div{border-left:2px solid var(--mand);padding-left:12px}
+.hstats b{font-family:var(--h);font-size:30px;font-weight:800;line-height:1;display:block}
+.hstats small{font-size:13px;color:var(--mute)}
+
+/* pressure plate */
+.plate{position:relative;background:var(--ink);border-radius:28px;padding:22px 22px 18px;color:var(--cal);box-shadow:0 40px 80px -30px rgba(31,42,39,.55)}
+.plate .top{display:flex;justify-content:space-between;font-family:var(--m);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#A9B6B0}
+.plate .top i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ADE80;margin-right:7px;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.feet{position:relative;margin:14px auto 6px;max-width:420px}
+.feet svg{width:100%;height:auto}
+.scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--mand),transparent);box-shadow:0 0 14px var(--mand);top:0;animation:scan 3.2s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes scan{0%{top:2%}50%{top:96%}100%{top:2%}}
+.blob{transform-box:fill-box;transform-origin:center;animation:breathe 3.2s ease-in-out infinite}
+.blob.b2{animation-delay:.4s}.blob.b3{animation-delay:.8s}
+@keyframes breathe{0%,100%{transform:scale(.86);opacity:.75}50%{transform:scale(1.05);opacity:1}}
+.read{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.read div{background:rgba(255,255,255,.06);border-radius:14px;padding:10px 12px}
+.read small{font-family:var(--m);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#A9B6B0;display:block}
+.read b{font-family:var(--h);font-size:22px;font-weight:700}
+.legend{display:flex;align-items:center;gap:8px;font-family:var(--m);font-size:9.5px;color:#A9B6B0;margin-top:12px}
+.legend span{flex:1;height:6px;border-radius:9px;background:linear-gradient(90deg,#2B5D8A,#3FA796,#D9D24A,#EE7D1E,#D6322B)}
+.chip{position:absolute;background:var(--white);color:var(--ink);border-radius:14px;padding:9px 13px;font-size:13px;font-weight:600;box-shadow:0 14px 30px -12px rgba(0,0,0,.35);display:flex;gap:8px;align-items:center}
+.chip svg{width:16px;height:16px;color:var(--mand)}
+.chip.c1{left:-26px;top:22%;animation:float 6s ease-in-out infinite}
+.chip.c2{right:-18px;bottom:24%;animation:float 6s 1.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* marquee */
+.mq{border-block:1px solid var(--hueso);overflow:hidden;padding:18px 0;background:var(--white)}
+.mq .t{display:flex;gap:40px;width:max-content;animation:mq 38s linear infinite;font-family:var(--h);font-weight:700;font-size:22px;white-space:nowrap}
+.mq .t span{display:flex;align-items:center;gap:40px}
+.mq .t span:after{content:"+";color:var(--mand);font-weight:900}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* PAIN MAP */
+.pm{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;align-items:start;margin-top:50px}
+.pmL{position:sticky;top:100px;background:var(--white);border:1px solid var(--hueso);border-radius:28px;padding:26px}
+.pmL svg{width:100%;max-width:380px;margin:0 auto;height:auto}
+.zone{fill:var(--salvia2);stroke:var(--ink);stroke-width:1.4;cursor:pointer;transition:fill .25s}
+.zone:hover{fill:#F7C9A0}.zone.on{fill:var(--mand)}
+.zl{font-family:var(--m);font-size:9px;fill:var(--ink2);pointer-events:none;letter-spacing:.04em}
+.zbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.zbtns button{border:1.5px solid var(--hueso);border-radius:99px;padding:7px 13px;font-size:14px;font-weight:500;background:var(--cal)}
+.zbtns button.on{background:var(--ink);color:var(--cal);border-color:var(--ink)}
+.res{background:var(--ink);color:var(--cal);border-radius:28px;padding:30px;min-height:420px}
+.res .k{color:var(--mand)}
+.res h3{font-size:clamp(26px,2.6vw,36px);margin:12px 0 14px}
+.res p{color:#C9D2CE}
+.res ul{list-style:none;margin:18px 0;display:grid;gap:8px}
+.res li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}
+.res li:before{content:"";width:8px;height:8px;border-radius:2px;background:var(--mand);margin-top:8px;flex:none}
+.who{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.07);border-radius:18px;padding:14px;margin:18px 0}
+.av{width:46px;height:46px;border-radius:50%;background:var(--salvia);color:var(--ink);display:grid;place-items:center;font-family:var(--h);font-weight:800;flex:none}
+.who small{display:block;color:#A9B6B0;font-size:13px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;font-family:var(--m);font-size:11px;color:#A9B6B0;margin-bottom:18px}
+.meta span{border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:5px 10px}
+.res .note{font-size:12.5px;color:#8C9893;margin-top:14px}
+.fade-sw{animation:fade .45s}
+
+/* RECEPCION */
+.dark{background:var(--ink);color:var(--cal)}
+.dark .lead{color:#C9D2CE}
+.dark .k{color:var(--mand)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
+.pts{list-style:none;margin-top:28px;display:grid;gap:14px}
+.pts li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}
+.pts li b{display:block;font-family:var(--h);font-size:19px}
+.pts li span{color:#A9B6B0;font-size:15px}
+.ico{width:44px;height:44px;border-radius:12px;background:rgba(238,125,30,.15);color:var(--mand);display:grid;place-items:center}
+.ico svg{width:22px;height:22px}
+.phone{width:min(360px,100%);margin:0 auto;background:#0E1513;border-radius:42px;padding:12px;box-shadow:0 50px 90px -30px rgba(0,0,0,.7)}
+.scr{background:#ECE5DA;border-radius:32px;overflow:hidden;height:600px;display:flex;flex-direction:column}
+.wah{background:#1F2A27;color:#fff;padding:16px 16px 12px;display:flex;gap:10px;align-items:center}
+.wah .lg{width:36px;height:36px;border-radius:50%;background:var(--cal);display:grid;place-items:center}
+.wah .lg svg{width:26px;height:26px}
+.wah b{font-size:15px;display:block;line-height:1.1}.wah small{font-size:11.5px;color:#A9D8B5}
+.msgs{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;justify-content:flex-end}
+.m{color:var(--ink);max-width:84%;padding:8px 11px 6px;border-radius:12px;font-size:13.5px;line-height:1.45;opacity:0;transform:translateY(8px);transition:.35s}
+.m.show{opacity:1;transform:none}
+.m.u{align-self:flex-end;background:#D9F5C8;border-top-right-radius:3px}
+.m.b{align-self:flex-start;background:#fff;border-top-left-radius:3px}
+.m small{display:block;text-align:right;font-size:10px;color:#7B857F;margin-top:2px}
+.slots{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.slots span{border:1px solid var(--mand);color:var(--mand2);border-radius:8px;padding:3px 8px;font-size:12px;font-weight:600}
+.slots span.pick{background:var(--mand);color:#fff}
+.typing{align-self:flex-start;background:#fff;border-radius:12px;padding:9px 12px;display:none;gap:4px}
+.typing.show{display:flex}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9AA39E;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{50%{transform:translateY(-4px)}}
+.replay{display:flex;justify-content:center;margin-top:18px}
+.replay button{font-family:var(--m);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#C9D2CE;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:8px 14px}
+.counter{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+.counter div{background:rgba(255,255,255,.06);border-radius:16px;padding:14px}
+.counter b{font-family:var(--h);font-size:30px;color:var(--mand);display:block;line-height:1}
+.counter small{color:#A9B6B0;font-size:13px}
+
+/* PLANTILLAS */
+.pl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;margin-top:46px}
+.steps{display:grid;gap:10px}
+.st{display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center;background:var(--white);border:1px solid var(--hueso);border-radius:18px;padding:14px 16px;cursor:pointer;transition:.3s}
+.st .n{width:54px;height:54px;border-radius:14px;background:var(--cal);display:grid;place-items:center;font-family:var(--m);font-size:13px;font-weight:600}
+.st b{font-family:var(--h);font-size:19px;display:block}
+.st span{font-size:14.5px;color:var(--mute)}
+.st em{font-style:normal;font-family:var(--m);font-size:10.5px;color:var(--mute)}
+.st.done .n{background:var(--salvia);color:var(--ink)}
+.st.now{border-color:var(--mand);box-shadow:0 18px 40px -24px rgba(238,125,30,.7)}
+.st.now .n{background:var(--mand);color:#fff}
+.card{background:var(--ink);color:var(--cal);border-radius:28px;padding:26px;position:relative;overflow:hidden}
+.card .k{color:var(--mand)}
+.card h3{font-size:30px;margin:10px 0 6px}
+.insole{margin:18px auto;width:min(230px,70%)}
+.insole svg{width:100%;height:auto}
+.bar{height:8px;background:rgba(255,255,255,.12);border-radius:9px;overflow:hidden;margin:8px 0 6px}
+.bar i{display:block;height:100%;background:var(--mand);border-radius:9px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.card .row{display:flex;justify-content:space-between;font-family:var(--m);font-size:11px;color:#A9B6B0}
+.wa{background:#D9F5C8;color:var(--ink);border-radius:14px;padding:12px 14px;font-size:14px;margin-top:16px;border-top-left-radius:3px}
+.wa small{display:block;font-family:var(--m);font-size:10px;color:#5B6A63;margin-bottom:4px}
+
+/* EQUIPO */
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:44px}
+.tm{background:var(--white);border:1px solid var(--hueso);border-radius:20px;padding:18px;transition:.3s}
+.tm:hover{transform:translateY(-4px);border-color:var(--salvia)}
+.tm .av{width:52px;height:52px;margin-bottom:14px;font-size:17px}
+.tm.or .av{background:var(--mand);color:#fff}
+.tm b{font-family:var(--h);font-size:17px;display:block;line-height:1.15}
+.tm small{font-size:13.5px;color:var(--mute)}
+
+/* RESEÑAS */
+.revs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.rv-c{background:var(--white);border:1px solid var(--hueso);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.stars{display:flex;gap:2px;color:var(--mand)}.stars svg{width:15px;height:15px}
+.rv-c p{font-size:15.5px}
+.rv-c small{font-family:var(--m);font-size:10.5px;color:var(--mute);letter-spacing:.04em;text-transform:uppercase;margin-top:auto}
+.gscore{display:flex;align-items:baseline;gap:12px;margin-top:20px}
+.gscore b{font-family:var(--h);font-size:64px;line-height:1}
+.gscore span{color:var(--mute)}
+
+/* SEDES */
+.sedes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+.sede{border-radius:26px;padding:28px;background:var(--white);border:1px solid var(--hueso);position:relative;overflow:hidden}
+.sede h3{font-size:28px;margin:10px 0 6px}
+.sede p{color:var(--ink2)}
+.sede>*{position:relative;z-index:1}.sede .grid-lines{position:absolute;right:-40px;bottom:-40px;width:170px;height:170px;opacity:.35;z-index:0}
+.open{display:inline-flex;gap:8px;align-items:center;font-family:var(--m);font-size:11px;border-radius:99px;padding:6px 11px;background:var(--salvia2);margin-top:16px}
+.open i{width:8px;height:8px;border-radius:50%;background:#9AA39E}
+.open.on i{background:#22A55B;animation:blink 1.4s infinite}
+.hrs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:22px}
+.hrs div{border-radius:12px;background:var(--white);border:1px solid var(--hueso);padding:10px 6px;text-align:center;font-size:12.5px}
+.hrs div b{display:block;font-family:var(--m);font-size:11px}
+.hrs div.today{border-color:var(--mand);background:#FDF0E3}
+.hrs div.off{color:var(--mute)}
+
+/* FAQ */
+.faq{max-width:860px;margin:40px auto 0}
+.q{border-top:1px solid var(--hueso)}
+.q:last-child{border-bottom:1px solid var(--hueso)}
+.q button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-family:var(--h);font-size:21px;font-weight:700}
+.q button i{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;flex:none;transition:.3s;font-style:normal}
+.q.op button i{transform:rotate(45deg);background:var(--ink);color:var(--cal)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
+.q.op .a{grid-template-rows:1fr}
+.q .a>div{overflow:hidden;color:var(--ink2)}
+.q .a p{padding-bottom:22px;max-width:70ch}
+
+/* PROPUESTA */
+.prop{background:var(--mand);color:#fff;border-radius:36px;padding:clamp(30px,5vw,64px);margin-top:20px;position:relative;overflow:hidden}
+.prop .k{color:#fff}
+.prop h2{font-size:clamp(32px,4.2vw,58px);max-width:18ch;margin-top:14px}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+.pgrid div{background:rgba(255,255,255,.14);border-radius:20px;padding:18px}
+.pgrid b{font-family:var(--h);font-size:19px;display:block;margin-bottom:6px}
+.pgrid span{font-size:14.5px;opacity:.92}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.nums div{border-top:2px solid rgba(255,255,255,.5);padding-top:14px}
+.nums b{font-family:var(--h);font-size:clamp(36px,4vw,54px);line-height:1;display:block}
+.nums span{font-size:14.5px;opacity:.92}
+.prop .btn{background:var(--ink);color:#fff;margin-top:34px}.prop .btn:hover{background:#000}
+
+footer{padding:40px 0 110px;color:var(--mute);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--hueso);padding-top:24px}
+footer p{max-width:70ch}
+
+.badge{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--cal);border-radius:99px;padding:7px 7px 7px 16px;font-size:13px;box-shadow:0 14px 30px -10px rgba(0,0,0,.4)}
+.badge b{font-weight:600}
+.badge a{background:var(--mand);color:#fff;border-radius:99px;padding:8px 14px;font-weight:600}
+
+@media (max-width:1040px){
+ .nav nav{display:none}
+ .hgrid,.rgrid,.pl,.pm{grid-template-columns:1fr}
+ .pmL{position:relative;top:0}
+ .team{grid-template-columns:repeat(2,1fr)}
+ .revs{grid-template-columns:1fr 1fr}
+ .pgrid{grid-template-columns:1fr 1fr}
+ .chip.c1{left:8px}.chip.c2{right:8px}
+}
+@media (max-width:640px){
+ body{font-size:16px}
+ .wrap{width:calc(100% - 36px)}
+ .hero{padding-top:96px}
+ .nav .btn{display:none}
+ .hstats{gap:18px}.hstats b{font-size:24px}
+ .revs,.sedes,.nums{grid-template-columns:1fr}
+ .pgrid{grid-template-columns:1fr}
+ .counter{grid-template-columns:1fr 1fr 1fr;gap:8px}.counter b{font-size:22px}
+ .hrs{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.hrs div{font-size:10px;padding:8px 2px}
+ .chip{font-size:12px;padding:7px 10px}
+ .chip.c1{top:-14px;left:10px}.chip.c2{bottom:-16px;right:10px}
+ .st{grid-template-columns:44px 1fr;}.st em{grid-column:2}.st .n{width:44px;height:44px}
+ .scr{height:540px}
+ .badge{left:10px;right:10px;bottom:10px;justify-content:space-between;font-size:12px}
+ .q button{font-size:18px}
+ .res,.pmL,.card{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .ln span{transform:none}.hero .lead,.hcta,.hstats{opacity:1}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+ <div class="wrap">
+  <a href="#top" class="logo" aria-label="Clínica Zaragoza">
+   <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1F2A27"/><path d="M15 15h20L15 34h20" fill="none" stroke="#F5F1E8" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 9v9M6 13.5h9" stroke="#EE7D1E" stroke-width="3.4" stroke-linecap="round"/></svg>
+   <span><b>Clínica Zaragoza</b><small data-t="logoS">Podología · Fisioterapia · Medicina</small></span>
+  </a>
+  <nav>
+   <a href="#dolor" data-t="n1">¿Dónde te duele?</a>
+   <a href="#recepcion" data-t="n2">Cita 24 h</a>
+   <a href="#plantillas" data-t="n3">Plantillas</a>
+   <a href="#equipo" data-t="n4">Equipo</a>
+   <a href="#sedes" data-t="n5">Sedes</a>
+  </nav>
+  <div class="nr">
+   <div class="lang"><button data-lang="es" class="on">ES</button><button data-lang="en">EN</button></div>
+   <a href="#recepcion" class="btn btn-m" data-t="cta">Pedir cita</a>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap hgrid">
+  <div>
+   <span class="k" data-t="hk">Podólogos en Teatinos desde hace más de una década</span>
+   <h1 style="margin-top:18px"><span class="ln"><span data-t="h1a">Todo empieza</span></span><span class="ln"><span data-t="h1b">por cómo</span></span><span class="ln"><span data-t="h1c"><em>pisas.</em></span></span></h1>
+   <p class="lead" data-t="hl">Podología, fisioterapia y medicina en un mismo equipo. Estudiamos tu pisada, tratamos la causa y te seguimos hasta que dejas de pensar en tus pies.</p>
+   <div class="hcta">
+    <a href="#dolor" class="btn btn-m"><span data-t="hc1">¿Dónde te duele?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#recepcion" class="btn btn-o" data-t="hc2">Cita por WhatsApp</a>
+   </div>
+   <div class="hstats">
+    <div><b>4,8</b><small data-t="hs1">273 reseñas en Google</small></div>
+    <div><b>10</b><small data-t="hs2">profesionales</small></div>
+    <div><b>2</b><small data-t="hs3">sedes en Málaga</small></div>
+   </div>
+  </div>
+  <div style="position:relative">
+   <div class="plate" aria-label="Plataforma de presiones">
+    <div class="top"><span><i></i><span data-t="pl1">Estudio de la pisada · en directo</span></span><span>ZGZ-BIO</span></div>
+    <div class="feet">
+     <div class="scan"></div>
+     <svg viewBox="0 0 420 360" aria-hidden="true">
+      <defs>
+       <radialGradient id="heat"><stop offset="0" stop-color="#D6322B"/><stop offset=".35" stop-color="#EE7D1E"/><stop offset=".6" stop-color="#D9D24A"/><stop offset=".8" stop-color="#3FA796" stop-opacity=".8"/><stop offset="1" stop-color="#2B5D8A" stop-opacity="0"/></radialGradient>
+       <radialGradient id="heat2"><stop offset="0" stop-color="#EE7D1E"/><stop offset=".45" stop-color="#D9D24A"/><stop offset=".75" stop-color="#3FA796" stop-opacity=".8"/><stop offset="1" stop-color="#2B5D8A" stop-opacity="0"/></radialGradient>
+       <clipPath id="fL"><path d="M120 40c34 0 52 30 54 70 2 36-10 58-12 90-2 34 14 52 12 86-2 34-26 56-56 56s-50-24-48-60c2-30 18-48 16-86-2-36-24-56-22-92 2-38 22-64 56-64z"/></clipPath>
+       <clipPath id="fR"><path d="M300 40c-34 0-52 30-54 70-2 36 10 58 12 90 2 34-14 52-12 86 2 34 26 56 56 56s50-24 48-60c-2-30-18-48-16-86 2-36 24-56 22-92-2-38-22-64-56-64z"/></clipPath>
+       <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.3" fill="#3C4844"/></pattern>
+      </defs>
+      <rect width="420" height="360" fill="url(#dots)" opacity=".7"/>
+      <g clip-path="url(#fL)"><rect width="420" height="360" fill="#203A45"/>
+       <ellipse class="blob" cx="118" cy="300" rx="52" ry="48" fill="url(#heat)"/>
+       <ellipse class="blob b2" cx="128" cy="112" rx="56" ry="40" fill="url(#heat)"/>
+       <ellipse class="blob b3" cx="90" cy="210" rx="26" ry="50" fill="url(#heat2)"/>
+       <ellipse class="blob b3" cx="146" cy="58" rx="20" ry="18" fill="url(#heat2)"/>
+      </g>
+      <g clip-path="url(#fR)"><rect width="420" height="360" fill="#203A45"/>
+       <ellipse class="blob b2" cx="302" cy="300" rx="50" ry="46" fill="url(#heat)"/>
+       <ellipse class="blob" cx="292" cy="112" rx="58" ry="40" fill="url(#heat)"/>
+       <ellipse class="blob b3" cx="330" cy="215" rx="22" ry="44" fill="url(#heat2)"/>
+       <ellipse class="blob" cx="274" cy="58" rx="20" ry="18" fill="url(#heat2)"/>
+      </g>
+      <path d="M120 40c34 0 52 30 54 70 2 36-10 58-12 90-2 34 14 52 12 86-2 34-26 56-56 56s-50-24-48-60c2-30 18-48 16-86-2-36-24-56-22-92 2-38 22-64 56-64z" fill="none" stroke="#5C6B66" stroke-width="1.2"/>
+      <path d="M300 40c-34 0-52 30-54 70-2 36 10 58 12 90 2 34-14 52-12 86 2 34 26 56 56 56s50-24 48-60c-2-30-18-48-16-86 2-36 24-56 22-92-2-38-22-64-56-64z" fill="none" stroke="#5C6B66" stroke-width="1.2"/>
+      <line x1="210" y1="20" x2="210" y2="350" stroke="#3C4844" stroke-dasharray="3 5"/>
+      <text x="26" y="24" fill="#A9B6B0" font-family="Martian Mono,monospace" font-size="10">IZQ</text>
+      <text x="370" y="24" fill="#A9B6B0" font-family="Martian Mono,monospace" font-size="10">DER</text>
+     </svg>
+    </div>
+    <div class="read">
+     <div><small data-t="r1">Antepié</small><b id="rA">38%</b></div>
+     <div><small data-t="r2">Talón</small><b id="rT">47%</b></div>
+     <div><small data-t="r3">Apoyo izq.</small><b id="rI">52%</b></div>
+    </div>
+    <div class="legend"><span></span></div>
+   </div>
+   <div class="chip c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span data-t="ch1">Pronación leve detectada</span></div>
+   <div class="chip c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span data-t="ch2">Informe listo para el paciente</span></div>
+  </div>
+ </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="t" id="mq"></div></div>
+
+<!-- PAIN MAP -->
+<section class="pad" id="dolor">
+ <div class="wrap">
+  <span class="k rv" data-t="dk">Antes de la cita</span>
+  <h2 class="rv d1" style="margin-top:16px;max-width:16ch" data-t="dh">¿Dónde te duele?</h2>
+  <p class="lead rv d2" style="margin-top:18px" data-t="dl">Toca la zona. Te decimos qué suele haber detrás, con quién del equipo empezar y qué tipo de primera visita reservar. Sin llamar a recepción.</p>
+  <div class="pm">
+   <div class="pmL rv">
+    <svg viewBox="0 0 300 400" aria-label="Mapa del pie">
+     <path class="zone" data-z="dedos" d="M96 30c8-14 26-16 34-4 6 10 2 26-10 30-14 4-30-12-24-26zM140 24c8-10 22-8 26 2 4 10-2 22-12 24-12 2-20-14-14-26zM176 34c6-8 18-6 20 4 2 8-4 16-12 16-8 0-12-12-8-20zM202 50c6-6 14-4 16 4 2 6-4 12-10 12-6-2-10-10-6-16zM220 70c4-4 12-2 12 4 0 6-6 10-10 8-4-2-4-8-2-12z"/>
+     <path class="zone" data-z="antepie" d="M86 70c40-8 110-6 148 10 10 26 6 48-6 64-48-6-96-8-140 0-14-22-16-50-2-74z"/>
+     <path class="zone" data-z="arco" d="M88 152c44-8 92-6 138 0-4 40-22 70-34 100-30-4-62-6-90 0-10-34-20-64-14-100z"/>
+     <path class="zone" data-z="talon" d="M102 260c28-6 60-6 90 0 12 34 10 66-6 90-28 26-66 26-86 2-16-24-14-60 2-92z"/>
+     <path class="zone" data-z="tobillo" d="M238 250c18 0 30 12 30 28s-12 28-30 28-28-12-28-28 10-28 28-28z"/>
+     <text class="zl" x="116" y="14" data-t="zD">DEDOS / UÑAS</text>
+     <text class="zl" x="122" y="112" data-t="zA">ANTEPIÉ</text>
+     <text class="zl" x="134" y="206" data-t="zR">ARCO</text>
+     <text class="zl" x="128" y="312" data-t="zT">TALÓN</text>
+     <text class="zl" x="214" y="326" data-t="zK">TOBILLO</text>
+    </svg>
+    <div class="zbtns" id="zbtns"></div>
+   </div>
+   <div class="res" id="res" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<!-- RECEPCION -->
+<section class="pad dark" id="recepcion">
+ <div class="wrap rgrid">
+  <div>
+   <span class="k rv" data-t="ck">Recepción 24 h por WhatsApp</span>
+   <h2 class="rv d1" style="margin-top:16px" data-t="ch">La recepción que no cierra a las 21:00.</h2>
+   <p class="lead rv d2" style="margin-top:18px" data-t="cl">Estáis buscando recepcionista, y con dos sedes y diez profesionales se entiende. Una parte de ese trabajo la puede hacer un asistente con vuestras agendas: da cita en la sede y con la persona adecuada, recuerda la visita y contesta lo de siempre. Lo clínico, siempre a vosotros.</p>
+   <ul class="pts rv d3">
+    <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><div><b data-t="c1">Huecos reales de las dos sedes</b><span data-t="c1s">Podología, fisio o readaptación, con el profesional que toca.</span></div></li>
+    <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><div><b data-t="c2">Recordatorio el día antes</b><span data-t="c2s">Con opción de cambiar la cita: menos huecos vacíos.</span></div></li>
+    <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/></svg></span><div><b data-t="c3">Lo médico pasa a vosotros</b><span data-t="c3s">Pie diabético, heridas o dolor fuerte: aviso directo al podólogo.</span></div></li>
+   </ul>
+   <div class="counter rv">
+    <div><b>24/7</b><small data-t="k1">citas también de noche</small></div>
+    <div><b>&lt;1 min</b><small data-t="k2">para confirmar</small></div>
+    <div><b>ES/EN</b><small data-t="k3">en su idioma</small></div>
+   </div>
+  </div>
+  <div class="rv">
+   <div class="phone">
+    <div class="scr">
+     <div class="wah"><span class="lg"><svg viewBox="0 0 48 48"><path d="M15 15h20L15 34h20" fill="none" stroke="#1F2A27" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 9v9M6 13.5h9" stroke="#EE7D1E" stroke-width="3.4" stroke-linecap="round"/></svg></span><div><b>Clínica Zaragoza</b><small data-t="online">en línea · responde al momento</small></div></div>
+     <div class="msgs" id="msgs"></div>
+    </div>
+   </div>
+   <div class="replay"><button id="replay" data-t="replay">Repetir conversación</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- PLANTILLAS -->
+<section class="pad" id="plantillas">
+ <div class="wrap">
+  <span class="k rv" data-t="pk">Plantillas a medida</span>
+  <h2 class="rv d1" style="margin-top:16px;max-width:17ch" data-t="ph">Tus plantillas, de la pisada a la revisión.</h2>
+  <p class="lead rv d2" style="margin-top:18px" data-t="pl">Es lo que más se repite en vuestras reseñas, junto a la fascitis plantar. Cada paciente ve en el móvil en qué punto están sus plantillas, y a los seis meses le llega solo el aviso de revisión.</p>
+  <div class="pl">
+   <div class="steps rv" id="steps"></div>
+   <div class="card rv d2">
+    <span class="k" data-t="pc">Tus plantillas · ZGZ-PL-0412</span>
+    <h3 id="plT"></h3>
+    <div class="insole">
+     <svg viewBox="0 0 200 300" aria-hidden="true"><defs><linearGradient id="ins" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EE7D1E"/><stop offset="1" stop-color="#8FA89B"/></linearGradient></defs>
+      <path d="M100 10c42 0 62 34 62 80 0 40-18 62-20 96-2 36 12 56 6 82-8 26-34 26-50 26s-44-2-50-28c-6-24 8-44 6-80-2-34-20-56-20-96 0-46 22-80 66-80z" fill="url(#ins)" opacity=".9"/>
+      <path d="M58 150c20-12 64-12 84 0" stroke="#1F2A27" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+      <path d="M62 90c24-10 52-10 76 0" stroke="#1F2A27" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+      <ellipse cx="100" cy="245" rx="26" ry="20" fill="none" stroke="#1F2A27" stroke-width="2"/>
+     </svg>
+    </div>
+    <div class="row"><span data-t="prog">Progreso</span><span id="plP">0%</span></div>
+    <div class="bar"><i id="plB"></i></div>
+    <div class="wa"><small>WHATSAPP · <span id="plWt"></span></small><span id="plW"></span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- EQUIPO -->
+<section class="pad" id="equipo" style="background:var(--white);border-block:1px solid var(--hueso)">
+ <div class="wrap">
+  <span class="k rv" data-t="ek">Equipo multidisciplinar</span>
+  <h2 class="rv d1" style="margin-top:16px;max-width:18ch" data-t="eh">Diez personas mirando el mismo pie.</h2>
+  <p class="lead rv d2" style="margin-top:18px" data-t="el">Podólogos, fisioterapeutas, readaptación y medicina rehabilitadora en la misma clínica. Si tu dolor no se queda en el pie, tampoco se queda tu tratamiento.</p>
+  <div class="team rv" id="team"></div>
+ </div>
+</section>
+
+<!-- RESEÑAS -->
+<section class="pad">
+ <div class="wrap">
+  <span class="k rv" data-t="rk">Lo que dicen los pacientes</span>
+  <div class="gscore rv d1"><b>4,8</b><span data-t="rs">de 5 · 273 reseñas en Google</span></div>
+  <div class="revs" id="revs"></div>
+ </div>
+</section>
+
+<!-- SEDES -->
+<section class="pad" id="sedes" style="padding-top:0">
+ <div class="wrap">
+  <span class="k rv" data-t="sk">Dónde estamos</span>
+  <h2 class="rv d1" style="margin-top:16px" data-t="sh">Dos sedes, una sola agenda.</h2>
+  <div class="sedes">
+   <div class="sede rv">
+    <span class="k" data-t="s1k">Teatinos · Sede principal</span>
+    <h3>Carril del Capitán, 21</h3>
+    <p data-t="s1p">Local 2, junto a la cafetería Hornos Villanueva. Podología avanzada, cirugía, ecografía y fisioterapia.</p>
+    <span class="open" id="open1"><i></i><span></span></span>
+    <svg class="grid-lines" viewBox="0 0 200 200"><path d="M0 40h200M0 100h200M0 160h200M40 0v200M100 0v200M160 0v200" stroke="#DCE5DF" stroke-width="10"/><circle cx="100" cy="100" r="14" fill="#EE7D1E"/></svg>
+   </div>
+   <div class="sede rv d1">
+    <span class="k" data-t="s2k">Segunda sede</span>
+    <h3>Mesonero Romanos, 24</h3>
+    <p data-t="s2p">La misma agenda y los mismos profesionales: el asistente te ofrece el hueco en la sede que te quede más cerca.</p>
+    <span class="open" id="open2"><i></i><span></span></span>
+    <svg class="grid-lines" viewBox="0 0 200 200"><path d="M0 60h200M0 140h200M60 0v200M140 0v200" stroke="#DCE5DF" stroke-width="10"/><circle cx="140" cy="60" r="14" fill="#EE7D1E"/></svg>
+   </div>
+  </div>
+  <div class="hrs rv" id="hrs"></div>
+  <p class="rv" style="margin-top:16px;color:var(--mute);font-size:14.5px" data-t="tel">Teléfono 951 212 881 · Móvil y WhatsApp 687 028 246 · clinicapzaragoza@gmail.com</p>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section class="pad" style="padding-top:0">
+ <div class="wrap">
+  <span class="k rv" data-t="fk">Preguntas frecuentes</span>
+  <h2 class="rv d1" style="margin-top:16px" data-t="fh">Antes de tu primera visita</h2>
+  <div class="faq" id="faq"></div>
+ </div>
+</section>
+
+<!-- PROPUESTA -->
+<section class="pad" style="padding-top:0" id="propuesta">
+ <div class="wrap">
+  <div class="prop rv">
+   <span class="k" data-t="xk">Boceto preparado por Nokoko para Clínica Zaragoza</span>
+   <h2 data-t="xh">Una recepción que trabaja de noche y diez profesionales con más tiempo para pacientes.</h2>
+   <div class="pgrid">
+    <div><b data-t="x1">Recepción WhatsApp 24/7</b><span data-t="x1s">Citas en las dos sedes, recordatorios y respuestas de siempre, en español e inglés.</span></div>
+    <div><b data-t="x2">Mapa del dolor</b><span data-t="x2s">El paciente llega orientado y a la primera visita correcta.</span></div>
+    <div><b data-t="x3">Seguimiento de plantillas</b><span data-t="x3s">Estado en el móvil y aviso automático de revisión a los seis meses.</span></div>
+    <div><b data-t="x4">Web nueva ES/EN</b><span data-t="x4s">Con movimiento, rápida y pensada para el móvil.</span></div>
+   </div>
+   <div class="nums">
+    <div><b>≈40 h</b><span data-t="y1">al mes de llamadas y WhatsApps que deja de atender recepción</span></div>
+    <div><b>≈800 €</b><span data-t="y2">al mes de tiempo ahorrado (estimación)</span></div>
+    <div><b>+6</b><span data-t="y3">meses: revisiones de plantillas que vuelven solas</span></div>
+   </div>
+   <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener"><span data-t="xc">Hablarlo con Romeo por WhatsApp</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p data-t="ft">Boceto ilustrativo hecho por Nokoko sin acceso a vuestros sistemas. No es la web oficial de Clínica Zaragoza. La conversación, las plantillas y los datos de la plataforma de presiones son de ejemplo; el equipo, los servicios, las direcciones, el horario y las reseñas salen de información pública (vuestra web y Google).</p>
+  <p>© Nokoko · nokoko.es</p>
+ </div>
+</footer>
+
+<div class="badge"><b data-t="bd">Boceto de propuesta · por Nokoko</b><a href="#propuesta" data-t="bdc">Me interesa</a></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let L="es";try{L=localStorage.getItem("zgz-lang")||"es"}catch(e){}
+const I={
+es:{logoS:"Podología · Fisioterapia · Medicina",n1:"¿Dónde te duele?",n2:"Cita 24 h",n3:"Plantillas",n4:"Equipo",n5:"Sedes",cta:"Pedir cita",
+hk:"Podología y fisioterapia en Teatinos",h1a:"Todo empieza",h1b:"por cómo",h1c:"<em>pisas.</em>",
+hl:"Podología, fisioterapia y medicina en un mismo equipo. Estudiamos tu pisada, tratamos la causa y te seguimos hasta que dejas de pensar en tus pies.",
+hc1:"¿Dónde te duele?",hc2:"Cita por WhatsApp",hs1:"273 reseñas en Google",hs2:"profesionales",hs3:"sedes en Málaga",
+pl1:"Estudio de la pisada · en directo",r1:"Antepié",r2:"Talón",r3:"Apoyo izq.",ch1:"Pronación leve detectada",ch2:"Informe listo para el paciente",
+mq:["Fascitis plantar","Uña encarnada","Plantillas a medida","Estudio de la pisada","Pie diabético","Podología infantil","Hallux valgus","Cirugía ungueal","EPI ecoguiada","Readaptación deportiva","Ecografía avanzada"],
+dk:"Antes de la cita",dh:"¿Dónde te duele?",dl:"Toca la zona. Te decimos qué suele haber detrás, con quién del equipo empezar y qué tipo de primera visita reservar. Sin llamar a recepción.",
+zD:"DEDOS / UÑAS",zA:"ANTEPIÉ",zR:"ARCO",zT:"TALÓN",zK:"TOBILLO",
+zn:{dedos:"Dedos y uñas",antepie:"Antepié",arco:"Arco",talon:"Talón",tobillo:"Tobillo",rodilla:"Rodilla o espalda",nino:"Es para mi hijo/a"},
+Z:{
+dedos:["Dedos y uñas","Lo más habitual: una uña encarnada o engrosada, durezas entre dedos o un juanete que empieza a molestar.",["Uña encarnada (onicocriptosis)","Hallux valgus (juanete)","Dedos en garra y helomas"],"LZ","Lorenzo Zaragoza","Podólogo · cirugía ungueal","Valoración podológica","30 min"],
+antepie:["Antepié","Dolor bajo los dedos al andar o al correr, a veces con hormigueo. Suele estar relacionado con cómo reparte el peso tu pisada.",["Metatarsalgia","Neuroma de Morton","Durezas plantares"],"AJ","Alejandro Jurado","Podólogo · biomecánica","Estudio de la pisada","45 min"],
+arco:["Arco","Molestia en el puente del pie que aparece después de estar mucho de pie o al empezar a caminar.",["Pie plano o cavo","Fascitis plantar en su parte media","Sobrecarga del tibial posterior"],"AJ","Alejandro Jurado","Podólogo · plantillas a medida","Estudio de la pisada","45 min"],
+talon:["Talón","El clásico dolor de los primeros pasos por la mañana. Es de las consultas que más vemos, y tiene tratamiento.",["Fascitis plantar","Espolón calcáneo","Tendinopatía aquílea"],"MZ","Macarena Zaragoza","Podóloga · ecografía","Valoración + ecografía","45 min"],
+tobillo:["Tobillo","Esguinces que no acaban de curar, inestabilidad o dolor al correr.",["Esguince mal recuperado","Tendinitis peroneal","Inestabilidad crónica"],"JP","Juan Miguel Polo","Fisioterapeuta","Valoración de fisioterapia","45 min"],
+rodilla:["Rodilla o espalda","Muchos dolores de rodilla, cadera o espalda empiezan en el apoyo del pie. Aquí podología y fisio trabajan juntos.",["Sobrecargas por mala pisada","Dolor rotuliano","Lumbalgia mecánica"],"MG","María Galán","Fisioterapeuta","Valoración conjunta podo + fisio","60 min"],
+nino:["Para tu hijo o hija","Revisamos cómo camina y cómo crece su pie, desde bebés. Muchas familias vienen solo para quedarse tranquilas.",["Pie plano infantil","Marcha en puntillas o hacia dentro","Uñas y verrugas"],"PL","Paula López","Podóloga · podología infantil","Revisión infantil","30 min"]},
+whoL:"Empezarías con",zbook:"Reservar esta visita",znote:"Orientativo: no sustituye a la valoración en consulta.",zpick:"Elige una zona para empezar",zpickS:"Toca el pie o uno de los botones.",
+ck:"Recepción 24 h por WhatsApp",ch:"La recepción que no cierra a las 21:00.",
+cl:"Estáis buscando recepcionista, y con dos sedes y diez profesionales se entiende. Una parte de ese trabajo la puede hacer un asistente con vuestras agendas: da cita en la sede y con la persona adecuada, recuerda la visita y contesta lo de siempre. Lo clínico, siempre a vosotros.",
+c1:"Huecos reales de las dos sedes",c1s:"Podología, fisio o readaptación, con el profesional que toca.",c2:"Recordatorio el día antes",c2s:"Con opción de cambiar la cita: menos huecos vacíos.",c3:"Lo médico pasa a vosotros",c3s:"Pie diabético, heridas o dolor fuerte: aviso directo al podólogo.",
+k1:"citas también de noche",k2:"para confirmar",k3:"en su idioma",online:"en línea · responde al momento",replay:"Repetir conversación",
+chat:[["u","Hola! Me duele mucho el talón por las mañanas, sobre todo los primeros pasos. ¿Tenéis cita esta semana?","22:14"],["b","Hola 👋 Eso suena a una consulta muy habitual aquí. Te propongo una valoración con ecografía (45 min). Estos son los huecos:<div class='slots'><span>Mar 10:30 · Carril del Capitán</span><span class='pick'>Mié 17:15 · Carril del Capitán</span><span>Jue 9:45 · Mesonero Romanos</span></div>","22:14"],["u","El miércoles a las 17:15 perfecto","22:15"],["b","Hecho ✅ Miércoles 17:15 con Macarena, en Carril del Capitán 21 (junto a Hornos Villanueva). Trae las zapatillas que más uses. Te recuerdo el martes por la tarde.","22:15"],["b","Si antes notas hinchazón o calor en la zona, escríbeme y se lo paso al equipo.","22:15"]],
+pk:"Plantillas a medida",ph:"Tus plantillas, de la pisada a la revisión.",pl:"Es lo que más se repite en vuestras reseñas, junto a la fascitis plantar. Cada paciente ve en el móvil en qué punto están sus plantillas, y a los seis meses le llega solo el aviso de revisión.",
+pc:"Tus plantillas · ZGZ-PL-0412",prog:"Progreso",
+S:[["Estudio de la pisada","Plataforma de presiones y análisis de la marcha.","2 dic","Estudio hecho","Hola Carmen, ya tenemos tu estudio de la pisada. Alejandro está diseñando tus plantillas 🦶"],["Diseño y molde","Diseño a medida según tu estudio.","4 dic","En diseño","Tus plantillas ya tienen diseño. Pasan a fabricación hoy."],["Fabricación","En el laboratorio, con los materiales de tu caso.","9 dic","En fabricación","Tus plantillas se están fabricando. Te aviso en cuanto estén."],["Entrega y ajuste","Prueba en consulta y ajustes finos.","12 dic","Listas para recoger","¡Listas! ¿Te viene bien recogerlas el jueves 12 a las 18:00?"],["Revisión a los 6 meses","Aviso automático para revisar desgaste y molestias.","12 jun","Revisión","Han pasado 6 meses con tus plantillas. ¿Te reservo la revisión gratuita?"]],
+ek:"Equipo multidisciplinar",eh:"Diez personas mirando el mismo pie.",el:"Podólogos, fisioterapeutas, readaptación y medicina rehabilitadora en la misma clínica. Si tu dolor no se queda en el pie, tampoco se queda tu tratamiento.",
+T:[["MZ","Macarena Zaragoza Flores","Podóloga",1],["LZ","Lorenzo Zaragoza Flores","Podólogo",1],["AJ","Alejandro Jurado Sabina","Podólogo"],["AV","Alejandro Vázquez Becerra","Podólogo"],["PL","Paula López Vera","Podóloga"],["JP","Juan Miguel Polo Arrabal","Fisioterapeuta"],["MG","María Galán Luque","Fisioterapeuta"],["GG","Gema García","Readaptadora"],["AS","Alba Solís Almellones","Médica rehabilitadora"],["ÁZ","Álvaro Zaragoza Flores","Recepción",1]],
+rk:"Lo que dicen los pacientes",rs:"de 5 · 273 reseñas en Google",
+R:[["Después de más de seis años con dolor en los dedos de un pie, el Dr. Lorenzo le dio por fin la solución.","Antonia · Google"],["María atendió a su bebé de 10 meses con pautas claras para casa; la evolución está siendo muy buena.","Santi · Google"],["Destaca la profesionalidad y el cariño de Alejandro, el podólogo: «se nota cuando a alguien le apasiona su trabajo».","Javier · Google"],["Acudió por una lesión y le trataron juntos Lorenzo en podología y María en fisioterapia.","Sergio · Google"]],
+sk:"Dónde estamos",sh:"Dos sedes, una sola agenda.",s1k:"Teatinos · Sede principal",s1p:"Local 2, junto a la cafetería Hornos Villanueva. Podología avanzada, cirugía, ecografía y fisioterapia.",s2k:"Segunda sede",s2p:"La misma agenda y los mismos profesionales: el asistente te ofrece el hueco en la sede que te quede más cerca.",
+openOn:"Abierto ahora · hasta las ",openOff:"Cerrado · abre ",days:["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],closed:"Cerrado",
+tel:"Teléfono 951 212 881 · Móvil y WhatsApp 687 028 246 · clinicapzaragoza@gmail.com",
+fk:"Preguntas frecuentes",fh:"Antes de tu primera visita",
+F:[["¿Necesito volante del médico?","No. Puedes pedir cita directamente por WhatsApp o por teléfono. Si vienes por un seguro, dínoslo al reservar."],["¿Cuánto dura un estudio de la pisada?","Unos 45 minutos. Trae las zapatillas que más uses y ropa cómoda: analizamos cómo pisas parado y caminando."],["¿Atendéis a niños y bebés?","Sí. Hacemos podología infantil desde bebés y seguimos su crecimiento con revisiones."],["¿Puedo pedir cita de noche o en fin de semana?","Con el asistente de WhatsApp, sí: reservas a cualquier hora y recibes la confirmación al momento. Atendemos de lunes a viernes."],["Do you speak English?","Yes. The WhatsApp assistant answers in English and our team will see you in English too."]],
+xk:"Boceto preparado por Nokoko para Clínica Zaragoza",xh:"Una recepción que trabaja de noche y diez profesionales con más tiempo para pacientes.",
+x1:"Recepción WhatsApp 24/7",x1s:"Citas en las dos sedes, recordatorios y respuestas de siempre, en español e inglés.",x2:"Mapa del dolor",x2s:"El paciente llega orientado y a la primera visita correcta.",x3:"Seguimiento de plantillas",x3s:"Estado en el móvil y aviso automático de revisión a los seis meses.",x4:"Web nueva ES/EN",x4s:"Con movimiento, rápida y pensada para el móvil.",
+y1:"al mes de llamadas y WhatsApps que deja de atender recepción",y2:"al mes de tiempo ahorrado (estimación)",y3:"meses: revisiones de plantillas que vuelven solas",xc:"Hablarlo con Romeo por WhatsApp",
+ft:"Boceto ilustrativo hecho por Nokoko sin acceso a vuestros sistemas. No es la web oficial de Clínica Zaragoza. La conversación, las plantillas y los datos de la plataforma de presiones son de ejemplo; el equipo, los servicios, las direcciones, el horario y las reseñas salen de información pública (vuestra web y Google).",
+bd:"Boceto de propuesta · por Nokoko",bdc:"Me interesa",wa:"Hola Romeo, he visto el boceto de Clínica Zaragoza y me gustaría hablarlo."},
+en:{logoS:"Podiatry · Physiotherapy · Medicine",n1:"Where does it hurt?",n2:"24 h booking",n3:"Insoles",n4:"Team",n5:"Clinics",cta:"Book now",
+hk:"Podiatry and physiotherapy in Teatinos",h1a:"It all starts",h1b:"with how",h1c:"<em>you step.</em>",
+hl:"Podiatry, physiotherapy and medicine in one team. We study your gait, treat the cause and follow you until you stop thinking about your feet.",
+hc1:"Where does it hurt?",hc2:"Book on WhatsApp",hs1:"273 Google reviews",hs2:"specialists",hs3:"clinics in Málaga",
+pl1:"Gait study · live",r1:"Forefoot",r2:"Heel",r3:"Left load",ch1:"Mild pronation detected",ch2:"Report ready for the patient",
+mq:["Plantar fasciitis","Ingrown toenail","Custom insoles","Gait analysis","Diabetic foot","Children's podiatry","Bunions","Nail surgery","Ultrasound-guided EPI","Sports rehab","Advanced ultrasound"],
+dk:"Before your visit",dh:"Where does it hurt?",dl:"Tap the area. We tell you what is usually behind it, who in the team to start with and which first visit to book. No need to call reception.",
+zD:"TOES / NAILS",zA:"FOREFOOT",zR:"ARCH",zT:"HEEL",zK:"ANKLE",
+zn:{dedos:"Toes and nails",antepie:"Forefoot",arco:"Arch",talon:"Heel",tobillo:"Ankle",rodilla:"Knee or back",nino:"It's for my child"},
+Z:{
+dedos:["Toes and nails","Most often: an ingrown or thickened nail, corns between the toes or a bunion that is starting to hurt.",["Ingrown toenail","Hallux valgus (bunion)","Claw toes and corns"],"LZ","Lorenzo Zaragoza","Podiatrist · nail surgery","Podiatry assessment","30 min"],
+antepie:["Forefoot","Pain under the toes when walking or running, sometimes with tingling. Usually linked to how your step spreads the load.",["Metatarsalgia","Morton's neuroma","Plantar calluses"],"AJ","Alejandro Jurado","Podiatrist · biomechanics","Gait analysis","45 min"],
+arco:["Arch","Discomfort in the arch after standing for long or when you start walking.",["Flat or high-arched foot","Mid-foot plantar fasciitis","Tibialis posterior overload"],"AJ","Alejandro Jurado","Podiatrist · custom insoles","Gait analysis","45 min"],
+talon:["Heel","The classic pain on your first steps in the morning. One of our most common visits, and it can be treated.",["Plantar fasciitis","Heel spur","Achilles tendinopathy"],"MZ","Macarena Zaragoza","Podiatrist · ultrasound","Assessment + ultrasound","45 min"],
+tobillo:["Ankle","Sprains that never quite heal, instability or pain when running.",["Poorly healed sprain","Peroneal tendinitis","Chronic instability"],"JP","Juan Miguel Polo","Physiotherapist","Physiotherapy assessment","45 min"],
+rodilla:["Knee or back","Many knee, hip or back pains start with how the foot lands. Here podiatry and physio work together.",["Overload from poor gait","Patellar pain","Mechanical low back pain"],"MG","María Galán","Physiotherapist","Joint podiatry + physio assessment","60 min"],
+nino:["For your child","We check how they walk and how their feet grow, from babies. Many families come just for peace of mind.",["Childhood flat foot","Toe or in-toe walking","Nails and warts"],"PL","Paula López","Podiatrist · children","Children's check-up","30 min"]},
+whoL:"You would start with",zbook:"Book this visit",znote:"For guidance only: it does not replace an in-clinic assessment.",zpick:"Pick an area to start",zpickS:"Tap the foot or one of the buttons.",
+ck:"24 h reception on WhatsApp",ch:"The front desk that doesn't close at 9 pm.",
+cl:"You are hiring a receptionist, which makes sense with two clinics and ten specialists. Part of that work can be done by an assistant connected to your diaries: it books the right clinic and person, sends reminders and answers the usual questions. Anything clinical always goes to you.",
+c1:"Real slots in both clinics",c1s:"Podiatry, physio or rehab, with the right specialist.",c2:"Reminder the day before",c2s:"With an option to reschedule: fewer empty slots.",c3:"Medical issues go to you",c3s:"Diabetic foot, wounds or severe pain: straight to the podiatrist.",
+k1:"bookings at night too",k2:"to confirm",k3:"in their language",online:"online · replies instantly",replay:"Replay conversation",
+chat:[["u","Hi! My heel really hurts in the mornings, especially the first steps. Any appointments this week?","22:14"],["b","Hi 👋 That's a very common visit here. I suggest an assessment with ultrasound (45 min). Here are the slots:<div class='slots'><span>Tue 10:30 · Carril del Capitán</span><span class='pick'>Wed 17:15 · Carril del Capitán</span><span>Thu 9:45 · Mesonero Romanos</span></div>","22:14"],["u","Wednesday 17:15 is perfect","22:15"],["b","Done ✅ Wednesday 17:15 with Macarena at Carril del Capitán 21 (next to Hornos Villanueva). Bring the trainers you wear most. I'll remind you on Tuesday afternoon.","22:15"],["b","If you notice swelling or heat before then, message me and I'll pass it to the team.","22:15"]],
+pk:"Custom insoles",ph:"Your insoles, from gait study to check-up.",pl:"It's the most repeated topic in your reviews, along with plantar fasciitis. Each patient sees on their phone where their insoles are, and after six months gets the check-up reminder automatically.",
+pc:"Your insoles · ZGZ-PL-0412",prog:"Progress",
+S:[["Gait study","Pressure plate and gait analysis.","2 Dec","Study done","Hi Carmen, your gait study is ready. Alejandro is designing your insoles 🦶"],["Design and mould","Custom design based on your study.","4 Dec","In design","Your insoles have a design. They go into production today."],["Production","Made in the lab with the right materials for you.","9 Dec","In production","Your insoles are being made. I'll let you know as soon as they're ready."],["Fitting","Try-on in clinic and fine adjustments.","12 Dec","Ready to collect","Ready! Does Thursday 12th at 18:00 work for collecting them?"],["6-month check-up","Automatic reminder to check wear and comfort.","12 Jun","Check-up","It's been 6 months with your insoles. Shall I book your free check-up?"]],
+ek:"Multidisciplinary team",eh:"Ten people looking at the same foot.",el:"Podiatrists, physiotherapists, rehab and rehabilitation medicine in one clinic. If your pain doesn't stay in your foot, neither does your treatment.",
+T:[["MZ","Macarena Zaragoza Flores","Podiatrist",1],["LZ","Lorenzo Zaragoza Flores","Podiatrist",1],["AJ","Alejandro Jurado Sabina","Podiatrist"],["AV","Alejandro Vázquez Becerra","Podiatrist"],["PL","Paula López Vera","Podiatrist"],["JP","Juan Miguel Polo Arrabal","Physiotherapist"],["MG","María Galán Luque","Physiotherapist"],["GG","Gema García","Rehab specialist"],["AS","Alba Solís Almellones","Rehabilitation doctor"],["ÁZ","Álvaro Zaragoza Flores","Reception",1]],
+rk:"What patients say",rs:"out of 5 · 273 Google reviews",
+R:[["After more than six years of pain in the toes of one foot, Dr. Lorenzo finally found the solution.","Antonia · Google"],["María treated their 10-month-old baby with clear guidance for home; progress is going very well.","Santi · Google"],["Highlights the professionalism and care of Alejandro, the podiatrist: you can tell he loves his job.","Javier · Google"],["Came in with an injury and was treated by Lorenzo in podiatry and María in physio, together.","Sergio · Google"]],
+sk:"Where we are",sh:"Two clinics, one diary.",s1k:"Teatinos · Main clinic",s1p:"Unit 2, next to Hornos Villanueva café. Advanced podiatry, surgery, ultrasound and physiotherapy.",s2k:"Second clinic",s2p:"Same diary and same specialists: the assistant offers you a slot at whichever clinic is closer.",
+openOn:"Open now · until ",openOff:"Closed · opens ",days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],closed:"Closed",
+tel:"Phone 951 212 881 · Mobile and WhatsApp 687 028 246 · clinicapzaragoza@gmail.com",
+fk:"FAQ",fh:"Before your first visit",
+F:[["Do I need a doctor's referral?","No. You can book directly on WhatsApp or by phone. If you come through insurance, tell us when booking."],["How long is a gait study?","About 45 minutes. Bring the trainers you wear most and comfortable clothes: we look at how you stand and walk."],["Do you see children and babies?","Yes. We do children's podiatry from babies and follow their growth with check-ups."],["Can I book at night or at the weekend?","With the WhatsApp assistant, yes: book any time and get instant confirmation. We see patients Monday to Friday."],["¿Habláis español?","Sí, claro. Todo el equipo atiende en español."]],
+xk:"Draft prepared by Nokoko for Clínica Zaragoza",xh:"A front desk that works at night, and ten specialists with more time for patients.",
+x1:"24/7 WhatsApp reception",x1s:"Bookings in both clinics, reminders and the usual answers, in Spanish and English.",x2:"Pain map",x2s:"Patients arrive informed and at the right first visit.",x3:"Insole tracking",x3s:"Status on their phone and automatic 6-month check-up reminder.",x4:"New ES/EN website",x4s:"With motion, fast and built for mobile.",
+y1:"per month of calls and WhatsApps reception no longer handles",y2:"per month in time saved (estimate)",y3:"months: insole check-ups that come back on their own",xc:"Talk it over with Romeo on WhatsApp",
+ft:"Illustrative draft made by Nokoko without access to your systems. This is not Clínica Zaragoza's official website. The conversation, insoles and pressure-plate data are examples; the team, services, addresses, hours and reviews come from public information (your website and Google).",
+bd:"Proposal draft · by Nokoko",bdc:"I'm interested",wa:"Hi Romeo, I've seen the Clínica Zaragoza draft and I'd like to talk about it."}};
+const T=k=>I[L][k];
+const ZK=["dedos","antepie","arco","talon","tobillo","rodilla","nino"];let zone="talon";
+
+function renderZ(){const zn=T("zn");$("#zbtns").innerHTML=ZK.map(k=>`<button type="button" data-z="${k}" class="${k===zone?"on":""}">${zn[k]}</button>`).join("");
+ $$("#zbtns button").forEach(b=>b.onclick=()=>pick(b.dataset.z));
+ $$(".zone").forEach(p=>p.classList.toggle("on",p.dataset.z===zone));
+ const r=$("#res");
+ if(!zone){r.innerHTML=`<span class="k">${T("dk")}</span><h3>${T("zpick")}</h3><p>${T("zpickS")}</p>`;return;}
+ const z=T("Z")[zone];
+ r.innerHTML=`<div class="fade-sw"><span class="k">${T("zn")[zone]}</span><h3>${z[0]}</h3><p>${z[1]}</p><ul>${z[2].map(x=>`<li>${x}</li>`).join("")}</ul>
+ <div class="who"><span class="av">${z[3]}</span><div><small>${T("whoL")}</small><b>${z[4]}</b><small>${z[5]}</small></div></div>
+ <div class="meta"><span>${z[6]}</span><span>${z[7]}</span><span>Carril del Capitán · Mesonero Romanos</span></div>
+ <a class="btn btn-m" href="#recepcion">${T("zbook")}</a><p class="note">${T("znote")}</p></div>`;}
+function pick(z){zone=z;renderZ();if(innerWidth<=1040)$("#res").scrollIntoView({behavior:"smooth",block:"start"});}
+$$(".zone").forEach(p=>p.addEventListener("click",()=>pick(p.dataset.z)));
+
+/* chat */
+let ct=[];
+function runChat(){ct.forEach(clearTimeout);ct=[];const box=$("#msgs");box.innerHTML='<div class="typing" id="typ"><i></i><i></i><i></i></div>';
+ let t=300;T("chat").forEach(([w,txt,h])=>{
+  if(w==="b"){ct.push(setTimeout(()=>{const ty=$("#typ");ty.classList.add("show");box.appendChild(ty)},t));t+=900;}
+  ct.push(setTimeout(()=>{const ty=$("#typ");if(ty)ty.classList.remove("show");const d=document.createElement("div");d.className="m "+w;d.innerHTML=txt+`<small>${h}</small>`;box.insertBefore(d,ty);requestAnimationFrame(()=>d.classList.add("show"));},t));t+=w==="u"?1300:1100;});}
+$("#replay").onclick=runChat;
+
+/* insoles */
+let st=2,stAuto=null;
+function renderS(){const S=T("S");$("#steps").innerHTML=S.map((s,i)=>`<div class="st ${i<st?"done":i===st?"now":""}" data-i="${i}"><span class="n">${i<st?"✓":"0"+(i+1)}</span><div><b>${s[0]}</b><span>${s[1]}</span></div><em>${s[2]}</em></div>`).join("");
+ $$(".st").forEach(e=>e.onclick=()=>{st=+e.dataset.i;clearInterval(stAuto);renderS();});
+ const s=S[st];$("#plT").textContent=s[3];const p=Math.round((st+1)/S.length*100);$("#plP").textContent=p+"%";$("#plB").style.width=p+"%";$("#plWt").textContent=s[2];$("#plW").textContent=s[4];}
+
+function renderTeam(){$("#team").innerHTML=T("T").map(t=>`<div class="tm ${t[3]?"or":""}"><span class="av">${t[0]}</span><b>${t[1]}</b><small>${t[2]}</small></div>`).join("");}
+function renderRevs(){const star='<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7L12 17.5 5.7 21l1.6-7L2 9.3l7-.7z"/></svg>';
+ $("#revs").innerHTML=T("R").map((r,i)=>`<div class="rv-c rv in"><div class="stars">${star.repeat(5)}</div><p>${r[0]}</p><small>${r[1]}</small></div>`).join("");}
+function renderFaq(){$("#faq").innerHTML=T("F").map(f=>`<div class="q"><button type="button">${f[0]}<i>+</i></button><div class="a"><div><p>${f[1]}</p></div></div></div>`).join("");
+ $$(".q button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("op"));}
+function renderHours(){const d=T("days");const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Madrid"}));const wd=(now.getDay()+6)%7;
+ $("#hrs").innerHTML=d.map((x,i)=>`<div class="${i===wd?"today":""} ${i>4?"off":""}"><b>${x}</b>${i>4?T("closed"):"9–14<br>16–21"}</div>`).join("");
+ const m=now.getHours()*60+now.getMinutes();const open=wd<5&&((m>=540&&m<840)||(m>=960&&m<1260));
+ let txt;if(open)txt=T("openOn")+(m<840?"14:00":"21:00");else{let nx;if(wd<5&&m<540)nx="9:00";else if(wd<5&&m>=840&&m<960)nx="16:00";else nx=(wd>=4?d[0]:d[wd+1])+" 9:00";txt=T("openOff")+nx;}
+ ["#open1","#open2"].forEach(s=>{$(s).classList.toggle("on",open);$(s+" span").textContent=txt;});}
+function renderMq(){const m=T("mq");const h=m.map(x=>`<span>${x}</span>`).join("");$("#mq").innerHTML=h+h;}
+
+/* plate numbers */
+setInterval(()=>{const a=36+Math.round(Math.random()*5),t=44+Math.round(Math.random()*5),i=49+Math.round(Math.random()*4);$("#rA").textContent=a+"%";$("#rT").textContent=t+"%";$("#rI").textContent=i+"%";},1600);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");io.unobserve(e.target);}),{threshold:.15});
+$$(".rv").forEach(e=>io.observe(e));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){runChat();io2.disconnect();}}),{threshold:.35});io2.observe($(".phone"));
+const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!stAuto){stAuto=setInterval(()=>{st=(st+1)%5;renderS();},2600);}}),{threshold:.4});io3.observe($("#steps"));
+
+addEventListener("scroll",()=>$("#nav").classList.toggle("solid",scrollY>30),{passive:true});
+
+function applyLang(){document.documentElement.lang=L;$$("[data-t]").forEach(el=>{const v=I[L][el.dataset.t];if(typeof v==="string")el.innerHTML=v;});
+ $$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===L));
+ $("#waBtn").href="https://wa.me/34625494511?text="+encodeURIComponent(T("wa"));
+ renderZ();renderS();renderTeam();renderRevs();renderFaq();renderHours();renderMq();
+ if($("#msgs").children.length>1)runChat();
+ try{localStorage.setItem("zgz-lang",L)}catch(e){}}
+$$(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.lang;applyLang();});
+applyLang();
+})();
+</script>
+</body>
+</html>
