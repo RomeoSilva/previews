@@ -2,237 +2,798 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PURÄ Medicina Estética · Una recepción por WhatsApp que no duerme: informa, reserva y recuerda</title>
-<meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Boceto de Nokoko: recepción por WhatsApp 24/7 para PURÄ Medicina Estética.">
-<meta property="og:title" content="PURÄ Medicina Estética · Una recepción por WhatsApp que no duerme: informa, reserva y recuerda">
-<meta property="og:description" content="Boceto de Nokoko: recepción por WhatsApp 24/7 para PURÄ Medicina Estética.">
-<meta name="theme-color" content="#7a2340">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PURÄ Medicina Estética · Málaga — Boceto</title>
+<meta name="description" content="Boceto de Nokoko para PURÄ Medicina Estética: nueva web con reserva online y recepción por WhatsApp las 24 horas.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F4EFE8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/woman.webp">
 <style>
-:root{--brand:#7a2340;--accent:#b59a78;--ink:#14161a;--mute:#5d6470;--line:#e7e8ec;--bg:#f7f6f3;--card:#fff;--wa:#075e54;--wabg:#efe7dd;--bub:#ffffff;--bubme:#d9fdd3}
+:root{
+  --bone:#F4EFE8; --bone-2:#EBE3D8; --clay:#C9A493; --wine:#6E1F35; --ink:#2B1A1F; --sage:#9AA394; --gold:#B8975A;
+  --muted:#6f6266; --line:rgba(43,26,31,.12);
+  --serif:"Cormorant Garamond", Georgia, serif; --sans:"Manrope", system-ui, sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;overflow-x:hidden}
-.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-nav{position:sticky;top:0;z-index:20;background:rgba(247,246,243,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-.brandmark{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;min-width:0}
-.brandmark .dot{width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
-.brandmark span.n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tag{font-size:11px;font-weight:600;color:var(--mute);border:1px solid var(--line);padding:4px 9px;border-radius:99px;white-space:nowrap}
-.langs{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;flex:none}
-.langs button{font:600 12px Inter,sans-serif;padding:6px 11px;border:0;background:transparent;cursor:pointer;color:var(--mute)}
-.langs button.on{background:var(--ink);color:#fff}
-.hero{position:relative;padding:64px 0 28px;overflow:hidden}
-.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.28;pointer-events:none}
-.b1{width:520px;height:520px;background:var(--brand);top:-200px;right:-120px;animation:float 14s ease-in-out infinite}
-.b2{width:380px;height:380px;background:var(--accent);bottom:-200px;left:-120px;animation:float 18s ease-in-out infinite reverse}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,30px) scale(1.08)}}
-.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
-.kicker:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 0 var(--brand);animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--brand) 60%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
-h1{font-size:clamp(34px,5.4vw,64px);line-height:1.02;margin:14px 0 16px;max-width:900px}
-.lede{font-size:clamp(16px,1.6vw,19px);color:var(--mute);max-width:720px}
-.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;min-width:150px}
-.stat b{display:block;white-space:nowrap;font-size:26px;letter-spacing:-.02em;color:var(--brand)}
-.stat small{color:var(--mute);font-size:12.5px}
-.demo{padding:26px 0 40px}
-.grid{display:grid;grid-template-columns:380px 1fr;gap:28px;align-items:start}
-.phone{width:100%;max-width:380px;margin:0 auto;background:#111;border-radius:42px;padding:11px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);position:sticky;top:78px}
-.screen{border-radius:32px;overflow:hidden;background:var(--wabg);height:640px;display:flex;flex-direction:column}
-.wahead{background:var(--wa);color:#fff;display:flex;align-items:center;gap:10px;padding:34px 14px 10px}
-.wahead .av{width:36px;height:36px;border-radius:50%;background:var(--brand);display:grid;place-items:center;font-weight:700;font-size:14px;border:2px solid rgba(255,255,255,.6);flex:none}
-.wahead .nm{font-weight:600;font-size:15px;line-height:1.2}
-.wahead .st{font-size:12px;opacity:.85}
-.chat{flex:1;overflow-y:auto;padding:12px 10px 16px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
-.chat::-webkit-scrollbar{width:0}
-.msg{max-width:84%;min-width:70px;padding:7px 10px 18px;border-radius:10px;font-size:14px;line-height:1.38;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:pop .28s ease-out both;white-space:pre-line;word-wrap:break-word}
-.msg .tm{position:absolute;right:8px;bottom:3px;font-size:10.5px;color:#667781}
-.msg.c{align-self:flex-end;background:var(--bubme);border-top-right-radius:2px}
-.msg.b{align-self:flex-start;background:var(--bub);border-top-left-radius:2px}
-.msg.c .tm:after{content:" ✓✓";color:#53bdeb}
-@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
-.sep{align-self:center;background:#e1f2fb;color:#3b4a54;font-size:11.5px;padding:4px 10px;border-radius:8px;margin:6px 0;animation:pop .3s both}
-.photo{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.05);border-radius:8px;padding:10px;margin-bottom:2px}
-.photo i{width:46px;height:46px;border-radius:6px;background:linear-gradient(135deg,#c9c3b8,#8e877c);display:block;flex:none}
-.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 12px;display:flex;gap:4px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
-.typing span{width:7px;height:7px;border-radius:50%;background:#9aa3a8;animation:bl 1s infinite}
-.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
-@keyframes bl{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px;margin-top:4px}
-.card .ch{background:var(--brand);color:#fff;padding:8px 11px;font-weight:600;font-size:12.5px;display:flex;justify-content:space-between;gap:8px}
-.card table{width:100%;border-collapse:collapse}
-.card td{padding:6px 11px;border-top:1px solid var(--line);vertical-align:top}
-.card td:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.card tr.tot td{font-weight:700;background:color-mix(in srgb,var(--brand) 8%,#fff)}
-.card .cn{padding:7px 11px;color:var(--mute);font-size:11.5px;border-top:1px solid var(--line)}
-.wafoot{background:#f0f2f5;padding:8px 10px;display:flex;gap:8px;align-items:center}
-.wafoot .in{flex:1;background:#fff;border-radius:20px;padding:9px 14px;color:#8696a0;font-size:14px}
-.wafoot .mic{width:40px;height:40px;border-radius:50%;background:#00a884;flex:none}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 20px 50px -30px rgba(0,0,0,.25)}
-.ph{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}
-.ph h3{font-size:15px}
-.live{font-size:11.5px;font-weight:600;color:#0a8a4a;display:flex;align-items:center;gap:6px}
-.live:before{content:"";width:7px;height:7px;border-radius:50%;background:#16b364;animation:pulse 2s infinite}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
-.kpi{padding:16px 20px;border-right:1px solid var(--line)}
-.kpi:last-child{border-right:0}
-.kpi b{font-size:28px;letter-spacing:-.02em;display:block;transition:color .3s}
-.kpi b.bump{color:var(--brand);animation:bump .5s}
-@keyframes bump{40%{transform:scale(1.12)}}
-.kpi small{color:var(--mute);font-size:12px}
-.pbody{display:grid;grid-template-columns:1fr 1fr;min-height:420px}
-.feed{padding:16px 20px;border-right:1px solid var(--line)}
-.feed h4,.docw h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:12px}
-.fi{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);animation:slide .4s ease-out both;font-size:13.5px}
-.fi:last-child{border-bottom:0}
-.fi .ic{width:28px;height:28px;border-radius:8px;background:color-mix(in srgb,var(--brand) 12%,#fff);color:var(--brand);display:grid;place-items:center;flex:none;font-size:13px}
-.fi small{display:block;color:var(--mute);font-size:11.5px}
-@keyframes slide{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
-.empty{color:var(--mute);font-size:13px;padding:20px 0}
-.docw{padding:16px 20px;background:#fbfbfa}
-.docw .card{font-size:13.5px;animation:pop .45s both;box-shadow:0 10px 30px -18px rgba(0,0,0,.3)}
-.replay{margin:14px auto 0;display:flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 16px;cursor:pointer}
-section.blk{padding:56px 0}
-h2{font-size:clamp(28px,3.6vw,44px);line-height:1.08;margin-bottom:22px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
-.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;counter-increment:s;opacity:0;transform:translateY(16px);transition:.6s}
-.step.in{opacity:1;transform:none}
-.step:before{content:"0" counter(s);font:italic 34px "Instrument Serif",serif;color:var(--brand);display:block;margin-bottom:8px}
-.step h3{font-size:17px;margin-bottom:6px}
-.step p{color:var(--mute);font-size:14.5px}
-.save{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch}
-.save .box{background:var(--ink);color:#fff;border-radius:24px;padding:28px}
-.save .box .big{font:400 clamp(44px,6vw,72px)/1 "Instrument Serif",serif;color:#fff}
-.save .box p{color:#c9ccd3;margin-top:10px;font-size:14.5px}
-.save ul{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
-.save li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
-.save li:last-child{border-bottom:0}
-.save li b{white-space:nowrap}
-.cta{background:var(--brand);color:#fff;border-radius:28px;padding:44px 32px;text-align:center;position:relative;overflow:hidden}
-.cta h2{color:#fff;margin-bottom:10px}
-.cta p{opacity:.9;max-width:620px;margin:0 auto 22px}
-.btn{display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;padding:14px 22px;border-radius:99px;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}
-.note{font-size:12.5px;color:var(--mute);text-align:center;padding:26px 0 40px}
-.note b{color:var(--ink)}
-@media (max-width:980px){.grid{grid-template-columns:1fr}.phone{position:relative;top:0}.pbody{grid-template-columns:1fr}.feed{border-right:0;border-bottom:1px solid var(--line)}.steps{grid-template-columns:1fr}.save{grid-template-columns:1fr}}
-@media (max-width:560px){.wrap{padding:0 16px}.tag{display:none}.hero{padding:40px 0 18px}.stat{flex:1 1 140px;min-width:0}.stat b{font-size:21px}.screen{height:560px}.kpi{padding:12px}.kpi b{font-size:22px}.kpi small{font-size:11px}.cta{padding:34px 20px}.msg{font-size:13.5px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{background:var(--bone);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.eyebrow{font:500 11px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--wine)}
+.serif{font-family:var(--serif);font-weight:300;letter-spacing:-.01em}
+em{font-style:italic}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .5s var(--ease),border-color .5s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(244,239,232,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.logo{display:flex;flex-direction:column;line-height:1;gap:6px}
+.logo b{font:500 22px/1 var(--sans);letter-spacing:.42em;padding-left:.42em;margin-left:-.42em}
+.logo small{font:500 8.5px/1 var(--sans);letter-spacing:.38em;opacity:.7}
+.nav .links{display:flex;gap:34px;font-size:13px;letter-spacing:.06em}
+.nav .links a{position:relative;opacity:.8;transition:opacity .3s}
+.nav .links a:after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:currentColor;transition:right .45s var(--ease)}
+.nav .links a:hover{opacity:1}.nav .links a:hover:after{right:0}
+.nav .right{display:flex;align-items:center;gap:14px}
+.lang{display:flex;font-size:11px;letter-spacing:.18em;border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang button{padding:6px 10px;border-radius:99px;transition:background .3s,color .3s}
+.lang button.on{background:var(--ink);color:var(--bone)}
+.btn{display:inline-flex;align-items:center;gap:12px;border-radius:99px;padding:14px 24px;font:500 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;transition:transform .5s var(--ease),background .4s,color .4s}
+.btn-wine{background:var(--wine);color:var(--bone)}
+.btn-wine:hover{background:var(--ink)}
+.btn-line{border:1px solid currentColor}
+.btn-line:hover{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.btn .arr{transition:transform .5s var(--ease)}
+.btn:hover .arr{transform:translateX(5px)}
+.nav .btn{padding:12px 18px}
+.on-hero .nav:not(.solid){color:var(--bone)}
+.on-hero .nav:not(.solid) .lang{border-color:rgba(244,239,232,.35)}
+.on-hero .nav:not(.solid) .lang button.on{background:var(--bone);color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:var(--ink)}
+.hero .media{position:absolute;inset:0;clip-path:inset(14% 22% 14% 22% round 240px);animation:open 2.2s var(--ease) .2s forwards}
+@keyframes open{to{clip-path:inset(0 0 0 0 round 0)}}
+.hero .media img{width:100%;height:100%;object-fit:cover;object-position:28% 30%;transform:scale(1.18);animation:push 22s linear .2s forwards}
+@keyframes push{to{transform:scale(1.02)}}
+.hero .light{position:absolute;inset:-20%;background:radial-gradient(40% 50% at 20% 30%,rgba(255,214,170,.32),transparent 70%);mix-blend-mode:soft-light;animation:sweep 14s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:translate(-6%,-4%)}to{transform:translate(10%,6%)}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,26,31,.35) 0%,rgba(43,26,31,0) 30%,rgba(43,26,31,.05) 55%,rgba(43,26,31,.72) 100%)}
+.hero .copy{position:absolute;left:0;right:0;bottom:clamp(40px,9vh,96px);color:var(--bone)}
+@media (min-width:981px){.hero .copy{display:flex;flex-direction:column;align-items:flex-end}.hero h1{text-align:right}.hero .row{width:min(640px,100%);}.hero .shade{background:linear-gradient(180deg,rgba(43,26,31,.35) 0%,rgba(43,26,31,0) 30%),linear-gradient(270deg,rgba(43,26,31,.55),rgba(43,26,31,0) 55%)}}
+.hero h1{font:300 clamp(54px,9.2vw,148px)/.92 var(--serif);letter-spacing:-.02em}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln span{display:inline-block;transform:translateY(110%);animation:rise 1.4s var(--ease) forwards}
+.hero h1 .ln:nth-child(2) span{animation-delay:1.25s}
+.hero h1 .ln:nth-child(1) span{animation-delay:1.05s}
+@keyframes rise{to{transform:none}}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:28px;opacity:0;animation:fade 1.2s var(--ease) 1.8s forwards}
+@keyframes fade{to{opacity:1}}
+.hero p{max-width:440px;font-size:16px;line-height:1.6;color:rgba(244,239,232,.86)}
+.rating{display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.04em}
+.rating .stars{color:var(--gold);letter-spacing:.2em}
+.rating b{font:400 34px/1 var(--serif)}
+.scrollcue{position:absolute;left:50%;bottom:22px;width:1px;height:48px;background:rgba(244,239,232,.25);overflow:hidden}
+.scrollcue:after{content:"";position:absolute;inset:0;background:var(--bone);transform:translateY(-100%);animation:cue 2.4s var(--ease) 2.4s infinite}
+@keyframes cue{60%,100%{transform:translateY(100%)}}
+
+/* ---------- manifesto ---------- */
+.manifesto{padding:clamp(110px,16vw,200px) 0 clamp(90px,12vw,150px)}
+.manifesto .eyebrow{margin-bottom:38px}
+.manifesto p{font:300 clamp(30px,4.3vw,62px)/1.12 var(--serif);max-width:1080px}
+.manifesto p .w{opacity:.16;transition:opacity .35s linear}
+.manifesto p .w.lit{opacity:1}
+.manifesto p em{color:var(--wine)}
+
+/* ---------- finder ---------- */
+.finder{padding:0 0 clamp(100px,12vw,160px)}
+.finder .head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:44px}
+.finder h2{font:300 clamp(40px,5.2vw,76px)/1 var(--serif)}
+.finder .head p{color:var(--muted);max-width:460px;justify-self:end}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:12px 20px;font-size:14px;transition:all .4s var(--ease);background:transparent}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.result{display:grid;grid-template-columns:5fr 7fr;gap:0;border-radius:28px;overflow:hidden;background:var(--bone-2);min-height:440px}
+.result .pic{position:relative;overflow:hidden}
+.result .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s var(--ease),transform 1.4s var(--ease)}
+.result .pic img.out{opacity:0;transform:scale(1.06)}
+.result .body{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;gap:22px}
+.result .q{font:300 italic clamp(26px,2.6vw,36px)/1.15 var(--serif);color:var(--wine)}
+.tlist{display:grid;gap:2px}
+.titem{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:16px 0;border-top:1px solid var(--line);animation:fadeUp .6s var(--ease) both}
+.titem:last-child{border-bottom:1px solid var(--line)}
+.titem h4{font:500 16px/1.3 var(--sans)}
+.titem p{grid-column:1/-1;color:var(--muted);font-size:14.5px;line-height:1.55}
+.titem span{font-size:12px;letter-spacing:.08em;color:var(--wine);white-space:nowrap}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.result .cta{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.result .note{font-size:12.5px;color:var(--muted)}
+
+/* ---------- experience (pinned horizontal) ---------- */
+.exp{position:relative;background:var(--ink);color:var(--bone)}
+.exp .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.exp .top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:clamp(24px,4vh,44px)}
+.exp h2{font:300 clamp(38px,4.6vw,68px)/1 var(--serif)}
+.exp .eyebrow{color:var(--clay)}
+.exp .count{font:300 clamp(40px,4vw,60px)/1 var(--serif);color:var(--clay)}
+.track{display:flex;gap:clamp(18px,2.4vw,34px);will-change:transform;padding-left:max(24px,calc((100vw - 1240px)/2))}
+.moment{flex:0 0 min(64vw,760px);display:grid;grid-template-columns:1.15fr 1fr;gap:0;background:rgba(244,239,232,.05);border:1px solid rgba(244,239,232,.12);border-radius:26px;overflow:hidden;height:min(58vh,480px)}
+.moment .ph{position:relative;overflow:hidden}
+.moment .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.moment .tx{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:14px}
+.moment .n{font:300 italic 42px/1 var(--serif);color:var(--clay)}
+.moment h3{font:400 clamp(26px,2.4vw,34px)/1.1 var(--serif)}
+.moment p{color:rgba(244,239,232,.72);font-size:14.5px}
+.moment .tag{margin-top:auto;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--clay)}
+.moment.wa .ph{background:linear-gradient(160deg,#3a242a,#2b1a1f);display:grid;place-items:center}
+.mini-wa{width:76%;display:grid;gap:8px;font-size:13px}
+.mini-wa div{padding:9px 12px;border-radius:12px;max-width:88%;line-height:1.4}
+.mini-wa .i{background:rgba(244,239,232,.1)}
+.mini-wa .o{background:var(--clay);color:var(--ink);justify-self:end}
+.progress{height:1px;background:rgba(244,239,232,.15);margin-top:clamp(24px,4vh,40px);position:relative}
+.progress i{position:absolute;inset:0 auto 0 0;width:0;background:var(--clay)}
+
+/* ---------- booking ---------- */
+.book{padding:clamp(110px,13vw,170px) 0}
+.book .grid{display:grid;grid-template-columns:4fr 6fr;gap:clamp(30px,6vw,90px);align-items:start}
+.book h2{font:300 clamp(40px,5vw,72px)/1 var(--serif);margin:22px 0 20px}
+.book .lead{color:var(--muted);max-width:420px}
+.book ul.facts{list-style:none;margin-top:34px;display:grid;gap:14px;font-size:14.5px}
+.book ul.facts li{display:flex;gap:14px;align-items:baseline}
+.book ul.facts li:before{content:"";width:18px;height:1px;background:var(--wine);flex:none;transform:translateY(-4px)}
+.widget{background:#FBF8F4;border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,36px);box-shadow:0 40px 80px -50px rgba(43,26,31,.45)}
+.steps{display:flex;gap:6px;margin-bottom:26px}
+.steps i{flex:1;height:2px;background:var(--line);border-radius:2px;transition:background .5s}
+.steps i.on{background:var(--wine)}
+.wstep{display:none;animation:fadeUp .5s var(--ease)}
+.wstep.on{display:block}
+.wstep h3{font:400 28px/1.1 var(--serif);margin-bottom:6px}
+.wstep .sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{text-align:left;border:1px solid var(--line);border-radius:16px;padding:14px 16px;transition:all .35s var(--ease);background:#fff}
+.opt b{display:block;font-weight:500;font-size:14.5px}
+.opt small{color:var(--muted);font-size:12.5px}
+.opt:hover{border-color:var(--ink)}
+.opt.on{border-color:var(--wine);box-shadow:inset 0 0 0 1px var(--wine)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:18px}
+.dname{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center;padding-bottom:4px}
+.day{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:14px;transition:all .3s;position:relative}
+.day small{position:absolute;bottom:5px;left:0;right:0;font-size:9px;color:var(--sage);text-align:center}
+.day:disabled{opacity:.3;cursor:not-allowed;background:transparent}
+.day:not(:disabled):hover{border-color:var(--ink)}
+.day.on{background:var(--wine);color:var(--bone);border-color:var(--wine)}
+.day.on small{color:var(--clay)}
+.slots{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
+.slot{border:1px solid var(--line);border-radius:99px;padding:10px 16px;font-size:13.5px;background:#fff;transition:all .3s}
+.slot.on{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.field input{font:inherit;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;outline:none;transition:border-color .3s}
+.field input:focus{border-color:var(--wine)}
+.check{display:flex;gap:10px;font-size:13px;color:var(--muted);margin:6px 0 18px;align-items:flex-start}
+.check input{margin-top:3px;accent-color:var(--wine)}
+.wnav{display:flex;justify-content:space-between;align-items:center;margin-top:24px;gap:12px}
+.back{font-size:13px;color:var(--muted);letter-spacing:.06em}
+.back[hidden]{visibility:hidden;display:block}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.done{text-align:center;padding:12px 0}
+.done .seal{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;border:1px solid var(--wine);display:grid;place-items:center;color:var(--wine);font:300 italic 34px var(--serif);animation:seal 1s var(--ease)}
+@keyframes seal{from{transform:scale(.6) rotate(-30deg);opacity:0}}
+.ticket{margin:20px auto 0;max-width:380px;text-align:left;border:1px dashed var(--clay);border-radius:18px;padding:18px 20px;font-size:14px;display:grid;gap:8px}
+.ticket div{display:flex;justify-content:space-between;gap:16px}
+.ticket span{color:var(--muted)}
+.wa-note{margin-top:16px;font-size:13px;color:var(--muted);display:flex;gap:8px;justify-content:center;align-items:center}
+.wa-note i{width:8px;height:8px;border-radius:50%;background:#25D366}
+
+/* ---------- concierge ---------- */
+.concierge{background:var(--bone-2);padding:clamp(100px,12vw,160px) 0;overflow:hidden}
+.concierge .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:center}
+.concierge h2{font:300 clamp(40px,5vw,72px)/1 var(--serif);margin:22px 0}
+.concierge .lead{color:var(--muted);max-width:470px}
+.feats{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:26px 30px}
+.feats div b{display:block;font:400 26px/1 var(--serif);color:var(--wine);margin-bottom:8px}
+.feats div{font-size:14px;color:var(--muted)}
+.phone{width:min(360px,100%);margin-inline:auto;border-radius:44px;background:#1b1114;padding:12px;box-shadow:0 60px 90px -50px rgba(43,26,31,.7);transform:rotate(-2deg)}
+.phone .scr{border-radius:34px;overflow:hidden;background:#EFE6DC;height:620px;display:flex;flex-direction:column}
+.phone .bar{background:#2B1A1F;color:var(--bone);padding:38px 16px 12px;display:flex;gap:12px;align-items:center}
+.phone .av{width:38px;height:38px;border-radius:50%;background:var(--bone);color:var(--ink);display:grid;place-items:center;font:600 10px var(--sans);letter-spacing:.2em;padding-left:.2em}
+.phone .bar b{display:block;font-size:14.5px;font-weight:600}
+.phone .bar small{font-size:11.5px;opacity:.7}
+.thread{flex:1;overflow:hidden;padding:14px 12px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
+.bub{max-width:84%;padding:9px 12px 18px;border-radius:14px;font-size:13.5px;line-height:1.42;position:relative;opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.bub.show{opacity:1;transform:none}
+.bub time{position:absolute;right:10px;bottom:4px;font-size:10px;color:rgba(43,26,31,.45)}
+.bub.in{background:#fff;align-self:flex-start;border-top-left-radius:4px}
+.bub.out{background:#E7D3C6;align-self:flex-end;border-top-right-radius:4px}
+.bub.sys{align-self:center;background:rgba(43,26,31,.07);font-size:11.5px;padding:5px 12px;color:var(--muted)}
+.bub .slotrow{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.bub .slotrow span{border:1px solid var(--clay);border-radius:99px;padding:3px 10px;font-size:12px}
+.typing{align-self:flex-start;background:#fff;border-radius:14px;padding:12px 14px;display:none;gap:4px}
+.typing.show{display:flex}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--clay);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.25}}
+
+/* ---------- him ---------- */
+.him{position:relative;min-height:88vh;display:grid;align-items:end;overflow:hidden;color:var(--bone)}
+.him img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:60% 30%;will-change:transform}
+.him:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(43,26,31,.82),rgba(43,26,31,.2) 60%,transparent)}
+.him .wrap{position:relative;z-index:2;padding:clamp(70px,10vw,130px) 0}
+.him h2{font:300 clamp(40px,5.4vw,80px)/1 var(--serif);max-width:640px;margin:20px 0}
+.him p{max-width:460px;color:rgba(244,239,232,.8)}
+.him .eyebrow{color:var(--clay)}
+.him ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.him li{border:1px solid rgba(244,239,232,.3);border-radius:99px;padding:9px 16px;font-size:13px}
+
+/* ---------- reviews ---------- */
+.reviews{padding:clamp(100px,12vw,160px) 0 clamp(60px,8vw,100px);overflow:hidden}
+.reviews .head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:46px}
+.reviews h2{font:300 clamp(40px,5vw,72px)/1 var(--serif)}
+.big{font:300 clamp(80px,10vw,150px)/.9 var(--serif);color:var(--wine);text-align:right}
+.big small{display:block;font:500 11px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:18px}
+.marquee{display:flex;gap:22px;width:max-content;animation:mq 60s linear infinite}
+.marquee:hover{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rv{width:380px;flex:none;background:#FBF8F4;border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:16px}
+.rv q{font:400 21px/1.3 var(--serif);quotes:"“" "”"}
+.rv div{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.rv .st{color:var(--gold);letter-spacing:.16em}
+
+/* ---------- faq ---------- */
+.faq{padding:clamp(60px,8vw,100px) 0 clamp(100px,12vw,150px)}
+.faq .grid{display:grid;grid-template-columns:4fr 8fr;gap:clamp(30px,6vw,90px)}
+.faq .grid>*,.book .grid>*,.concierge .grid>*,.finder .head>*{min-width:0}
+summary span{min-width:0}
+.faq h2{font:300 clamp(40px,5vw,72px)/1 var(--serif);margin-top:20px}
+details{border-top:1px solid var(--line);padding:22px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:block;position:relative;padding-right:44px;font:400 22px/1.3 var(--serif)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:4px;top:2px;font:300 26px/1 var(--sans);transition:transform .4s var(--ease);color:var(--wine)}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:12px;max-width:680px;animation:fadeUp .5s var(--ease)}
+
+/* ---------- proposal / footer ---------- */
+.proposal{background:var(--wine);color:var(--bone);padding:clamp(90px,11vw,150px) 0;position:relative;overflow:hidden}
+.proposal:before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;right:-300px;top:-400px;background:radial-gradient(circle,rgba(201,164,147,.35),transparent 65%)}
+.proposal .eyebrow{color:var(--clay)}
+.proposal h2{font:300 clamp(40px,5.4vw,82px)/1 var(--serif);max-width:900px;margin:22px 0 50px}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(244,239,232,.18);border:1px solid rgba(244,239,232,.18);border-radius:22px;overflow:hidden}
+.pgrid div{background:var(--wine);padding:26px}
+.pgrid b{display:block;font:400 italic 22px/1.2 var(--serif);margin:10px 0 8px}
+.pgrid span{font-size:11px;letter-spacing:.24em;color:var(--clay)}
+.pgrid p{font-size:14px;color:rgba(244,239,232,.75)}
+.impact{display:flex;flex-wrap:wrap;gap:clamp(30px,6vw,90px);margin:56px 0 50px}
+.impact div b{display:block;font:300 clamp(48px,5vw,72px)/1 var(--serif)}
+.impact div span{font-size:13px;color:rgba(244,239,232,.72)}
+.proposal .btn-bone{background:var(--bone);color:var(--ink)}
+.proposal .btn-bone:hover{background:var(--clay)}
+.proposal .fine{margin-top:20px;font-size:12.5px;color:rgba(244,239,232,.6);max-width:640px}
+footer{padding:36px 0;font-size:12.5px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.fab{position:fixed;left:18px;right:18px;bottom:16px;z-index:60;display:none;justify-content:center;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.fab.show{opacity:1;transform:none;pointer-events:auto}
+.fab a{width:100%;justify-content:center;box-shadow:0 18px 40px -16px rgba(43,26,31,.6)}
+/* ---------- reveal ---------- */
+.rv-up{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv-up.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .nav .links{display:none}
+  .finder .head,.book .grid,.concierge .grid,.faq .grid{grid-template-columns:1fr}
+  .finder .head p{justify-self:start}
+  .result{grid-template-columns:1fr}
+  .result .pic{height:280px}
+  .pgrid{grid-template-columns:1fr 1fr}
+  .exp .pin{position:relative;height:auto;padding:100px 0}
+  .track{flex-direction:column;padding:0 24px;transform:none!important}
+  .moment{flex:none;width:100%;grid-template-columns:1fr;height:auto}
+  .moment .ph{height:240px}
+  .progress,.exp .count{display:none}
+  .phone{transform:none}
+}
+@media (max-width:600px){
+  .wrap{width:calc(100% - 36px)}
+  .nav .btn{display:none}
+  .hero .row{flex-direction:column;align-items:flex-start;gap:22px}
+  .hero .media img{object-position:30% 30%}
+  .opts{grid-template-columns:1fr}
+  .feats{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:1fr}
+  .rv{width:300px}
+  .phone .scr{height:560px}
+  .track{padding:0 18px}
+  .reviews .head{flex-direction:column;align-items:flex-start}
+  .big{text-align:left}
+  .him{min-height:92vh}
+  .him:before{background:linear-gradient(0deg,rgba(43,26,31,.92) 0%,rgba(43,26,31,.6) 45%,transparent 75%)}
+  .him img{object-position:62% 20%}
+  .proposal .btn{letter-spacing:.1em;padding:15px 20px}
+  .hero .shade{background:linear-gradient(180deg,rgba(43,26,31,.3) 0%,rgba(43,26,31,0) 25%,rgba(43,26,31,.25) 45%,rgba(43,26,31,.85) 100%)}
+  .fab{display:flex}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}
+  .hero .media{clip-path:none}
+}
 </style>
 </head>
-<body>
-<nav><div class="wrap">
-  <div class="brandmark"><div class="dot">P</div><span class="n">PURÄ Medicina Estética</span></div>
-  <span class="tag" data-es="Boceto preparado por Nokoko" data-en="Mock-up prepared by Nokoko"></span>
-  <div class="langs"><button data-l="es" class="on">ES</button><button data-l="en">EN</button></div>
-</div></nav>
+<body class="on-hero">
 
-<header class="hero"><div class="blob b1"></div><div class="blob b2"></div><div class="wrap" style="position:relative">
-  <div class="kicker" data-es="Boceto para PURÄ Medicina Estética" data-en="Mock-up for PURÄ Medicina Estética"></div>
-  <h1 class="serif" data-k="title"></h1>
-  <p class="lede" data-k="sub"></p>
-  <div class="stats" id="stats"></div>
-</div></header>
-
-<section class="demo"><div class="wrap">
-  <div class="grid">
-    <div>
-      <div class="phone"><div class="screen">
-        <div class="wahead"><div class="av">P</div><div><div class="nm">PURÄ Medicina Estética</div><div class="st" data-es="en línea · asistente" data-en="online · assistant"></div></div></div>
-        <div class="chat" id="chat"></div>
-        <div class="wafoot"><div class="in" data-es="Mensaje" data-en="Message"></div><div class="mic"></div></div>
-      </div></div>
-      <button class="replay" id="replay">↻ <span data-es="Ver otra vez" data-en="Play again"></span></button>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="PURÄ Medicina Estética"><b>PURÄ</b><small data-t="logoSub">MEDICINA ESTÉTICA</small></a>
+    <nav class="links">
+      <a href="#tratamientos" data-t="navT">Tratamientos</a>
+      <a href="#experiencia" data-t="navE">La experiencia</a>
+      <a href="#opiniones" data-t="navO">Opiniones</a>
+      <a href="#faq" data-t="navF">Preguntas</a>
+    </nav>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Idioma"><button data-lang="es" class="on">ES</button><button data-lang="en">EN</button></div>
+      <a href="#reservar" class="btn btn-wine"><span data-t="navBook">Reservar</span></a>
     </div>
-    <div class="panel">
-      <div class="ph"><h3 data-k="panel"></h3><span class="live" data-es="En directo" data-en="Live"></span></div>
-      <div class="kpis" id="kpis"></div>
-      <div class="pbody">
-        <div class="feed"><h4 data-es="Lo que va pasando" data-en="What's happening"></h4><div id="feed"><div class="empty" data-es="Esperando al primer mensaje…" data-en="Waiting for the first message…"></div></div></div>
-        <div class="docw"><h4 data-k="doct"></h4><div id="doc"><div class="empty" data-es="Aquí aparece en cuanto se genera." data-en="It shows up here as soon as it's generated."></div></div></div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="media"><img src="img/woman.webp" alt="" fetchpriority="high"><div class="light"></div></div>
+    <div class="shade"></div>
+    <div class="copy wrap">
+      <h1><span class="ln"><span data-t="h1a">Volver a verte</span></span><span class="ln"><span><em data-t="h1b">con cariño.</em></span></span></h1>
+      <div class="row">
+        <p data-t="heroP">Medicina estética en el centro de Málaga. Diagnóstico antes de cada tratamiento, resultados sutiles y una doctora que te lo explica todo.</p>
+        <div class="rating"><b>4,9</b><div><div class="stars">★★★★★</div><span data-t="heroR">398 reseñas en Google</span></div></div>
       </div>
     </div>
-  </div>
-</div></section>
+    <div class="scrollcue" aria-hidden="true"></div>
+  </section>
 
-<section class="blk"><div class="wrap">
-  <h2 class="serif" data-es="Cómo funcionaría en vuestro día a día" data-en="How it would work day to day"></h2>
-  <div class="steps" id="steps"></div>
-</div></section>
+  <section class="manifesto wrap">
+    <div class="eyebrow" data-t="manE">Nuestra forma de trabajar</div>
+    <p id="manifesto" data-t="manP">No buscamos cambiar quién eres. Buscamos que el espejo vuelva a hablar de ti: <em>piel con luz</em>, gesto descansado y rasgos que siguen siendo tuyos.</p>
+  </section>
 
-<section class="blk" style="padding-top:0"><div class="wrap">
-  <h2 class="serif" data-es="Lo que os ahorraría (estimación)" data-en="What it would save you (estimate)"></h2>
-  <div class="save">
-    <div class="box"><div class="big" data-k="savebig"></div><p data-k="savetxt"></p></div>
-    <ul id="savelist"></ul>
-  </div>
-</div></section>
+  <section class="finder" id="tratamientos">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="serif rv-up" data-t="finH">¿Qué te gustaría <em>recuperar</em>?</h2>
+        <p class="rv-up" data-t="finP">Elige lo que más te preocupa y te enseñamos los tratamientos que la doctora suele valorar para tu caso. La decisión final siempre se toma en consulta.</p>
+      </div>
+      <div class="chips" id="chips" role="tablist"></div>
+      <div class="result rv-up">
+        <div class="pic"><img id="rimg" src="img/serum.webp" alt=""></div>
+        <div class="body">
+          <div class="q" id="rq"></div>
+          <div class="tlist" id="rlist"></div>
+          <div class="cta">
+            <a href="#reservar" class="btn btn-wine" id="rbook"><span data-t="finBtn">Reservar valoración</span><span class="arr">→</span></a>
+            <span class="note" data-t="finNote">Orientativo. Cada piel se valora en persona.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section class="blk" style="padding-top:0"><div class="wrap">
-  <div class="cta"><div class="blob b1" style="opacity:.25;background:#fff"></div>
-    <h2 class="serif" data-es="¿Lo vemos con vuestros datos reales?" data-en="Shall we see it with your real data?"></h2>
-    <p data-es="Esto es un boceto con datos de ejemplo. Si os encaja, lo adaptamos a vuestros precios, vuestra agenda y vuestros programas, y os pasamos un presupuesto cerrado sin compromiso." data-en="This is a mock-up with sample data. If it fits, we adapt it to your prices, your calendar and your software, and send you a fixed quote with no commitment."></p>
-    <a class="btn" id="wa" target="_blank" rel="noopener"><span data-es="Escribir a Romeo por WhatsApp" data-en="Message Romeo on WhatsApp"></span> →</a>
-  </div>
-  <p class="note"><b>Nokoko</b> · <span data-es="Automatizaciones y software a medida con IA" data-en="Automations and custom AI software"></span> · nokoko.es<br><span data-es="Boceto ilustrativo: nombres, precios y citas son de ejemplo." data-en="Illustrative mock-up: names, prices and bookings are sample data."></span></p>
-</div></section>
+  <section class="exp" id="experiencia">
+    <div class="pin" id="pin">
+      <div class="wrap top">
+        <div><div class="eyebrow" data-t="expE">La experiencia PURÄ</div><h2 class="serif" style="margin-top:18px" data-t="expH">Cuatro momentos, una misma calma.</h2></div>
+        <div class="count"><span id="cnum">01</span> / 04</div>
+      </div>
+      <div class="track" id="track">
+        <article class="moment"><div class="ph"><img src="img/coffee-sm.webp" alt="" loading="lazy"></div><div class="tx"><div class="n">01</div><h3 data-t="m1h">Un café antes de empezar</h3><p data-t="m1p">Llegas, te sientas y te ofrecemos un café. Sin prisa. Nuestras pacientes dicen que es su parte favorita de la visita.</p><div class="tag" data-t="m1t">Recepción</div></div></article>
+        <article class="moment"><div class="ph"><img src="img/serum-sm.webp" alt="" loading="lazy"></div><div class="tx"><div class="n">02</div><h3 data-t="m2h">Diagnóstico antes que tratamiento</h3><p data-t="m2p">La doctora estudia tu piel y tus facciones, ajusta tu rutina en casa y solo entonces propone qué hacer, y qué no.</p><div class="tag" data-t="m2t">Valoración médica</div></div></article>
+        <article class="moment"><div class="ph"><img src="img/room-sm.webp" alt="" loading="lazy"></div><div class="tx"><div class="n">03</div><h3 data-t="m3h">Tratamiento sin perder tu esencia</h3><p data-t="m3p">Ácido hialurónico, neuromoduladores, skinboosters, Indiba o fototerapia. Resultados sutiles, con anestesia tópica cuando hace falta.</p><div class="tag" data-t="m3t">Cabina</div></div></article>
+        <article class="moment wa"><div class="ph"><div class="mini-wa"><div class="i" data-t="m4a">¿Qué tal estás hoy, Laura? Recuerda: nada de calor intenso ni deporte hasta mañana.</div><div class="o" data-t="m4b">¡Genial! Ni se nota 😊</div><div class="i" data-t="m4c">Te reservo la revisión para dentro de 15 días.</div></div></div><div class="tx"><div class="n">04</div><h3 data-t="m4h">Seguimiento que no se olvida</h3><p data-t="m4p">Al día siguiente te escribimos por WhatsApp con tus cuidados, y te avisamos cuando toca la revisión o repetir.</p><div class="tag" data-t="m4t">Después</div></div></article>
+      </div>
+      <div class="wrap progress"><i id="bar"></i></div>
+    </div>
+  </section>
+
+  <section class="book" id="reservar">
+    <div class="wrap grid">
+      <div class="rv-up">
+        <div class="eyebrow" data-t="bookE">Reserva online</div>
+        <h2 class="serif" data-t="bookH">Tu cita, en <em>menos de un minuto</em>.</h2>
+        <p class="lead" data-t="bookP">Sin llamar y a cualquier hora. Eliges el motivo, el día y la hora con los huecos reales de la agenda, y recibes la confirmación por WhatsApp al momento.</p>
+        <ul class="facts">
+          <li data-t="bf1">Av. de Andalucía 13, 1º H · Málaga centro</li>
+          <li data-t="bf2">De lunes a viernes desde las 10:00</li>
+          <li data-t="bf3">Recordatorio automático el día antes</li>
+          <li data-t="bf4">Atención en español e inglés</li>
+        </ul>
+      </div>
+      <div class="widget rv-up" id="widget">
+        <div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="wstep on" data-s="1">
+          <h3 data-t="w1h">¿Qué te trae a PURÄ?</h3>
+          <p class="sub" data-t="w1s">Elige el motivo de la consulta.</p>
+          <div class="opts" id="reasons"></div>
+        </div>
+        <div class="wstep" data-s="2">
+          <h3 data-t="w2h">Elige el día</h3>
+          <p class="sub" id="w2s"></p>
+          <div class="days" id="days"></div>
+          <div class="slots" id="slots"></div>
+        </div>
+        <div class="wstep" data-s="3">
+          <h3 data-t="w3h">Tus datos</h3>
+          <p class="sub" data-t="w3s">Solo lo necesario para confirmarte por WhatsApp.</p>
+          <div class="field"><label for="fn" data-t="w3n">Nombre y apellido</label><input id="fn" autocomplete="name" placeholder="Laura Martín"></div>
+          <div class="field"><label for="fp" data-t="w3p">Móvil (WhatsApp)</label><input id="fp" inputmode="tel" autocomplete="tel" placeholder="600 000 000"></div>
+          <label class="check"><input type="checkbox" id="ff"><span data-t="w3f">Es la primera vez que vengo a PURÄ</span></label>
+        </div>
+        <div class="wstep" data-s="4">
+          <div class="done">
+            <div class="seal">✓</div>
+            <h3 data-t="w4h">Cita reservada</h3>
+            <p class="sub" data-t="w4s">Te esperamos. Esto es lo que verá recepción en la agenda:</p>
+            <div class="ticket" id="ticket"></div>
+            <div class="wa-note"><i></i><span data-t="w4w">Confirmación enviada por WhatsApp · recordatorio programado</span></div>
+          </div>
+        </div>
+        <div class="wnav">
+          <button class="back" id="back" hidden data-t="wBack">← Atrás</button>
+          <button class="btn btn-wine" id="next" disabled><span id="nextL" data-t="wNext">Continuar</span><span class="arr">→</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="concierge">
+    <div class="wrap grid">
+      <div class="rv-up">
+        <div class="eyebrow" data-t="conE">Recepción 24 horas</div>
+        <h2 class="serif" data-t="conH">Son las 23:47 y alguien pregunta por vosotras.</h2>
+        <p class="lead" data-t="conP">Un asistente con la información de PURÄ contesta al momento por WhatsApp, en el idioma de la paciente, con los huecos reales de la agenda. Lo médico siempre lo responde la doctora.</p>
+        <div class="feats">
+          <div><b data-t="cf1b">Al momento</b><span data-t="cf1">Respuesta en segundos, también de noche y en festivos.</span></div>
+          <div><b data-t="cf2b">En su idioma</b><span data-t="cf2">Español, inglés y los idiomas de vuestras pacientes de la Costa.</span></div>
+          <div><b data-t="cf3b">Con la agenda real</b><span data-t="cf3">Ofrece solo huecos libres y crea la ficha de la paciente.</span></div>
+          <div><b data-t="cf4b">Sin ausencias</b><span data-t="cf4">Recordatorio el día antes y opción de cambiar la cita.</span></div>
+        </div>
+      </div>
+      <div class="phone rv-up" aria-label="Simulación de conversación de WhatsApp">
+        <div class="scr">
+          <div class="bar"><div class="av">PURÄ</div><div><b>PURÄ Medicina Estética</b><small data-t="conOn">en línea</small></div></div>
+          <div class="thread" id="thread"><div class="typing" id="typing"><i></i><i></i><i></i></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="him">
+    <img src="img/man.webp" alt="" loading="lazy" id="himImg">
+    <div class="wrap">
+      <div class="eyebrow" data-t="himE">También para ellos</div>
+      <h2 class="serif" data-t="himH">Rasgos definidos, sin que nadie note qué ha cambiado.</h2>
+      <p data-t="himP">Cada vez más hombres de Málaga vienen a PURÄ buscando una mirada descansada o una mandíbula más marcada, sin cirugía.</p>
+      <ul><li data-t="him1">Marcación mandibular</li><li data-t="him2">Masculinización facial</li><li data-t="him3">Neuromoduladores</li><li data-t="him4">Ojeras</li></ul>
+    </div>
+  </section>
+
+  <section class="reviews" id="opiniones">
+    <div class="wrap head">
+      <h2 class="serif rv-up" data-t="revH">Lo que dicen <em>de nosotras</em>.</h2>
+      <div class="big rv-up">4,9<small data-t="revS">398 reseñas en Google</small></div>
+    </div>
+    <div class="marquee" id="marquee"></div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap grid">
+      <div><div class="eyebrow" data-t="faqE">Antes de venir</div><h2 class="serif" data-t="faqH">Preguntas frecuentes</h2></div>
+      <div id="faqs"></div>
+    </div>
+  </section>
+
+  <section class="proposal">
+    <div class="wrap" style="position:relative">
+      <div class="eyebrow" data-t="proE">Boceto preparado por Nokoko para PURÄ</div>
+      <h2 class="serif" data-t="proH">Lo que habéis visto no es solo una web: es vuestra recepción trabajando sola.</h2>
+      <div class="pgrid">
+        <div><span>01</span><b data-t="pg1b">Web nueva</b><p data-t="pg1">Con movimiento, en español e inglés y pensada para el móvil, que es donde os buscan.</p></div>
+        <div><span>02</span><b data-t="pg2b">Reserva online</b><p data-t="pg2">Conectada a vuestra agenda actual: la paciente elige el hueco y recepción solo lo ve aparecer.</p></div>
+        <div><span>03</span><b data-t="pg3b">WhatsApp 24/7</b><p data-t="pg3">Informa de tratamientos con vuestros textos, reserva y pasa lo médico a la doctora.</p></div>
+        <div><span>04</span><b data-t="pg4b">Recordatorios y revisiones</b><p data-t="pg4">El día antes, el día después y cuando toca repetir. Sin que nadie tenga que acordarse.</p></div>
+      </div>
+      <div class="impact">
+        <div><b>≈60 h</b><span data-t="im1">al mes de teléfono y WhatsApp que deja de hacer recepción</span></div>
+        <div><b data-t="im2b">24/7</b><span data-t="im2">las consultas de la noche ya salen con cita</span></div>
+        <div><b data-t="im3b">−30 %</b><span data-t="im3">de citas perdidas con recordatorio (estimación)</span></div>
+      </div>
+      <a class="btn btn-bone" id="waBtn" target="_blank" rel="noopener"><span data-t="proBtn">Hablarlo con Romeo por WhatsApp</span><span class="arr">→</span></a>
+      <p class="fine" data-t="proFine">Boceto ilustrativo hecho sin acceso a vuestros sistemas: las imágenes están creadas con IA y la agenda y las conversaciones son de ejemplo. Las opiniones son reseñas públicas de PURÄ en Google.</p>
+    </div>
+  </section>
+</main>
+
+<div class="fab" id="fab"><a href="#reservar" class="btn btn-wine"><span data-t="navBook">Reservar</span><span class="arr">→</span></a></div>
+<footer><div class="wrap"><span>PURÄ Medicina Estética · Av. de Andalucía 13, 1º H, 29002 Málaga · 951 84 06 77</span><span>Nokoko · nokoko.es</span></div></footer>
 
 <script>
-const C={"title": {"es": "Una recepción por WhatsApp que no duerme: informa, reserva y recuerda.", "en": "A WhatsApp front desk that never sleeps: informs, books and reminds."}, "sub": {"es": "Responde al momento en español e inglés, explica cada tratamiento con vuestra información, reserva la primera consulta gratuita en la agenda y envía recordatorios y revisiones. Las dudas médicas, siempre a la doctora.", "en": "It replies instantly in Spanish and English, explains each treatment with your own information, books the free first consultation and sends reminders and check-ups. Medical questions always go to the doctor."}, "panel": {"es": "Agenda y conversaciones · PURÄ", "en": "Calendar & conversations · PURÄ"}, "doct": {"es": "Cita creada", "en": "Booking created"}, "stats": [{"v": {"es": "≈60 h/mes", "en": "≈60 h/mo"}, "l": {"es": "de WhatsApp y teléfono en recepción", "en": "of front-desk WhatsApp and calls"}}, {"v": {"es": "≈1.000 €/mes", "en": "≈€1,000/mo"}, "l": {"es": "en tiempo de recepción", "en": "in front-desk time"}}, {"v": {"es": "Fuera de horario", "en": "After hours"}, "l": {"es": "las consultas de la noche ya salen con cita", "en": "night-time enquiries end up booked"}}], "steps": [{"h": {"es": "Contesta al momento, en su idioma", "en": "Replies instantly, in their language"}, "p": {"es": "Con vuestros textos de cada tratamiento. Español, inglés y los idiomas que queráis. Lo médico o delicado lo pasa a la doctora o a recepción.", "en": "Using your own treatment texts. Spanish, English and any language you want. Anything medical or sensitive goes to the doctor or front desk."}}, {"h": {"es": "Reserva en vuestra agenda", "en": "Books into your calendar"}, "p": {"es": "Ofrece solo huecos reales, crea la ficha del paciente y marca si es primera vez, para que la doctora llegue preparada.", "en": "It offers only real slots, creates the patient file and flags first visits so the doctor arrives prepared."}}, {"h": {"es": "Recuerda, revisa y fideliza", "en": "Reminds, follows up, retains"}, "p": {"es": "Recordatorio antes de la cita, mensaje de cuidados después y aviso cuando toca la revisión o repetir el tratamiento.", "en": "Reminder before the visit, aftercare message afterwards and a nudge when the check-up or next session is due."}}], "save": [{"l": {"es": "Horas de WhatsApp y teléfono en recepción", "en": "Front-desk WhatsApp and phone hours"}, "v": {"es": "≈60 h/mes", "en": "≈60 h/mo"}}, {"l": {"es": "Coste de ese tiempo", "en": "Cost of that time"}, "v": {"es": "≈1.000 €/mes", "en": "≈€1,000/mo"}}, {"l": {"es": "Mensajes de noche y fin de semana", "en": "Night and weekend messages"}, "v": {"es": "con cita, no en visto", "en": "booked, not left on read"}}, {"l": {"es": "Citas que no se presentan", "en": "No-shows"}, "v": {"es": "menos, con recordatorio", "en": "fewer, with reminders"}}], "savebig": {"es": "≈60 h/mes", "en": "≈60 h/mo"}, "savetxt": {"es": "Calculado con ~30 conversaciones al día y ~5 minutos por conversación, más las llamadas de confirmación de cita.", "en": "Based on ~30 conversations a day at ~5 minutes each, plus appointment-confirmation calls."}, "kpis": [{"v": 38, "l": {"es": "Conversaciones hoy", "en": "Conversations today"}}, {"v": 9, "l": {"es": "Citas reservadas", "en": "Bookings made"}}, {"v": 12, "l": {"es": "Atendidas fuera de horario", "en": "Handled after hours"}}], "docs": {"c": {"h": {"es": "Cita confirmada", "en": "Booking confirmed"}, "h2": {"es": "Jue 18:00", "en": "Thu 18:00"}, "rows": [{"a": {"es": "Paciente", "en": "Patient"}, "b": "Laura Martín"}, {"a": {"es": "Motivo", "en": "Reason"}, "b": {"es": "Consulta gratuita · labios", "en": "Free consultation · lips"}}, {"a": {"es": "Primera vez", "en": "First time"}, "b": {"es": "Sí", "en": "Yes"}}, {"a": {"es": "Recordatorio", "en": "Reminder"}, "b": {"es": "miércoles 10:00", "en": "Wednesday 10:00"}}, {"a": {"es": "Estado", "en": "Status"}, "b": {"es": "Confirmada ✅", "en": "Confirmed ✅"}, "t": 1}], "n": {"es": "Datos de ejemplo. Se conectaría con vuestra agenda actual.", "en": "Sample data. It would connect to your current calendar."}}}, "chat": [{"f": "c", "tm": "23:47", "t": {"es": "¡Hola! Me interesa el relleno de labios. ¿Cuánto cuesta y tenéis hueco esta semana?", "en": "Hi! I'm interested in lip filler. How much is it and do you have anything this week?"}, "feed": {"i": "✉", "t": {"es": "Nuevo mensaje · relleno de labios", "en": "New message · lip filler"}, "s": {"es": "23:47 · fuera de horario", "en": "23:47 · after hours"}}, "k": [[0, 1], [2, 1]]}, {"f": "b", "tm": "23:47", "t": {"es": "¡Hola! Soy el asistente de PURÄ ✨ El relleno de labios con ácido hialurónico se hace en una sesión de unos 30 minutos y buscamos siempre un resultado natural. El precio depende de lo que necesites, por eso la primera consulta con la doctora es gratuita y sales con el presupuesto exacto.", "en": "Hi! I'm PURÄ's assistant ✨ Hyaluronic lip filler takes one session of about 30 minutes and we always aim for a natural result. The price depends on what you need, so the first consultation with the doctor is free and you leave with the exact quote."}, "feed": {"i": "i", "t": {"es": "Información enviada", "en": "Information sent"}, "s": {"es": "Con vuestros textos de tratamiento", "en": "Using your treatment texts"}}}, {"f": "c", "tm": "23:48", "t": {"es": "Vale, ¿cuándo podría ir?", "en": "OK, when could I come?"}}, {"f": "b", "tm": "23:48", "t": {"es": "Tengo estos huecos para la consulta gratuita:\n· Jueves 11:30\n· Jueves 18:00\n· Viernes 12:15\n¿Cuál te va mejor?", "en": "These slots are free for the consultation:\n· Thursday 11:30\n· Thursday 18:00\n· Friday 12:15\nWhich suits you best?"}}, {"f": "c", "tm": "23:49", "t": {"es": "Jueves a las 18", "en": "Thursday at 18"}}, {"f": "b", "tm": "23:49", "t": {"es": "¿Me dices tu nombre completo y si te has hecho antes algún relleno?", "en": "Could you tell me your full name and whether you've had filler before?"}}, {"f": "c", "tm": "23:50", "t": {"es": "Laura Martín. No, sería la primera vez", "en": "Laura Martín. No, it would be my first time"}}, {"f": "b", "tm": "23:50", "t": {"es": "Reservado ✅ Jueves a las 18:00 en Av. de Andalucía 13, 1ºH. Te escribo el miércoles para recordártelo. ¡Te esperamos, Laura!", "en": "Booked ✅ Thursday at 18:00 at Av. de Andalucía 13, 1ºH. I'll message you on Wednesday as a reminder. See you then, Laura!"}, "card": "c", "feed": {"i": "📅", "t": {"es": "Cita reservada · jue 18:00", "en": "Booking made · Thu 18:00"}, "s": {"es": "Ficha nueva: Laura Martín · 1ª vez", "en": "New file: Laura Martín · 1st time"}}, "k": [[1, 1]]}, {"f": "sep", "w": 1000, "t": {"es": "Miércoles", "en": "Wednesday"}}, {"f": "b", "tm": "10:00", "t": {"es": "Hola Laura 😊 Te recuerdo tu consulta mañana a las 18:00 en PURÄ. Responde 1 para confirmar o 2 si necesitas cambiarla.", "en": "Hi Laura 😊 A reminder of your consultation tomorrow at 18:00 at PURÄ. Reply 1 to confirm or 2 if you need to change it."}}, {"f": "c", "tm": "10:12", "t": "1", "feed": {"i": "✓", "t": {"es": "Recordatorio · confirmada", "en": "Reminder · confirmed"}, "s": {"es": "Un hueco menos que se pierde", "en": "One less no-show"}}}], "wa": {"es": "Hola Romeo, he visto el boceto de recepción por WhatsApp para PURÄ. Me gustaría verlo con nuestra agenda.", "en": "Hi Romeo, I saw the WhatsApp front-desk mock-up for PURÄ. I'd like to see it with our calendar."}};
-let L='es';
-const $=s=>document.querySelector(s);
-const T=o=>o==null?'':(typeof o==='string'?o:(o[L]??o.es));
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function applyText(){
+(()=>{
+const I18N={
+es:{logoSub:"MEDICINA ESTÉTICA",navT:"Tratamientos",navE:"La experiencia",navO:"Opiniones",navF:"Preguntas",navBook:"Reservar",
+h1a:"Volver a verte",h1b:"con cariño.",heroP:"Medicina estética en el centro de Málaga. Diagnóstico antes de cada tratamiento, resultados sutiles y una doctora que te lo explica todo.",heroR:"398 reseñas en Google",
+manE:"Nuestra forma de trabajar",manP:"No buscamos cambiar quién eres. Buscamos que el espejo vuelva a hablar de ti: <em>piel con luz</em>, gesto descansado y rasgos que siguen siendo tuyos.",
+finH:"¿Qué te gustaría <em>recuperar</em>?",finP:"Elige lo que más te preocupa y te enseñamos los tratamientos que la doctora suele valorar para tu caso. La decisión final siempre se toma en consulta.",finBtn:"Reservar valoración",finNote:"Orientativo. Cada piel se valora en persona.",
+expE:"La experiencia PURÄ",expH:"Cuatro momentos, una misma calma.",
+m1h:"Un café antes de empezar",m1p:"Llegas, te sientas y te ofrecemos un café. Sin prisa. Nuestras pacientes dicen que es su parte favorita de la visita.",m1t:"Recepción",
+m2h:"Diagnóstico antes que tratamiento",m2p:"La doctora estudia tu piel y tus facciones, ajusta tu rutina en casa y solo entonces propone qué hacer, y qué no.",m2t:"Valoración médica",
+m3h:"Tratamiento sin perder tu esencia",m3p:"Ácido hialurónico, neuromoduladores, skinboosters, Indiba o fototerapia. Resultados sutiles, con anestesia tópica cuando hace falta.",m3t:"Cabina",
+m4a:"¿Qué tal estás hoy, Laura? Recuerda: nada de calor intenso ni deporte hasta mañana.",m4b:"¡Genial! Ni se nota 😊",m4c:"Te reservo la revisión para dentro de 15 días.",m4h:"Seguimiento que no se olvida",m4p:"Al día siguiente te escribimos por WhatsApp con tus cuidados, y te avisamos cuando toca la revisión o repetir.",m4t:"Después",
+bookE:"Reserva online",bookH:"Tu cita, en <em>menos de un minuto</em>.",bookP:"Sin llamar y a cualquier hora. Eliges el motivo, el día y la hora con los huecos reales de la agenda, y recibes la confirmación por WhatsApp al momento.",
+bf1:"Av. de Andalucía 13, 1º H · Málaga centro",bf2:"De lunes a viernes desde las 10:00",bf3:"Recordatorio automático el día antes",bf4:"Atención en español e inglés",
+w1h:"¿Qué te trae a PURÄ?",w1s:"Elige el motivo de la consulta.",w2h:"Elige el día",w3h:"Tus datos",w3s:"Solo lo necesario para confirmarte por WhatsApp.",w3n:"Nombre y apellido",w3p:"Móvil (WhatsApp)",w3f:"Es la primera vez que vengo a PURÄ",
+w4h:"Cita reservada",w4s:"Te esperamos. Esto es lo que verá recepción en la agenda:",w4w:"Confirmación enviada por WhatsApp · recordatorio programado",wBack:"← Atrás",wNext:"Continuar",wConfirm:"Confirmar cita",wAgain:"Hacer otra reserva",
+conE:"Recepción 24 horas",conH:"Son las 23:47 y alguien pregunta por vosotras.",conP:"Un asistente con la información de PURÄ contesta al momento por WhatsApp, en el idioma de la paciente, con los huecos reales de la agenda. Lo médico siempre lo responde la doctora.",
+cf1b:"Al momento",cf1:"Respuesta en segundos, también de noche y en festivos.",cf2b:"En su idioma",cf2:"Español, inglés y los idiomas de vuestras pacientes de la Costa.",cf3b:"Con la agenda real",cf3:"Ofrece solo huecos libres y crea la ficha de la paciente.",cf4b:"Sin ausencias",cf4:"Recordatorio el día antes y opción de cambiar la cita.",conOn:"en línea",
+himE:"También para ellos",himH:"Rasgos definidos, sin que nadie note qué ha cambiado.",himP:"Cada vez más hombres de Málaga vienen a PURÄ buscando una mirada descansada o una mandíbula más marcada, sin cirugía.",him1:"Marcación mandibular",him2:"Masculinización facial",him3:"Neuromoduladores",him4:"Ojeras",
+revH:"Lo que dicen <em>de nosotras</em>.",revS:"398 reseñas en Google",faqE:"Antes de venir",faqH:"Preguntas frecuentes",
+proE:"Boceto preparado por Nokoko para PURÄ",proH:"Lo que habéis visto no es solo una web: es vuestra recepción trabajando sola.",
+pg1b:"Web nueva",pg1:"Con movimiento, en español e inglés y pensada para el móvil, que es donde os buscan.",pg2b:"Reserva online",pg2:"Conectada a vuestra agenda actual: la paciente elige el hueco y recepción solo lo ve aparecer.",pg3b:"WhatsApp 24/7",pg3:"Informa de tratamientos con vuestros textos, reserva y pasa lo médico a la doctora.",pg4b:"Recordatorios y revisiones",pg4:"El día antes, el día después y cuando toca repetir. Sin que nadie tenga que acordarse.",
+im1:"al mes de teléfono y WhatsApp que deja de hacer recepción",im2b:"24/7",im2:"las consultas de la noche ya salen con cita",im3b:"−30 %",im3:"de citas perdidas con recordatorio (estimación)",
+proBtn:"Hablarlo con Romeo por WhatsApp",proFine:"Boceto ilustrativo hecho sin acceso a vuestros sistemas: las imágenes están creadas con IA y la agenda y las conversaciones son de ejemplo. Las opiniones son reseñas públicas de PURÄ en Google.",
+wa:"Hola Romeo, he visto el boceto de la web y la reserva online para PURÄ. Me gustaría hablarlo.",
+days:["L","M","X","J","V","S","D"],months:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],
+w2s:"Huecos libres de las próximas dos semanas.",free:"libre",frees:"libres",tk:["Paciente","Motivo","Día","Hora","Primera vez"],yes:"Sí",no:"No",noName:"Paciente nueva"},
+en:{logoSub:"AESTHETIC MEDICINE",navT:"Treatments",navE:"The experience",navO:"Reviews",navF:"FAQ",navBook:"Book",
+h1a:"To see yourself",h1b:"kindly again.",heroP:"Aesthetic medicine in the heart of Málaga. A diagnosis before every treatment, subtle results and a doctor who explains everything.",heroR:"398 reviews on Google",
+manE:"How we work",manP:"We don't want to change who you are. We want the mirror to speak about you again: <em>skin with light</em>, a rested expression and features that are still yours.",
+finH:"What would you like to <em>get back</em>?",finP:"Choose what bothers you most and we'll show you the treatments the doctor usually considers for your case. The final decision is always made in consultation.",finBtn:"Book an assessment",finNote:"For guidance only. Every skin is assessed in person.",
+expE:"The PURÄ experience",expH:"Four moments, one same calm.",
+m1h:"A coffee before we start",m1p:"You arrive, sit down and we offer you a coffee. No rush. Our patients say it's their favourite part of the visit.",m1t:"Welcome",
+m2h:"Diagnosis before treatment",m2p:"The doctor studies your skin and features, adjusts your home routine, and only then suggests what to do, and what not to.",m2t:"Medical assessment",
+m3h:"Treatment that keeps your essence",m3p:"Hyaluronic acid, neuromodulators, skinboosters, Indiba or phototherapy. Subtle results, with topical anaesthetic when needed.",m3t:"Treatment room",
+m4a:"How are you feeling today, Laura? Remember: no intense heat or exercise until tomorrow.",m4b:"Great! You can't even tell 😊",m4c:"I'll book your check-up in 15 days.",m4h:"Follow-up that never forgets",m4p:"The next day we message you on WhatsApp with your aftercare, and remind you when it's time for a check-up or a top-up.",m4t:"Afterwards",
+bookE:"Online booking",bookH:"Your appointment in <em>under a minute</em>.",bookP:"No phone calls, any time of day. Choose the reason, the day and the time from the real calendar, and get your WhatsApp confirmation instantly.",
+bf1:"Av. de Andalucía 13, 1º H · Málaga city centre",bf2:"Monday to Friday from 10:00",bf3:"Automatic reminder the day before",bf4:"Care in Spanish and English",
+w1h:"What brings you to PURÄ?",w1s:"Choose the reason for your visit.",w2h:"Choose a day",w3h:"Your details",w3s:"Just what we need to confirm on WhatsApp.",w3n:"Full name",w3p:"Mobile (WhatsApp)",w3f:"It's my first time at PURÄ",
+w4h:"Appointment booked",w4s:"See you soon. This is what reception will see in the calendar:",w4w:"Confirmation sent on WhatsApp · reminder scheduled",wBack:"← Back",wNext:"Continue",wConfirm:"Confirm booking",wAgain:"Make another booking",
+conE:"24-hour front desk",conH:"It's 23:47 and someone is asking about you.",conP:"An assistant with PURÄ's information replies instantly on WhatsApp, in the patient's language, with real calendar slots. Medical questions are always answered by the doctor.",
+cf1b:"Instantly",cf1:"Replies in seconds, nights and holidays included.",cf2b:"In their language",cf2:"Spanish, English and the languages of your Costa del Sol patients.",cf3b:"Real calendar",cf3:"Offers only free slots and creates the patient file.",cf4b:"No no-shows",cf4:"Reminder the day before, with the option to reschedule.",conOn:"online",
+himE:"For men too",himH:"Defined features, without anyone noticing what changed.",himP:"More and more men in Málaga come to PURÄ for a rested look or a sharper jawline, without surgery.",him1:"Jawline definition",him2:"Facial masculinisation",him3:"Neuromodulators",him4:"Dark circles",
+revH:"What people <em>say about us</em>.",revS:"398 reviews on Google",faqE:"Before you come",faqH:"Frequently asked questions",
+proE:"Mock-up prepared by Nokoko for PURÄ",proH:"What you've just seen isn't just a website: it's your front desk working on its own.",
+pg1b:"New website",pg1:"With motion, in Spanish and English, built for mobile, where people look for you.",pg2b:"Online booking",pg2:"Connected to your current calendar: the patient picks a slot and reception just sees it appear.",pg3b:"WhatsApp 24/7",pg3:"Explains treatments with your own texts, books, and passes medical questions to the doctor.",pg4b:"Reminders & check-ups",pg4:"The day before, the day after and when it's time to repeat. Nobody has to remember.",
+im1:"a month of phone and WhatsApp time your front desk gets back",im2b:"24/7",im2:"night-time enquiries end up booked",im3b:"−30%",im3:"fewer missed appointments with reminders (estimate)",
+proBtn:"Talk it through with Romeo on WhatsApp",proFine:"Illustrative mock-up made without access to your systems: images are AI-generated and the calendar and chats are sample data. Reviews are PURÄ's public Google reviews.",
+wa:"Hi Romeo, I saw the website and online booking mock-up for PURÄ. I'd like to talk about it.",
+days:["M","T","W","T","F","S","S"],months:["January","February","March","April","May","June","July","August","September","October","November","December"],
+w2s:"Free slots over the next two weeks.",free:"free",frees:"free",tk:["Patient","Reason","Day","Time","First visit"],yes:"Yes",no:"No",noName:"New patient"}
+};
+const CONCERNS=[
+ {id:"exp",img:"woman",es:"Arrugas de expresión",en:"Expression lines",q:{es:"Frente, entrecejo y patas de gallo, sin perder la expresión.",en:"Forehead, frown lines and crow's feet, without losing expression."},
+  t:[{es:["Neuromoduladores","Relajan los músculos que marcan las arrugas dinámicas. Mirada descansada, gesto natural.","≈ 20 min"],en:["Neuromodulators","Relax the muscles behind dynamic lines. A rested look, a natural expression.","≈ 20 min"]},
+     {es:["Skinboosters","Hidratación profunda que mejora la calidad de la piel y suaviza las líneas finas.","3 sesiones"],en:["Skinboosters","Deep hydration that improves skin quality and softens fine lines.","3 sessions"]}]},
+ {id:"lips",img:"serum",es:"Labios",en:"Lips",q:{es:"Labios hidratados y definidos, nunca exagerados.",en:"Hydrated, defined lips, never overdone."},
+  t:[{es:["Aumento de labios con ácido hialurónico","Volumen y contorno a medida. El resultado se mantiene entre seis y doce meses.","≈ 30 min"],en:["Hyaluronic lip enhancement","Tailored volume and contour. Results last between six and twelve months.","≈ 30 min"]},
+     {es:["Arrugas peribucales («código de barras»)","Suaviza las líneas verticales sobre el labio superior.","≈ 30 min"],en:["Perioral lines (\"barcode\")","Softens vertical lines above the upper lip.","≈ 30 min"]}]},
+ {id:"eyes",img:"woman",es:"Ojeras y mirada cansada",en:"Tired eyes",q:{es:"Que la mirada deje de contar que no has dormido.",en:"So your eyes stop saying you haven't slept."},
+  t:[{es:["Relleno de ojeras","Ácido hialurónico en el surco lagrimal para quitar sombra y hundimiento.","≈ 30 min"],en:["Tear-trough filler","Hyaluronic acid in the tear trough to remove shadow and hollowness.","≈ 30 min"]},
+     {es:["Mesoterapia facial","Vitaminas y activos que devuelven luz a la zona.","4 sesiones"],en:["Facial mesotherapy","Vitamins and actives that bring light back to the area.","4 sessions"]}]},
+ {id:"vol",img:"room",es:"Pérdida de volumen",en:"Volume loss",q:{es:"Recuperar soporte donde el tiempo lo ha ido quitando.",en:"Restore support where time has taken it away."},
+  t:[{es:["Aumento de pómulos","Devuelve proyección al tercio medio y eleva el conjunto.","≈ 40 min"],en:["Cheek enhancement","Restores projection to the mid-face and lifts the whole face.","≈ 40 min"]},
+     {es:["Surcos nasogenianos","Suaviza el pliegue de la nariz a la boca.","≈ 30 min"],en:["Nasolabial folds","Softens the fold from nose to mouth.","≈ 30 min"]},
+     {es:["Armonización facial","Plan completo que equilibra las proporciones del rostro.","Por fases"],en:["Facial harmonisation","A full plan that balances facial proportions.","In stages"]}]},
+ {id:"oval",img:"man",es:"Óvalo y mandíbula",en:"Jawline & contour",q:{es:"Un contorno definido, de frente y de perfil.",en:"A defined contour, from the front and in profile."},
+  t:[{es:["Marcación mandibular","Define el borde de la mandíbula y el ángulo.","≈ 40 min"],en:["Jawline definition","Defines the jaw line and angle.","≈ 40 min"]},
+     {es:["Mentoplastia sin cirugía","Proyecta el mentón para equilibrar el perfil.","≈ 30 min"],en:["Non-surgical chin enhancement","Projects the chin to balance the profile.","≈ 30 min"]},
+     {es:["Rinomodelación sin cirugía","Corrige pequeñas irregularidades de la nariz en una sesión.","≈ 30 min"],en:["Non-surgical nose reshaping","Corrects small irregularities of the nose in one session.","≈ 30 min"]}]},
+ {id:"glow",img:"coffee",es:"Luz y manchas",en:"Glow & pigmentation",q:{es:"Piel uniforme, con luz propia.",en:"Even skin with its own glow."},
+  t:[{es:["Indiba facial","Radiofrecuencia que reafirma y da luz desde la primera sesión.","≈ 45 min"],en:["Indiba facial","Radiofrequency that firms and brightens from the first session.","≈ 45 min"]},
+     {es:["Fototerapia","Luz que trabaja tono, manchas e inflamación, tras un diagnóstico de tu piel.","Según diagnóstico"],en:["Phototherapy","Light that works on tone, spots and redness, after a skin diagnosis.","Per diagnosis"]}]}
+];
+const REVIEWS=[
+ {n:"Alicia B.",d:{es:"nov 2026",en:"Nov 2026"},t:{es:"Me hicieron un diagnóstico previo al tratamiento, ajustamos mi rutina en casa… El equipo que me atendió, de 10.",en:"They did a diagnosis before the treatment and adjusted my home routine… The team that looked after me was outstanding."}},
+ {n:"José Francisco S.",d:{es:"sep 2026",en:"Sep 2026"},t:{es:"Nos trataron de maravilla y el cafecito de bienvenida es simplemente exquisito.",en:"They treated us wonderfully, and the welcome coffee is simply exquisite."}},
+ {n:"AngieYoga H.",d:{es:"oct 2026",en:"Oct 2026"},t:{es:"La Dra. Gretchel, súper atenta, deja tus facciones intactas. Te ves perfecta y natural. Siempre vuelvo.",en:"Dr Gretchel is so attentive and keeps your features intact. You look perfect and natural. I always come back."}},
+ {n:"Mariam A.",d:{es:"nov 2026",en:"Nov 2026"},t:{es:"Me hice Indiba facial y me encantó: te sientes muy mimada y atendida.",en:"I had the Indiba facial and loved it: you feel pampered and well looked after."}},
+ {n:"Kasia W.",d:{es:"ago 2026",en:"Aug 2026"},t:{es:"Great service. Amazing doctor who explains everything very well.",en:"Great service. Amazing doctor who explains everything very well."}},
+ {n:"Nohemi Y.",d:{es:"oct 2026",en:"Oct 2026"},t:{es:"Mi estética favorita: mucha variedad de tratamientos y te explican todo muy bien.",en:"My favourite clinic: a wide range of treatments and they explain everything really well."}}
+];
+const FAQS=[
+ {q:{es:"¿Tengo que saber qué tratamiento quiero antes de venir?",en:"Do I need to know which treatment I want before coming?"},a:{es:"No. La primera visita es una valoración: la doctora estudia tu piel y tus facciones y te propone un plan. Puedes reservarla aquí mismo como «Primera valoración».",en:"No. The first visit is an assessment: the doctor studies your skin and features and proposes a plan. You can book it right here as \"First assessment\"."}},
+ {q:{es:"¿Cuánto dura el ácido hialurónico?",en:"How long does hyaluronic acid last?"},a:{es:"Depende de la zona y de cada persona; en labios, el resultado suele mantenerse entre seis y doce meses mientras el producto se reabsorbe poco a poco.",en:"It depends on the area and on each person; in the lips, results usually last six to twelve months as the product is gradually absorbed."}},
+ {q:{es:"¿Duele?",en:"Does it hurt?"},a:{es:"Se usa anestesia local o crema anestésica cuando hace falta, para que el tratamiento sea cómodo. La mayoría de pacientes vuelve a su rutina el mismo día.",en:"Local or topical anaesthetic is used when needed so the treatment is comfortable. Most patients return to their routine the same day."}},
+ {q:{es:"¿Atendéis en inglés?",en:"Do you see patients in English?"},a:{es:"Sí. La web, la reserva y el WhatsApp funcionan en español e inglés, y la consulta también puede hacerse en inglés.",en:"Yes. The website, booking and WhatsApp work in Spanish and English, and consultations can be held in English too."}},
+ {q:{es:"¿Puedo cambiar o cancelar mi cita?",en:"Can I change or cancel my appointment?"},a:{es:"Sí, respondiendo al recordatorio de WhatsApp. El hueco vuelve a quedar libre en la agenda al momento.",en:"Yes, by replying to the WhatsApp reminder. The slot is released in the calendar instantly."}},
+ {q:{es:"¿Dónde estáis?",en:"Where are you?"},a:{es:"En la Avenida de Andalucía 13, 1º H, en el centro de Málaga. Teléfono 951 84 06 77.",en:"At Avenida de Andalucía 13, 1º H, in central Málaga. Phone +34 951 84 06 77."}}
+];
+const REASONS=[
+ {id:"first",es:["Primera valoración","Diagnóstico y plan personalizado"],en:["First assessment","Diagnosis and a personal plan"],dur:30},
+ {id:"lips",es:["Labios","Aumento o hidratación"],en:["Lips","Enhancement or hydration"],dur:30},
+ {id:"neuro",es:["Arrugas de expresión","Neuromoduladores"],en:["Expression lines","Neuromodulators"],dur:20},
+ {id:"indiba",es:["Indiba facial","Reafirmar y dar luz"],en:["Indiba facial","Firm and brighten"],dur:45},
+ {id:"rev",es:["Revisión","Ya me he tratado en PURÄ"],en:["Check-up","I've been treated at PURÄ"],dur:15},
+ {id:"other",es:["Otro motivo","Lo comento en consulta"],en:["Something else","I'll explain in clinic"],dur:30}
+];
+let L="es";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const T=k=>I18N[L][k];
+
+/* ---- i18n ---- */
+function applyLang(){
   document.documentElement.lang=L;
-  document.querySelectorAll('[data-es]').forEach(e=>e.textContent=e.dataset[L]||e.dataset.es);
-  document.querySelectorAll('[data-k]').forEach(e=>e.textContent=T(C[e.dataset.k]));
-  $('#stats').innerHTML=C.stats.map(s=>`<div class="stat"><b>${esc(T(s.v))}</b><small>${esc(T(s.l))}</small></div>`).join('');
-  $('#steps').innerHTML=C.steps.map(s=>`<div class="step in"><h3>${esc(T(s.h))}</h3><p>${esc(T(s.p))}</p></div>`).join('');
-  $('#savelist').innerHTML=C.save.map(s=>`<li><span>${esc(T(s.l))}</span><b>${esc(T(s.v))}</b></li>`).join('');
-  $('#wa').href='https://wa.me/34625494511?text='+encodeURIComponent(T(C.wa));
-  document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+  $$("[data-t]").forEach(el=>{const v=I18N[L][el.dataset.t]; if(v!=null) el.innerHTML=v;});
+  $("#waBtn").href="https://wa.me/34625494511?text="+encodeURIComponent(T("wa"));
+  $$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===L));
+  buildManifesto(); buildChips(); renderConcern(cur,true); buildReviews(); buildFaq(); buildReasons(); if(step===2) buildDays(); updateNav(); if(step===4) renderTicket();
+  if(chatStarted){chatStarted=false; runChat();}
 }
-function cardHTML(d){
-  const rows=(d.rows||[]).map(r=>`<tr${r.t?' class="tot"':''}><td>${esc(T(r.a))}</td><td>${esc(T(r.b))}</td></tr>`).join('');
-  return `<div class="card"><div class="ch"><span>${esc(T(d.h))}</span><span>${esc(T(d.h2||''))}</span></div><table>${rows}</table>${d.n?`<div class="cn">${esc(T(d.n))}</div>`:''}</div>`;
+$$(".lang button").forEach(b=>b.addEventListener("click",()=>{L=b.dataset.lang;try{localStorage.setItem("pura-lang",L)}catch(e){};applyLang();}));
+
+/* ---- nav ---- */
+const nav=$("#nav");
+function onScroll(){
+  const y=scrollY; nav.classList.toggle("solid",y>innerHeight*.75); document.body.classList.toggle("on-hero",y<innerHeight*.75);
+  manifestoProgress(); pinProgress(); himParallax();
+  const bk=$("#reservar").getBoundingClientRect(); $("#fab").classList.toggle("show",y>innerHeight*.8 && !(bk.top<innerHeight&&bk.bottom>0) && y<document.documentElement.scrollHeight-innerHeight*1.6);
 }
-let run=0,kv=[];
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-function renderKpis(){ $('#kpis').innerHTML=C.kpis.map((k,i)=>`<div class="kpi"><b id="k${i}">${esc(typeof kv[i]==='number'?kv[i]:T(k.v))}</b><small>${esc(T(k.l))}</small></div>`).join(''); }
-async function play(){
-  const my=++run; const chat=$('#chat');
-  chat.innerHTML=''; $('#feed').innerHTML=''; $('#doc').innerHTML=`<div class="empty">${esc(L==='en'?"It shows up here as soon as it's generated.":'Aquí aparece en cuanto se genera.')}</div>`;
-  kv=C.kpis.map(k=>typeof k.v==='number'?k.v:null); renderKpis();
-  for(const s of C.chat){
-    await sleep(s.w||(s.f==='c'?1100:700)); if(my!==run)return;
-    if(s.f==='sep'){chat.insertAdjacentHTML('beforeend',`<div class="sep">${esc(T(s.t))}</div>`);}
-    else{
-      if(s.f==='b'){const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<span></span><span></span><span></span>';chat.appendChild(ty);chat.scrollTop=chat.scrollHeight;await sleep(Math.min(1600,500+T(s.t).length*9));ty.remove();if(my!==run)return;}
-      const m=document.createElement('div');m.className='msg '+s.f;
-      m.innerHTML=(s.photo?`<div class="photo"><i></i><span>${esc(T(s.photo))}</span></div>`:'')+esc(T(s.t))+(s.card?cardHTML(C.docs[s.card]):'')+`<span class="tm">${esc(s.tm||'')}</span>`;
-      chat.appendChild(m);
-    }
-    chat.scrollTop=chat.scrollHeight;
-    if(s.card||s.doc){$('#doc').innerHTML=cardHTML(C.docs[s.doc||s.card]);}
-    if(s.feed){const e=$('#feed .empty');if(e)e.remove();$('#feed').insertAdjacentHTML('afterbegin',`<div class="fi"><div class="ic">${s.feed.i||'•'}</div><div>${esc(T(s.feed.t))}<small>${esc(T(s.feed.s||''))}</small></div></div>`);}
-    if(s.k){s.k.forEach(([i,inc])=>{if(typeof kv[i]==='number'){kv[i]+=inc;const b=$('#k'+i);b.textContent=kv[i];b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');}});}
+addEventListener("scroll",onScroll,{passive:true});
+
+/* ---- manifesto words ---- */
+function buildManifesto(){
+  const p=$("#manifesto"); const tmp=document.createElement("div"); tmp.innerHTML=T("manP");
+  p.innerHTML="";
+  tmp.childNodes.forEach(n=>{
+    const isEm=n.nodeName==="EM"; const words=n.textContent.split(/(\s+)/);
+    const host=isEm?document.createElement("em"):p;
+    words.forEach(w=>{ if(!w.trim()){host.appendChild(document.createTextNode(w));return;} const s=document.createElement("span"); s.className="w"; s.textContent=w; host.appendChild(s); });
+    if(isEm) p.appendChild(host);
+  });
+  manifestoProgress();
+}
+function manifestoProgress(){
+  const p=$("#manifesto"); if(!p) return; const r=p.getBoundingClientRect(); const ws=p.querySelectorAll(".w");
+  const prog=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));
+  const n=Math.round(prog*ws.length); ws.forEach((w,i)=>w.classList.toggle("lit",i<n));
+}
+
+/* ---- finder ---- */
+let cur=0;
+function buildChips(){
+  $("#chips").innerHTML=CONCERNS.map((c,i)=>`<button class="chip${i===cur?" on":""}" role="tab" aria-selected="${i===cur}" data-i="${i}">${c[L]}</button>`).join("");
+  $$("#chips .chip").forEach(b=>b.addEventListener("click",()=>{cur=+b.dataset.i;buildChips();renderConcern(cur);}));
+}
+function renderConcern(i,instant){
+  const c=CONCERNS[i]; $("#rq").textContent=c.q[L];
+  $("#rlist").innerHTML=c.t.map((t,k)=>{const x=t[L];return `<div class="titem" style="animation-delay:${k*90}ms"><h4>${x[0]}</h4><span>${x[2]}</span><p>${x[1]}</p></div>`}).join("");
+  const img=$("#rimg"); const src=`img/${c.img}.webp`;
+  if(instant){img.src=src;return;}
+  if(img.getAttribute("src")===src) return;
+  img.classList.add("out"); setTimeout(()=>{img.src=src; img.onload=()=>img.classList.remove("out"); setTimeout(()=>img.classList.remove("out"),400);},380);
+  const map={lips:"lips",exp:"neuro",glow:"indiba"}; preReason=map[c.id]||"first";
+}
+let preReason="first";
+$("#rbook").addEventListener("click",()=>{sel.reason=preReason; buildReasons(); updateNav();});
+
+/* ---- pinned experience ---- */
+const pin=$("#pin"), track=$("#track"), sec=$("#experiencia");
+function sizeExp(){
+  if(innerWidth<=980){sec.style.height="auto";track.style.transform="none";return;}
+  const extra=track.scrollWidth-innerWidth+Math.max(24,(innerWidth-1240)/2);
+  sec.style.height=(innerHeight+extra)+"px"; pinProgress();
+}
+function pinProgress(){
+  if(innerWidth<=980) return;
+  const r=sec.getBoundingClientRect(); const total=sec.offsetHeight-innerHeight;
+  const p=Math.min(1,Math.max(0,-r.top/total));
+  const extra=track.scrollWidth-innerWidth+Math.max(24,(innerWidth-1240)/2);
+  track.style.transform=`translate3d(${-p*extra}px,0,0)`;
+  $("#bar").style.width=(p*100)+"%";
+  $("#cnum").textContent="0"+Math.min(4,1+Math.floor(p*3.999));
+}
+addEventListener("resize",()=>{sizeExp();});
+
+/* ---- him parallax ---- */
+const himImg=$("#himImg");
+function himParallax(){const r=himImg.parentElement.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; const p=(r.top+r.height/2-innerHeight/2)/innerHeight; himImg.style.transform=`translate3d(0,${p*-50}px,0)`;}
+
+/* ---- booking ---- */
+let step=1; const sel={reason:null,day:null,slot:null};
+function buildReasons(){
+  $("#reasons").innerHTML=REASONS.map(r=>`<button class="opt${sel.reason===r.id?" on":""}" data-id="${r.id}"><b>${r[L][0]}</b><small>${r[L][1]} · ${r.dur} min</small></button>`).join("");
+  $$("#reasons .opt").forEach(b=>b.addEventListener("click",()=>{sel.reason=b.dataset.id;buildReasons();updateNav();}));
+}
+function seeded(n){const x=Math.sin(n*9301+49297)*233280;return x-Math.floor(x);}
+function slotsFor(d){
+  const dow=(d.getDay()+6)%7; if(dow>4) return [];
+  const all=["10:00","10:45","11:30","12:15","13:00","16:30","17:15","18:00","18:45","19:30"];
+  return all.filter((s,i)=>seeded(d.getDate()*31+i+d.getMonth()*7)>.45);
+}
+function buildDays(){
+  const start=new Date(); start.setHours(0,0,0,0); const first=new Date(start); first.setDate(first.getDate()+1);
+  const off=(first.getDay()+6)%7; const days=[];
+  for(let i=-off;i<14;i++){const d=new Date(first);d.setDate(first.getDate()+i);days.push(d);}
+  $("#w2s").textContent=T("w2s")+" "+first.getDate()+" "+T("months")[first.getMonth()]+" →";
+  $("#days").innerHTML=T("days").map(d=>`<div class="dname">${d}</div>`).join("")+days.map((d,i)=>{
+    const past=i<off; const s=past?[]:slotsFor(d); const dis=past||!s.length; const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    return `<button class="day${sel.day===key?" on":""}" data-k="${key}" ${dis?"disabled":""}>${d.getDate()}${dis?"":`<small>${s.length} ${s.length>1?T("frees"):T("free")}</small>`}</button>`;
+  }).join("");
+  $$("#days .day:not(:disabled)").forEach(b=>b.addEventListener("click",()=>{sel.day=b.dataset.k;sel.slot=null;buildDays();updateNav();}));
+  buildSlots();
+}
+function buildSlots(){
+  if(!sel.day){$("#slots").innerHTML="";return;}
+  const d=new Date(sel.day+"T00:00:00"); const s=slotsFor(d);
+  $("#slots").innerHTML=s.map(t=>`<button class="slot${sel.slot===t?" on":""}">${t}</button>`).join("");
+  $$("#slots .slot").forEach(b=>b.addEventListener("click",()=>{sel.slot=b.textContent;buildSlots();updateNav();}));
+}
+function valid(){
+  if(step===1) return !!sel.reason; if(step===2) return !!(sel.day&&sel.slot);
+  if(step===3) return $("#fn").value.trim().length>2 && $("#fp").value.replace(/\D/g,"").length>=9; return true;
+}
+function updateNav(){
+  $$(".steps i").forEach((i,k)=>i.classList.toggle("on",k<step));
+  $$(".wstep").forEach(w=>w.classList.toggle("on",+w.dataset.s===step));
+  $("#back").hidden=(step===1||step===4);
+  $("#nextL").textContent= step===3?T("wConfirm"): step===4?T("wAgain"):T("wNext");
+  $("#next").disabled=!valid();
+}
+["fn","fp"].forEach(id=>$("#"+id).addEventListener("input",updateNav));
+function renderTicket(){
+  const r=REASONS.find(x=>x.id===sel.reason); const d=new Date(sel.day+"T00:00:00"); const tk=T("tk");
+  const dayTxt=new Intl.DateTimeFormat(L==="es"?"es-ES":"en-GB",{weekday:"long",day:"numeric",month:"long"}).format(d);
+  const rows=[[tk[0],$("#fn").value.trim()||T("noName")],[tk[1],r[L][0]],[tk[2],dayTxt],[tk[3],sel.slot],[tk[4],$("#ff").checked?T("yes"):T("no")]];
+  $("#ticket").innerHTML=rows.map(([a,b])=>`<div><span>${a}</span><b>${String(b).replace(/[<>&]/g,"")}</b></div>`).join("");
+}
+$("#next").addEventListener("click",()=>{
+  if(step===4){step=1;sel.reason=null;sel.day=null;sel.slot=null;$("#fn").value="";$("#fp").value="";$("#ff").checked=false;buildReasons();updateNav();return;}
+  if(!valid()) return; step++; if(step===2) buildDays(); if(step===4) renderTicket(); updateNav();
+});
+$("#back").addEventListener("click",()=>{if(step>1){step--;updateNav();}});
+
+/* ---- concierge chat ---- */
+const CHAT={
+ es:[["sys","Hoy · 23:47"],["in","Hi! Do you do lip filler? I'm in Marbella until Friday 🙂","23:47"],["out","Hi! Yes — hyaluronic lip enhancement takes about 30 minutes and we always aim for a natural result. The doctor assesses you first so you get the exact quote.","23:47"],["out","Free slots this week:","23:47","Thu 11:30|Thu 18:00|Fri 12:15"],["in","Thursday 18:00 please. I'm Emma Clarke","23:48"],["out","Booked ✅ Thursday 18:00 at Av. de Andalucía 13, 1º H, Málaga. I'll remind you on Wednesday. See you then, Emma!","23:48"],["sys","La cita aparece en la agenda de recepción"]],
+ en:[["sys","Today · 23:47"],["in","Hi! Do you do lip filler? I'm in Marbella until Friday 🙂","23:47"],["out","Hi! Yes — hyaluronic lip enhancement takes about 30 minutes and we always aim for a natural result. The doctor assesses you first so you get the exact quote.","23:47"],["out","Free slots this week:","23:47","Thu 11:30|Thu 18:00|Fri 12:15"],["in","Thursday 18:00 please. I'm Emma Clarke","23:48"],["out","Booked ✅ Thursday 18:00 at Av. de Andalucía 13, 1º H, Málaga. I'll remind you on Wednesday. See you then, Emma!","23:48"],["sys","The booking appears in reception's calendar"]]
+};
+let chatStarted=false, chatRun=0;
+async function runChat(){
+  if(chatStarted) return; chatStarted=true; const my=++chatRun;
+  const th=$("#thread"), ty=$("#typing"); th.querySelectorAll(".bub").forEach(b=>b.remove());
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  for(const m of CHAT[L]){
+    if(my!==chatRun) return;
+    if(m[0]==="out"){ty.classList.add("show");th.appendChild(ty);await wait(1100);if(my!==chatRun)return;ty.classList.remove("show");}
+    else await wait(m[0]==="sys"?400:1300);
+    const b=document.createElement("div"); b.className="bub "+m[0];
+    b.innerHTML=m[1].replace(/</g,"&lt;")+(m[3]?`<div class="slotrow">${m[3].split("|").map(s=>`<span>${s}</span>`).join("")}</div>`:"")+(m[2]?`<time>${m[2]}</time>`:"");
+    th.insertBefore(b,ty); requestAnimationFrame(()=>b.classList.add("show"));
   }
 }
-document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{L=b.dataset.l;applyText();play();});
-$('#replay').onclick=()=>play();
-try{const q=new URLSearchParams(location.search).get('lang');if(q==='en')L='en';}catch(e){}
-applyText();
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){io.disconnect();play();}})},{threshold:.25});
-io.observe($('.phone'));
+
+/* ---- reviews & faq ---- */
+function buildReviews(){
+  const one=REVIEWS.map(r=>`<article class="rv"><q>${r.t[L]}</q><div><span>${r.n} · Google</span><span class="st">★★★★★</span></div></article>`).join("");
+  $("#marquee").innerHTML=one+one.replace(/<article class="rv">/g,'<article class="rv" aria-hidden="true">');
+}
+function buildFaq(){ $("#faqs").innerHTML=FAQS.map((f,i)=>`<details${i===0?" open":""}><summary><span>${f.q[L]}</span></summary><p>${f.a[L]}</p></details>`).join(""); }
+
+/* ---- reveal ---- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.15});
+$$(".rv-up").forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){runChat();io2.disconnect();}}),{threshold:.35});
+io2.observe($(".phone"));
+
+/* ---- init ---- */
+try{const q=new URLSearchParams(location.search).get("lang");const s=localStorage.getItem("pura-lang");if(q==="en"||q==="es")L=q;else if(s)L=s;}catch(e){}
+applyLang(); sizeExp(); onScroll();
+addEventListener("load",sizeExp);
+})();
 </script>
 </body>
 </html>

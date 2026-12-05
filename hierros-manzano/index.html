@@ -2,237 +2,596 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hierros Manzano · Presupuestos y pedidos por WhatsApp, sin coger el teléfono</title>
-<meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Boceto de Nokoko: presupuestos y pedidos por WhatsApp para Hierros Manzano.">
-<meta property="og:title" content="Hierros Manzano · Presupuestos y pedidos por WhatsApp, sin coger el teléfono">
-<meta property="og:description" content="Boceto de Nokoko: presupuestos y pedidos por WhatsApp para Hierros Manzano.">
-<meta name="theme-color" content="#1d2d63">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hierros Manzano · Portal profesional de pedidos — Boceto</title>
+<meta name="description" content="Boceto de Nokoko para Hierros Manzano: catálogo con tarifa y stock de Alhaurín y Vélez, configurador de vallado y pedidos con porte en 48 h.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6F5F1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--brand:#1d2d63;--accent:#d6332f;--ink:#14161a;--mute:#5d6470;--line:#e7e8ec;--bg:#f7f6f3;--card:#fff;--wa:#075e54;--wabg:#efe7dd;--bub:#ffffff;--bubme:#d9fdd3}
+:root{--paper:#F6F5F1;--paper2:#ECEAE3;--forge:#151515;--navy:#1D2D63;--red:#D6332F;--galv:#A9B0B6;--yel:#F2C230;--ink2:#4A4A48;--rule:#151515;--hair:rgba(21,21,21,.14);
+--disp:"Archivo",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--e:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;overflow-x:hidden}
-.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-nav{position:sticky;top:0;z-index:20;background:rgba(247,246,243,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-.brandmark{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;min-width:0}
-.brandmark .dot{width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
-.brandmark span.n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tag{font-size:11px;font-weight:600;color:var(--mute);border:1px solid var(--line);padding:4px 9px;border-radius:99px;white-space:nowrap}
-.langs{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;flex:none}
-.langs button{font:600 12px Inter,sans-serif;padding:6px 11px;border:0;background:transparent;cursor:pointer;color:var(--mute)}
-.langs button.on{background:var(--ink);color:#fff}
-.hero{position:relative;padding:64px 0 28px;overflow:hidden}
-.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.28;pointer-events:none}
-.b1{width:520px;height:520px;background:var(--brand);top:-200px;right:-120px;animation:float 14s ease-in-out infinite}
-.b2{width:380px;height:380px;background:var(--accent);bottom:-200px;left:-120px;animation:float 18s ease-in-out infinite reverse}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,30px) scale(1.08)}}
-.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
-.kicker:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 0 var(--brand);animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--brand) 60%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
-h1{font-size:clamp(34px,5.4vw,64px);line-height:1.02;margin:14px 0 16px;max-width:900px}
-.lede{font-size:clamp(16px,1.6vw,19px);color:var(--mute);max-width:720px}
-.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;min-width:150px}
-.stat b{display:block;white-space:nowrap;font-size:26px;letter-spacing:-.02em;color:var(--brand)}
-.stat small{color:var(--mute);font-size:12.5px}
-.demo{padding:26px 0 40px}
-.grid{display:grid;grid-template-columns:380px 1fr;gap:28px;align-items:start}
-.phone{width:100%;max-width:380px;margin:0 auto;background:#111;border-radius:42px;padding:11px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);position:sticky;top:78px}
-.screen{border-radius:32px;overflow:hidden;background:var(--wabg);height:640px;display:flex;flex-direction:column}
-.wahead{background:var(--wa);color:#fff;display:flex;align-items:center;gap:10px;padding:34px 14px 10px}
-.wahead .av{width:36px;height:36px;border-radius:50%;background:var(--brand);display:grid;place-items:center;font-weight:700;font-size:14px;border:2px solid rgba(255,255,255,.6);flex:none}
-.wahead .nm{font-weight:600;font-size:15px;line-height:1.2}
-.wahead .st{font-size:12px;opacity:.85}
-.chat{flex:1;overflow-y:auto;padding:12px 10px 16px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
-.chat::-webkit-scrollbar{width:0}
-.msg{max-width:84%;min-width:70px;padding:7px 10px 18px;border-radius:10px;font-size:14px;line-height:1.38;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:pop .28s ease-out both;white-space:pre-line;word-wrap:break-word}
-.msg .tm{position:absolute;right:8px;bottom:3px;font-size:10.5px;color:#667781}
-.msg.c{align-self:flex-end;background:var(--bubme);border-top-right-radius:2px}
-.msg.b{align-self:flex-start;background:var(--bub);border-top-left-radius:2px}
-.msg.c .tm:after{content:" ✓✓";color:#53bdeb}
-@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
-.sep{align-self:center;background:#e1f2fb;color:#3b4a54;font-size:11.5px;padding:4px 10px;border-radius:8px;margin:6px 0;animation:pop .3s both}
-.photo{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.05);border-radius:8px;padding:10px;margin-bottom:2px}
-.photo i{width:46px;height:46px;border-radius:6px;background:linear-gradient(135deg,#c9c3b8,#8e877c);display:block;flex:none}
-.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 12px;display:flex;gap:4px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
-.typing span{width:7px;height:7px;border-radius:50%;background:#9aa3a8;animation:bl 1s infinite}
-.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
-@keyframes bl{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px;margin-top:4px}
-.card .ch{background:var(--brand);color:#fff;padding:8px 11px;font-weight:600;font-size:12.5px;display:flex;justify-content:space-between;gap:8px}
-.card table{width:100%;border-collapse:collapse}
-.card td{padding:6px 11px;border-top:1px solid var(--line);vertical-align:top}
-.card td:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.card tr.tot td{font-weight:700;background:color-mix(in srgb,var(--brand) 8%,#fff)}
-.card .cn{padding:7px 11px;color:var(--mute);font-size:11.5px;border-top:1px solid var(--line)}
-.wafoot{background:#f0f2f5;padding:8px 10px;display:flex;gap:8px;align-items:center}
-.wafoot .in{flex:1;background:#fff;border-radius:20px;padding:9px 14px;color:#8696a0;font-size:14px}
-.wafoot .mic{width:40px;height:40px;border-radius:50%;background:#00a884;flex:none}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 20px 50px -30px rgba(0,0,0,.25)}
-.ph{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}
-.ph h3{font-size:15px}
-.live{font-size:11.5px;font-weight:600;color:#0a8a4a;display:flex;align-items:center;gap:6px}
-.live:before{content:"";width:7px;height:7px;border-radius:50%;background:#16b364;animation:pulse 2s infinite}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
-.kpi{padding:16px 20px;border-right:1px solid var(--line)}
-.kpi:last-child{border-right:0}
-.kpi b{font-size:28px;letter-spacing:-.02em;display:block;transition:color .3s}
-.kpi b.bump{color:var(--brand);animation:bump .5s}
-@keyframes bump{40%{transform:scale(1.12)}}
-.kpi small{color:var(--mute);font-size:12px}
-.pbody{display:grid;grid-template-columns:1fr 1fr;min-height:420px}
-.feed{padding:16px 20px;border-right:1px solid var(--line)}
-.feed h4,.docw h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:12px}
-.fi{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);animation:slide .4s ease-out both;font-size:13.5px}
-.fi:last-child{border-bottom:0}
-.fi .ic{width:28px;height:28px;border-radius:8px;background:color-mix(in srgb,var(--brand) 12%,#fff);color:var(--brand);display:grid;place-items:center;flex:none;font-size:13px}
-.fi small{display:block;color:var(--mute);font-size:11.5px}
-@keyframes slide{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
-.empty{color:var(--mute);font-size:13px;padding:20px 0}
-.docw{padding:16px 20px;background:#fbfbfa}
-.docw .card{font-size:13.5px;animation:pop .45s both;box-shadow:0 10px 30px -18px rgba(0,0,0,.3)}
-.replay{margin:14px auto 0;display:flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 16px;cursor:pointer}
-section.blk{padding:56px 0}
-h2{font-size:clamp(28px,3.6vw,44px);line-height:1.08;margin-bottom:22px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
-.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;counter-increment:s;opacity:0;transform:translateY(16px);transition:.6s}
-.step.in{opacity:1;transform:none}
-.step:before{content:"0" counter(s);font:italic 34px "Instrument Serif",serif;color:var(--brand);display:block;margin-bottom:8px}
-.step h3{font-size:17px;margin-bottom:6px}
-.step p{color:var(--mute);font-size:14.5px}
-.save{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch}
-.save .box{background:var(--ink);color:#fff;border-radius:24px;padding:28px}
-.save .box .big{font:400 clamp(44px,6vw,72px)/1 "Instrument Serif",serif;color:#fff}
-.save .box p{color:#c9ccd3;margin-top:10px;font-size:14.5px}
-.save ul{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
-.save li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
-.save li:last-child{border-bottom:0}
-.save li b{white-space:nowrap}
-.cta{background:var(--brand);color:#fff;border-radius:28px;padding:44px 32px;text-align:center;position:relative;overflow:hidden}
-.cta h2{color:#fff;margin-bottom:10px}
-.cta p{opacity:.9;max-width:620px;margin:0 auto 22px}
-.btn{display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;padding:14px 22px;border-radius:99px;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}
-.note{font-size:12.5px;color:var(--mute);text-align:center;padding:26px 0 40px}
-.note b{color:var(--ink)}
-@media (max-width:980px){.grid{grid-template-columns:1fr}.phone{position:relative;top:0}.pbody{grid-template-columns:1fr}.feed{border-right:0;border-bottom:1px solid var(--line)}.steps{grid-template-columns:1fr}.save{grid-template-columns:1fr}}
-@media (max-width:560px){.wrap{padding:0 16px}.tag{display:none}.hero{padding:40px 0 18px}.stat{flex:1 1 140px;min-width:0}.stat b{font-size:21px}.screen{height:560px}.kpi{padding:12px}.kpi b{font-size:22px}.kpi small{font-size:11px}.cta{padding:34px 20px}.msg{font-size:13.5px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--forge);font:400 15px/1.55 var(--disp);font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.c{width:min(1320px,100% - 40px);margin-inline:auto}
+.mono{font-family:var(--mono)}
+.lbl{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.x{font-family:var(--disp);font-variation-settings:"wdth" 125;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.cond{font-variation-settings:"wdth" 70;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+
+/* util bar */
+.util{background:var(--forge);color:#d9d8d2;font:400 12px var(--mono)}
+.util .c{display:flex;justify-content:space-between;align-items:center;height:36px;gap:20px}
+.util .l{display:flex;gap:22px;white-space:nowrap;overflow:hidden}
+.util .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ad07a;margin-right:6px;box-shadow:0 0 0 0 rgba(58,208,122,.6);animation:pl 2s infinite}
+@keyframes pl{100%{box-shadow:0 0 0 8px rgba(58,208,122,0)}}
+.lang{display:flex;gap:2px}
+.lang button{padding:3px 8px;font:500 11px var(--mono);color:#9a9a94}
+.lang button.on{background:var(--yel);color:var(--forge)}
+
+/* main bar */
+.bar{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:2px solid var(--rule)}
+.bar .c{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;height:74px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:46px;height:46px;flex:none}
+.logo .wm{line-height:.95}
+.logo .wm b{display:block;font-size:19px}
+.logo .wm small{font:500 9.5px var(--mono);letter-spacing:.16em;color:var(--ink2)}
+.search{display:flex;align-items:center;border:2px solid var(--rule);height:46px;background:#fff;position:relative}
+.search span{padding:0 14px;font:500 12px var(--mono);color:var(--ink2);border-right:1px solid var(--hair);height:100%;display:grid;place-items:center;white-space:nowrap}
+.search input{flex:1;border:0;outline:0;padding:0 14px;height:100%;background:transparent;font-size:15px;min-width:0}
+.search kbd{font:500 11px var(--mono);border:1px solid var(--hair);padding:3px 6px;margin-right:10px;color:var(--ink2)}
+.cartbtn{display:flex;align-items:center;gap:10px;height:46px;padding:0 18px;background:var(--navy);color:#fff;font-weight:700;letter-spacing:.02em}
+.cartbtn i{font-style:normal;background:var(--yel);color:var(--forge);font:700 12px var(--mono);min-width:22px;height:22px;display:grid;place-items:center;padding:0 5px}
+.cartbtn.bump{animation:bp .5s var(--e)}
+@keyframes bp{40%{transform:scale(1.06)}}
+
+/* hero */
+.hero{border-bottom:2px solid var(--rule);position:relative;overflow:hidden}
+.hero .c{display:grid;grid-template-columns:1.05fr .95fr;min-height:calc(100svh - 110px)}
+.hero .l{padding:56px 40px 48px 0;display:flex;flex-direction:column;justify-content:space-between;position:relative;border-right:2px solid var(--rule)}
+.hero h1{font-size:clamp(52px,8.4vw,138px);line-height:.86;margin:18px 0 28px}
+.hero h1 .r{color:var(--red)}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span b{display:block;font-weight:inherit;transform:translateY(105%);animation:up 1s var(--e) forwards}
+.hero h1 span:nth-child(2) b{animation-delay:.12s}.hero h1 span:nth-child(3) b{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.hero p{font-size:18px;max-width:520px;color:var(--ink2)}
+.hero .acts{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px;font-weight:700;letter-spacing:.02em;border:2px solid var(--rule);transition:background .25s,color .25s,transform .25s var(--e)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--rule)}
+.btn.red{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.red:hover{box-shadow:4px 4px 0 var(--forge)}
+.btn.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--rule);margin-top:46px}
+.specs div{padding:16px 14px 0 0}
+.specs div+div{padding-left:14px;border-left:1px solid var(--hair)}
+.specs b{display:block;font-size:34px;line-height:1}
+.specs small{font:500 11px/1.4 var(--mono);color:var(--ink2)}
+.hero .r-side{position:relative;overflow:hidden;background:var(--forge)}
+.hero .r-side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92;transform:scale(1.12);animation:zo 2.4s var(--e) forwards}
+@keyframes zo{to{transform:scale(1)}}
+.draw{position:absolute;inset:0;pointer-events:none}
+.draw path,.draw rect,.draw line,.draw circle{fill:none;stroke:var(--yel);stroke-width:1.4;stroke-dasharray:900;stroke-dashoffset:900;animation:dr 3s .6s var(--e) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.draw text{fill:var(--yel);font:500 11px var(--mono);opacity:0;animation:fi .6s 2.4s forwards}
+@keyframes fi{to{opacity:1}}
+.feed{position:absolute;left:18px;right:18px;top:18px;background:rgba(21,21,21,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#eee;border:1px solid rgba(255,255,255,.16);font:400 12px var(--mono)}
+.feed .h{display:flex;justify-content:space-between;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.12);color:var(--yel)}
+.feed ul{list-style:none;height:120px;overflow:hidden;position:relative}
+.feed li{display:grid;grid-template-columns:52px 1fr auto;gap:10px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.07);animation:sl .5s var(--e)}
+.feed li em{font-style:normal;color:#3ad07a}
+@keyframes sl{from{opacity:0;transform:translateY(-10px)}}
+
+/* ticker */
+.tick{background:var(--yel);border-bottom:2px solid var(--rule);overflow:hidden;white-space:nowrap}
+.tick div{display:inline-flex;gap:46px;padding:12px 0;animation:mq 40s linear infinite;font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.tick span:before{content:"■ ";color:var(--red)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* section heads */
+.sh>*{min-width:0}
+.sh{display:grid;grid-template-columns:120px 1fr auto;gap:24px;align-items:end;padding:90px 0 30px;border-bottom:2px solid var(--rule)}
+.sh .n{font:700 13px var(--mono);color:var(--red)}
+.sh h2{font-size:clamp(38px,5vw,76px);line-height:.9}
+.sh p{max-width:420px;color:var(--ink2);font-size:15px}
+
+/* catalog */
+.cat{display:grid;grid-template-columns:240px 1fr;border-bottom:2px solid var(--rule);min-height:560px}
+.cats{border-right:2px solid var(--rule);padding:16px 0}
+.cats button{display:flex;justify-content:space-between;width:100%;text-align:left;padding:12px 16px 12px 0;font-weight:600;border-bottom:1px solid var(--hair);transition:padding .25s var(--e),color .2s}
+.cats button small{font:500 11px var(--mono);color:var(--ink2)}
+.cats button:hover{padding-left:8px}
+.cats button.on{color:var(--red);padding-left:12px;box-shadow:inset 3px 0 0 var(--red)}
+.cats .foot{margin-top:18px;font:400 12px/1.5 var(--mono);color:var(--ink2);padding-right:16px}
+.ptable{overflow-x:auto}
+table.p{width:100%;border-collapse:collapse;min-width:760px}
+.p th{position:sticky;top:0;background:var(--paper2);text-align:left;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);padding:12px 14px;border-bottom:1px solid var(--rule)}
+.p td{padding:10px 14px;border-bottom:1px solid var(--hair);vertical-align:middle}
+.p tr{transition:background .2s}
+.p tbody tr:hover{background:#fff}
+.p tbody tr{animation:rw .35s var(--e) both}
+@keyframes rw{from{opacity:0;transform:translateY(6px)}}
+.p .ic{width:44px;height:44px;background:#fff;border:1px solid var(--hair);display:grid;place-items:center}
+.p .ic svg{width:30px;height:30px}
+.p .nm b{display:block;font-weight:600}
+.p .nm small{font:400 11.5px var(--mono);color:var(--ink2)}
+.p .num{font:500 13px var(--mono);white-space:nowrap}
+.stk{font:500 12px var(--mono);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.stk i{width:8px;height:8px;border-radius:50%;background:#2fa866}
+.stk.lo i{background:var(--yel)}.stk.no i{background:var(--red)}
+.qty{display:inline-flex;border:1.5px solid var(--rule);height:34px}
+.qty button{width:30px;font-weight:700}
+.qty input{width:44px;border:0;border-inline:1px solid var(--hair);text-align:center;font:500 13px var(--mono);outline:0;background:#fff}
+.add{height:34px;padding:0 12px;background:var(--forge);color:#fff;font:700 12px var(--mono);letter-spacing:.04em;white-space:nowrap;transition:background .2s}
+.add:hover{background:var(--red)}
+.add.ok{background:#2fa866}
+.empty{padding:40px;font:400 14px var(--mono);color:var(--ink2)}
+
+/* configurator */
+.cfg{display:grid;grid-template-columns:380px 1fr;border-bottom:2px solid var(--rule)}
+.ctrls{border-right:2px solid var(--rule);padding:26px 26px 26px 0;display:grid;gap:22px;align-content:start}
+.fimg{position:relative;border:2px solid var(--rule);height:150px;overflow:hidden}
+.fimg img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--e)}
+.fimg:hover img{transform:scale(1.06)}
+.fimg .lbl{position:absolute;left:8px;bottom:8px;background:var(--yel);padding:5px 7px;border:1.5px solid var(--rule)}
+.f .lbl{display:flex;justify-content:space-between;margin-bottom:10px;color:var(--ink2)}
+.f .lbl b{color:var(--forge);font-weight:700}
+.opts{display:flex;flex-wrap:wrap}
+.opts button{border:1.5px solid var(--rule);margin:0 -1.5px -1.5px 0;padding:10px 14px;font-weight:600;font-size:14px;transition:background .2s,color .2s}
+.opts button.on{background:var(--forge);color:#fff}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:2px;background:var(--rule);outline:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;background:var(--red);border:2px solid var(--rule);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;background:var(--red);border:2px solid var(--rule);border-radius:0;cursor:pointer}
+select{width:100%;height:44px;border:1.5px solid var(--rule);background:#fff;padding:0 12px;font-weight:600}
+.viz{display:flex;flex-direction:column}
+.stage{flex:1;min-height:300px;position:relative;background:
+ linear-gradient(var(--hair) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--hair) 1px,transparent 1px) 0 0/24px 24px,#fbfaf7;border-bottom:2px solid var(--rule);overflow:hidden}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage .cap{position:absolute;left:16px;top:14px;font:500 11px var(--mono);color:var(--ink2)}
+.bom{display:grid;grid-template-columns:1fr 300px}
+.bom table{width:100%;border-collapse:collapse}
+.bom td{padding:9px 16px;border-bottom:1px solid var(--hair);font-size:14px}
+.bom td:last-child{text-align:right;font:500 13px var(--mono);white-space:nowrap}
+.bom td small{font:400 12px var(--mono);color:var(--ink2)}
+.tot{border-left:2px solid var(--rule);padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--forge);color:#fff}
+.tot .lbl{color:#9a9a94}
+.tot .big{font-size:46px;line-height:1}
+.tot small{font:400 12px var(--mono);color:#bdbdb6}
+.tot .btn{margin-top:auto;justify-content:center;background:var(--yel);color:var(--forge);border-color:var(--yel)}
+
+/* delivery */
+.del{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--rule)}
+.del .img{position:relative;min-height:520px;border-right:2px solid var(--rule);overflow:hidden}
+.del .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.del .img .tag{position:absolute;left:16px;top:16px;background:var(--yel);font:700 12px var(--mono);padding:6px 10px;border:2px solid var(--rule)}
+.del .tl{padding:34px 0 34px 34px}
+.del h3{font-size:clamp(30px,3vw,44px);line-height:.95;margin-bottom:24px}
+.steps{list-style:none;position:relative}
+.steps:before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--hair)}
+.steps .prog{position:absolute;left:11px;top:6px;width:2px;background:var(--red);height:0;transition:height 2.6s var(--e)}
+.del.in .steps .prog{height:calc(80% - 6px)}
+.steps li{position:relative;padding:0 0 22px 40px}
+.steps li:before{content:"";position:absolute;left:4px;top:4px;width:16px;height:16px;background:var(--paper);border:2px solid var(--rule)}
+.steps li.d:before{background:var(--red);border-color:var(--red)}
+.steps b{display:block}
+.steps small{font:400 12.5px var(--mono);color:var(--ink2)}
+.alb{margin-top:10px;border:2px solid var(--rule);background:#fff;padding:14px 16px;font:400 12.5px var(--mono);display:grid;gap:6px;max-width:440px}
+.alb div{display:flex;justify-content:space-between;gap:12px}
+
+/* owner */
+.own{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--rule)}
+.own>div{padding:28px 24px 30px 0}
+.own>div+div{padding-left:24px;border-left:2px solid var(--rule)}
+.own h3{font-size:22px;margin:12px 0 10px}
+.own p{color:var(--ink2);font-size:14.5px}
+.mini{margin-top:18px;border:1.5px solid var(--rule);background:#fff;font:400 12.5px var(--mono)}
+.mini .r{display:grid;grid-template-columns:1fr 70px 70px;padding:8px 10px;border-bottom:1px solid var(--hair);gap:6px}
+.mini .r:first-child{background:var(--paper2);font-weight:700;font-size:11px}
+.mini .r span:not(:first-child){text-align:right}
+.bubble{margin-top:18px;display:grid;gap:8px;font-size:13.5px}
+.bubble div{padding:9px 12px;max-width:90%;border:1.5px solid var(--rule)}
+.bubble .i{background:#fff}
+.bubble .o{background:#DDF4E5;justify-self:end}
+.bars{margin-top:18px;display:flex;align-items:flex-end;gap:8px;height:120px;border-bottom:1.5px solid var(--rule)}
+.bars i{flex:1;background:var(--navy);height:0;transition:height 1.2s var(--e)}
+.bars i.r{background:var(--red)}
+.own.in .bars i{height:var(--h)}
+.bars+div{display:flex;justify-content:space-between;font:400 11px var(--mono);color:var(--ink2);margin-top:6px}
+
+/* close */
+.close{background:linear-gradient(90deg,rgba(29,45,99,.97) 35%,rgba(29,45,99,.82)),url(img/tubes.webp) center/cover;color:#fff;border-bottom:2px solid var(--rule)}
+.close .c{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;padding:90px 0}
+.close h2{font-size:clamp(40px,6vw,96px);line-height:.88}
+.close h2 em{font-style:normal;color:var(--yel)}
+.close .nums{display:grid;gap:18px;align-content:start}
+.close .nums div{border-top:2px solid rgba(255,255,255,.3);padding-top:12px}
+.close .nums b{display:block;font-size:46px;line-height:1}
+.close .nums small{font:400 12px var(--mono);color:#c8cde0}
+.close .row{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border-top:2px solid rgba(255,255,255,.3);padding-top:28px}
+.close .btn{background:var(--yel);color:var(--forge);border-color:var(--yel)}
+.close .fine{font:400 12px/1.5 var(--mono);color:#c8cde0;max-width:640px}
+.faq{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--rule)}
+.faq details{border-bottom:1px solid var(--hair);padding:18px 24px 18px 0}
+.faq details:nth-child(odd){border-right:2px solid var(--rule)}
+.faq details:nth-child(even){padding-left:24px}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font:700 18px var(--mono);color:var(--red)}
+.faq details[open] summary:after{content:"−"}
+.faq p{color:var(--ink2);margin-top:10px;font-size:14.5px}
+footer{padding:24px 0;font:400 12px var(--mono);color:var(--ink2)}
+footer .c{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.toast{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--forge);color:#fff;border:2px solid var(--yel);padding:12px 16px;font:500 13px var(--mono);transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform .4s var(--e),visibility 0s .4s;max-width:calc(100% - 40px)}
+.toast.show{transform:none;visibility:visible;transition:transform .4s var(--e)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s var(--e),transform .8s var(--e)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  .bar .c{grid-template-columns:auto 1fr auto;gap:14px}
+  .search span{display:none}
+  .hero .c{grid-template-columns:1fr}
+  .hero .l{border-right:0;padding-right:0}
+  .hero .r-side{min-height:440px;border-top:2px solid var(--rule);margin-inline:-20px}
+  .sh{grid-template-columns:1fr;gap:10px}
+  .cat{grid-template-columns:1fr}
+  .cats{border-right:0;border-bottom:2px solid var(--rule);display:flex;overflow-x:auto;padding:0;gap:0}
+  .cats button{flex:none;width:auto;border-bottom:0;border-right:1px solid var(--hair);padding:14px 16px;gap:10px}
+  .cats button:hover{padding-left:16px}
+  .cats button.on{box-shadow:inset 0 -3px 0 var(--red);padding-left:16px}
+  .cats .foot{display:none}
+  .cfg{grid-template-columns:1fr}
+  .ctrls{border-right:0;padding-right:0;border-bottom:2px solid var(--rule)}
+  .bom{grid-template-columns:1fr}
+  .tot{border-left:0}
+  .del{grid-template-columns:1fr}
+  .del .img{min-height:320px;border-right:0;border-bottom:2px solid var(--rule)}
+  .del .tl{padding:28px 0}
+  .own{grid-template-columns:1fr}
+  .own>div+div{padding-left:0;border-left:0;border-top:2px solid var(--rule)}
+  .close .c{grid-template-columns:1fr}
+  .faq{grid-template-columns:1fr}
+  .faq details:nth-child(odd){border-right:0}
+  .faq details:nth-child(even){padding-left:0}
+}
+@media (max-width:620px){
+  .c{width:calc(100% - 28px)}
+  .util .l span:nth-child(n+2){display:none}
+  .bar .c{grid-template-columns:auto auto;height:auto;padding:10px 0;row-gap:10px}
+  .logo .wm small{display:none}
+  .search{grid-column:1/-1;order:3}
+  .search kbd{display:none}
+  .cartbtn span{display:none}
+  .cartbtn{justify-self:end}
+  .hero .l{padding-top:34px}
+  .hero p{font-size:16px}
+  .specs b{font-size:26px}
+  .hero .r-side{margin-inline:-14px;min-height:380px}
+  .feed ul{height:90px}
+  .tot .big{font-size:38px}
+  .bar{position:relative}
+  .ptable{overflow:visible}
+  table.p{min-width:0}
+  .p thead{display:none}
+  .p tbody tr{display:grid;grid-template-columns:44px 1fr auto;grid-template-areas:"ic nm pr" "sz sz sz" "sa sv sv" "qt qt ad";gap:6px 12px;padding:14px 0;border-bottom:1px solid var(--hair)}
+  .p td{padding:0;border:0}
+  .p td:nth-child(1){grid-area:ic}.p td:nth-child(2){grid-area:nm}.p td:nth-child(5){grid-area:pr;text-align:right}
+  .p td:nth-child(3){grid-area:sz;font-size:12px;color:var(--ink2)}.p td:nth-child(4){display:none}
+  .p td:nth-child(6){grid-area:sa}.p td:nth-child(7){grid-area:sv}
+  .p td:nth-child(6),.p td:nth-child(7){display:flex;align-items:center;gap:6px}
+  .p td:nth-child(6):before{content:"ALH. ";font:500 10px var(--mono);color:var(--ink2)}.p td:nth-child(7):before{content:"VÉL. ";font:500 10px var(--mono);color:var(--ink2)}
+  .p td:nth-child(8){grid-area:qt}.p td:nth-child(9){grid-area:ad;text-align:right}
+  .p td.empty{grid-column:1/-1}
+  .sh h2{font-size:clamp(28px,8.4vw,40px);font-variation-settings:"wdth" 100;overflow-wrap:anywhere}
+  .close h2{font-size:clamp(40px,14vw,64px)}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01s!important}.hero h1 span b{transform:none}.draw *{stroke-dashoffset:0}.draw text{opacity:1}}
 </style>
 </head>
 <body>
-<nav><div class="wrap">
-  <div class="brandmark"><div class="dot">HM</div><span class="n">Hierros Manzano</span></div>
-  <span class="tag" data-es="Boceto preparado por Nokoko" data-en="Mock-up prepared by Nokoko"></span>
-  <div class="langs"><button data-l="es" class="on">ES</button><button data-l="en">EN</button></div>
-</div></nav>
+<div class="util"><div class="c">
+  <div class="l"><span><i class="dot"></i><span data-t="uOpen">Portal abierto 24 h · almacenes desde las 8:00</span></span><span>Alhaurín 952 41 24 61</span><span>Vélez-Málaga 951 38 18 53</span><span data-t="uDel">Entrega máx. 48 h · camión basculante o grúa</span></div>
+  <div class="lang"><button data-lang="es" class="on">ES</button><button data-lang="en">EN</button></div>
+</div></div>
 
-<header class="hero"><div class="blob b1"></div><div class="blob b2"></div><div class="wrap" style="position:relative">
-  <div class="kicker" data-es="Boceto para Hierros Manzano" data-en="Mock-up for Hierros Manzano"></div>
-  <h1 class="serif" data-k="title"></h1>
-  <p class="lede" data-k="sub"></p>
-  <div class="stats" id="stats"></div>
+<header class="bar"><div class="c">
+  <a class="logo" href="#" aria-label="Hierros Manzano">
+    <svg viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" fill="#1D2D63"/><path d="M9 12v22M9 23h11M20 12v22" stroke="#fff" stroke-width="4"/><path d="M26 34V12l5.5 12L37 12v22" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="miter"/><rect x="0" y="40" width="46" height="6" fill="#D6332F"/></svg>
+    <span class="wm"><b class="x">Hierros Manzano</b><small data-t="since">ALMACÉN DE HIERROS · DESDE 1996</small></span>
+  </a>
+  <label class="search"><span data-t="sLbl">Catálogo</span><input id="q" type="search" autocomplete="off" placeholder="Tubo 40×40, malla simple torsión, panel sándwich…" data-ph="sPh"><kbd>/</kbd></label>
+  <button class="cartbtn" id="cartBtn"><span data-t="cart">Pedido</span><i id="cartN">0</i></button>
 </div></header>
 
-<section class="demo"><div class="wrap">
-  <div class="grid">
+<section class="hero"><div class="c">
+  <div class="l">
     <div>
-      <div class="phone"><div class="screen">
-        <div class="wahead"><div class="av">HM</div><div><div class="nm">Hierros Manzano</div><div class="st" data-es="en línea · asistente" data-en="online · assistant"></div></div></div>
-        <div class="chat" id="chat"></div>
-        <div class="wafoot"><div class="in" data-es="Mensaje" data-en="Message"></div><div class="mic"></div></div>
-      </div></div>
-      <button class="replay" id="replay">↻ <span data-es="Ver otra vez" data-en="Play again"></span></button>
+      <span class="lbl" style="color:var(--red)" data-t="hk">Boceto · Portal profesional de pedidos</span>
+      <h1 class="cond"><span><b data-t="h1a">El almacén,</b></span><span><b data-t="h1b">abierto</b></span><span><b class="r" data-t="h1c">las 24 horas.</b></span></h1>
+      <p data-t="hp">Herreros, constructores y particulares ven vuestra tarifa, el stock de Alhaurín y de Vélez y piden desde la obra a cualquier hora. El pedido llega preparado al almacén, con el porte en grúa ya reservado y la factura hecha.</p>
+      <div class="acts"><a class="btn red" href="#catalogo"><span data-t="ha1">Ver el catálogo</span> →</a><a class="btn" href="#vallado" data-t="ha2">Configurar un vallado</a></div>
     </div>
-    <div class="panel">
-      <div class="ph"><h3 data-k="panel"></h3><span class="live" data-es="En directo" data-en="Live"></span></div>
-      <div class="kpis" id="kpis"></div>
-      <div class="pbody">
-        <div class="feed"><h4 data-es="Lo que va pasando" data-en="What's happening"></h4><div id="feed"><div class="empty" data-es="Esperando al primer mensaje…" data-en="Waiting for the first message…"></div></div></div>
-        <div class="docw"><h4 data-k="doct"></h4><div id="doc"><div class="empty" data-es="Aquí aparece en cuanto se genera." data-en="It shows up here as soon as it's generated."></div></div></div>
+    <div class="specs">
+      <div><b class="x">2</b><small data-t="sp1">almacenes con stock en directo</small></div>
+      <div><b class="x">48 h</b><small data-t="sp2">plazo máximo de entrega</small></div>
+      <div><b class="x">1996</b><small data-t="sp3">sirviendo a la construcción en Málaga</small></div>
+    </div>
+  </div>
+  <div class="r-side">
+    <img src="img/warehouse.webp" alt="" fetchpriority="high">
+    <svg class="draw" viewBox="0 0 600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g transform="translate(0,360)">
+      <rect x="60" y="70" width="110" height="110"/><rect x="74" y="84" width="82" height="82"/>
+      <text x="60" y="200">TUBO 40×40×2</text>
+      <path d="M260 70h120v18h-51v124h51v18H260v-18h51V88h-51z"/>
+      <text x="260" y="250">IPN 120</text>
+      <path d="M460 70v130h90v-14h-76V70z"/>
+      <text x="460" y="220">L 50×5</text>
+      <line x1="60" y1="300" x2="550" y2="300"/><circle cx="60" cy="300" r="3"/><circle cx="550" cy="300" r="3"/>
+      <text x="270" y="290">6.000 mm</text>
+    </g></svg>
+    <div class="feed"><div class="h"><span data-t="fH">PEDIDOS DE HOY</span><span id="clock">07:58</span></div><ul id="feed"></ul></div>
+  </div>
+</div></section>
+
+<div class="tick" aria-hidden="true"><div id="tick"></div></div>
+
+<main class="c">
+  <section id="catalogo">
+    <div class="sh rv"><span class="n">01 /</span><h2 class="x" data-t="c1h">Catálogo con vuestra tarifa</h2><p data-t="c1p">Lo que hoy está «próximamente» en vuestra web: cada perfil con su medida, su peso, su precio para ese cliente y el stock real de cada almacén.</p></div>
+    <div class="cat">
+      <div class="cats" id="cats"></div>
+      <div class="ptable"><table class="p"><thead><tr><th></th><th data-t="t1">Producto</th><th data-t="t2">Medida</th><th>kg/m</th><th data-t="t3">Precio</th><th>Alhaurín</th><th>Vélez</th><th data-t="t4">Cantidad</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="vallado">
+    <div class="sh rv"><span class="n">02 /</span><h2 class="x" data-t="c2h">Configurador de vallado</h2><p data-t="c2p">El encargo que más se repite, resuelto en un minuto. El cliente dice cuántos metros, la altura y la puerta; la web calcula rollos, postes y accesorios con vuestros precios.</p></div>
+    <div class="cfg">
+      <div class="ctrls">
+        <div class="fimg"><img src="img/fence-sm.webp" alt="" loading="lazy"><span class="lbl" data-t="fimg">Stock real · Alhaurín</span></div>
+        <div class="f"><div class="lbl"><span data-t="v1">Metros lineales</span><b id="vm">85 m</b></div><input type="range" id="len" min="10" max="300" step="5" value="85"></div>
+        <div class="f"><div class="lbl"><span data-t="v2">Altura</span></div><div class="opts" id="hgt"><button data-v="1">1,0 m</button><button data-v="1.5" class="on">1,5 m</button><button data-v="2">2,0 m</button></div></div>
+        <div class="f"><div class="lbl"><span data-t="v3">Malla</span></div><div class="opts" id="mesh"><button data-v="galv" class="on" data-t="m1">Galvanizada</button><button data-v="green" data-t="m2">Plastificada verde</button></div></div>
+        <div class="f"><div class="lbl"><span data-t="v4">Esquinas</span><b id="vc">4</b></div><input type="range" id="corn" min="0" max="8" step="1" value="4"></div>
+        <div class="f"><div class="lbl"><span data-t="v5">Puerta</span></div><div class="opts" id="door"><button data-v="0" data-t="d0">Sin puerta</button><button data-v="1" class="on" data-t="d1">Peatonal 1 m</button><button data-v="3" data-t="d3">Doble 3 m</button></div></div>
+        <div class="f"><div class="lbl"><span data-t="v6">Entrega</span></div><select id="town"></select></div>
+      </div>
+      <div class="viz">
+        <div class="stage"><span class="cap" id="cap"></span><svg id="fence" viewBox="0 0 900 300" preserveAspectRatio="xMidYMid meet"></svg></div>
+        <div class="bom">
+          <table id="bom"></table>
+          <div class="tot"><span class="lbl" data-t="tot">Total sin IVA</span><span class="big x" id="total"></span><small id="totSub"></small><button class="btn" id="addFence"><span data-t="addF">Añadir al pedido</span> →</button></div>
+        </div>
       </div>
     </div>
-  </div>
-</div></section>
+  </section>
 
-<section class="blk"><div class="wrap">
-  <h2 class="serif" data-es="Cómo funcionaría en vuestro día a día" data-en="How it would work day to day"></h2>
-  <div class="steps" id="steps"></div>
-</div></section>
+  <section>
+    <div class="sh rv"><span class="n">03 /</span><h2 class="x" data-t="c3h">Del clic a la obra</h2><p data-t="c3p">El cliente sabe en todo momento dónde está su material. Vosotros no recibís ni una llamada de «¿cuándo llega?».</p></div>
+    <div class="del rv" id="del">
+      <div class="img"><img src="img/truck.webp" alt="" loading="lazy"><span class="tag" data-t="dTag">EN CAMINO · LLEGADA 9–13 H</span></div>
+      <div class="tl">
+        <h3 class="x" data-t="dh">Pedido HM-0917 · Cártama</h3>
+        <ul class="steps"><span class="prog"></span>
+          <li class="d"><b data-t="s1">Pedido recibido</b><small data-t="s1s">07:58 · desde el móvil, antes de abrir</small></li>
+          <li class="d"><b data-t="s2">Preparado en Alhaurín</b><small data-t="s2s">08:40 · el almacén lo ve en su lista del día</small></li>
+          <li class="d"><b data-t="s3">Cargado en camión grúa</b><small data-t="s3s">09:15 · aviso automático al cliente por WhatsApp</small></li>
+          <li class="d"><b data-t="s4">En camino</b><small data-t="s4s">llegada estimada 9–13 h · el cliente sigue el estado</small></li>
+          <li><b data-t="s5">Entregado y albarán firmado</b><small data-t="s5s">la factura sale sola y pasa a contabilidad</small></li>
+        </ul>
+        <div class="alb"><div><span data-t="al1">Albarán</span><b>ALB-26-4410</b></div><div><span data-t="al2">Cliente</span><b>Construcciones Ruiz S.L.</b></div><div><span data-t="al3">Material</span><b data-t="al3v">Vallado 85 m · 1,5 m</b></div><div><span data-t="al4">Porte</span><b data-t="al4v">Grúa · Cártama</b></div></div>
+      </div>
+    </div>
+  </section>
 
-<section class="blk" style="padding-top:0"><div class="wrap">
-  <h2 class="serif" data-es="Lo que os ahorraría (estimación)" data-en="What it would save you (estimate)"></h2>
-  <div class="save">
-    <div class="box"><div class="big" data-k="savebig"></div><p data-k="savetxt"></p></div>
-    <ul id="savelist"></ul>
-  </div>
-</div></section>
+  <section>
+    <div class="sh rv"><span class="n">04 /</span><h2 class="x" data-t="c4h">Lo que veis vosotros</h2><p data-t="c4p">El mismo sistema por dentro: stock de las dos naves, los pedidos que siguen llegando por WhatsApp y lo que se vende cada día.</p></div>
+    <div class="own rv" id="own">
+      <div><span class="lbl" style="color:var(--red)" data-t="o1k">Stock en las dos naves</span><h3 class="x" data-t="o1h">Al día, sin recuentos</h3><p data-t="o1p">Cada venta, entrada y traspaso entre Alhaurín y Vélez se registra solo. Si algo baja del mínimo, el pedido al proveedor queda preparado.</p>
+        <div class="mini"><div class="r"><span data-t="o1t">PRODUCTO</span><span>ALH.</span><span>VÉL.</span></div><div class="r"><span data-t="o1a">Tubo 40×40×2</span><span>214</span><span>96</span></div><div class="r"><span data-t="o1b">Malla s/t 1,5 galv.</span><span>38</span><span style="color:var(--red)">4 ↓</span></div><div class="r"><span data-t="o1c">Panel sándwich 30</span><span>120</span><span>64</span></div></div></div>
+      <div><span class="lbl" style="color:var(--red)" data-t="o2k">WhatsApp de siempre</span><h3 class="x" data-t="o2h">Los que escriben, también</h3><p data-t="o2p">Quien prefiere pedir por WhatsApp sigue haciéndolo. El asistente entiende el pedido, saca el precio de la tarifa y lo mete en el mismo sistema.</p>
+        <div class="bubble"><div class="i" data-t="b1">Buenas, 20 tubos de 40x40 y 4 de 80x40 para recoger en Vélez</div><div class="o" data-t="b2">Hecho ✅ Pedido HM-0921 · 438,20 € + IVA. Listo para recoger en Vélez desde las 11:00.</div></div></div>
+      <div><span class="lbl" style="color:var(--red)" data-t="o3k">Ventas por día</span><h3 class="x" data-t="o3h">Lo que entra, en una pantalla</h3><p data-t="o3p">Pedidos del portal, del WhatsApp y del mostrador juntos, por almacén y por cliente.</p>
+        <div class="bars"><i style="--h:46%"></i><i style="--h:62%"></i><i style="--h:55%"></i><i style="--h:78%"></i><i class="r" style="--h:92%"></i><i style="--h:30%"></i></div><div><span data-t="w1">L</span><span data-t="w2">M</span><span data-t="w3">X</span><span data-t="w4">J</span><span data-t="w5">V</span><span data-t="w6">S</span></div></div>
+    </div>
+  </section>
 
-<section class="blk" style="padding-top:0"><div class="wrap">
-  <div class="cta"><div class="blob b1" style="opacity:.25;background:#fff"></div>
-    <h2 class="serif" data-es="¿Lo vemos con vuestros datos reales?" data-en="Shall we see it with your real data?"></h2>
-    <p data-es="Esto es un boceto con datos de ejemplo. Si os encaja, lo adaptamos a vuestros precios, vuestra agenda y vuestros programas, y os pasamos un presupuesto cerrado sin compromiso." data-en="This is a mock-up with sample data. If it fits, we adapt it to your prices, your calendar and your software, and send you a fixed quote with no commitment."></p>
-    <a class="btn" id="wa" target="_blank" rel="noopener"><span data-es="Escribir a Romeo por WhatsApp" data-en="Message Romeo on WhatsApp"></span> →</a>
+  <section>
+    <div class="sh rv"><span class="n">05 /</span><h2 class="x" data-t="c5h">Preguntas</h2><p></p></div>
+    <div class="faq" id="faq"></div>
+  </section>
+</main>
+
+<section class="close" style="margin-top:90px"><div class="c">
+  <h2 class="cond" data-t="ch">Menos teléfono.<br><em>Más pedidos.</em></h2>
+  <div class="nums">
+    <div><b class="x">≈80 h</b><small data-t="cn1">al mes de teléfono, WhatsApp y presupuestos que deja de hacer la oficina</small></div>
+    <div><b class="x" data-t="cn2b">≈1.600 €</b><small data-t="cn2">al mes en tiempo de oficina (≈20 €/h)</small></div>
+    <div><b class="x">24/7</b><small data-t="cn3">pedidos también cuando el almacén está cerrado</small></div>
   </div>
-  <p class="note"><b>Nokoko</b> · <span data-es="Automatizaciones y software a medida con IA" data-en="Automations and custom AI software"></span> · nokoko.es<br><span data-es="Boceto ilustrativo: nombres, precios y citas son de ejemplo." data-en="Illustrative mock-up: names, prices and bookings are sample data."></span></p>
+  <div class="row"><p class="fine" data-t="cFine">Boceto preparado por Nokoko para Hierros Manzano, sin acceso a vuestros sistemas. Imágenes creadas con IA; precios, stock y clientes son de ejemplo y saldrían de vuestra tarifa real. Estimación: ~20 consultas al día entre las dos naves a ~10 min cada una.</p><a class="btn" id="waBtn" target="_blank" rel="noopener"><span data-t="cCta">Hablarlo con Romeo por WhatsApp</span> →</a></div>
 </div></section>
+<footer><div class="c"><span>Hierros Manzano S.L. · Av. Principal 36, Pol. Ind. Alhaurín de la Torre · C/ Puebla de Sanabria, Vélez-Málaga</span><span>Nokoko · nokoko.es</span></div></footer>
+<div class="toast" id="toast"></div>
 
 <script>
-const C={"title": {"es": "Presupuestos y pedidos por WhatsApp, sin coger el teléfono.", "en": "Quotes and orders on WhatsApp, without picking up the phone."}, "sub": {"es": "El cliente pide por WhatsApp; el asistente saca el precio de vuestra tarifa, manda el presupuesto y, si lo acepta, deja preparado el pedido, el porte con grúa y la factura. En Alhaurín y en Vélez.", "en": "Customers order on WhatsApp; the assistant prices it from your list, sends the quote and, if accepted, prepares the order, the crane delivery and the invoice. In Alhaurín and in Vélez."}, "panel": {"es": "Panel de pedidos · Hierros Manzano", "en": "Orders dashboard · Hierros Manzano"}, "doct": {"es": "Último documento", "en": "Latest document"}, "stats": [{"v": {"es": "≈80 h/mes", "en": "≈80 h/mo"}, "l": {"es": "de teléfono, WhatsApp y presupuestos", "en": "of phone, WhatsApp and quoting"}}, {"v": {"es": "≈1.600 €/mes", "en": "≈€1,600/mo"}, "l": {"es": "lo que cuesta media jornada de oficina", "en": "about a half-time office role"}}, {"v": {"es": "2 sedes", "en": "2 sites"}, "l": {"es": "un mismo asistente para Alhaurín y Vélez", "en": "one assistant for Alhaurín and Vélez"}}], "steps": [{"h": {"es": "Pide como siempre, por WhatsApp", "en": "They ask as usual, on WhatsApp"}, "p": {"es": "El mismo número de Alhaurín o de Vélez. El asistente entiende medidas, fotos y notas de voz, y pregunta lo que falte (altura, esquinas, porte).", "en": "Same Alhaurín or Vélez number. The assistant understands measurements, photos and voice notes, and asks for what's missing (height, corners, delivery)."}}, {"h": {"es": "Precio de vuestra tarifa, al momento", "en": "Your price list, instantly"}, "p": {"es": "Calcula rollos, postes y accesorios, aplica vuestros precios y descuentos de cliente y manda el presupuesto en PDF. Lo raro o grande os lo pasa a vosotros.", "en": "It works out rolls, posts and fittings, applies your prices and customer discounts and sends a PDF quote. Anything odd or large is passed to you."}}, {"h": {"es": "Pedido, porte y factura solos", "en": "Order, delivery and invoice handled"}, "p": {"es": "Si lo acepta, crea el pedido para el almacén, reserva el porte con grúa, emite la factura y la pasa a contabilidad.", "en": "If accepted, it creates the warehouse order, books the crane delivery, issues the invoice and passes it to accounting."}}], "save": [{"l": {"es": "Horas de teléfono, WhatsApp y presupuestos", "en": "Phone, WhatsApp and quoting hours"}, "v": {"es": "≈80 h/mes", "en": "≈80 h/mo"}}, {"l": {"es": "Equivale a", "en": "Equivalent to"}, "v": {"es": "media jornada de oficina", "en": "a half-time office role"}}, {"l": {"es": "Coste de ese tiempo (≈20 €/h)", "en": "Cost of that time (≈€20/h)"}, "v": {"es": "≈1.600 €/mes", "en": "≈€1,600/mo"}}, {"l": {"es": "Presupuestos que antes se quedaban sin contestar", "en": "Quotes that used to go unanswered"}, "v": {"es": "respondidos en 1 min", "en": "answered in 1 min"}}], "savebig": {"es": "≈80 h/mes", "en": "≈80 h/mo"}, "savetxt": {"es": "Calculado con ~20 consultas al día entre las dos sedes y ~10 minutos de media por consulta (atender, calcular, mandar y facturar).", "en": "Based on ~20 enquiries a day across both sites and ~10 minutes each (answer, price, send and invoice)."}, "kpis": [{"v": 14, "l": {"es": "Presupuestos hoy", "en": "Quotes today"}}, {"v": 6, "l": {"es": "Pedidos cerrados", "en": "Orders closed"}}, {"v": 3, "l": {"es": "Portes con grúa mañana", "en": "Crane deliveries tomorrow"}}], "docs": {"q": {"h": {"es": "Presupuesto HM-0917", "en": "Quote HM-0917"}, "h2": {"es": "Vallado", "en": "Fencing"}, "rows": [{"a": {"es": "Malla simple torsión 1,5 m · 4 rollos de 25 m", "en": "Chain-link mesh 1.5 m · 4 rolls of 25 m"}, "b": "152,00 €"}, {"a": {"es": "Postes intermedios 48 mm × 1,5 m · 29 ud", "en": "Line posts 48 mm × 1.5 m · 29 pcs"}, "b": "275,50 €"}, {"a": {"es": "Postes de esquina con tornapuntas · 4 ud", "en": "Corner posts with braces · 4 pcs"}, "b": "88,00 €"}, {"a": {"es": "Alambre tensor, tensores y grapas", "en": "Tension wire, tensioners and clips"}, "b": "24,00 €"}, {"a": {"es": "Porte a Cártama con camión grúa", "en": "Crane-truck delivery to Cártama"}, "b": "45,00 €"}, {"a": {"es": "Total (+ IVA)", "en": "Total (+ VAT)"}, "b": "584,50 €", "t": 1}], "n": {"es": "Precios de ejemplo. Saldrían de vuestra tarifa y stock reales.", "en": "Sample prices. They would come from your real price list and stock."}}, "f": {"h": {"es": "Factura FA-2291", "en": "Invoice FA-2291"}, "h2": {"es": "Enviada", "en": "Sent"}, "rows": [{"a": {"es": "Cliente", "en": "Customer"}, "b": "Construcciones Ruiz S.L."}, {"a": {"es": "Pedido", "en": "Order"}, "b": "HM-0917"}, {"a": {"es": "Entrega", "en": "Delivery"}, "b": {"es": "mañana 9–13 h · Cártama", "en": "tomorrow 9am–1pm · Cártama"}}, {"a": {"es": "Total con IVA", "en": "Total incl. VAT"}, "b": "707,25 €", "t": 1}], "n": {"es": "Pasada automáticamente a contabilidad.", "en": "Passed to accounting automatically."}}}, "chat": [{"f": "c", "tm": "7:52", "t": {"es": "Buenas, necesito malla de simple torsión para cerrar una parcela. Unos 85 metros, 1,5 de alto. ¿Precio?", "en": "Hi, I need chain-link mesh to fence a plot. About 85 metres, 1.5 high. Price?"}, "feed": {"i": "✉", "t": {"es": "Consulta nueva · vallado", "en": "New enquiry · fencing"}, "s": {"es": "7:52 · antes de abrir", "en": "7:52 · before opening"}}}, {"f": "b", "tm": "7:52", "t": {"es": "¡Buenas! Soy el asistente de Hierros Manzano. Para 85 m a 1,5 m: ¿cuántas esquinas tiene la parcela? ¿Lo recoges o te lo llevamos?", "en": "Morning! I'm Hierros Manzano's assistant. For 85 m at 1.5 m: how many corners does the plot have? Collecting or shall we deliver?"}}, {"f": "c", "tm": "7:53", "t": {"es": "4 esquinas. Llevadlo a Cártama", "en": "4 corners. Deliver to Cártama"}}, {"f": "b", "tm": "7:53", "t": {"es": "Aquí lo tienes, con todo lo necesario para montarlo:", "en": "Here you go, with everything you need to put it up:"}, "card": "q", "feed": {"i": "€", "t": {"es": "Presupuesto HM-0917 enviado", "en": "Quote HM-0917 sent"}, "s": {"es": "584,50 € + IVA · en 1 minuto", "en": "€584.50 + VAT · in 1 minute"}}, "k": [[0, 1]]}, {"f": "b", "tm": "7:53", "t": {"es": "Entrega en 24–48 h con camión grúa. ¿Te lo confirmo?", "en": "Delivery in 24–48 h by crane truck. Shall I confirm it?"}}, {"f": "c", "tm": "7:58", "t": {"es": "Sí, venga. Factura a nombre de Construcciones Ruiz", "en": "Yes, go ahead. Invoice to Construcciones Ruiz"}, "feed": {"i": "✓", "t": {"es": "Pedido aceptado → almacén Alhaurín", "en": "Order accepted → Alhaurín warehouse"}, "s": {"es": "Preparación asignada", "en": "Picking assigned"}}, "k": [[1, 1]]}, {"f": "b", "tm": "7:58", "t": {"es": "Pedido confirmado ✅ Te llega mañana entre 9 y 13 h. ¿Me pasas el CIF para la factura?", "en": "Order confirmed ✅ It arrives tomorrow between 9am and 1pm. Can you send me the tax ID for the invoice?"}, "feed": {"i": "🚚", "t": {"es": "Porte con grúa · mañana 9–13 h", "en": "Crane delivery · tomorrow 9am–1pm"}, "s": "Cártama"}, "k": [[2, 1]]}, {"f": "c", "tm": "7:59", "t": "B12345678"}, {"f": "b", "tm": "7:59", "t": {"es": "Listo. Te he enviado la factura FA-2291 a tu correo 📄 ¡Gracias!", "en": "Done. Invoice FA-2291 is in your inbox 📄 Thanks!"}, "doc": "f", "feed": {"i": "📄", "t": {"es": "Factura FA-2291 → contabilidad", "en": "Invoice FA-2291 → accounting"}, "s": {"es": "707,25 € con IVA", "en": "€707.25 incl. VAT"}}}], "wa": {"es": "Hola Romeo, he visto el boceto de presupuestos y pedidos por WhatsApp para Hierros Manzano. Me interesa verlo con nuestra tarifa.", "en": "Hi Romeo, I saw the WhatsApp quotes & orders mock-up for Hierros Manzano. I'd like to see it with our price list."}};
-let L='es';
-const $=s=>document.querySelector(s);
-const T=o=>o==null?'':(typeof o==='string'?o:(o[L]??o.es));
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function applyText(){
-  document.documentElement.lang=L;
-  document.querySelectorAll('[data-es]').forEach(e=>e.textContent=e.dataset[L]||e.dataset.es);
-  document.querySelectorAll('[data-k]').forEach(e=>e.textContent=T(C[e.dataset.k]));
-  $('#stats').innerHTML=C.stats.map(s=>`<div class="stat"><b>${esc(T(s.v))}</b><small>${esc(T(s.l))}</small></div>`).join('');
-  $('#steps').innerHTML=C.steps.map(s=>`<div class="step in"><h3>${esc(T(s.h))}</h3><p>${esc(T(s.p))}</p></div>`).join('');
-  $('#savelist').innerHTML=C.save.map(s=>`<li><span>${esc(T(s.l))}</span><b>${esc(T(s.v))}</b></li>`).join('');
-  $('#wa').href='https://wa.me/34625494511?text='+encodeURIComponent(T(C.wa));
-  document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+(()=>{
+const D={
+es:{uOpen:"Portal abierto 24 h · almacenes desde las 8:00",fimg:"Malla y postes en stock",uDel:"Entrega máx. 48 h · camión basculante o grúa",since:"ALMACÉN DE HIERROS · DESDE 1996",sLbl:"Catálogo",sPh:"Tubo 40×40, malla simple torsión, panel sándwich…",cart:"Pedido",
+hk:"Boceto · Portal profesional de pedidos",h1a:"El almacén,",h1b:"abierto",h1c:"las 24 horas.",hp:"Herreros, constructores y particulares ven vuestra tarifa, el stock de Alhaurín y de Vélez y piden desde la obra a cualquier hora. El pedido llega preparado al almacén, con el porte en grúa ya reservado y la factura hecha.",
+ha1:"Ver el catálogo",ha2:"Configurar un vallado",sp1:"almacenes con stock en directo",sp2:"plazo máximo de entrega",sp3:"sirviendo a la construcción en Málaga",fH:"PEDIDOS DE HOY",
+c1h:"Catálogo con vuestra tarifa",c1p:"Lo que hoy está «próximamente» en vuestra web: cada perfil con su medida, su peso, su precio para ese cliente y el stock real de cada almacén.",t1:"Producto",t2:"Medida",t3:"Precio",t4:"Cantidad",
+c2h:"Configurador de vallado",c2p:"El encargo que más se repite, resuelto en un minuto. El cliente dice cuántos metros, la altura y la puerta; la web calcula rollos, postes y accesorios con vuestros precios.",
+v1:"Metros lineales",v2:"Altura",v3:"Malla",m1:"Galvanizada",m2:"Plastificada verde",v4:"Esquinas",v5:"Puerta",d0:"Sin puerta",d1:"Peatonal 1 m",d3:"Doble 3 m",v6:"Entrega",tot:"Total sin IVA",addF:"Añadir al pedido",
+c3h:"Del clic a la obra",c3p:"El cliente sabe en todo momento dónde está su material. Vosotros no recibís ni una llamada de «¿cuándo llega?».",dTag:"EN CAMINO · LLEGADA 9–13 H",dh:"Pedido HM-0917 · Cártama",
+s1:"Pedido recibido",s1s:"07:58 · desde el móvil, antes de abrir",s2:"Preparado en Alhaurín",s2s:"08:40 · el almacén lo ve en su lista del día",s3:"Cargado en camión grúa",s3s:"09:15 · aviso automático al cliente por WhatsApp",s4:"En camino",s4s:"llegada estimada 9–13 h · el cliente sigue el estado",s5:"Entregado y albarán firmado",s5s:"la factura sale sola y pasa a contabilidad",
+al1:"Albarán",al2:"Cliente",al3:"Material",al3v:"Vallado 85 m · 1,5 m",al4:"Porte",al4v:"Grúa · Cártama",
+c4h:"Lo que veis vosotros",c4p:"El mismo sistema por dentro: stock de las dos naves, los pedidos que siguen llegando por WhatsApp y lo que se vende cada día.",
+o1k:"Stock en las dos naves",o1h:"Al día, sin recuentos",o1p:"Cada venta, entrada y traspaso entre Alhaurín y Vélez se registra solo. Si algo baja del mínimo, el pedido al proveedor queda preparado.",o1t:"PRODUCTO",o1a:"Tubo 40×40×2",o1b:"Malla s/t 1,5 galv.",o1c:"Panel sándwich 30",
+o2k:"WhatsApp de siempre",o2h:"Los que escriben, también",o2p:"Quien prefiere pedir por WhatsApp sigue haciéndolo. El asistente entiende el pedido, saca el precio de la tarifa y lo mete en el mismo sistema.",b1:"Buenas, 20 tubos de 40x40 y 4 de 80x40 para recoger en Vélez",b2:"Hecho ✅ Pedido HM-0921 · 438,20 € + IVA. Listo para recoger en Vélez desde las 11:00.",
+o3k:"Ventas por día",o3h:"Lo que entra, en una pantalla",o3p:"Pedidos del portal, del WhatsApp y del mostrador juntos, por almacén y por cliente.",w1:"L",w2:"M",w3:"X",w4:"J",w5:"V",w6:"S",
+c5h:"Preguntas",ch:"Menos teléfono.<br><em>Más pedidos.</em>",cn1:"al mes de teléfono, WhatsApp y presupuestos que deja de hacer la oficina",cn2b:"≈1.600 €",cn2:"al mes en tiempo de oficina (≈20 €/h)",cn3:"pedidos también cuando el almacén está cerrado",
+cFine:"Boceto preparado por Nokoko para Hierros Manzano, sin acceso a vuestros sistemas. Imágenes creadas con IA; precios, stock y clientes son de ejemplo y saldrían de vuestra tarifa real. Estimación: ~20 consultas al día entre las dos naves a ~10 min cada una.",cCta:"Hablarlo con Romeo por WhatsApp",
+wa:"Hola Romeo, he visto el boceto del portal de pedidos para Hierros Manzano. Me gustaría hablarlo.",
+add:"AÑADIR",added:"✓ AÑADIDO",noRes:"Sin resultados. Prueba con «tubo», «malla» o «panel».",toast:"añadido al pedido",ud:"ud",m:"m",rolls:"rollos de 25 m",pickup:"Recoger en",crane:"Porte con grúa a",free:"gratis",capT:"Alzado · escala aproximada",
+bom:["Malla simple torsión","Postes intermedios Ø48","Postes de esquina con tornapuntas","Alambre tensor (rollo 100 m)","Tensores y grapas","Puerta","Porte"],doorN:{"1":"peatonal 1×{h} m","3":"doble 3×{h} m"},sub:"Con IVA: ",days:"Entrega en 24–48 h",
+cats:["Tubos y perfiles","Vallado","Puertas","Panel sándwich","Chapas","Tramex y deployé"],catFoot:"Precios de ejemplo. En la versión real, cada cliente ve su tarifa y sus descuentos al entrar con su usuario."},
+en:{uOpen:"Portal open 24/7 · warehouses from 8:00",fimg:"Mesh and posts in stock",uDel:"Delivery within 48 h · tipper or crane truck",since:"STEEL WAREHOUSE · SINCE 1996",sLbl:"Catalogue",sPh:"Tube 40×40, chain-link mesh, sandwich panel…",cart:"Order",
+hk:"Mock-up · Trade ordering portal",h1a:"The warehouse,",h1b:"open",h1c:"around the clock.",hp:"Fabricators, builders and homeowners see your prices, the stock in Alhaurín and Vélez, and order from site at any hour. The order reaches the warehouse ready, with the crane delivery booked and the invoice done.",
+ha1:"See the catalogue",ha2:"Configure a fence",sp1:"warehouses with live stock",sp2:"maximum delivery time",sp3:"serving construction in Málaga",fH:"TODAY'S ORDERS",
+c1h:"Catalogue with your prices",c1p:"What your website currently lists as \"coming soon\": every profile with its size, weight, that customer's price and real stock in each warehouse.",t1:"Product",t2:"Size",t3:"Price",t4:"Quantity",
+c2h:"Fence configurator",c2p:"Your most repeated job, sorted in a minute. The customer enters metres, height and gate; the website works out rolls, posts and fittings at your prices.",
+v1:"Linear metres",v2:"Height",v3:"Mesh",m1:"Galvanised",m2:"Green plastic-coated",v4:"Corners",v5:"Gate",d0:"No gate",d1:"Pedestrian 1 m",d3:"Double 3 m",v6:"Delivery",tot:"Total excl. VAT",addF:"Add to order",
+c3h:"From click to site",c3p:"Customers always know where their materials are. You don't get a single \"when will it arrive?\" call.",dTag:"ON THE WAY · ARRIVING 9AM–1PM",dh:"Order HM-0917 · Cártama",
+s1:"Order received",s1s:"07:58 · from a phone, before opening",s2:"Picked in Alhaurín",s2s:"08:40 · the warehouse sees it on today's list",s3:"Loaded on crane truck",s3s:"09:15 · automatic WhatsApp update to the customer",s4:"On the way",s4s:"estimated arrival 9am–1pm · customer can track it",s5:"Delivered, delivery note signed",s5s:"the invoice is issued and sent to accounting",
+al1:"Delivery note",al2:"Customer",al3:"Materials",al3v:"Fencing 85 m · 1.5 m",al4:"Delivery",al4v:"Crane · Cártama",
+c4h:"What you see",c4p:"The same system from the inside: stock in both warehouses, the orders that still arrive on WhatsApp and what sells each day.",
+o1k:"Stock in both warehouses",o1h:"Up to date, no stock counts",o1p:"Every sale, delivery and transfer between Alhaurín and Vélez is logged automatically. When something drops below minimum, the supplier order is prepared.",o1t:"PRODUCT",o1a:"Tube 40×40×2",o1b:"Chain-link 1.5 galv.",o1c:"Sandwich panel 30",
+o2k:"Good old WhatsApp",o2h:"Those who message, too",o2p:"Customers who prefer WhatsApp keep using it. The assistant understands the order, prices it from your list and puts it into the same system.",b1:"Hi, 20 tubes 40x40 and 4 of 80x40 for pick-up in Vélez",b2:"Done ✅ Order HM-0921 · €438.20 + VAT. Ready for pick-up in Vélez from 11:00.",
+o3k:"Sales per day",o3h:"What comes in, on one screen",o3p:"Portal, WhatsApp and counter orders together, by warehouse and by customer.",w1:"M",w2:"T",w3:"W",w4:"T",w5:"F",w6:"S",
+c5h:"Questions",ch:"Less phone.<br><em>More orders.</em>",cn1:"a month of phone, WhatsApp and quoting your office no longer does",cn2b:"≈€1,600",cn2:"a month in office time (≈€20/h)",cn3:"orders even when the warehouse is closed",
+cFine:"Mock-up prepared by Nokoko for Hierros Manzano, without access to your systems. AI-generated images; prices, stock and customers are sample data and would come from your real price list. Estimate: ~20 enquiries a day across both warehouses at ~10 min each.",cCta:"Talk it through with Romeo on WhatsApp",
+wa:"Hi Romeo, I saw the ordering portal mock-up for Hierros Manzano. I'd like to talk about it.",
+add:"ADD",added:"✓ ADDED",noRes:"No results. Try \"tube\", \"mesh\" or \"panel\".",toast:"added to order",ud:"pcs",m:"m",rolls:"rolls of 25 m",pickup:"Pick up in",crane:"Crane delivery to",free:"free",capT:"Elevation · approximate scale",
+bom:["Chain-link mesh","Line posts Ø48","Corner posts with braces","Tension wire (100 m roll)","Tensioners and clips","Gate","Delivery"],doorN:{"1":"pedestrian 1×{h} m","3":"double 3×{h} m"},sub:"Incl. VAT: ",days:"Delivery in 24–48 h",
+cats:["Tubes & profiles","Fencing","Doors","Sandwich panel","Sheets","Grating & mesh"],catFoot:"Sample prices. In the real version each customer sees their own prices and discounts when they log in."}
+};
+let L="es";const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const t=k=>D[L][k];
+const nf=(n,d=2)=>new Intl.NumberFormat(L==="es"?"es-ES":"en-GB",{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:"always"}).format(n);
+const eur=(n,d=2)=>L==="es"?nf(n,d)+" €":"€"+nf(n,d);
+
+/* icons: cross-sections */
+const IC={
+sq:'<svg viewBox="0 0 30 30"><rect x="5" y="5" width="20" height="20" fill="none" stroke="#151515" stroke-width="2.2"/></svg>',
+rc:'<svg viewBox="0 0 30 30"><rect x="3" y="9" width="24" height="12" fill="none" stroke="#151515" stroke-width="2.2"/></svg>',
+ipn:'<svg viewBox="0 0 30 30"><path d="M8 4h14v3h-5.5v16H22v3H8v-3h5.5V7H8z" fill="#151515"/></svg>',
+ang:'<svg viewBox="0 0 30 30"><path d="M6 4h3v18h17v3H6z" fill="#151515"/></svg>',
+rnd:'<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="10" fill="none" stroke="#151515" stroke-width="2.2"/></svg>',
+bar:'<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="6" fill="#151515"/></svg>',
+mesh:'<svg viewBox="0 0 30 30"><path d="M3 3l24 24M3 13l14 14M13 3l14 14M3 23l4 4M23 3l4 4M27 3L3 27M17 3L3 17M27 13L13 27M7 3L3 7M27 23l-4 4" stroke="#151515" stroke-width="1.4"/></svg>',
+door:'<svg viewBox="0 0 30 30"><rect x="7" y="3" width="16" height="24" fill="none" stroke="#151515" stroke-width="2.2"/><circle cx="19" cy="16" r="1.6" fill="#D6332F"/></svg>',
+panel:'<svg viewBox="0 0 30 30"><path d="M3 10l4-4 4 4 4-4 4 4 4-4 4 4v12H3z" fill="none" stroke="#151515" stroke-width="2"/><path d="M3 14h24" stroke="#D6332F" stroke-width="2"/></svg>',
+sheet:'<svg viewBox="0 0 30 30"><path d="M4 20l8-10h14l-8 10z" fill="none" stroke="#151515" stroke-width="2"/></svg>',
+grate:'<svg viewBox="0 0 30 30"><path d="M4 4h22v22H4zM4 11h22M4 18h22M11 4v22M18 4v22" fill="none" stroke="#151515" stroke-width="1.6"/></svg>'};
+/* catalog: [cat, icon, es, en, size, kg/m, price, unit(es,en), stockA, stockV] */
+const P=[
+[0,"sq","Tubo cuadrado","Square tube","40×40×2 · 6 m","2,31",24.90,["barra","bar"],214,96],
+[0,"sq","Tubo cuadrado","Square tube","50×50×2 · 6 m","2,93",31.40,["barra","bar"],132,40],
+[0,"rc","Tubo rectangular","Rectangular tube","80×40×2 · 6 m","3,56",38.20,["barra","bar"],88,22],
+[0,"rc","Tubo rectangular","Rectangular tube","60×30×1,5 · 6 m","2,03",21.60,["barra","bar"],156,8],
+[0,"ipn","Viga IPN","IPN beam","IPN 120 · 6 m","11,10",109.00,["barra","bar"],24,6],
+[0,"ang","Angular","Angle","L 50×5 · 6 m","3,77",33.80,["barra","bar"],70,35],
+[0,"rnd","Tubo redondo","Round tube","Ø48×2 · 6 m","2,27",23.50,["barra","bar"],95,60],
+[0,"bar","Redondo corrugado","Rebar","Ø12 B500S · 6 m","0,89",7.90,["barra","bar"],820,410],
+[1,"mesh","Malla simple torsión galv.","Galv. chain-link mesh","1,5 m · rollo 25 m","—",38.00,["rollo","roll"],38,4],
+[1,"mesh","Malla simple torsión verde","Green chain-link mesh","1,5 m · rollo 25 m","—",46.00,["rollo","roll"],24,18],
+[1,"rnd","Poste intermedio","Line post","Ø48 · 1,5 m","—",9.50,["ud","pc"],310,140],
+[1,"rnd","Poste de esquina + tornapunta","Corner post + brace","Ø48 · 1,5 m","—",22.00,["ud","pc"],44,20],
+[2,"door","Puerta de trastero","Storage-room door","80×200 · galv.","—",129.00,["ud","pc"],12,5],
+[2,"door","Puerta cortafuegos EI2-60","Fire door EI2-60","90×210","—",289.00,["ud","pc"],6,2],
+[2,"door","Puerta de seguridad","Security door","90×210 · 2 cierres","—",345.00,["ud","pc"],4,0],
+[3,"panel","Panel sándwich cubierta","Roof sandwich panel","30 mm · lacado","—",21.50,["m²","m²"],120,64],
+[3,"panel","Panel sándwich fachada","Wall sandwich panel","40 mm · lacado","—",26.90,["m²","m²"],60,30],
+[4,"sheet","Chapa lisa negra","Black flat sheet","2000×1000×2","15,70/m²",62.00,["ud","pc"],40,12],
+[4,"sheet","Chapa galvanizada","Galvanised sheet","2000×1000×1","7,85/m²",34.50,["ud","pc"],55,25],
+[5,"grate","Tramex","Grating","30×30 · 1000×1000","—",49.00,["ud","pc"],18,6],
+[5,"grate","Deployé","Expanded metal","1000×2000","—",27.00,["ud","pc"],30,14]];
+let cat=0,cartN=0;
+function buildCats(){$("#cats").innerHTML=t("cats").map((c,i)=>`<button class="${i===cat?"on":""}" data-i="${i}">${c}<small>${P.filter(p=>p[0]===i).length}</small></button>`).join("")+`<p class="foot">${t("catFoot")}</p>`;
+ $$("#cats button").forEach(b=>b.addEventListener("click",()=>{cat=+b.dataset.i;$("#q").value="";buildCats();rows();}));}
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/x/g,"×");
+function rows(){
+ const q=norm($("#q").value.trim());
+ const list=P.filter(p=>q?norm(p[2]+" "+p[3]+" "+p[4]).includes(q):p[0]===cat);
+ if(!list.length){$("#rows").innerHTML=`<tr><td colspan="9" class="empty">${t("noRes")}</td></tr>`;return;}
+ $("#rows").innerHTML=list.map((p,i)=>{const s=(n)=>`<span class="stk ${n===0?"no":n<10?"lo":""}"><i></i>${n}</span>`;
+  return `<tr style="animation-delay:${i*35}ms"><td><div class="ic">${IC[p[1]]}</div></td><td class="nm"><b>${L==="es"?p[2]:p[3]}</b><small>REF ${String(1000+P.indexOf(p)*7)}</small></td><td class="num">${p[4]}</td><td class="num">${p[5]}</td><td class="num">${eur(p[6])}<small style="display:block;color:#4A4A48">/${p[7][L==="es"?0:1]}</small></td><td>${s(p[8])}</td><td>${s(p[9])}</td><td><span class="qty"><button aria-label="-">−</button><input value="1" inputmode="numeric" aria-label="qty"><button aria-label="+">+</button></span></td><td><button class="add">${t("add")}</button></td></tr>`;}).join("");
+ $$("#rows tr").forEach(tr=>{const inp=tr.querySelector("input");if(!inp)return;const [m,pl]=tr.querySelectorAll(".qty button");
+  m.onclick=()=>inp.value=Math.max(1,(+inp.value||1)-1);pl.onclick=()=>inp.value=(+inp.value||0)+1;
+  tr.querySelector(".add").onclick=e=>{addCart(+inp.value||1,tr.querySelector(".nm b").textContent);const b=e.currentTarget;b.textContent=t("added");b.classList.add("ok");setTimeout(()=>{b.textContent=t("add");b.classList.remove("ok")},1400);};});
 }
-function cardHTML(d){
-  const rows=(d.rows||[]).map(r=>`<tr${r.t?' class="tot"':''}><td>${esc(T(r.a))}</td><td>${esc(T(r.b))}</td></tr>`).join('');
-  return `<div class="card"><div class="ch"><span>${esc(T(d.h))}</span><span>${esc(T(d.h2||''))}</span></div><table>${rows}</table>${d.n?`<div class="cn">${esc(T(d.n))}</div>`:''}</div>`;
+$("#q").addEventListener("input",rows);
+addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus();}});
+let toastT;
+function addCart(n,name){cartN+=n;$("#cartN").textContent=cartN;const c=$("#cartBtn");c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump");
+ const ts=$("#toast");ts.textContent=`+${n} · ${name} ${t("toast")}`;ts.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>ts.classList.remove("show"),2200);}
+
+/* fence configurator */
+const TOWNS=[["pA","Alhaurín de la Torre",0],["pV","Vélez-Málaga",0],["Cártama","Cártama",45],["Alhaurín el Grande","Alhaurín el Grande",45],["Málaga","Málaga",55],["Coín","Coín",55],["Torremolinos","Torremolinos",60],["Rincón de la Victoria","Rincón de la Victoria",55],["Torre del Mar","Torre del Mar",45]];
+const fs={h:1.5,mesh:"galv",door:1,town:"Cártama"};
+function opt(id,key,num){$$("#"+id+" button").forEach(b=>b.addEventListener("click",()=>{fs[key]=num?+b.dataset.v:b.dataset.v;$$("#"+id+" button").forEach(x=>x.classList.toggle("on",x===b));fence();}));}
+opt("hgt","h",true);opt("mesh","mesh",false);opt("door","door",true);
+function buildTowns(){$("#town").innerHTML=TOWNS.map(tw=>`<option value="${tw[0]}"${tw[0]===fs.town?" selected":""}>${tw[0].startsWith("p")?t("pickup")+" "+tw[1]+" · "+t("free"):t("crane")+" "+tw[1]+" · "+eur(tw[2],0)}</option>`).join("");}
+$("#town").addEventListener("change",e=>{fs.town=e.target.value;fence();});
+["len","corn"].forEach(id=>$("#"+id).addEventListener("input",fence));
+function fence(){
+ const len=+$("#len").value,corn=+$("#corn").value,h=fs.h,dw=fs.door;
+ $("#vm").textContent=len+" m";$("#vc").textContent=corn;
+ const meshLen=Math.max(0,len-dw), rolls=Math.ceil(meshLen/25);
+ const rollP=(fs.mesh==="galv"?38:46)*(h===1?.72:h===2?1.32:1);
+ const posts=Math.max(0,Math.ceil(len/2.5)+1-corn-(dw?2:0));
+ const postP=h===1?7.2:h===2?12.4:9.5, cornP=h===1?17:h===2?28:22;
+ const wire=Math.ceil(len*(h===2?4:3)/100), wireP=14.5;
+ const tens=Math.max(2,corn*2+(dw?4:2)), tensP=1.8;
+ const doorP=dw===0?0:dw===1?(h===1?119:h===2?189:149):(h===1?289:h===2?429:349);
+ const tw=TOWNS.find(x=>x[0]===fs.town), del=tw[2];
+ const lines=[[t("bom")[0],`${rolls} ${t("rolls")} · ${String(h).replace(".",L==="es"?",":".")} m`,rolls*rollP],[t("bom")[1],`${posts} ${t("ud")}`,posts*postP],[t("bom")[2],`${corn} ${t("ud")}`,corn*cornP],[t("bom")[3],`${wire} ${t("ud")}`,wire*wireP],[t("bom")[4],`${tens} ${t("ud")}`,tens*tensP]];
+ if(dw) lines.push([t("bom")[5],t("doorN")[String(dw)].replace("{h}",String(h).replace(".",L==="es"?",":".")),doorP]);
+ lines.push([t("bom")[6],tw[0].startsWith("p")?t("pickup")+" "+tw[1]:t("crane")+" "+tw[1],del]);
+ const total=lines.reduce((a,l)=>a+l[2],0);
+ $("#bom").innerHTML=lines.map(l=>`<tr><td>${l[0]}<br><small>${l[1]}</small></td><td>${l[2]?eur(l[2]):t("free")}</td></tr>`).join("");
+ $("#total").textContent=eur(total);$("#totSub").textContent=t("sub")+eur(total*1.21)+" · "+t("days");
+ drawFence(len,h,dw,fs.mesh);
+ $("#cap").textContent=t("capT")+" · "+len+" m × "+String(h).replace(".",L==="es"?",":".")+" m";
+ fenceTotal=total;
 }
-let run=0,kv=[];
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-function renderKpis(){ $('#kpis').innerHTML=C.kpis.map((k,i)=>`<div class="kpi"><b id="k${i}">${esc(typeof kv[i]==='number'?kv[i]:T(k.v))}</b><small>${esc(T(k.l))}</small></div>`).join(''); }
-async function play(){
-  const my=++run; const chat=$('#chat');
-  chat.innerHTML=''; $('#feed').innerHTML=''; $('#doc').innerHTML=`<div class="empty">${esc(L==='en'?"It shows up here as soon as it's generated.":'Aquí aparece en cuanto se genera.')}</div>`;
-  kv=C.kpis.map(k=>typeof k.v==='number'?k.v:null); renderKpis();
-  for(const s of C.chat){
-    await sleep(s.w||(s.f==='c'?1100:700)); if(my!==run)return;
-    if(s.f==='sep'){chat.insertAdjacentHTML('beforeend',`<div class="sep">${esc(T(s.t))}</div>`);}
-    else{
-      if(s.f==='b'){const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<span></span><span></span><span></span>';chat.appendChild(ty);chat.scrollTop=chat.scrollHeight;await sleep(Math.min(1600,500+T(s.t).length*9));ty.remove();if(my!==run)return;}
-      const m=document.createElement('div');m.className='msg '+s.f;
-      m.innerHTML=(s.photo?`<div class="photo"><i></i><span>${esc(T(s.photo))}</span></div>`:'')+esc(T(s.t))+(s.card?cardHTML(C.docs[s.card]):'')+`<span class="tm">${esc(s.tm||'')}</span>`;
-      chat.appendChild(m);
-    }
-    chat.scrollTop=chat.scrollHeight;
-    if(s.card||s.doc){$('#doc').innerHTML=cardHTML(C.docs[s.doc||s.card]);}
-    if(s.feed){const e=$('#feed .empty');if(e)e.remove();$('#feed').insertAdjacentHTML('afterbegin',`<div class="fi"><div class="ic">${s.feed.i||'•'}</div><div>${esc(T(s.feed.t))}<small>${esc(T(s.feed.s||''))}</small></div></div>`);}
-    if(s.k){s.k.forEach(([i,inc])=>{if(typeof kv[i]==='number'){kv[i]+=inc;const b=$('#k'+i);b.textContent=kv[i];b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');}});}
-  }
+let fenceTotal=0;
+function drawFence(len,h,dw,mesh){
+ const W=innerWidth<620?480:900,base=250,hpx=60+h*70,top=base-hpx,lim=innerWidth<620?16:40,shown=Math.min(len,lim),scale=(W-120)/shown, x0=60;
+ const col=mesh==="galv"?"#8C949A":"#2E7D4F";
+ let s=`<defs><pattern id="mp" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V12M0 0H12" stroke="${col}" stroke-width="1.1"/></pattern></defs>`;
+ s+=`<line x1="20" y1="${base}" x2="${W-20}" y2="${base}" stroke="#151515" stroke-width="2"/>`;
+ const dx= dw? Math.min(shown*0.55, shown-dw-1):shown;
+ s+=`<rect x="${x0}" y="${top}" width="${dx*scale}" height="${hpx}" fill="url(#mp)" opacity=".95" class="fz"/>`;
+ if(dw){const gx=x0+dx*scale,gw=dw*scale; s+=`<rect x="${gx}" y="${top}" width="${gw}" height="${hpx}" fill="none" stroke="#D6332F" stroke-width="3"/><path d="M${gx} ${top} L${gx+gw} ${base} M${gx+gw} ${top} L${gx} ${base}" stroke="#D6332F" stroke-width="1" opacity=".5"/>`;
+  const rest=shown-dx-dw; if(rest>0) s+=`<rect x="${gx+gw}" y="${top}" width="${rest*scale}" height="${hpx}" fill="url(#mp)" opacity=".95"/>`;}
+ for(let m=0;m<=shown+0.01;m+=2.5){const x=x0+m*scale; if(dw){const gx=x0+dx*scale,gw=dw*scale; if(x>gx+2&&x<gx+gw-2) continue;} s+=`<rect x="${x-3}" y="${top-6}" width="6" height="${hpx+6}" fill="#151515"/>`;}
+ s+=`<line x1="${x0}" y1="${top+4}" x2="${x0+shown*scale}" y2="${top+4}" stroke="#151515" stroke-width="1.2"/><line x1="${x0}" y1="${base-6}" x2="${x0+shown*scale}" y2="${base-6}" stroke="#151515" stroke-width="1.2"/>`;
+ s+=`<line x1="${x0}" y1="${base+24}" x2="${x0+shown*scale}" y2="${base+24}" stroke="#D6332F" stroke-width="1.2"/><line x1="${x0}" y1="${base+18}" x2="${x0}" y2="${base+30}" stroke="#D6332F"/><line x1="${x0+shown*scale}" y1="${base+18}" x2="${x0+shown*scale}" y2="${base+30}" stroke="#D6332F"/>`;
+ s+=`<text x="${x0+shown*scale/2}" y="${base+42}" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#D6332F">${len>lim?(L==="es"?"tramo de "+lim+" m de ":lim+" m section of ")+len+" m":len+" m"}</text>`;
+ s+=`<line x1="${x0-26}" y1="${top}" x2="${x0-26}" y2="${base}" stroke="#151515"/><text x="${x0-32}" y="${(top+base)/2}" text-anchor="end" font-family="JetBrains Mono" font-size="12" fill="#151515" transform="rotate(-90 ${x0-32} ${(top+base)/2})">${String(h).replace(".",L==="es"?",":".")} m</text>`;
+ $("#fence").setAttribute("viewBox",`0 0 ${W} 300`);$("#fence").innerHTML=s;
 }
-document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{L=b.dataset.l;applyText();play();});
-$('#replay').onclick=()=>play();
-try{const q=new URLSearchParams(location.search).get('lang');if(q==='en')L='en';}catch(e){}
-applyText();
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){io.disconnect();play();}})},{threshold:.25});
-io.observe($('.phone'));
+$("#addFence").addEventListener("click",()=>addCart(1,(L==="es"?"Vallado ":"Fence ")+$("#len").value+" m"));
+
+/* feed + ticker */
+const FEED={es:[["07:52","85 m malla 1,5 · Cártama","grúa"],["07:58","20 × tubo 40×40 · Vélez","recoge"],["08:06","Puerta cortafuegos · Torremolinos","grúa"],["08:13","30 m² panel sándwich · Coín","grúa"],["08:20","IPN 120 × 4 · Málaga","grúa"],["08:31","Chapa galv. × 10 · Alhaurín","recoge"]],
+ en:[["07:52","85 m mesh 1.5 · Cártama","crane"],["07:58","20 × tube 40×40 · Vélez","pick-up"],["08:06","Fire door · Torremolinos","crane"],["08:13","30 m² sandwich panel · Coín","crane"],["08:20","IPN 120 × 4 · Málaga","crane"],["08:31","Galv. sheet × 10 · Alhaurín","pick-up"]]};
+let fi=0,feedT;
+function runFeed(){clearInterval(feedT);fi=0;$("#feed").innerHTML="";const push=()=>{const f=FEED[L][fi%FEED[L].length];const li=document.createElement("li");li.innerHTML=`<span>${f[0]}</span><span>${f[1]}</span><em>${f[2]}</em>`;$("#feed").prepend(li);$("#clock").textContent=f[0];while($("#feed").children.length>4)$("#feed").lastChild.remove();fi++;};push();push();push();feedT=setInterval(push,2600);}
+function ticker(){const items=L==="es"?["Precio de vuestra tarifa","Stock de Alhaurín y Vélez","Porte con grúa en 48 h","Factura automática","Pedidos 24 h desde la obra","Clientes con su propio descuento"]:["Your own prices","Stock in Alhaurín and Vélez","Crane delivery within 48 h","Automatic invoicing","24/7 orders from site","Customer-specific discounts"];const one=items.map(i=>`<span>${i}</span>`).join("");$("#tick").innerHTML=one+one;}
+
+/* faq */
+const FAQ={es:[["¿Cada cliente ve sus propios precios?","Sí. El herrero habitual entra con su usuario y ve su tarifa con su descuento; un particular ve el precio general. Lo decidís vosotros."],["¿Y el stock es real?","Se conecta con el programa que ya usáis en el almacén. Si hoy el stock se lleva a mano, montamos el registro de entradas y salidas en las dos naves."],["¿Los clientes que llaman o escriben por WhatsApp?","Siguen igual. Lo que piden por WhatsApp también entra en el sistema con el precio de la tarifa, así la oficina no lo pasa a mano."],["¿Se puede pagar online?","Si queréis, con tarjeta o transferencia. Los clientes con cuenta pueden seguir pagando a 30 días como ahora."],["¿Qué hay que cambiar en la web actual?","Nada obligatorio: el portal puede vivir en vuestra web o en un subdominio, como pedidos.hierrosmanzano.es."],["¿Cuánto cuesta?","Tras ver el boceto os mandamos un presupuesto cerrado según lo que queráis: catálogo, configurador, pedidos por WhatsApp o todo junto."]],
+ en:[["Does each customer see their own prices?","Yes. A regular fabricator logs in and sees their discounted prices; a homeowner sees the general price. You decide."],["Is the stock real?","It connects to the software you already use in the warehouse. If stock is tracked by hand today, we set up goods-in and goods-out logging in both warehouses."],["What about customers who call or WhatsApp?","Nothing changes for them. WhatsApp orders also go into the system at list price, so the office doesn't retype them."],["Can customers pay online?","If you want, by card or transfer. Account customers can keep paying at 30 days as now."],["What needs to change on the current website?","Nothing mandatory: the portal can live on your site or a subdomain such as pedidos.hierrosmanzano.es."],["How much does it cost?","After the mock-up we send a fixed quote for what you want: catalogue, configurator, WhatsApp orders or all of it."]]};
+function buildFaq(){$("#faq").innerHTML=FAQ[L].map((f,i)=>`<details${i<2?" open":""}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");}
+
+/* lang */
+function apply(){document.documentElement.lang=L;$$("[data-t]").forEach(el=>{const v=D[L][el.dataset.t];if(v!=null)el.innerHTML=v;});$("#q").placeholder=t("sPh");
+ $$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===L));$("#waBtn").href="https://wa.me/34625494511?text="+encodeURIComponent(t("wa"));
+ buildCats();rows();buildTowns();fence();runFeed();ticker();buildFaq();}
+$$(".lang button").forEach(b=>b.addEventListener("click",()=>{L=b.dataset.lang;apply();}));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.15});
+$$(".rv").forEach(el=>io.observe(el));
+try{const q=new URLSearchParams(location.search).get("lang");if(q==="en")L="en";}catch(e){}
+apply();
+})();
 </script>
 </body>
 </html>

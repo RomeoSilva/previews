@@ -2,237 +2,617 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>NM Climatización · Presupuestos de aerotermia en 5 minutos, por WhatsApp</title>
-<meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Boceto de Nokoko: presupuestos de aerotermia por WhatsApp en 5 minutos para NM Climatización.">
-<meta property="og:title" content="NM Climatización · Presupuestos de aerotermia en 5 minutos, por WhatsApp">
-<meta property="og:description" content="Boceto de Nokoko: presupuestos de aerotermia por WhatsApp en 5 minutos para NM Climatización.">
-<meta name="theme-color" content="#0071b9">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NM Campo · App y panel para NM Climatización — Boceto</title>
+<meta name="description" content="Boceto de Nokoko para NM Climatización: app del técnico, cálculo automático del material y presupuesto firmado en casa del cliente.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E1416">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--brand:#0071b9;--accent:#5ec8f2;--ink:#14161a;--mute:#5d6470;--line:#e7e8ec;--bg:#f7f6f3;--card:#fff;--wa:#075e54;--wabg:#efe7dd;--bub:#ffffff;--bubme:#d9fdd3}
+:root{--g0:#0B1013;--g1:#0E1416;--g2:#151D21;--g3:#1E282D;--ice:#E8F1F5;--blue:#0071B9;--cyan:#38D1E6;--amber:#FF8A3D;--steel:#6B7A82;--line:rgba(232,241,245,.1);
+--sans:"Space Grotesk",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--ease:cubic-bezier(.16,.84,.24,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;overflow-x:hidden}
-.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-nav{position:sticky;top:0;z-index:20;background:rgba(247,246,243,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-.brandmark{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;min-width:0}
-.brandmark .dot{width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
-.brandmark span.n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tag{font-size:11px;font-weight:600;color:var(--mute);border:1px solid var(--line);padding:4px 9px;border-radius:99px;white-space:nowrap}
-.langs{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;flex:none}
-.langs button{font:600 12px Inter,sans-serif;padding:6px 11px;border:0;background:transparent;cursor:pointer;color:var(--mute)}
-.langs button.on{background:var(--ink);color:#fff}
-.hero{position:relative;padding:64px 0 28px;overflow:hidden}
-.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.28;pointer-events:none}
-.b1{width:520px;height:520px;background:var(--brand);top:-200px;right:-120px;animation:float 14s ease-in-out infinite}
-.b2{width:380px;height:380px;background:var(--accent);bottom:-200px;left:-120px;animation:float 18s ease-in-out infinite reverse}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,30px) scale(1.08)}}
-.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
-.kicker:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 0 var(--brand);animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--brand) 60%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
-h1{font-size:clamp(34px,5.4vw,64px);line-height:1.02;margin:14px 0 16px;max-width:900px}
-.lede{font-size:clamp(16px,1.6vw,19px);color:var(--mute);max-width:720px}
-.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;min-width:150px}
-.stat b{display:block;white-space:nowrap;font-size:26px;letter-spacing:-.02em;color:var(--brand)}
-.stat small{color:var(--mute);font-size:12.5px}
-.demo{padding:26px 0 40px}
-.grid{display:grid;grid-template-columns:380px 1fr;gap:28px;align-items:start}
-.phone{width:100%;max-width:380px;margin:0 auto;background:#111;border-radius:42px;padding:11px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);position:sticky;top:78px}
-.screen{border-radius:32px;overflow:hidden;background:var(--wabg);height:640px;display:flex;flex-direction:column}
-.wahead{background:var(--wa);color:#fff;display:flex;align-items:center;gap:10px;padding:34px 14px 10px}
-.wahead .av{width:36px;height:36px;border-radius:50%;background:var(--brand);display:grid;place-items:center;font-weight:700;font-size:14px;border:2px solid rgba(255,255,255,.6);flex:none}
-.wahead .nm{font-weight:600;font-size:15px;line-height:1.2}
-.wahead .st{font-size:12px;opacity:.85}
-.chat{flex:1;overflow-y:auto;padding:12px 10px 16px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
-.chat::-webkit-scrollbar{width:0}
-.msg{max-width:84%;min-width:70px;padding:7px 10px 18px;border-radius:10px;font-size:14px;line-height:1.38;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:pop .28s ease-out both;white-space:pre-line;word-wrap:break-word}
-.msg .tm{position:absolute;right:8px;bottom:3px;font-size:10.5px;color:#667781}
-.msg.c{align-self:flex-end;background:var(--bubme);border-top-right-radius:2px}
-.msg.b{align-self:flex-start;background:var(--bub);border-top-left-radius:2px}
-.msg.c .tm:after{content:" ✓✓";color:#53bdeb}
-@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
-.sep{align-self:center;background:#e1f2fb;color:#3b4a54;font-size:11.5px;padding:4px 10px;border-radius:8px;margin:6px 0;animation:pop .3s both}
-.photo{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.05);border-radius:8px;padding:10px;margin-bottom:2px}
-.photo i{width:46px;height:46px;border-radius:6px;background:linear-gradient(135deg,#c9c3b8,#8e877c);display:block;flex:none}
-.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 12px;display:flex;gap:4px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
-.typing span{width:7px;height:7px;border-radius:50%;background:#9aa3a8;animation:bl 1s infinite}
-.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
-@keyframes bl{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px;margin-top:4px}
-.card .ch{background:var(--brand);color:#fff;padding:8px 11px;font-weight:600;font-size:12.5px;display:flex;justify-content:space-between;gap:8px}
-.card table{width:100%;border-collapse:collapse}
-.card td{padding:6px 11px;border-top:1px solid var(--line);vertical-align:top}
-.card td:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.card tr.tot td{font-weight:700;background:color-mix(in srgb,var(--brand) 8%,#fff)}
-.card .cn{padding:7px 11px;color:var(--mute);font-size:11.5px;border-top:1px solid var(--line)}
-.wafoot{background:#f0f2f5;padding:8px 10px;display:flex;gap:8px;align-items:center}
-.wafoot .in{flex:1;background:#fff;border-radius:20px;padding:9px 14px;color:#8696a0;font-size:14px}
-.wafoot .mic{width:40px;height:40px;border-radius:50%;background:#00a884;flex:none}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 20px 50px -30px rgba(0,0,0,.25)}
-.ph{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}
-.ph h3{font-size:15px}
-.live{font-size:11.5px;font-weight:600;color:#0a8a4a;display:flex;align-items:center;gap:6px}
-.live:before{content:"";width:7px;height:7px;border-radius:50%;background:#16b364;animation:pulse 2s infinite}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
-.kpi{padding:16px 20px;border-right:1px solid var(--line)}
-.kpi:last-child{border-right:0}
-.kpi b{font-size:28px;letter-spacing:-.02em;display:block;transition:color .3s}
-.kpi b.bump{color:var(--brand);animation:bump .5s}
-@keyframes bump{40%{transform:scale(1.12)}}
-.kpi small{color:var(--mute);font-size:12px}
-.pbody{display:grid;grid-template-columns:1fr 1fr;min-height:420px}
-.feed{padding:16px 20px;border-right:1px solid var(--line)}
-.feed h4,.docw h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:12px}
-.fi{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);animation:slide .4s ease-out both;font-size:13.5px}
-.fi:last-child{border-bottom:0}
-.fi .ic{width:28px;height:28px;border-radius:8px;background:color-mix(in srgb,var(--brand) 12%,#fff);color:var(--brand);display:grid;place-items:center;flex:none;font-size:13px}
-.fi small{display:block;color:var(--mute);font-size:11.5px}
-@keyframes slide{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
-.empty{color:var(--mute);font-size:13px;padding:20px 0}
-.docw{padding:16px 20px;background:#fbfbfa}
-.docw .card{font-size:13.5px;animation:pop .45s both;box-shadow:0 10px 30px -18px rgba(0,0,0,.3)}
-.replay{margin:14px auto 0;display:flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 16px;cursor:pointer}
-section.blk{padding:56px 0}
-h2{font-size:clamp(28px,3.6vw,44px);line-height:1.08;margin-bottom:22px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
-.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;counter-increment:s;opacity:0;transform:translateY(16px);transition:.6s}
-.step.in{opacity:1;transform:none}
-.step:before{content:"0" counter(s);font:italic 34px "Instrument Serif",serif;color:var(--brand);display:block;margin-bottom:8px}
-.step h3{font-size:17px;margin-bottom:6px}
-.step p{color:var(--mute);font-size:14.5px}
-.save{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch}
-.save .box{background:var(--ink);color:#fff;border-radius:24px;padding:28px}
-.save .box .big{font:400 clamp(44px,6vw,72px)/1 "Instrument Serif",serif;color:#fff}
-.save .box p{color:#c9ccd3;margin-top:10px;font-size:14.5px}
-.save ul{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
-.save li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
-.save li:last-child{border-bottom:0}
-.save li b{white-space:nowrap}
-.cta{background:var(--brand);color:#fff;border-radius:28px;padding:44px 32px;text-align:center;position:relative;overflow:hidden}
-.cta h2{color:#fff;margin-bottom:10px}
-.cta p{opacity:.9;max-width:620px;margin:0 auto 22px}
-.btn{display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;padding:14px 22px;border-radius:99px;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}
-.note{font-size:12.5px;color:var(--mute);text-align:center;padding:26px 0 40px}
-.note b{color:var(--ink)}
-@media (max-width:980px){.grid{grid-template-columns:1fr}.phone{position:relative;top:0}.pbody{grid-template-columns:1fr}.feed{border-right:0;border-bottom:1px solid var(--line)}.steps{grid-template-columns:1fr}.save{grid-template-columns:1fr}}
-@media (max-width:560px){.wrap{padding:0 16px}.tag{display:none}.hero{padding:40px 0 18px}.stat{flex:1 1 140px;min-width:0}.stat b{font-size:21px}.screen{height:560px}.kpi{padding:12px}.kpi b{font-size:22px}.kpi small{font-size:11px}.cta{padding:34px 20px}.msg{font-size:13.5px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--g1);color:var(--ice);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.w{width:min(1280px,100% - 48px);margin-inline:auto}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.04em}
+.k{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);display:inline-flex;align-items:center;gap:10px}
+.k:before{content:"";width:6px;height:6px;background:var(--cyan);border-radius:1px}
+h1,h2,h3{font-weight:500;letter-spacing:-.03em;line-height:1}
+.grad{background:linear-gradient(90deg,var(--cyan),#9fe8f2 40%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto;z-index:40;border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
+.top.s{background:rgba(11,16,19,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .nm{font:700 20px/1 var(--sans);letter-spacing:-.02em;color:#fff;background:var(--blue);padding:6px 8px;border-radius:6px}
+.brand .t{font:500 10px/1.25 var(--mono);letter-spacing:.16em;color:var(--steel)}
+.brand .t b{display:block;color:var(--ice);font-weight:500}
+.top nav{display:flex;gap:26px;font-size:14px;color:rgba(232,241,245,.7)}
+.top nav a:hover{color:#fff}
+.tr{display:flex;gap:10px;align-items:center}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{font:500 11px/1 var(--mono);padding:8px 10px;color:var(--steel)}
+.lang button.on{background:var(--ice);color:var(--g1)}
+.cta{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:10px;background:var(--ice);color:var(--g1);font-weight:600;font-size:14px;transition:transform .3s var(--ease),background .3s}
+.cta:hover{transform:translateY(-2px);background:#fff}
+.cta.ghost{background:transparent;color:var(--ice);border:1px solid var(--line)}
+.cta.ghost:hover{border-color:var(--ice)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;padding:110px 0 70px}
+#field{position:absolute;inset:0;width:100%;height:100%}
+.hero .bg{position:absolute;right:0;top:0;bottom:0;width:58%;overflow:hidden;opacity:.55;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:65% 50%;filter:saturate(.7) contrast(1.05);transform:scale(1.08);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.0) translateX(-2%)}}
+.hero .w{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,96px);margin:22px 0 24px}
+.hero h1 span{display:block}
+.hero p.l{font-size:18px;color:rgba(232,241,245,.72);max-width:560px}
+.hero .acts{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.hero .meta{display:flex;gap:28px;margin-top:46px;flex-wrap:wrap}
+.hero .meta div{border-left:1px solid var(--line);padding-left:14px}
+.hero .meta b{display:block;font:500 26px/1 var(--sans);letter-spacing:-.02em}
+.hero .meta span{font:400 11px/1.4 var(--mono);color:rgba(232,241,245,.55);letter-spacing:.06em}
+.ph-wrap{display:flex;justify-content:center}
+.in-up{opacity:0;transform:translateY(24px);animation:iu 1s var(--ease) forwards}
+@keyframes iu{to{opacity:1;transform:none}}
+
+/* phone (shared) */
+.phone{position:relative;width:300px;height:620px;border-radius:46px;background:#05080a;padding:10px;box-shadow:0 0 0 1px rgba(232,241,245,.12),0 50px 100px -30px rgba(0,0,0,.8),0 0 120px -20px rgba(56,209,230,.25)}
+.phone:before{content:"";position:absolute;top:18px;left:50%;width:84px;height:24px;margin-left:-42px;background:#05080a;border-radius:20px;z-index:3}
+.scr{position:relative;height:100%;border-radius:36px;overflow:hidden;background:#F3F6F8;color:#0E1416;font-size:13px}
+.screen{position:absolute;inset:0;padding:52px 16px 16px;display:flex;flex-direction:column;gap:10px;opacity:0;transform:scale(.98);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.screen.on{opacity:1;transform:none}
+.sh{display:flex;justify-content:space-between;align-items:center}
+.sh b{font:600 17px/1.1 var(--sans);letter-spacing:-.02em}
+.sh small{font:500 10px var(--mono);color:#6B7A82}
+.pill{font:500 10px/1 var(--mono);padding:5px 8px;border-radius:6px;background:#E3EEF5;color:var(--blue)}
+.pill.ok{background:#DDF6EA;color:#0a7a48}.pill.warm{background:#FFEBDD;color:#C2541A}
+.card{background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 0 rgba(14,20,22,.06)}
+.job{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.job i{width:34px;height:34px;border-radius:10px;background:#E3EEF5;display:grid;place-items:center;font-style:normal;color:var(--blue);font:600 12px var(--mono)}
+.job b{font-weight:600;font-size:13px;display:block}
+.job small{color:#6B7A82;font-size:11.5px}
+.row2{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #EDF1F3;font-size:12.5px}
+.row2:last-child{border:0}
+.row2 span{color:#6B7A82}
+.row2 b{font-weight:600;font-family:var(--mono);font-size:12px}
+.big-n{font:600 34px/1 var(--sans);letter-spacing:-.03em}
+.btnp{margin-top:auto;background:#0E1416;color:#fff;border-radius:12px;padding:13px;text-align:center;font-weight:600;font-size:13px}
+.btnp.blue{background:var(--blue)}
+.typing:after{content:"";display:inline-block;width:1px;height:12px;background:var(--blue);margin-left:2px;animation:bk 1s steps(1) infinite;vertical-align:-1px}
+@keyframes bk{50%{opacity:0}}
+.sig{height:86px;border:1px dashed #C9D5DC;border-radius:12px;position:relative;background:#FAFCFD}
+.sig svg{position:absolute;inset:0;width:100%;height:100%}
+.sig path{fill:none;stroke:#0E1416;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:600;stroke-dashoffset:600}
+.screen.on .sig path{animation:draw 2.2s .5s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sig small{position:absolute;left:10px;bottom:6px;font:500 9.5px var(--mono);color:#93A3AB}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.photos div{height:70px;border-radius:10px;background-size:cover;background-position:center;position:relative}
+.photos div span{position:absolute;left:6px;bottom:5px;font:500 9px var(--mono);color:#fff;background:rgba(14,20,22,.6);padding:2px 5px;border-radius:4px}
+.chk{display:flex;gap:8px;align-items:center;font-size:12.5px;padding:5px 0}
+.chk i{width:16px;height:16px;border-radius:5px;background:#0a7a48;color:#fff;display:grid;place-items:center;font-style:normal;font-size:10px;transform:scale(0);transition:transform .4s var(--ease)}
+.screen.on .chk i{transform:scale(1)}
+.screen.on .chk:nth-child(2) i{transition-delay:.3s}.screen.on .chk:nth-child(3) i{transition-delay:.6s}.screen.on .chk:nth-child(4) i{transition-delay:.9s}.screen.on .chk:nth-child(5) i{transition-delay:1.2s}
+.stagger>*{opacity:0;transform:translateY(8px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.screen.on .stagger>*{opacity:1;transform:none}
+.screen.on .stagger>*:nth-child(2){transition-delay:.12s}.screen.on .stagger>*:nth-child(3){transition-delay:.24s}.screen.on .stagger>*:nth-child(4){transition-delay:.36s}.screen.on .stagger>*:nth-child(5){transition-delay:.48s}.screen.on .stagger>*:nth-child(6){transition-delay:.6s}.screen.on .stagger>*:nth-child(7){transition-delay:.72s}
+.notif{position:absolute;left:12px;right:12px;top:46px;z-index:4;background:rgba(14,20,22,.92);color:#fff;border-radius:16px;padding:10px 12px;font-size:12px;display:flex;gap:10px;align-items:center;opacity:0;transform:translateY(-24px);transition:transform .6s var(--ease),opacity .4s}
+.notif.show{transform:none;opacity:1}
+.notif i{width:26px;height:26px;border-radius:7px;background:var(--blue);display:grid;place-items:center;font:700 10px var(--sans);font-style:normal;flex:none}
+
+/* strip */
+.strip{border-block:1px solid var(--line);background:var(--g0)}
+.strip .w{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip .c{padding:30px 24px;border-left:1px solid var(--line)}
+.strip .c:first-child{border-left:0;padding-left:0}
+.strip .c .mono{color:var(--steel)}
+.strip .c .vs{display:flex;align-items:baseline;gap:10px;margin:10px 0 6px;flex-wrap:wrap}
+.strip .c s{color:var(--steel);font-size:18px}
+.strip .c b{font:500 30px/1 var(--sans);letter-spacing:-.02em;color:#fff}
+.strip .c p{font-size:13.5px;color:rgba(232,241,245,.6)}
+
+/* story */
+.story{padding:140px 0 60px;position:relative}
+.story .head{max-width:820px;margin-bottom:60px}
+.story h2,.sec h2{font-size:clamp(36px,4.6vw,68px);margin-top:18px}
+.story .head p,.sec .lead{color:rgba(232,241,245,.66);font-size:17px;margin-top:20px;max-width:640px}
+.sgrid{display:grid;grid-template-columns:1fr 360px;gap:80px}
+.chap{min-height:78vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0;opacity:.28;transition:opacity .6s var(--ease)}
+.chap.on{opacity:1}
+.chap .t{font:500 13px var(--mono);color:var(--amber);letter-spacing:.06em}
+.chap h3{font-size:clamp(28px,3vw,44px);margin:14px 0 16px;max-width:560px}
+.chap p{color:rgba(232,241,245,.66);max-width:520px}
+.chap ul{list-style:none;margin-top:22px;display:grid;gap:10px;max-width:520px}
+.chap li{display:flex;gap:12px;font-size:14.5px;color:rgba(232,241,245,.8)}
+.chap li:before{content:"→";color:var(--cyan);font-family:var(--mono)}
+.chap .inline{display:none}
+.stick{position:sticky;top:calc(50vh - 310px);height:620px}
+
+/* panel */
+.sec{padding:130px 0}
+.dash{margin-top:56px;border:1px solid var(--line);border-radius:20px;background:var(--g2);overflow:hidden;box-shadow:0 60px 120px -60px rgba(0,0,0,.9)}
+.dbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font:500 11px var(--mono);color:var(--steel)}
+.dbar i{width:10px;height:10px;border-radius:50%;background:var(--g3)}
+.dbar span{margin-left:12px}
+.dgrid{display:grid;grid-template-columns:220px 1fr;min-height:560px}
+.dside{border-right:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:rgba(232,241,245,.6)}
+.dside a{padding:9px 10px;border-radius:8px}
+.dside a.on{background:var(--g3);color:#fff}
+.dside .sep{margin-top:auto;font:500 10px var(--mono);letter-spacing:.1em;color:var(--steel);padding:10px}
+.dmain{padding:22px;display:grid;gap:18px;grid-template-columns:repeat(4,1fr);align-content:start}
+.kpi{background:var(--g1);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi small{font:500 10.5px var(--mono);color:var(--steel);letter-spacing:.06em;text-transform:uppercase}
+.kpi b{display:block;font:500 30px/1.1 var(--sans);letter-spacing:-.02em;margin-top:8px}
+.kpi em{font-style:normal;font:500 11px var(--mono);color:#3ddc97}
+.chart{grid-column:span 3;background:var(--g1);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.chart svg{width:100%;height:220px;display:block}
+.chart .lg{display:flex;gap:16px;font:500 11px var(--mono);color:var(--steel)}
+.chart .lg i{display:inline-block;width:10px;height:2px;margin-right:6px;vertical-align:middle}
+.alerts{background:var(--g1);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.al{font-size:13px;padding:10px;border-radius:10px;background:var(--g2);border-left:2px solid var(--amber)}
+.al.c{border-color:var(--cyan)}.al.g{border-color:#3ddc97}
+.al small{display:block;font:500 10px var(--mono);color:var(--steel);margin-bottom:3px}
+.tbl{grid-column:1/-1;background:var(--g1);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tbl table{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--steel);text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 16px;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border:0}
+.st{font:500 10.5px var(--mono);padding:4px 8px;border-radius:6px;white-space:nowrap}
+.st.a{background:rgba(56,209,230,.12);color:var(--cyan)}.st.b{background:rgba(255,138,61,.14);color:var(--amber)}.st.c{background:rgba(61,220,151,.12);color:#3ddc97}.st.d{background:rgba(232,241,245,.08);color:var(--steel)}
+.line-anim{stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 2.4s var(--ease)}
+.dash.in .line-anim{stroke-dashoffset:0}
+
+/* calculator */
+.calc{background:var(--ice);color:var(--g1);padding:130px 0;position:relative;overflow:hidden}
+.calc .k{color:var(--blue)}.calc .k:before{background:var(--blue)}
+.calc .lead{color:#4f5d64!important}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:56px;align-items:start}
+.ctl{display:grid;gap:30px}
+.ctl label{display:flex;justify-content:space-between;font-weight:500;margin-bottom:12px}
+.ctl label output{font:500 14px var(--mono);color:var(--blue)}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--blue) var(--p,50%),#C9D5DC var(--p,50%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--blue);box-shadow:0 4px 12px rgba(0,113,185,.3);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--blue);cursor:pointer}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{padding:11px 16px;border-radius:10px;border:1px solid #C9D5DC;font-size:14px;transition:all .3s var(--ease)}
+.seg button.on{background:var(--g1);color:#fff;border-color:var(--g1)}
+.out{background:var(--g1);color:var(--ice);border-radius:22px;padding:30px;position:relative;overflow:hidden}
+.out:before{content:"";position:absolute;width:420px;height:420px;right:-160px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,61,.28),transparent 65%);transition:transform 1s var(--ease)}
+.out .mono{color:var(--steel)}
+.out .model{font:500 24px/1.2 var(--sans);letter-spacing:-.02em;margin:8px 0 22px}
+.out .nums{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+.out .nums b{display:block;font:500 clamp(24px,2.6vw,34px)/1.1 var(--sans);letter-spacing:-.03em;white-space:nowrap}
+.out .nums span{font:400 11px/1.4 var(--mono);color:var(--steel)}
+.out .mat .row2{border-color:rgba(232,241,245,.08)}
+.out .mat .row2 span{color:rgba(232,241,245,.6)}
+.out .lead-note{margin-top:20px;font-size:13px;color:rgba(232,241,245,.6);display:flex;gap:8px;align-items:center}
+.out .lead-note i{width:8px;height:8px;border-radius:50%;background:#3ddc97;flex:none}
+
+/* after */
+.after{position:relative;padding:0}
+.after .img{height:76vh;min-height:520px;position:relative;overflow:hidden}
+.after .img img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover}
+.after .img:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--g1) 0%,rgba(14,20,22,.1) 30%,rgba(14,20,22,.2) 60%,var(--g1) 100%)}
+.after .box{position:relative;margin-top:-260px;z-index:2}
+.report{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.report h2{font-size:clamp(36px,4.4vw,64px)}
+.report p{color:rgba(232,241,245,.7);margin-top:18px;max-width:560px}
+.doc{background:#fff;color:var(--g1);border-radius:16px;padding:22px;box-shadow:0 50px 100px -40px rgba(0,0,0,.8);font-size:13px;transform:rotate(1.5deg)}
+.doc .dh{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #EDF1F3;padding-bottom:12px;margin-bottom:10px}
+.doc .dh b{font-weight:600}
+
+/* plan + faq */
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:56px}
+.plan div{background:var(--g1);padding:28px}
+.plan .mono{color:var(--amber)}
+.plan h3{font-size:22px;margin:12px 0 10px;letter-spacing:-.02em}
+.plan p{color:rgba(232,241,245,.62);font-size:14.5px}
+.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}
+.q{border-top:1px solid var(--line)}
+.q:last-child{border-bottom:1px solid var(--line)}
+.q button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:18px;font-weight:500;letter-spacing:-.01em}
+.q button span:last-child{font-family:var(--mono);color:var(--cyan);transition:transform .4s var(--ease)}
+.q.open button span:last-child{transform:rotate(45deg)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.q.open .a{grid-template-rows:1fr}
+.q .a>div{overflow:hidden;color:rgba(232,241,245,.65)}
+.q .a p{padding-bottom:22px;max-width:620px}
+
+/* end */
+.end{padding:130px 0 70px;text-align:left;position:relative;overflow:hidden}
+.end .big{font-size:clamp(44px,7vw,110px);letter-spacing:-.04em;line-height:.95;max-width:1100px}
+.end .row{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-top:50px;flex-wrap:wrap}
+.end .fine{font-size:12.5px;color:var(--steel);max-width:560px}
+.end .nums{display:flex;gap:40px;flex-wrap:wrap}
+.end .nums b{display:block;font:500 40px/1 var(--sans);letter-spacing:-.03em}
+.end .nums span{font:400 11px var(--mono);color:var(--steel)}
+footer{border-top:1px solid var(--line);padding:26px 0;font:400 12px var(--mono);color:var(--steel)}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1060px){
+  .top nav{display:none}
+  .hero .w{grid-template-columns:1fr}
+  .hero .ph-wrap{display:none}
+  .hero .bg{width:100%;opacity:.35;-webkit-mask-image:linear-gradient(180deg,transparent,#000 50%);mask-image:linear-gradient(180deg,transparent,#000 50%)}
+  .strip .w{grid-template-columns:1fr 1fr}
+  .strip .c{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .sgrid{grid-template-columns:1fr}
+  .stick{display:none}
+  .chap{min-height:auto;opacity:1;padding:50px 0;border-top:1px solid var(--line)}
+  .chap .inline{display:flex;justify-content:center;margin-top:30px}
+  .chap .inline .phone{transform:scale(.92);transform-origin:top center;margin-bottom:-50px}
+  .dgrid{grid-template-columns:1fr}
+  .dside{display:none}
+  .dmain{grid-template-columns:1fr 1fr}
+  .chart{grid-column:1/-1}
+  .alerts{grid-column:1/-1}
+  .tbl{overflow-x:auto}
+  .tbl table{min-width:620px}
+  .cgrid,.report,.faq{grid-template-columns:1fr}
+  .plan{grid-template-columns:1fr}
+  .doc{transform:none}
+}
+@media (max-width:560px){
+  .w{width:calc(100% - 36px)}
+  .top .cta{display:none}
+  .brand .t{display:none}
+  .hero{padding-top:100px}
+  .hero p.l{font-size:16px}
+  .strip .w{grid-template-columns:1fr}
+  .dmain{padding:14px;gap:12px}
+  .kpi b{font-size:24px}
+  .out .nums{grid-template-columns:1fr}
+  .after .box{margin-top:-180px}
+  .after .img{height:56vh;min-height:380px}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01s!important}}
 </style>
 </head>
 <body>
-<nav><div class="wrap">
-  <div class="brandmark"><div class="dot">NM</div><span class="n">NM Climatización</span></div>
-  <span class="tag" data-es="Boceto preparado por Nokoko" data-en="Mock-up prepared by Nokoko"></span>
-  <div class="langs"><button data-l="es" class="on">ES</button><button data-l="en">EN</button></div>
-</div></nav>
+<header class="top" id="top">
+  <div class="w">
+    <a class="brand" href="#"><span class="nm">NM</span><span class="t"><b>NM CAMPO</b><span data-t="brandSub">APP + PANEL · BOCETO</span></span></a>
+    <nav><a href="#dia" data-t="n1">Un día con la app</a><a href="#panel" data-t="n2">Panel</a><a href="#calculadora" data-t="n3">Calculadora</a><a href="#plan" data-t="n4">Cómo lo montamos</a></nav>
+    <div class="tr"><div class="lang"><button data-lang="es" class="on">ES</button><button data-lang="en">EN</button></div><a class="cta" href="#fin" data-t="topCta">Hablarlo</a></div>
+  </div>
+</header>
 
-<header class="hero"><div class="blob b1"></div><div class="blob b2"></div><div class="wrap" style="position:relative">
-  <div class="kicker" data-es="Boceto para NM Climatización" data-en="Mock-up for NM Climatización"></div>
-  <h1 class="serif" data-k="title"></h1>
-  <p class="lede" data-k="sub"></p>
-  <div class="stats" id="stats"></div>
-</div></header>
-
-<section class="demo"><div class="wrap">
-  <div class="grid">
+<section class="hero">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="bg"><img src="img/tech.webp" alt="" fetchpriority="high"></div>
+  <div class="w">
     <div>
-      <div class="phone"><div class="screen">
-        <div class="wahead"><div class="av">NM</div><div><div class="nm">NM Climatización</div><div class="st" data-es="en línea · asistente" data-en="online · assistant"></div></div></div>
-        <div class="chat" id="chat"></div>
-        <div class="wafoot"><div class="in" data-es="Mensaje" data-en="Message"></div><div class="mic"></div></div>
-      </div></div>
-      <button class="replay" id="replay">↻ <span data-es="Ver otra vez" data-en="Play again"></span></button>
+      <div class="k in-up" style="animation-delay:.1s" data-t="hk">Para el equipo de NM Climatización</div>
+      <h1 class="in-up" style="animation-delay:.25s"><span data-t="h1a">Mide, calcula</span><span data-t="h1b">y firma en casa</span><span class="grad" data-t="h1c">del cliente.</span></h1>
+      <p class="l in-up" style="animation-delay:.45s" data-t="hp">Una app para vuestros técnicos y un panel para la oficina. La medición se convierte sola en material reservado y en un presupuesto que el cliente firma en el salón, antes de que el técnico se vaya.</p>
+      <div class="acts in-up" style="animation-delay:.6s"><a class="cta" href="#dia"><span data-t="ha1">Ver un día con la app</span> ↓</a><a class="cta ghost" href="#calculadora" data-t="ha2">Probar la calculadora</a></div>
+      <div class="meta in-up" style="animation-delay:.8s">
+        <div><b>5 min</b><span data-t="hm1">del metro a la firma</span></div>
+        <div><b>0</b><span data-t="hm2">partes en papel</span></div>
+        <div><b>≈90 h</b><span data-t="hm3">al mes de oficina, estimado</span></div>
+      </div>
     </div>
-    <div class="panel">
-      <div class="ph"><h3 data-k="panel"></h3><span class="live" data-es="En directo" data-en="Live"></span></div>
-      <div class="kpis" id="kpis"></div>
-      <div class="pbody">
-        <div class="feed"><h4 data-es="Lo que va pasando" data-en="What's happening"></h4><div id="feed"><div class="empty" data-es="Esperando al primer mensaje…" data-en="Waiting for the first message…"></div></div></div>
-        <div class="docw"><h4 data-k="doct"></h4><div id="doc"><div class="empty" data-es="Aquí aparece en cuanto se genera." data-en="It shows up here as soon as it's generated."></div></div></div>
+    <div class="ph-wrap in-up" style="animation-delay:.5s">
+      <div class="phone" id="heroPhone"><div class="scr" id="heroScr"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="w">
+    <div class="c reveal"><span class="mono" data-t="s1k">PRESUPUESTO DE AEROTERMIA</span><div class="vs"><s data-t="s1a">2 h</s><b>5 min</b></div><p data-t="s1p">Calculado en casa del cliente con vuestra tarifa.</p></div>
+    <div class="c reveal"><span class="mono" data-t="s2k">MATERIAL</span><div class="vs"><s data-t="s2a">a mano</s><b data-t="s2b">reservado</b></div><p data-t="s2p">Cada medición deja el material apartado en el almacén.</p></div>
+    <div class="c reveal"><span class="mono" data-t="s3k">PARTES</span><div class="vs"><s data-t="s3a">papel</s><b data-t="s3b">fotos + firma</b></div><p data-t="s3p">Con pruebas de vacío y presión documentadas.</p></div>
+    <div class="c reveal"><span class="mono" data-t="s4k">POSTVENTA</span><div class="vs"><s data-t="s4a">«yo no lo vi»</s><b data-t="s4b">informe</b></div><p data-t="s4p">El cliente recibe el informe de su instalación al terminar.</p></div>
+  </div>
+</section>
+
+<section class="story w" id="dia">
+  <div class="head reveal">
+    <span class="k" data-t="dk">Un martes cualquiera</span>
+    <h2 data-t="dh">Javier tiene tres trabajos. La oficina no tiene que llamarle ni una vez.</h2>
+    <p data-t="dp">Desliza y mira cómo cambia su móvil a lo largo del día. Los datos son de ejemplo; los precios y equipos serían los vuestros.</p>
+  </div>
+  <div class="sgrid">
+    <div id="chaps"></div>
+    <div><div class="stick"><div class="phone"><div class="scr" id="storyScr"></div></div></div></div>
+  </div>
+</section>
+
+<section class="sec w" id="panel">
+  <div class="reveal">
+    <span class="k" data-t="pk">Panel de la oficina</span>
+    <h2 data-t="ph">Lo que pasa en la calle, en una pantalla.</h2>
+    <p class="lead" data-t="pp">Nicolás y la oficina técnica ven en directo dónde está cada técnico, qué presupuestos se han firmado y qué material hay que reponer, sin pedir un solo parte por WhatsApp.</p>
+  </div>
+  <div class="dash reveal" id="dash">
+    <div class="dbar"><i></i><i></i><i></i><span>panel.nmclimatizacion.com</span></div>
+    <div class="dgrid">
+      <aside class="dside"><a class="on" data-t="ds1">Hoy</a><a data-t="ds2">Presupuestos</a><a data-t="ds3">Técnicos</a><a data-t="ds4">Almacén</a><a data-t="ds5">Postventa</a><a data-t="ds6">Clientes</a><span class="sep">NM CAMPO · v1</span></aside>
+      <div class="dmain">
+        <div class="kpi"><small data-t="k1">Firmados esta semana</small><b id="kv1">0</b><em data-t="k1e">+3 vs semana pasada</em></div>
+        <div class="kpi"><small data-t="k2">Importe firmado</small><b id="kv2">0 €</b><em data-t="k2e">tasa de cierre 41 %</em></div>
+        <div class="kpi"><small data-t="k3">Técnicos en ruta</small><b id="kv3">0/4</b><em data-t="k3e">sin retrasos</em></div>
+        <div class="kpi"><small data-t="k4">Horas de oficina ahorradas</small><b id="kv4">0 h</b><em data-t="k4e">este mes</em></div>
+        <div class="chart">
+          <div class="lg"><span><i style="background:var(--cyan)"></i><span data-t="lg1">Presupuestos enviados</span></span><span><i style="background:var(--amber)"></i><span data-t="lg2">Firmados</span></span></div>
+          <svg viewBox="0 0 800 220" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FF8A3D" stop-opacity=".35"/><stop offset="1" stop-color="#FF8A3D" stop-opacity="0"/></linearGradient></defs>
+            <g stroke="rgba(232,241,245,.06)"><line x1="0" y1="55" x2="800" y2="55"/><line x1="0" y1="110" x2="800" y2="110"/><line x1="0" y1="165" x2="800" y2="165"/></g>
+            <path class="line-anim" d="M0,170 C80,160 120,150 200,140 S320,110 400,100 520,70 600,64 720,40 800,30" stroke="#38D1E6" stroke-width="2.5" fill="none"/>
+            <path d="M0,200 C80,196 120,190 200,182 S320,168 400,150 520,130 600,118 720,92 800,80 L800,220 L0,220Z" fill="url(#ga)" opacity=".9"/>
+            <path class="line-anim" d="M0,200 C80,196 120,190 200,182 S320,168 400,150 520,130 600,118 720,92 800,80" stroke="#FF8A3D" stroke-width="2.5" fill="none" style="transition-delay:.4s"/>
+          </svg>
+        </div>
+        <div class="alerts">
+          <div class="al"><small data-t="al1">ALMACÉN</small><span data-t="a1">Quedan 2 depósitos ACS 200 L · pedido al proveedor preparado</span></div>
+          <div class="al c"><small data-t="al2">POSTVENTA</small><span data-t="a2">Revisión anual de 6 equipos Altherma este mes · avisos enviados</span></div>
+          <div class="al g"><small data-t="al3">FIRMA</small><span data-t="a3">Presupuesto NM-2412 firmado en Alhaurín · 12.600 €</span></div>
+        </div>
+        <div class="tbl"><table>
+          <thead><tr><th data-t="th1">Hora</th><th data-t="th2">Cliente</th><th data-t="th3">Trabajo</th><th data-t="th4">Técnico</th><th data-t="th5">Estado</th></tr></thead>
+          <tbody id="jobsTbl"></tbody>
+        </table></div>
       </div>
     </div>
   </div>
-</div></section>
+</section>
 
-<section class="blk"><div class="wrap">
-  <h2 class="serif" data-es="Cómo funcionaría en vuestro día a día" data-en="How it would work day to day"></h2>
-  <div class="steps" id="steps"></div>
-</div></section>
-
-<section class="blk" style="padding-top:0"><div class="wrap">
-  <h2 class="serif" data-es="Lo que os ahorraría (estimación)" data-en="What it would save you (estimate)"></h2>
-  <div class="save">
-    <div class="box"><div class="big" data-k="savebig"></div><p data-k="savetxt"></p></div>
-    <ul id="savelist"></ul>
+<section class="calc" id="calculadora">
+  <div class="w">
+    <span class="k" data-t="ck">Para vuestra web</span>
+    <h2 style="font-size:clamp(36px,4.6vw,68px);margin-top:18px" data-t="ch">¿Cuánto cuesta pasarse a aerotermia?</h2>
+    <p class="lead" style="margin-top:20px;max-width:640px;font-size:17px" data-t="cp">La misma lógica que usa la app del técnico, abierta a vuestros clientes en la web. Cuando terminan, os llega el contacto con todos los datos y la visita ya propuesta.</p>
+    <div class="cgrid">
+      <div class="ctl">
+        <div><label><span data-t="c1">Superficie de la vivienda</span><output id="o1">140 m²</output></label><input type="range" id="r1" min="50" max="320" step="10" value="140"></div>
+        <div><label><span data-t="c2">Personas en casa</span><output id="o2">4</output></label><input type="range" id="r2" min="1" max="8" step="1" value="4"></div>
+        <div><label><span data-t="c3">¿Cómo calentáis la casa?</span></label><div class="seg" id="emit"><button data-v="rad" class="on" data-t="e1">Radiadores</button><button data-v="sr" data-t="e2">Suelo radiante</button><button data-v="fc" data-t="e3">Fancoils / aire</button></div></div>
+        <div><label><span data-t="c4">Lo que usáis ahora</span></label><div class="seg" id="fuel"><button data-v="gasoil" class="on" data-t="f1">Gasoil</button><button data-v="butano" data-t="f2">Butano</button><button data-v="gas" data-t="f3">Gas natural</button><button data-v="elec" data-t="f4">Eléctrico</button></div></div>
+        <div><label><span data-t="c5">Zona</span></label><div class="seg" id="zone"><button data-v="costa" class="on" data-t="z1">Costa</button><button data-v="interior" data-t="z2">Interior / sierra</button></div></div>
+      </div>
+      <div class="out" id="out">
+        <span class="mono" data-t="oK">EQUIPO RECOMENDADO</span>
+        <div class="model" id="model"></div>
+        <div class="nums">
+          <div><b id="price"></b><span data-t="oP">precio orientativo instalado (sin IVA)</span></div>
+          <div><b id="save"></b><span data-t="oS">ahorro estimado al año</span></div>
+        </div>
+        <div class="mat" id="mat"></div>
+        <div class="lead-note"><i></i><span data-t="oN">Este cálculo llega a la oficina como contacto listo para visitar.</span></div>
+      </div>
+    </div>
+    <p style="margin-top:26px;font-size:12.5px;color:#6B7A82;max-width:760px" data-t="cFine">Cálculo de ejemplo con criterios genéricos. En la versión real usaríamos vuestros criterios de dimensionado, vuestra tarifa y las ayudas vigentes.</p>
   </div>
-</div></section>
+</section>
 
-<section class="blk" style="padding-top:0"><div class="wrap">
-  <div class="cta"><div class="blob b1" style="opacity:.25;background:#fff"></div>
-    <h2 class="serif" data-es="¿Lo vemos con vuestros datos reales?" data-en="Shall we see it with your real data?"></h2>
-    <p data-es="Esto es un boceto con datos de ejemplo. Si os encaja, lo adaptamos a vuestros precios, vuestra agenda y vuestros programas, y os pasamos un presupuesto cerrado sin compromiso." data-en="This is a mock-up with sample data. If it fits, we adapt it to your prices, your calendar and your software, and send you a fixed quote with no commitment."></p>
-    <a class="btn" id="wa" target="_blank" rel="noopener"><span data-es="Escribir a Romeo por WhatsApp" data-en="Message Romeo on WhatsApp"></span> →</a>
+<section class="after">
+  <div class="img"><img src="img/living.webp" alt="" loading="lazy" id="livImg"></div>
+  <div class="w box">
+    <div class="report">
+      <div class="reveal">
+        <span class="k" data-t="rk">Al terminar la instalación</span>
+        <h2 style="margin-top:18px" data-t="rh">El cliente recibe un informe. Vosotros, la prueba de un trabajo bien hecho.</h2>
+        <p data-t="rp">Fotos del antes y el después, pruebas de vacío y presión, números de serie y firma. Si meses después aparece una mancha en la pared o una duda con la factura, todo está documentado con fecha y hora.</p>
+      </div>
+      <div class="doc reveal">
+        <div class="dh"><b data-t="docT">Informe de instalación</b><span class="pill ok">NM-2412</span></div>
+        <div class="row2"><span data-t="d1">Equipo</span><b>Altherma 3 H HT 11 kW</b></div>
+        <div class="row2"><span data-t="d2">Prueba de vacío</span><b>350 µm · 30 min ✓</b></div>
+        <div class="row2"><span data-t="d3">Prueba de presión (N₂)</span><b>40 bar · 1 h ✓</b></div>
+        <div class="row2"><span data-t="d4">Fotos</span><b>12</b></div>
+        <div class="row2"><span data-t="d5">Firma del cliente</span><b>✓ 14:32</b></div>
+        <div class="row2"><span data-t="d6">Próxima revisión</span><b data-t="d6v">dic 2027 (aviso automático)</b></div>
+      </div>
+    </div>
   </div>
-  <p class="note"><b>Nokoko</b> · <span data-es="Automatizaciones y software a medida con IA" data-en="Automations and custom AI software"></span> · nokoko.es<br><span data-es="Boceto ilustrativo: nombres, precios y citas son de ejemplo." data-en="Illustrative mock-up: names, prices and bookings are sample data."></span></p>
-</div></section>
+</section>
+
+<section class="sec w" id="plan">
+  <div class="reveal"><span class="k" data-t="plk">Cómo lo montamos</span><h2 data-t="plh">Cuatro semanas, sin parar la empresa.</h2></div>
+  <div class="plan reveal">
+    <div><span class="mono" data-t="p1k">SEMANA 1</span><h3 data-t="p1h">Escuchamos</h3><p data-t="p1p">Un rato con Nicolás, la oficina técnica y dos técnicos. Recogemos vuestra tarifa, vuestros criterios de dimensionado y cómo hacéis hoy los partes.</p></div>
+    <div><span class="mono" data-t="p2k">SEMANAS 2–3</span><h3 data-t="p2h">Construimos</h3><p data-t="p2p">App para iPhone y Android, panel de oficina y calculadora de la web, con vuestros equipos, precios y almacén. Os enseñamos avances cada pocos días.</p></div>
+    <div><span class="mono" data-t="p3k">SEMANA 4</span><h3 data-t="p3h">Piloto con dos técnicos</h3><p data-t="p3p">La usan en trabajos reales, ajustamos lo que haga falta y después la estrenáis con todo el equipo.</p></div>
+  </div>
+  <div class="faq" style="margin-top:110px">
+    <div class="reveal"><span class="k" data-t="fk">Preguntas</span><h2 style="margin-top:18px" data-t="fh">Lo que suele preguntar un instalador.</h2></div>
+    <div id="faqs" class="reveal"></div>
+  </div>
+</section>
+
+<section class="end" id="fin">
+  <div class="w">
+    <span class="k" data-t="ek">Boceto de Nokoko para NM Climatización</span>
+    <p class="big" style="margin-top:22px" data-t="eh">Menos horas en la oficina. <span class="grad">Más instalaciones firmadas.</span></p>
+    <div class="row">
+      <div class="nums">
+        <div><b>≈90 h</b><span data-t="en1">al mes de presupuestos, partes y llamadas</span></div>
+        <div><b data-t="en2b">≈1.900 €</b><span data-t="en2">al mes en tiempo de oficina (≈21 €/h)</span></div>
+      </div>
+      <a class="cta" id="waBtn" target="_blank" rel="noopener"><span data-t="eCta">Escribir a Romeo por WhatsApp</span> →</a>
+    </div>
+    <p class="fine" style="margin-top:40px" data-t="eFine">Boceto ilustrativo hecho sin acceso a vuestros sistemas. Imágenes creadas con IA; clientes, precios y técnicos son de ejemplo. Estimación: ~60 presupuestos y ~120 partes al mes, automatizando la mayor parte del trabajo de oficina que generan.</p>
+  </div>
+</section>
+<footer><div class="w"><span>NM Climatización · C. la Orotava 59, 29006 Málaga</span><span>Nokoko · nokoko.es</span></div></footer>
 
 <script>
-const C={"title": {"es": "Presupuestos de aerotermia en 5 minutos, por WhatsApp.", "en": "Heat-pump quotes in 5 minutes, on WhatsApp."}, "sub": {"es": "El cliente escribe, el asistente de NM le pide solo los datos que hacen falta, calcula el equipo Daikin Altherma y le manda el presupuesto orientativo. Vuestro técnico solo revisa y va a la visita.", "en": "The customer writes in, NM's assistant asks only for the data it needs, sizes the Daikin Altherma unit and sends a ballpark quote. Your technician just checks it and goes to the visit."}, "panel": {"es": "Panel de presupuestos · NM Climatización", "en": "Quotes dashboard · NM Climatización"}, "doct": {"es": "Presupuesto generado", "en": "Generated quote"}, "stats": [{"v": {"es": "≈70 h/mes", "en": "≈70 h/mo"}, "l": {"es": "de oficina técnica liberadas", "en": "of estimating time freed"}}, {"v": {"es": "≈1.500 €/mes", "en": "≈€1,500/mo"}, "l": {"es": "en tiempo de presupuestos", "en": "in quoting time"}}, {"v": {"es": "24/7", "en": "24/7"}, "l": {"es": "respuesta en minutos, también de noche", "en": "replies in minutes, even at night"}}], "steps": [{"h": {"es": "El cliente escribe cuando quiere", "en": "Customers write whenever they want"}, "p": {"es": "Por WhatsApp o desde la web. El asistente contesta al momento, también fines de semana, y solo pregunta lo necesario: m², tipo de calefacción, personas, una foto.", "en": "On WhatsApp or the website. The assistant replies instantly, weekends too, and only asks what matters: m², heating type, people, one photo."}}, {"h": {"es": "Calcula con vuestra tarifa", "en": "It prices with your rates"}, "p": {"es": "Elige el equipo Daikin según vuestros criterios, aplica vuestros precios y manda el presupuesto con vuestro logo. Lo que no encaje se lo pasa a la oficina técnica.", "en": "It picks the Daikin unit using your criteria, applies your prices and sends the quote with your logo. Anything unusual goes to your technical office."}}, {"h": {"es": "Agenda la visita y hace el seguimiento", "en": "Books the visit and follows up"}, "p": {"es": "Reserva la visita en el calendario del técnico, recuerda la cita y vuelve a escribir si el cliente no responde. Todo queda en el panel.", "en": "Books the visit in the technician's calendar, sends reminders and writes again if the customer goes quiet. Everything lands on the dashboard."}}], "save": [{"l": {"es": "Horas de presupuestos que deja de hacer la oficina", "en": "Quoting hours your office stops doing"}, "v": {"es": "≈70 h/mes", "en": "≈70 h/mo"}}, {"l": {"es": "Coste de ese tiempo (≈22 €/h)", "en": "Cost of that time (≈€22/h)"}, "v": {"es": "≈1.500 €/mes", "en": "≈€1,500/mo"}}, {"l": {"es": "Tiempo de respuesta al cliente", "en": "Response time"}, "v": {"es": "de días a minutos", "en": "from days to minutes"}}, {"l": {"es": "Clientes que escriben fuera de horario", "en": "After-hours enquiries"}, "v": {"es": "atendidos, no perdidos", "en": "answered, not lost"}}], "savebig": {"es": "≈70 h/mes", "en": "≈70 h/mo"}, "savetxt": {"es": "Calculado con ~60 solicitudes de presupuesto al mes y ~1,5 h de oficina por cada una, automatizando 8 de cada 10.", "en": "Based on ~60 quote requests a month and ~1.5 office hours each, automating 8 out of 10."}, "kpis": [{"v": 7, "l": {"es": "Presupuestos enviados hoy", "en": "Quotes sent today"}}, {"v": {"es": "4 min", "en": "4 min"}, "l": {"es": "Respuesta media", "en": "Avg. response"}}, {"v": 3, "l": {"es": "Visitas agendadas hoy", "en": "Visits booked today"}}], "docs": {"q": {"h": {"es": "Presupuesto orientativo NM-2412", "en": "Ballpark quote NM-2412"}, "h2": {"es": "Aerotermia", "en": "Heat pump"}, "rows": [{"a": {"es": "Daikin Altherma 3 H HT 11 kW (alta temp.)", "en": "Daikin Altherma 3 H HT 11 kW (high temp.)"}, "b": "9.850 €"}, {"a": {"es": "Depósito ACS 180 L", "en": "180 L hot-water tank"}, "b": {"es": "incluido", "en": "included"}}, {"a": {"es": "Instalación y puesta en marcha", "en": "Installation & commissioning"}, "b": "2.400 €"}, {"a": {"es": "Retirada caldera de gasoil", "en": "Oil boiler removal"}, "b": "350 €"}, {"a": {"es": "Total aprox. (+ IVA)", "en": "Approx. total (+ VAT)"}, "b": "12.600 €", "t": 1}, {"a": {"es": "Ahorro estimado vs. gasoil", "en": "Estimated saving vs. oil"}, "b": {"es": "≈1.300 €/año", "en": "≈€1,300/yr"}}], "n": {"es": "Precios de ejemplo. Se calcularía con vuestra tarifa real y lo valida un técnico en la visita.", "en": "Sample prices. It would use your real price list and a technician validates it on site."}}}, "chat": [{"f": "c", "tm": "21:14", "t": {"es": "Hola, quiero cambiar mi caldera de gasoil por aerotermia. ¿Cuánto costaría más o menos?", "en": "Hi, I want to replace my oil boiler with a heat pump. Roughly how much would it cost?"}, "feed": {"i": "✉", "t": {"es": "Nuevo contacto · aerotermia", "en": "New lead · heat pump"}, "s": {"es": "21:14 · fuera de horario", "en": "21:14 · after hours"}}}, {"f": "b", "tm": "21:14", "t": {"es": "¡Hola! Soy el asistente de NM Climatización 👋 Te preparo un presupuesto orientativo ahora mismo. ¿Es casa o piso, y cuántos m² tiene?", "en": "Hi! I'm NM Climatización's assistant 👋 I'll put together a ballpark quote right now. Is it a house or a flat, and how many m²?"}}, {"f": "c", "tm": "21:15", "t": {"es": "Casa en Alhaurín, unos 140 m², dos plantas", "en": "House in Alhaurín, about 140 m², two floors"}}, {"f": "b", "tm": "21:15", "t": {"es": "¿La calefacción es con radiadores o suelo radiante? ¿Y cuántas personas vivís (para el agua caliente)?", "en": "Is the heating radiators or underfloor? And how many people live there (for hot water)?"}}, {"f": "c", "tm": "21:16", "t": {"es": "Radiadores. Somos 4", "en": "Radiators. There are 4 of us"}, "feed": {"i": "✓", "t": {"es": "Datos completos", "en": "Data complete"}, "s": {"es": "140 m² · radiadores · 4 personas", "en": "140 m² · radiators · 4 people"}}}, {"f": "b", "tm": "21:16", "t": {"es": "Perfecto. Si tienes a mano una foto de la caldera o de la última factura de gasoil, afino más el cálculo.", "en": "Great. If you have a photo of the boiler or your last oil bill, I can fine-tune the numbers."}}, {"f": "c", "tm": "21:17", "photo": "foto_caldera.jpg", "t": ""}, {"f": "b", "tm": "21:17", "t": {"es": "Hecho ✅ Te encaja una Daikin Altherma de alta temperatura, que funciona con tus mismos radiadores:", "en": "Done ✅ A high-temperature Daikin Altherma fits, and it works with your existing radiators:"}, "card": "q", "feed": {"i": "€", "t": {"es": "Presupuesto NM-2412 enviado", "en": "Quote NM-2412 sent"}, "s": {"es": "12.600 € + IVA · 3 min desde el primer mensaje", "en": "€12,600 + VAT · 3 min after first message"}}, "k": [[0, 1]]}, {"f": "b", "tm": "21:18", "t": {"es": "Para cerrarlo, un técnico de NM tiene que verlo en casa (gratis). ¿Te viene bien el jueves a las 10:00 o el viernes a las 17:00?", "en": "To finalise it, an NM technician needs to see the house (free). Does Thursday at 10:00 or Friday at 17:00 suit you?"}}, {"f": "c", "tm": "21:18", "t": {"es": "El jueves a las 10", "en": "Thursday at 10"}}, {"f": "b", "tm": "21:18", "t": {"es": "Agendado ✅ Jueves a las 10:00 te visita Javier. Te llega un recordatorio el día antes.", "en": "Booked ✅ Javier will visit on Thursday at 10:00. You'll get a reminder the day before."}, "feed": {"i": "📅", "t": {"es": "Visita agendada · jue 10:00", "en": "Visit booked · Thu 10:00"}, "s": {"es": "Técnico: Javier · Alhaurín de la Torre", "en": "Technician: Javier · Alhaurín de la Torre"}}, "k": [[2, 1]]}, {"f": "sep", "w": 900, "t": {"es": "Seguimiento automático", "en": "Automatic follow-up"}, "feed": {"i": "↻", "t": {"es": "Seguimiento programado", "en": "Follow-up scheduled"}, "s": {"es": "Si no cierra: recordatorio a los 3 y 7 días", "en": "If not closed: reminder at day 3 and 7"}}}], "wa": {"es": "Hola Romeo, he visto el boceto de presupuestos de aerotermia para NM Climatización. Me gustaría verlo con nuestros datos.", "en": "Hi Romeo, I saw the heat-pump quote mock-up for NM Climatización. I'd like to see it with our data."}};
-let L='es';
-const $=s=>document.querySelector(s);
-const T=o=>o==null?'':(typeof o==='string'?o:(o[L]??o.es));
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function applyText(){
-  document.documentElement.lang=L;
-  document.querySelectorAll('[data-es]').forEach(e=>e.textContent=e.dataset[L]||e.dataset.es);
-  document.querySelectorAll('[data-k]').forEach(e=>e.textContent=T(C[e.dataset.k]));
-  $('#stats').innerHTML=C.stats.map(s=>`<div class="stat"><b>${esc(T(s.v))}</b><small>${esc(T(s.l))}</small></div>`).join('');
-  $('#steps').innerHTML=C.steps.map(s=>`<div class="step in"><h3>${esc(T(s.h))}</h3><p>${esc(T(s.p))}</p></div>`).join('');
-  $('#savelist').innerHTML=C.save.map(s=>`<li><span>${esc(T(s.l))}</span><b>${esc(T(s.v))}</b></li>`).join('');
-  $('#wa').href='https://wa.me/34625494511?text='+encodeURIComponent(T(C.wa));
-  document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+(()=>{
+const D={
+es:{brandSub:"APP + PANEL · BOCETO",n1:"Un día con la app",n2:"Panel",n3:"Calculadora",n4:"Cómo lo montamos",topCta:"Hablarlo",hk:"Para el equipo de NM Climatización",h1a:"Mide, calcula",h1b:"y firma en casa",h1c:"del cliente.",
+hp:"Una app para vuestros técnicos y un panel para la oficina. La medición se convierte sola en material reservado y en un presupuesto que el cliente firma en el salón, antes de que el técnico se vaya.",ha1:"Ver un día con la app",ha2:"Probar la calculadora",hm1:"del metro a la firma",hm2:"partes en papel",hm3:"al mes de oficina, estimado",
+s1k:"PRESUPUESTO DE AEROTERMIA",s1a:"2 h",s1p:"Calculado en casa del cliente con vuestra tarifa.",s2k:"MATERIAL",s2a:"a mano",s2b:"reservado",s2p:"Cada medición deja el material apartado en el almacén.",s3k:"PARTES",s3a:"papel",s3b:"fotos + firma",s3p:"Con pruebas de vacío y presión documentadas.",s4k:"POSTVENTA",s4a:"«yo no lo vi»",s4b:"informe",s4p:"El cliente recibe el informe de su instalación al terminar.",
+dk:"Un martes cualquiera",dh:"Javier tiene tres trabajos. La oficina no tiene que llamarle ni una vez.",dp:"Desliza y mira cómo cambia su móvil a lo largo del día. Los datos son de ejemplo; los precios y equipos serían los vuestros.",
+pk:"Panel de la oficina",ph:"Lo que pasa en la calle, en una pantalla.",pp:"Nicolás y la oficina técnica ven en directo dónde está cada técnico, qué presupuestos se han firmado y qué material hay que reponer, sin pedir un solo parte por WhatsApp.",
+ds1:"Hoy",ds2:"Presupuestos",ds3:"Técnicos",ds4:"Almacén",ds5:"Postventa",ds6:"Clientes",k1:"Firmados esta semana",k1e:"+3 vs semana pasada",al1:"ALMACÉN",al2:"POSTVENTA",al3:"FIRMA",k2:"Importe firmado",k2e:"tasa de cierre 41 %",k3:"Técnicos en ruta",k3e:"sin retrasos",k4:"Horas de oficina ahorradas",k4e:"este mes",lg1:"Presupuestos enviados",lg2:"Firmados",
+a1:"Quedan 2 depósitos ACS 200 L · pedido al proveedor preparado",a2:"Revisión anual de 6 equipos Altherma este mes · avisos enviados",a3:"Presupuesto NM-2412 firmado en Alhaurín · 12.600 €",th1:"Hora",th2:"Cliente",th3:"Trabajo",th4:"Técnico",th5:"Estado",
+ck:"Para vuestra web",ch:"¿Cuánto cuesta pasarse a aerotermia?",cp:"La misma lógica que usa la app del técnico, abierta a vuestros clientes en la web. Cuando terminan, os llega el contacto con todos los datos y la visita ya propuesta.",
+c1:"Superficie de la vivienda",c2:"Personas en casa",c3:"¿Cómo calentáis la casa?",e1:"Radiadores",e2:"Suelo radiante",e3:"Fancoils / aire",c4:"Lo que usáis ahora",f1:"Gasoil",f2:"Butano",f3:"Gas natural",f4:"Eléctrico",c5:"Zona",z1:"Costa",z2:"Interior / sierra",
+oK:"EQUIPO RECOMENDADO",oP:"precio orientativo instalado (sin IVA)",oS:"ahorro estimado al año",oN:"Este cálculo llega a la oficina como contacto listo para visitar.",cFine:"Cálculo de ejemplo con criterios genéricos. En la versión real usaríamos vuestros criterios de dimensionado, vuestra tarifa y las ayudas vigentes.",
+rk:"Al terminar la instalación",rh:"El cliente recibe un informe. Vosotros, la prueba de un trabajo bien hecho.",rp:"Fotos del antes y el después, pruebas de vacío y presión, números de serie y firma. Si meses después aparece una mancha en la pared o una duda con la factura, todo está documentado con fecha y hora.",
+docT:"Informe de instalación",d1:"Equipo",d2:"Prueba de vacío",d3:"Prueba de presión (N₂)",d4:"Fotos",d5:"Firma del cliente",d6:"Próxima revisión",d6v:"dic 2027 (aviso automático)",
+plk:"Cómo lo montamos",plh:"Cuatro semanas, sin parar la empresa.",p1k:"SEMANA 1",p1h:"Escuchamos",p1p:"Un rato con Nicolás, la oficina técnica y dos técnicos. Recogemos vuestra tarifa, vuestros criterios de dimensionado y cómo hacéis hoy los partes.",p2k:"SEMANAS 2–3",p2h:"Construimos",p2p:"App para iPhone y Android, panel de oficina y calculadora de la web, con vuestros equipos, precios y almacén. Os enseñamos avances cada pocos días.",p3k:"SEMANA 4",p3h:"Piloto con dos técnicos",p3p:"La usan en trabajos reales, ajustamos lo que haga falta y después la estrenáis con todo el equipo.",
+fk:"Preguntas",fh:"Lo que suele preguntar un instalador.",ek:"Boceto de Nokoko para NM Climatización",eh:"Menos horas en la oficina. <span class=\"grad\">Más instalaciones firmadas.</span>",en1:"al mes de presupuestos, partes y llamadas",en2:"al mes en tiempo de oficina (≈21 €/h)",en2b:"≈1.900 €",eCta:"Escribir a Romeo por WhatsApp",
+eFine:"Boceto ilustrativo hecho sin acceso a vuestros sistemas. Imágenes creadas con IA; clientes, precios y técnicos son de ejemplo. Estimación: ~60 presupuestos y ~120 partes al mes, automatizando la mayor parte del trabajo de oficina que generan.",
+wa:"Hola Romeo, he visto el boceto de NM Campo (app del técnico y panel) para NM Climatización. Me gustaría hablarlo.",
+recLbl:"Bomba de calor aire-agua",ht:"alta temperatura",lt:"baja temperatura",perYear:"/año",mat:["Unidad exterior","Depósito ACS","Tubería y aislamiento","Mano de obra"],days:"días",tech:"técnicos"},
+en:{brandSub:"APP + DASHBOARD · MOCK-UP",n1:"A day with the app",n2:"Dashboard",n3:"Calculator",n4:"How we build it",topCta:"Let's talk",hk:"For the NM Climatización team",h1a:"Measure, price",h1b:"and get it signed",h1c:"at the customer's home.",
+hp:"An app for your technicians and a dashboard for the office. Each survey turns into reserved stock and a quote the customer signs in their living room, before the technician leaves.",ha1:"See a day with the app",ha2:"Try the calculator",hm1:"from tape measure to signature",hm2:"paper job sheets",hm3:"office hours a month, estimated",
+s1k:"HEAT-PUMP QUOTE",s1a:"2 h",s1p:"Calculated at the customer's home with your price list.",s2k:"MATERIALS",s2a:"by hand",s2b:"reserved",s2p:"Every survey sets the materials aside in the warehouse.",s3k:"JOB SHEETS",s3a:"paper",s3b:"photos + signature",s3p:"With documented vacuum and pressure tests.",s4k:"AFTER-SALES",s4a:"\"I never saw it\"",s4b:"report",s4p:"The customer gets their installation report when you finish.",
+dk:"An ordinary Tuesday",dh:"Javier has three jobs. The office doesn't need to call him once.",dp:"Scroll and watch his phone change through the day. Data is sample data; prices and units would be yours.",
+pk:"Office dashboard",ph:"What happens out there, on one screen.",pp:"Nicolás and the technical office see live where each technician is, which quotes have been signed and which stock needs reordering, without asking for a single job sheet on WhatsApp.",
+ds1:"Today",ds2:"Quotes",ds3:"Technicians",ds4:"Warehouse",ds5:"After-sales",ds6:"Customers",k1:"Signed this week",k1e:"+3 vs last week",al1:"WAREHOUSE",al2:"AFTER-SALES",al3:"SIGNATURE",k2:"Value signed",k2e:"41% close rate",k3:"Technicians on the road",k3e:"no delays",k4:"Office hours saved",k4e:"this month",lg1:"Quotes sent",lg2:"Signed",
+a1:"2 × 200 L hot-water tanks left · supplier order prepared",a2:"Annual service for 6 Altherma units this month · reminders sent",a3:"Quote NM-2412 signed in Alhaurín · €12,600",th1:"Time",th2:"Customer",th3:"Job",th4:"Technician",th5:"Status",
+ck:"For your website",ch:"How much does switching to a heat pump cost?",cp:"The same logic the technician app uses, opened to your customers on the website. When they finish, you get the lead with all the data and a visit already proposed.",
+c1:"Home size",c2:"People at home",c3:"How do you heat the house?",e1:"Radiators",e2:"Underfloor",e3:"Fan coils / air",c4:"What you use now",f1:"Heating oil",f2:"Butane",f3:"Natural gas",f4:"Electric",c5:"Area",z1:"Coast",z2:"Inland / hills",
+oK:"RECOMMENDED UNIT",oP:"approx. installed price (excl. VAT)",oS:"estimated yearly saving",oN:"This calculation reaches the office as a lead ready for a visit.",cFine:"Sample calculation with generic criteria. The real version would use your sizing criteria, your price list and current grants.",
+rk:"When the installation is finished",rh:"The customer gets a report. You get proof of a job well done.",rp:"Before and after photos, vacuum and pressure tests, serial numbers and signature. If months later a mark appears on the wall or there's a question about the invoice, everything is documented with date and time.",
+docT:"Installation report",d1:"Unit",d2:"Vacuum test",d3:"Pressure test (N₂)",d4:"Photos",d5:"Customer signature",d6:"Next service",d6v:"Dec 2027 (automatic reminder)",
+plk:"How we build it",plh:"Four weeks, without stopping the business.",p1k:"WEEK 1",p1h:"We listen",p1p:"Time with Nicolás, the technical office and two technicians. We collect your price list, sizing criteria and how you do job sheets today.",p2k:"WEEKS 2–3",p2h:"We build",p2p:"iPhone and Android app, office dashboard and website calculator, with your units, prices and warehouse. We show progress every few days.",p3k:"WEEK 4",p3h:"Pilot with two technicians",p3p:"They use it on real jobs, we fine-tune it, and then the whole team switches over.",
+fk:"Questions",fh:"What installers usually ask.",ek:"Nokoko mock-up for NM Climatización",eh:"Fewer hours in the office. <span class=\"grad\">More installations signed.</span>",en1:"a month of quotes, job sheets and calls",en2:"a month in office time (≈€21/h)",en2b:"≈€1,900",eCta:"Message Romeo on WhatsApp",
+eFine:"Illustrative mock-up made without access to your systems. AI-generated images; customers, prices and technicians are sample data. Estimate: ~60 quotes and ~120 job sheets a month, automating most of the office work they create.",
+wa:"Hi Romeo, I saw the NM Campo mock-up (technician app and dashboard) for NM Climatización. I'd like to talk about it.",
+recLbl:"Air-to-water heat pump",ht:"high temperature",lt:"low temperature",perYear:"/yr",mat:["Outdoor unit","Hot-water tank","Pipework & insulation","Labour"],days:"days",tech:"technicians"}
+};
+let L="es"; const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]; const t=k=>D[L][k];
+const fmt=n=>new Intl.NumberFormat(L==="es"?"es-ES":"en-GB",{useGrouping:"always"}).format(Math.round(n));
+const eur=n=>L==="es"?fmt(n)+" €":"€"+fmt(n);
+
+/* ---------- screens ---------- */
+const SIG='<svg viewBox="0 0 260 86"><path d="M18,58 C30,30 42,24 46,40 C50,58 40,66 52,52 C64,38 70,30 76,44 C80,54 86,58 96,42 C104,30 112,30 114,44 C116,56 124,56 132,44 C140,32 150,36 150,48 C150,58 162,54 172,42 C182,30 196,36 202,50 C206,58 222,52 240,40"/></svg>';
+const S={
+es:[
+ {t:"08:02",h:"Ficha y ve su día",p:"Javier ficha desde el móvil al salir de casa. La app le enseña sus tres trabajos ordenados por ruta, con dirección, equipo y notas de la oficina.",li:["Fichaje con ubicación","Ruta del día optimizada","Historial de cada cliente a un toque"],
+  s:`<div class="sh"><b>Hola, Javier</b><small>MAR 08:02</small></div><div class="card stagger" style="display:grid;gap:10px"><div class="job"><i>1</i><div><b>Medición aerotermia</b><small>Alhaurín de la Torre · 09:00</small></div><span class="pill warm">Nuevo</span></div><div class="job"><i>2</i><div><b>Revisión Altherma</b><small>Teatinos · 12:30</small></div><span class="pill">SAT</span></div><div class="job"><i>3</i><div><b>Split salón 25 m²</b><small>Cruz de Humilladero · 16:30</small></div><span class="pill">Montaje</span></div></div><div class="card"><div class="row2"><span>Fichaje</span><b>08:02 ✓</b></div><div class="row2"><span>Km previstos</span><b>38 km</b></div></div><div class="btnp blue">Empezar ruta</div>`},
+ {t:"09:10",h:"Mide una vez",p:"En casa del cliente, Javier rellena la medición en dos minutos: metros, emisores, personas y una foto de la caldera. Nada de libreta ni de volver a la oficina a pasarlo.",li:["Formulario pensado para aerotermia y clima","Fotos dentro de la ficha","Funciona sin cobertura"],
+  s:`<div class="sh"><b>Medición</b><small>ALHAURÍN</small></div><div class="card stagger"><div class="row2"><span>Superficie</span><b class="typing">140 m²</b></div><div class="row2"><span>Plantas</span><b>2</b></div><div class="row2"><span>Emisores</span><b>12 radiadores</b></div><div class="row2"><span>Personas</span><b>4</b></div><div class="row2"><span>Instalación actual</span><b>Gasoil · 2006</b></div><div class="row2"><span>Distancia ud. exterior</span><b>8 m</b></div></div><div class="photos"><div style="background-image:url(img/copper-sm.webp)"><span>caldera.jpg</span></div><div style="background-image:url(img/tech-sm.webp)"><span>fachada.jpg</span></div></div><div class="btnp">Calcular</div>`},
+ {t:"09:14",h:"El material se calcula solo",p:"Con la medición, la app elige el equipo según vuestros criterios y calcula todo el material. Lo reserva en el almacén para que el día del montaje esté preparado.",li:["Equipo según vuestros criterios de dimensionado","Material reservado en el almacén","La oficina no tiene que hacer listas"],
+  s:`<div class="sh"><b>Material</b><span class="pill ok">Reservado</span></div><div class="card"><small style="font:500 10px var(--mono);color:#6B7A82">EQUIPO</small><div style="font-weight:600;margin:4px 0 2px">Altherma 3 H HT · 11 kW</div><small style="color:#6B7A82">Alta temperatura · mantiene radiadores</small></div><div class="card stagger"><div class="row2"><span>Depósito ACS 180 L</span><b>×1</b></div><div class="row2"><span>Tubería cobre 5/8"</span><b>10 m</b></div><div class="row2"><span>Aislamiento</span><b>10 m</b></div><div class="row2"><span>Soporte suelo + antivibr.</span><b>×1</b></div><div class="row2"><span>Kit hidráulico</span><b>×1</b></div></div><div class="card" style="background:#E8F6EF"><b style="font-size:12px;color:#0a7a48">✓ Almacén C. la Orotava · listo para el jueves</b></div>`},
+ {t:"09:20",h:"Presupuesto firmado en el salón",p:"El cliente ve el presupuesto con vuestro logo en el móvil de Javier y lo firma con el dedo. La oficina recibe la firma al momento y el montaje queda en la agenda.",li:["PDF con vuestra marca y vuestros precios","Firma en pantalla con fecha y hora","Señal por enlace de pago, si lo queréis"],
+  s:`<div class="sh"><b>Presupuesto NM-2412</b><small>09:20</small></div><div class="card"><div class="row2"><span>Equipo y depósito</span><b>9.850 €</b></div><div class="row2"><span>Instalación</span><b>2.400 €</b></div><div class="row2"><span>Retirada caldera</span><b>350 €</b></div><div class="row2"><span style="color:#0E1416;font-weight:600">Total (sin IVA)</span><b style="color:var(--blue)">12.600 €</b></div></div><div class="sig">${SIG}<small>Firma del cliente · M. Ruiz</small></div><div class="btnp blue">Firmado · enviado a la oficina</div>`},
+ {t:"16:55",h:"Parte cerrado con pruebas",p:"Al terminar un montaje, Javier marca las pruebas, hace las fotos y el cliente firma. Se cierra el parte y el cliente recibe su informe por WhatsApp o email.",li:["Checklist de calidad obligatorio","Fotos antes y después","Informe al cliente y aviso de revisión anual"],
+  s:`<div class="sh"><b>Cerrar parte</b><small>16:55</small></div><div class="card"><div class="chk"><i>✓</i>Prueba de vacío 350 µm</div><div class="chk"><i>✓</i>Prueba de presión 40 bar</div><div class="chk"><i>✓</i>Desagüe y nivelación</div><div class="chk"><i>✓</i>Explicación de uso al cliente</div><div class="chk"><i>✓</i>Pared limpia y sin daños</div></div><div class="photos"><div style="background-image:url(img/tech-sm.webp)"><span>después.jpg</span></div><div style="background-image:url(img/living-sm.webp)"><span>salón.jpg</span></div></div><div class="btnp">Parte cerrado · informe enviado</div>`}
+],
+en:[
+ {t:"08:02",h:"Clocks in and sees his day",p:"Javier clocks in from his phone as he leaves home. The app shows his three jobs ordered by route, with address, unit and notes from the office.",li:["Clock-in with location","Optimised daily route","Each customer's history in one tap"],
+  s:`<div class="sh"><b>Hi, Javier</b><small>TUE 08:02</small></div><div class="card stagger" style="display:grid;gap:10px"><div class="job"><i>1</i><div><b>Heat-pump survey</b><small>Alhaurín de la Torre · 09:00</small></div><span class="pill warm">New</span></div><div class="job"><i>2</i><div><b>Altherma service</b><small>Teatinos · 12:30</small></div><span class="pill">Service</span></div><div class="job"><i>3</i><div><b>Living-room split 25 m²</b><small>Cruz de Humilladero · 16:30</small></div><span class="pill">Install</span></div></div><div class="card"><div class="row2"><span>Clock-in</span><b>08:02 ✓</b></div><div class="row2"><span>Planned km</span><b>38 km</b></div></div><div class="btnp blue">Start route</div>`},
+ {t:"09:10",h:"Measures once",p:"At the customer's home Javier fills in the survey in two minutes: size, emitters, people and a photo of the boiler. No notebook, no going back to the office to type it up.",li:["Form built for heat pumps and A/C","Photos inside the job","Works offline"],
+  s:`<div class="sh"><b>Survey</b><small>ALHAURÍN</small></div><div class="card stagger"><div class="row2"><span>Floor area</span><b class="typing">140 m²</b></div><div class="row2"><span>Floors</span><b>2</b></div><div class="row2"><span>Emitters</span><b>12 radiators</b></div><div class="row2"><span>People</span><b>4</b></div><div class="row2"><span>Current system</span><b>Oil · 2006</b></div><div class="row2"><span>Outdoor unit distance</span><b>8 m</b></div></div><div class="photos"><div style="background-image:url(img/copper-sm.webp)"><span>boiler.jpg</span></div><div style="background-image:url(img/tech-sm.webp)"><span>facade.jpg</span></div></div><div class="btnp">Calculate</div>`},
+ {t:"09:14",h:"Materials worked out automatically",p:"From the survey the app picks the unit using your criteria and works out every material. It reserves them in the warehouse so install day is ready.",li:["Unit chosen with your sizing criteria","Materials reserved in the warehouse","No more lists for the office"],
+  s:`<div class="sh"><b>Materials</b><span class="pill ok">Reserved</span></div><div class="card"><small style="font:500 10px var(--mono);color:#6B7A82">UNIT</small><div style="font-weight:600;margin:4px 0 2px">Altherma 3 H HT · 11 kW</div><small style="color:#6B7A82">High temperature · keeps radiators</small></div><div class="card stagger"><div class="row2"><span>180 L hot-water tank</span><b>×1</b></div><div class="row2"><span>Copper pipe 5/8"</span><b>10 m</b></div><div class="row2"><span>Insulation</span><b>10 m</b></div><div class="row2"><span>Floor stand + dampers</span><b>×1</b></div><div class="row2"><span>Hydraulic kit</span><b>×1</b></div></div><div class="card" style="background:#E8F6EF"><b style="font-size:12px;color:#0a7a48">✓ C. la Orotava warehouse · ready for Thursday</b></div>`},
+ {t:"09:20",h:"Quote signed in the living room",p:"The customer sees the quote with your logo on Javier's phone and signs with a finger. The office gets the signature instantly and the install goes into the calendar.",li:["PDF with your brand and prices","On-screen signature with date and time","Deposit by payment link, if you want"],
+  s:`<div class="sh"><b>Quote NM-2412</b><small>09:20</small></div><div class="card"><div class="row2"><span>Unit and tank</span><b>€9,850</b></div><div class="row2"><span>Installation</span><b>€2,400</b></div><div class="row2"><span>Boiler removal</span><b>€350</b></div><div class="row2"><span style="color:#0E1416;font-weight:600">Total (excl. VAT)</span><b style="color:var(--blue)">€12,600</b></div></div><div class="sig">${SIG}<small>Customer signature · M. Ruiz</small></div><div class="btnp blue">Signed · sent to the office</div>`},
+ {t:"16:55",h:"Job closed with evidence",p:"When an install is done, Javier ticks the tests, takes the photos and the customer signs. The job closes and the customer gets their report on WhatsApp or email.",li:["Mandatory quality checklist","Before and after photos","Customer report and annual service reminder"],
+  s:`<div class="sh"><b>Close job</b><small>16:55</small></div><div class="card"><div class="chk"><i>✓</i>Vacuum test 350 µm</div><div class="chk"><i>✓</i>Pressure test 40 bar</div><div class="chk"><i>✓</i>Drain and levelling</div><div class="chk"><i>✓</i>Usage explained to customer</div><div class="chk"><i>✓</i>Wall clean, no damage</div></div><div class="photos"><div style="background-image:url(img/tech-sm.webp)"><span>after.jpg</span></div><div style="background-image:url(img/living-sm.webp)"><span>living.jpg</span></div></div><div class="btnp">Job closed · report sent</div>`}
+]};
+function screensHTML(){return S[L].map((c,i)=>`<div class="screen${i===0?" on":""}" data-i="${i}">${c.s}</div>`).join("");}
+function buildStory(){
+  $("#storyScr").innerHTML=screensHTML();
+  $("#chaps").innerHTML=S[L].map((c,i)=>`<article class="chap${i===0?" on":""}" data-i="${i}"><span class="t">${c.t}</span><h3>${c.h}</h3><p>${c.p}</p><ul>${c.li.map(x=>`<li>${x}</li>`).join("")}</ul><div class="inline"><div class="phone"><div class="scr"><div class="screen on">${c.s}</div></div></div></div></article>`).join("");
+  $$(".chap").forEach(c=>chapIO.observe(c));
 }
-function cardHTML(d){
-  const rows=(d.rows||[]).map(r=>`<tr${r.t?' class="tot"':''}><td>${esc(T(r.a))}</td><td>${esc(T(r.b))}</td></tr>`).join('');
-  return `<div class="card"><div class="ch"><span>${esc(T(d.h))}</span><span>${esc(T(d.h2||''))}</span></div><table>${rows}</table>${d.n?`<div class="cn">${esc(T(d.n))}</div>`:''}</div>`;
+const chapIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.i;$$(".chap").forEach(c=>c.classList.toggle("on",+c.dataset.i===i));$$("#storyScr .screen").forEach(s=>s.classList.toggle("on",+s.dataset.i===i));}}),{rootMargin:"-45% 0px -45% 0px"});
+
+/* hero phone: cycles screens + notification */
+let heroI=0,heroTimer;
+function buildHero(){
+  $("#heroScr").innerHTML=`<div class="notif" id="notif"><i>NM</i><div><b>${L==="es"?"Presupuesto firmado":"Quote signed"}</b><br><span style="opacity:.75">NM-2412 · ${L==="es"?"12.600 € · Alhaurín":"€12,600 · Alhaurín"}</span></div></div>`+screensHTML();
+  clearInterval(heroTimer); heroI=0;
+  heroTimer=setInterval(()=>{heroI=(heroI+1)%5; $$("#heroScr .screen").forEach(s=>s.classList.toggle("on",+s.dataset.i===heroI)); $("#notif").classList.toggle("show",heroI===4);},3200);
 }
-let run=0,kv=[];
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-function renderKpis(){ $('#kpis').innerHTML=C.kpis.map((k,i)=>`<div class="kpi"><b id="k${i}">${esc(typeof kv[i]==='number'?kv[i]:T(k.v))}</b><small>${esc(T(k.l))}</small></div>`).join(''); }
-async function play(){
-  const my=++run; const chat=$('#chat');
-  chat.innerHTML=''; $('#feed').innerHTML=''; $('#doc').innerHTML=`<div class="empty">${esc(L==='en'?"It shows up here as soon as it's generated.":'Aquí aparece en cuanto se genera.')}</div>`;
-  kv=C.kpis.map(k=>typeof k.v==='number'?k.v:null); renderKpis();
-  for(const s of C.chat){
-    await sleep(s.w||(s.f==='c'?1100:700)); if(my!==run)return;
-    if(s.f==='sep'){chat.insertAdjacentHTML('beforeend',`<div class="sep">${esc(T(s.t))}</div>`);}
-    else{
-      if(s.f==='b'){const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<span></span><span></span><span></span>';chat.appendChild(ty);chat.scrollTop=chat.scrollHeight;await sleep(Math.min(1600,500+T(s.t).length*9));ty.remove();if(my!==run)return;}
-      const m=document.createElement('div');m.className='msg '+s.f;
-      m.innerHTML=(s.photo?`<div class="photo"><i></i><span>${esc(T(s.photo))}</span></div>`:'')+esc(T(s.t))+(s.card?cardHTML(C.docs[s.card]):'')+`<span class="tm">${esc(s.tm||'')}</span>`;
-      chat.appendChild(m);
-    }
-    chat.scrollTop=chat.scrollHeight;
-    if(s.card||s.doc){$('#doc').innerHTML=cardHTML(C.docs[s.doc||s.card]);}
-    if(s.feed){const e=$('#feed .empty');if(e)e.remove();$('#feed').insertAdjacentHTML('afterbegin',`<div class="fi"><div class="ic">${s.feed.i||'•'}</div><div>${esc(T(s.feed.t))}<small>${esc(T(s.feed.s||''))}</small></div></div>`);}
-    if(s.k){s.k.forEach(([i,inc])=>{if(typeof kv[i]==='number'){kv[i]+=inc;const b=$('#k'+i);b.textContent=kv[i];b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');}});}
+
+/* ---------- thermal field ---------- */
+const cv=$("#field"),cx=cv.getContext("2d");let W,H,P=[],mx=-999,my=-999,run=true,dpr=Math.min(2,devicePixelRatio||1);
+function sizeF(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(Math.min(520,W*H/2600));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,v:.4+Math.random()*1.1,o:Math.random()*6.28}));}
+function lerp(a,b,k){return a+(b-a)*k}
+function frame(tm){
+  if(!run){requestAnimationFrame(frame);return;}
+  cx.fillStyle="rgba(14,20,22,.22)";cx.fillRect(0,0,W,H);
+  for(const p of P){
+    const k=p.x/W; const ang=Math.sin(p.y*.008+tm*.0004+p.o)*.6;
+    let vx=Math.cos(ang)*p.v*1.4, vy=Math.sin(ang)*p.v*.8;
+    const dx=p.x-mx,dy=p.y-my,d=dx*dx+dy*dy; if(d<22000){const f=(22000-d)/22000;vx+=dx*.02*f;vy+=dy*.02*f;}
+    p.x+=vx;p.y+=vy; if(p.x>W+5){p.x=-5;p.y=Math.random()*H} if(p.y<-5)p.y=H+5; if(p.y>H+5)p.y=-5;
+    const r=Math.round(lerp(56,255,k)),g=Math.round(lerp(209,138,k)),b=Math.round(lerp(230,61,k));
+    cx.fillStyle=`rgba(${r},${g},${b},${.25+.45*p.v/1.5})`;cx.fillRect(p.x,p.y,1.6,1.6);
   }
+  requestAnimationFrame(frame);
 }
-document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{L=b.dataset.l;applyText();play();});
-$('#replay').onclick=()=>play();
-try{const q=new URLSearchParams(location.search).get('lang');if(q==='en')L='en';}catch(e){}
-applyText();
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){io.disconnect();play();}})},{threshold:.25});
-io.observe($('.phone'));
+addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;},{passive:true});
+new IntersectionObserver(es=>{run=es[0].isIntersecting},{threshold:0}).observe(cv);
+sizeF();requestAnimationFrame(frame);addEventListener("resize",sizeF);
+
+/* ---------- dashboard ---------- */
+const JOBS={es:[["09:00","M. Ruiz · Alhaurín","Medición aerotermia","Javier","Firmado","c"],["10:30","Com. Prop. Los Olivos","Revisión 4 splits","Carlos","En curso","a"],["12:30","F. Gómez · Teatinos","Revisión Altherma","Javier","Programado","d"],["13:00","Clínica dental","Avería · código A5","David","Material reservado","b"],["16:30","L. Pérez · Cruz de Humilladero","Split salón 25 m²","Javier","Programado","d"]],
+ en:[["09:00","M. Ruiz · Alhaurín","Heat-pump survey","Javier","Signed","c"],["10:30","Los Olivos residents","Service 4 splits","Carlos","In progress","a"],["12:30","F. Gómez · Teatinos","Altherma service","Javier","Scheduled","d"],["13:00","Dental clinic","Fault · code A5","David","Stock reserved","b"],["16:30","L. Pérez · Cruz de Humilladero","Living-room split 25 m²","Javier","Scheduled","d"]]};
+function buildJobs(){$("#jobsTbl").innerHTML=JOBS[L].map(j=>`<tr><td class="mono">${j[0]}</td><td>${j[1]}</td><td>${j[2]}</td><td>${j[3]}</td><td><span class="st ${j[5]}">${j[4]}</span></td></tr>`).join("");}
+let dashDone=false;
+function countUp(el,to,fn,dur=1600){const s=performance.now();const step=n=>{const k=Math.min(1,(n-s)/dur);const e=1-Math.pow(1-k,3);el.textContent=fn(to*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);}
+function dashNums(instant){const f=instant?(el,v,fn)=>el.textContent=fn(v):countUp; f($("#kv1"),9,v=>Math.round(v)); f($("#kv2"),84300,v=>eur(v)); f($("#kv3"),4,v=>Math.round(v)+"/4"); f($("#kv4"),62,v=>Math.round(v)+" h");}
+
+/* ---------- calculator ---------- */
+const st={emit:"rad",fuel:"gasoil",zone:"costa"};
+function seg(id,key){$$("#"+id+" button").forEach(b=>b.addEventListener("click",()=>{st[key]=b.dataset.v;$$("#"+id+" button").forEach(x=>x.classList.toggle("on",x===b));calc();}));}
+seg("emit","emit");seg("fuel","fuel");seg("zone","zone");
+function calc(){
+  const m2=+$("#r1").value, ppl=+$("#r2").value;
+  $("#o1").textContent=m2+" m²";$("#o2").textContent=ppl;
+  [$("#r1"),$("#r2")].forEach(r=>r.style.setProperty("--p",((r.value-r.min)/(r.max-r.min)*100)+"%"));
+  const wpm=st.zone==="costa"?55:75; let kw=m2*wpm/1000*(st.emit==="rad"?1.1:1);
+  const sizes=[4,6,8,11,14,16]; const size=sizes.find(s=>s>=kw)||16;
+  const ht=st.emit==="rad"; const tank=ppl<=3?150:ppl<=5?180:230;
+  const unit=Math.round((3000+size*420+(ht?900:0))/50)*50, tankP=tank===150?1100:tank===180?1300:1600;
+  const pipe=1100+Math.round(m2*3), labour=1400+size*60;
+  const total=unit+tankP+pipe+labour;
+  const demand=m2*(st.zone==="costa"?55:85)+ppl*900;
+  const cost={gasoil:.13,butano:.16,gas:.10,elec:.24}[st.fuel]; const hpCost=.22/(ht?3.1:4.0);
+  const saving=Math.max(150,demand*(cost-hpCost));
+  $("#model").textContent=`${t("recLbl")} · ${size} kW · ${ht?t("ht"):t("lt")}`;
+  $("#price").textContent=eur(Math.round(total*.92/100)*100)+" – "+eur(Math.round(total*1.05/100)*100);
+  $("#save").textContent="≈ "+eur(Math.round(saving/10)*10);
+  const m=t("mat");
+  $("#mat").innerHTML=[[m[0]+` ${size} kW`,eur(unit)],[m[1]+` ${tank} L`,eur(tankP)],[m[2],eur(pipe)],[m[3],eur(labour)]].map(r=>`<div class="row2"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");
+  $("#out").style.setProperty("--h",size);
+}
+["r1","r2"].forEach(id=>$("#"+id).addEventListener("input",calc));
+
+/* ---------- faq ---------- */
+const FAQ={es:[["¿Funciona en sitios sin cobertura?","Sí. La app guarda la medición, las fotos y la firma en el móvil y lo sincroniza en cuanto vuelve la cobertura, por ejemplo en un sótano o en una casa de campo."],["¿Tenemos que cambiar el programa de facturación?","No. Conectamos la app y el panel con lo que ya usáis para presupuestos y facturas. Si algo no se puede conectar, os lo decimos antes de empezar."],["¿Los técnicos necesitan aprender mucho?","Está pensada para usarse con una mano y en dos minutos. En el piloto la prueban dos técnicos y ajustamos lo que les estorbe."],["¿Podemos usar nuestros propios criterios para elegir el equipo?","Sí, es la idea: la app calcula como lo haríais vosotros, con vuestros márgenes, vuestra tarifa y los equipos que instaláis."],["¿Cuánto cuesta?","Después de ver el boceto os pasamos un presupuesto cerrado según lo que queráis incluir (app, panel, calculadora web). Sin compromiso."]],
+ en:[["Does it work without signal?","Yes. The app stores the survey, photos and signature on the phone and syncs as soon as signal returns, for example in a basement or a country house."],["Do we have to change our invoicing software?","No. We connect the app and dashboard to what you already use for quotes and invoices. If something can't be connected, we tell you before we start."],["Will technicians need much training?","It's designed to be used one-handed in two minutes. Two technicians try it in the pilot and we adjust anything that gets in their way."],["Can we use our own criteria to choose the unit?","Yes, that's the point: the app calculates the way you would, with your margins, price list and the units you install."],["How much does it cost?","After the mock-up we send a fixed quote based on what you want to include (app, dashboard, web calculator). No commitment."]]};
+function buildFaq(){$("#faqs").innerHTML=FAQ[L].map((f,i)=>`<div class="q${i===0?" open":""}"><button aria-expanded="${i===0}"><span>${f[0]}</span><span>+</span></button><div class="a"><div><p>${f[1]}</p></div></div></div>`).join("");
+  $$(".q button").forEach(b=>b.addEventListener("click",()=>{const q=b.parentElement;q.classList.toggle("open");b.setAttribute("aria-expanded",q.classList.contains("open"));}));}
+
+/* ---------- lang ---------- */
+function apply(){
+  document.documentElement.lang=L;
+  $$("[data-t]").forEach(el=>{const v=D[L][el.dataset.t];if(v!=null)el.innerHTML=v;});
+  $$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===L));
+  $("#waBtn").href="https://wa.me/34625494511?text="+encodeURIComponent(t("wa"));
+  buildStory();buildHero();buildJobs();buildFaq();calc(); if(dashDone) dashNums(true);
+}
+$$(".lang button").forEach(b=>b.addEventListener("click",()=>{L=b.dataset.lang;apply();}));
+
+/* ---------- scroll ---------- */
+const top=$("#top"),liv=$("#livImg");
+function onScroll(){top.classList.toggle("s",scrollY>40);const r=liv.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){liv.style.transform=`translate3d(0,${(r.top/innerHeight)*-40}px,0)`;}}
+addEventListener("scroll",onScroll,{passive:true});
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rio.unobserve(e.target);if(e.target.id==="dash"&&!dashDone){dashDone=true;dashNums(false);}}}),{threshold:.15});
+$$(".reveal").forEach(el=>rio.observe(el));
+
+try{const q=new URLSearchParams(location.search).get("lang");if(q==="en")L="en";}catch(e){}
+apply();onScroll();
+})();
 </script>
 </body>
 </html>
