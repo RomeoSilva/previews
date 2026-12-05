@@ -274,6 +274,16 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .out .nums{grid-template-columns:1fr}
   .after .box{margin-top:-180px}
   .after .img{height:56vh;min-height:380px}
+  .hero .bg{opacity:.16}
+  .chap .inline .phone{transform:none;margin-bottom:0;height:540px;width:min(300px,100%)}
+  .tbl{overflow:visible}
+  .tbl table{min-width:0}
+  .tbl thead{display:none}
+  .tbl tr{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"h s" "c c" "j t";gap:4px 12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .tbl td{padding:0;border:0}
+  .tbl td:nth-child(1){grid-area:h}.tbl td:nth-child(2){grid-area:c;font-weight:500}.tbl td:nth-child(3){grid-area:j;color:rgba(232,241,245,.65)}.tbl td:nth-child(4){grid-area:t;text-align:right;color:rgba(232,241,245,.65)}.tbl td:nth-child(5){grid-area:s;text-align:right}
+  .end .nums span,.strip .c .mono,.kpi small,.out .nums span{color:rgba(232,241,245,.6)}
+  .end .fine{color:rgba(232,241,245,.55)}
 }
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01s!important}}
 </style>

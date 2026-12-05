@@ -87,7 +87,7 @@ em{font-style:italic}
 .manifesto{padding:clamp(110px,16vw,200px) 0 clamp(90px,12vw,150px)}
 .manifesto .eyebrow{margin-bottom:38px}
 .manifesto p{font:300 clamp(30px,4.3vw,62px)/1.12 var(--serif);max-width:1080px}
-.manifesto p .w{opacity:.16;transition:opacity .35s linear}
+.manifesto p .w{opacity:.26;transition:opacity .35s linear}
 .manifesto p .w.lit{opacity:1}
 .manifesto p em{color:var(--wine)}
 
@@ -320,6 +320,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .proposal .btn{letter-spacing:.1em;padding:15px 20px}
   .hero .shade{background:linear-gradient(180deg,rgba(43,26,31,.3) 0%,rgba(43,26,31,0) 25%,rgba(43,26,31,.25) 45%,rgba(43,26,31,.85) 100%)}
   .fab{display:flex}
+  body{padding-bottom:0}
+  .phone .scr{height:520px}
+  .him{display:block;min-height:0;background:var(--ink)}
+  .him img{position:relative;inset:auto;width:100%;height:58vh;object-position:62% 25%;transform:none!important}
+  .him:before{display:none}
+  .him .wrap{padding:36px 0 60px}
+  .marquee{animation:none;width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .marquee::-webkit-scrollbar{display:none}
+  .marquee .rv{scroll-snap-align:start;width:82vw}
+  .marquee .rv[aria-hidden]{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*:before,*:after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}
@@ -575,7 +585,7 @@ days:["M","T","W","T","F","S","S"],months:["January","February","March","April",
 w2s:"Free slots over the next two weeks.",free:"free",frees:"free",tk:["Patient","Reason","Day","Time","First visit"],yes:"Yes",no:"No",noName:"New patient"}
 };
 const CONCERNS=[
- {id:"exp",img:"woman",es:"Arrugas de expresión",en:"Expression lines",q:{es:"Frente, entrecejo y patas de gallo, sin perder la expresión.",en:"Forehead, frown lines and crow's feet, without losing expression."},
+ {id:"exp",img:"room",es:"Arrugas de expresión",en:"Expression lines",q:{es:"Frente, entrecejo y patas de gallo, sin perder la expresión.",en:"Forehead, frown lines and crow's feet, without losing expression."},
   t:[{es:["Neuromoduladores","Relajan los músculos que marcan las arrugas dinámicas. Mirada descansada, gesto natural.","≈ 20 min"],en:["Neuromodulators","Relax the muscles behind dynamic lines. A rested look, a natural expression.","≈ 20 min"]},
      {es:["Skinboosters","Hidratación profunda que mejora la calidad de la piel y suaviza las líneas finas.","3 sesiones"],en:["Skinboosters","Deep hydration that improves skin quality and softens fine lines.","3 sessions"]}]},
  {id:"lips",img:"serum",es:"Labios",en:"Lips",q:{es:"Labios hidratados y definidos, nunca exagerados.",en:"Hydrated, defined lips, never overdone."},
@@ -636,11 +646,11 @@ function applyLang(){
 $$(".lang button").forEach(b=>b.addEventListener("click",()=>{L=b.dataset.lang;try{localStorage.setItem("pura-lang",L)}catch(e){};applyLang();}));
 
 /* ---- nav ---- */
-const nav=$("#nav");
+const nav=$("#nav"); let lastY=0,fabUp=false;
 function onScroll(){
   const y=scrollY; nav.classList.toggle("solid",y>innerHeight*.75); document.body.classList.toggle("on-hero",y<innerHeight*.75);
   manifestoProgress(); pinProgress(); himParallax();
-  const bk=$("#reservar").getBoundingClientRect(); $("#fab").classList.toggle("show",y>innerHeight*.8 && !(bk.top<innerHeight&&bk.bottom>0) && y<document.documentElement.scrollHeight-innerHeight*1.6);
+  const bk=$("#reservar").getBoundingClientRect(); const up=y<lastY-4; if(Math.abs(y-lastY)>4){fabUp=up;} lastY=y; $("#fab").classList.toggle("show",fabUp && y>innerHeight*.8 && !(bk.top<innerHeight&&bk.bottom>0) && y<document.documentElement.scrollHeight-innerHeight*1.6);
 }
 addEventListener("scroll",onScroll,{passive:true});
 
@@ -658,7 +668,7 @@ function buildManifesto(){
 }
 function manifestoProgress(){
   const p=$("#manifesto"); if(!p) return; const r=p.getBoundingClientRect(); const ws=p.querySelectorAll(".w");
-  const prog=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));
+  const prog=Math.min(1,Math.max(0,(innerHeight*.92-r.top)/(r.height+innerHeight*.12)));
   const n=Math.round(prog*ws.length); ws.forEach((w,i)=>w.classList.toggle("lit",i<n));
 }
 
@@ -700,7 +710,7 @@ addEventListener("resize",()=>{sizeExp();});
 
 /* ---- him parallax ---- */
 const himImg=$("#himImg");
-function himParallax(){const r=himImg.parentElement.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; const p=(r.top+r.height/2-innerHeight/2)/innerHeight; himImg.style.transform=`translate3d(0,${p*-50}px,0)`;}
+function himParallax(){if(innerWidth<=600)return;const r=himImg.parentElement.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; const p=(r.top+r.height/2-innerHeight/2)/innerHeight; himImg.style.transform=`translate3d(0,${p*-50}px,0)`;}
 
 /* ---- booking ---- */
 let step=1; const sel={reason:null,day:null,slot:null};
@@ -766,10 +776,11 @@ async function runChat(){
   if(chatStarted) return; chatStarted=true; const my=++chatRun;
   const th=$("#thread"), ty=$("#typing"); th.querySelectorAll(".bub").forEach(b=>b.remove());
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const pre=innerWidth<=600?3:0; let k=0;
   for(const m of CHAT[L]){
     if(my!==chatRun) return;
-    if(m[0]==="out"){ty.classList.add("show");th.appendChild(ty);await wait(1100);if(my!==chatRun)return;ty.classList.remove("show");}
-    else await wait(m[0]==="sys"?400:1300);
+    if(k++<pre){} else if(m[0]==="out"){ty.classList.add("show");th.appendChild(ty);await wait(1000);if(my!==chatRun)return;ty.classList.remove("show");}
+    else await wait(m[0]==="sys"?400:1100);
     const b=document.createElement("div"); b.className="bub "+m[0];
     b.innerHTML=m[1].replace(/</g,"&lt;")+(m[3]?`<div class="slotrow">${m[3].split("|").map(s=>`<span>${s}</span>`).join("")}</div>`:"")+(m[2]?`<time>${m[2]}</time>`:"");
     th.insertBefore(b,ty); requestAnimationFrame(()=>b.classList.add("show"));
@@ -786,7 +797,7 @@ function buildFaq(){ $("#faqs").innerHTML=FAQS.map((f,i)=>`<details${i===0?" ope
 /* ---- reveal ---- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.15});
 $$(".rv-up").forEach(el=>io.observe(el));
-const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){runChat();io2.disconnect();}}),{threshold:.35});
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){runChat();io2.disconnect();}}),{threshold:.55});
 io2.observe($(".phone"));
 
 /* ---- init ---- */
