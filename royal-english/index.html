@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Royal English Academy · La secretaría que no cierra · Boceto</title>
+<meta name="description" content="Boceto para Royal English Academy (Fuengirola): un asistente de WhatsApp que recomienda curso y nivel, reserva la clase de prueba, informa a los padres y prepara el examen de Cambridge.">
+<meta property="og:title" content="Royal English Academy · ¿Qué curso es el mío? Respondido en un minuto">
+<meta property="og:description" content="Boceto preparado para Royal English Academy, Fuengirola.">
+<meta property="og:image" content="https://propuestas.nokoko.es/royal-english/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14213D;--navy2:#1E2E52;--red:#C8102E;--cream:#FBF7EF;--cream2:#F1EAD9;--gold:#C9A227;--ink:#1A1F2B;--mut:#5E6372;--ok:#2A8C5A;--line:rgba(20,33,61,.12)}
+*{box-sizing:border-box}html{overflow-x:clip;scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.6 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:-.01em}
+h1 em,h2 em{font-style:normal;color:var(--red)}
+.mono{font-family:"DM Mono",monospace}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:84px 0}
+.eye{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.eye:before{content:"";width:14px;height:14px;background:conic-gradient(var(--red) 0 25%,var(--navy) 0 50%,var(--red) 0 75%,var(--navy) 0);border-radius:3px}
+h2.big{font-size:min(54px,10vw);margin:16px 0 14px}
+.sub{color:var(--mut);max-width:62ch;margin:0;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;border-radius:12px;padding:15px 20px;font:600 15px/1.2 Outfit,sans-serif;text-decoration:none;text-align:center}
+.btn svg{width:18px;height:18px;flex:none}
+.bn{background:var(--navy);color:#fff}.br{background:var(--red);color:#fff}.bw{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.top{position:sticky;top:0;z-index:40;background:rgba(251,247,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--navy);text-decoration:none;min-width:0}
+.logo svg{width:38px;height:42px;flex:none}
+.logo b{display:block;font:400 18px/1 "Young Serif",serif;white-space:nowrap}
+.logo small{display:block;font:500 9.5px/1.3 "DM Mono",monospace;letter-spacing:.16em;color:var(--mut)}
+.tr{display:flex;gap:10px;align-items:center}
+.lang{display:flex;border:1.5px solid var(--navy);border-radius:10px;overflow:hidden}
+.lang button{border:0;background:none;font:600 12px/1 Outfit,sans-serif;padding:9px 11px;cursor:pointer;color:var(--navy)}
+.lang button.on{background:var(--navy);color:#fff}
+.top .btn{padding:10px 14px;font-size:13px}
+@media(max-width:560px){.top .btn{display:none}.logo small{letter-spacing:.06em;font-size:9px}}
+/* hero */
+.hero{padding:56px 0 64px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(200,16,46,.10),transparent 65%);pointer-events:none}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.hgrid>*{min-width:0}
+.qs{display:flex;flex-wrap:wrap;gap:8px}
+.qs span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:14px;animation:fl 6s ease-in-out infinite}
+.qs span:nth-child(2){animation-delay:-2s}.qs span:nth-child(3){animation-delay:-4s}
+@keyframes fl{50%{transform:translateY(-4px)}}
+.hero h1{font-size:min(66px,11.5vw);margin:22px 0 18px}
+.lead{font-size:18px;color:#3B4150;max-width:54ch;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:44px}
+.strip div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.strip b{display:block;font:400 32px/1 "Young Serif",serif;color:var(--navy)}
+.strip span{display:block;font-size:13px;color:var(--mut);margin-top:6px}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr;gap:34px}.strip{grid-template-columns:1fr 1fr}}
+/* phone */
+.phone{width:min(100%,360px);margin:0 auto;background:#0f1320;border-radius:34px;padding:10px;box-shadow:0 30px 70px rgba(20,33,61,.3);position:relative}
+.phone:after{content:"";position:absolute;inset:-14px -14px auto auto;width:60px;height:60px;border-radius:14px;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 12h16M12 4v16'/%3E%3C/svg%3E") center/26px no-repeat;transform:rotate(8deg);box-shadow:0 10px 20px rgba(200,16,46,.3)}
+.scr{background:#ECE5DA;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;height:540px}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--navy);color:#fff}
+.ph .av{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.ph .av svg{width:20px;height:22px}
+.ph b{display:block;font-size:14px;line-height:1.2}.ph small{font-size:11.5px;color:#B9C3DB}
+.chat{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.chat>*{flex-shrink:0}
+.bub{max-width:86%;background:#fff;border-radius:12px 12px 12px 3px;padding:8px 11px;font-size:14px;line-height:1.42;animation:pop .28s ease-out;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.bub.me{align-self:flex-end;background:#D9FDD3;border-radius:12px 12px 3px 12px}
+.bub .tm{display:block;text-align:right;font-size:10.5px;color:#8a8f94;margin-top:2px}
+.opt{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.opt span{border:1.5px solid var(--navy);color:var(--navy);border-radius:8px;padding:5px 8px;font:600 12.5px/1 Outfit,sans-serif}.opt span.pick{background:var(--navy);color:#fff}
+.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 12px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#999;animation:ty 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes ty{50%{transform:translateY(-4px);opacity:.5}}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+/* finder */
+.fd{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:38px;align-items:start}
+.fd>*{min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.qn{font:500 11.5px/1 "DM Mono",monospace;letter-spacing:.12em;color:var(--mut);text-transform:uppercase;margin:0 0 12px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.ch button{border:1.5px solid var(--line);background:var(--cream);border-radius:12px;padding:11px 14px;font:500 15px/1.15 Outfit,sans-serif;cursor:pointer;color:var(--ink);text-align:left}
+.ch button small{display:block;font-size:12px;color:var(--mut)}
+.ch button.on{border-color:var(--navy);background:var(--navy);color:#fff}.ch button.on small{color:#B9C3DB}
+.mini{border-top:1px dashed var(--line);padding-top:18px}
+.mq{font-size:17px;margin:0 0 10px}
+.mq b{font-family:"Young Serif",serif;font-weight:400;color:var(--navy)}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ans button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:11px;font:500 14.5px/1.2 Outfit,sans-serif;cursor:pointer}
+.ans button.ok{background:#E3F4EA;border-color:var(--ok)}.ans button.ko{background:#FBE3E6;border-color:var(--red)}
+.dots{display:flex;gap:6px;margin-top:12px}.dots i{width:24px;height:5px;border-radius:3px;background:var(--cream2)}.dots i.on{background:var(--navy)}
+.ladder{display:flex;flex-direction:column-reverse;gap:6px}
+.rung{display:grid;grid-template-columns:92px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;transition:all .35s}
+.rung>*{min-width:0}
+.rung b{font:400 20px/1 "Young Serif",serif;color:var(--navy)}
+.rung span{font-size:14px}.rung small{font:500 11.5px/1 "DM Mono",monospace;color:var(--mut)}
+.rung.hit{background:var(--navy);border-color:var(--navy);transform:translateX(-6px);box-shadow:0 10px 24px rgba(20,33,61,.25)}
+.rung.hit b,.rung.hit span{color:#fff}.rung.hit small{color:var(--gold)}
+.rung.dim{opacity:.45}
+.rec{margin-top:14px;background:var(--red);color:#fff;border-radius:16px;padding:18px 20px}
+.rec small{font:500 11px/1 "DM Mono",monospace;letter-spacing:.12em;opacity:.85}
+.rec h3{font-size:26px;margin:6px 0 6px}
+.rec p{margin:0;font-size:14.5px;color:#FDE5E9}
+@media(max-width:900px){.fd{grid-template-columns:1fr}}
+/* parents */
+.dark{background:var(--navy);color:#fff}
+.dark .sub{color:#B9C3DB}
+.dark .eye{color:var(--gold)}
+.par{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}
+.pm{background:var(--navy2);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:20px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.pm .k{font:500 11.5px/1 "DM Mono",monospace;color:var(--gold);letter-spacing:.1em;text-transform:uppercase}
+.pm h3{font-size:24px}
+.pm .ms{background:#D9FDD3;color:#1b1b1b;border-radius:12px 12px 3px 12px;padding:10px 12px;font-size:14px;margin-top:auto}
+.pm .ms .tm{display:block;text-align:right;font-size:10.5px;color:#6b6f73}
+@media(max-width:900px){.par{grid-template-columns:1fr}}
+/* office */
+.off{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;margin-top:38px;align-items:start}
+.off>*{min-width:0}
+.grp{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.gh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px;background:var(--cream2);font:500 12px/1.2 "DM Mono",monospace;letter-spacing:.06em}
+.gr{display:grid;grid-template-columns:1.4fr 1fr 70px;gap:12px;align-items:center;padding:12px 18px;border-top:1px solid var(--line)}
+.gr>*{min-width:0}
+.gr b{display:block;font-size:15px}.gr small{color:var(--mut);font-size:12.5px}
+.bar{height:8px;border-radius:4px;background:var(--cream2);overflow:hidden}.bar i{display:block;height:100%;background:var(--navy);transition:width .8s}
+.gr .pl{font:500 12px/1.2 "DM Mono",monospace;text-align:right}
+.gr .pl.full{color:var(--red)}
+.recv{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.recv h3{font-size:22px;margin:0 0 4px}
+.rr{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.rr:last-of-type{border:0}
+.rr span{font:500 11.5px/1.2 "DM Mono",monospace;padding:5px 8px;border-radius:6px;white-space:nowrap}
+@media(max-width:900px){.off{grid-template-columns:1fr}}
+@media(max-width:520px){.gr{grid-template-columns:1fr 60px}.gr .bar{grid-column:1/-1;grid-row:2}}
+/* exam */
+.ex{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;margin-top:38px;align-items:center}
+.ex>*{min-width:0}
+.cd{background:var(--navy);color:#fff;border-radius:22px;padding:28px;text-align:center}
+.cd small{font:500 12px/1 "DM Mono",monospace;letter-spacing:.12em;color:var(--gold)}
+.cd b{display:block;font:400 96px/1 "Young Serif",serif;margin:12px 0 2px}
+.cd span{color:#B9C3DB}
+.cd .lv{display:flex;justify-content:center;gap:6px;margin-top:18px;flex-wrap:wrap}
+.cd .lv button{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:8px;padding:7px 10px;font:500 13px/1 Outfit,sans-serif;cursor:pointer}
+.cd .lv button.on{background:#fff;color:var(--navy)}
+.tl{display:flex;flex-direction:column;gap:10px}
+.tl div{display:grid;grid-template-columns:88px 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tl div>*{min-width:0}
+.tl small{font:500 12px/1.3 "DM Mono",monospace;color:var(--red)}
+.tl p{margin:0;font-size:14.5px}
+@media(max-width:900px){.ex{grid-template-columns:1fr}}
+/* gallery */
+.gal{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:210px 210px;gap:10px;margin-top:28px}
+.gal figure{margin:0;border-radius:16px;overflow:hidden;min-width:0}
+.gal figure:first-child{grid-row:1/3}
+.gal img{width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-template-rows:auto}.gal figure{aspect-ratio:1}.gal figure:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:16/10}}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.rev{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.rev .sr{display:flex;gap:2px;color:var(--gold)}.rev .sr svg{width:15px;height:15px;fill:currentColor}
+.rev p{margin:10px 0;font:400 16.5px/1.45 "Young Serif",serif}
+.rev b{font:500 12px/1 "DM Mono",monospace;color:var(--mut)}
+@media(max-width:820px){.revs{grid-template-columns:1fr}}
+.prop{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;background:var(--red);color:#fff;border-radius:24px;padding:42px;align-items:center}
+.prop>*{min-width:0}
+.prop .eye{color:#fff}.prop .eye:before{background:#fff}
+.prop h2{font-size:min(42px,9vw);margin:16px 0}
+.prop p{color:#FDE5E9}
+.prop ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.prop li{display:flex;gap:12px;align-items:flex-start}
+.prop li svg{width:22px;height:22px;flex:none;stroke:#fff}
+.prop .btn{background:#fff;color:var(--red)}
+@media(max-width:860px){.prop{grid-template-columns:1fr;padding:28px 20px}}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+footer{border-top:1px solid var(--line);padding:26px 0 96px;font-size:13px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.badge{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:12px;background:rgba(20,33,61,.96);color:#fff;border-radius:999px;padding:7px 7px 7px 16px;font:500 12.5px/1.2 Outfit,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100% - 24px);white-space:nowrap}
+.badge a{background:var(--red);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:9px 14px}
+@media(max-width:400px){.badge{font-size:11.5px;gap:8px;padding-left:12px}.badge a{padding:8px 11px}}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.qs span{animation:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="#"><svg viewBox="0 0 38 42" aria-hidden="true"><path d="M19 1L36 7v14c0 10-7.4 17-17 20C9.4 38 2 31 2 21V7z" fill="#14213D"/><path d="M19 5v32M6 19h26" stroke="#C8102E" stroke-width="4"/><path d="M12 12l14 14M26 12L12 26" stroke="#fff" stroke-width="1.4" opacity=".7"/><circle cx="19" cy="19" r="5.5" fill="#C9A227"/><text x="19" y="22.5" text-anchor="middle" font-family="Young Serif" font-size="9" fill="#14213D">R</text></svg><span><b>Royal English</b><small data-t="logo_s">ACADEMY · FUENGIROLA · BOCETO</small></span></a>
+<div class="tr"><div class="lang"><button data-l="es" class="on">ES</button><button data-l="en">EN</button></div><a class="btn bn" href="#prop" data-t="nav">Ver la propuesta</a></div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+<div class="hgrid">
+<div>
+<div class="qs"><span data-t="qa">«¿Qué nivel tengo?»</span><span data-t="qb">«¿Hay plaza los martes?»</span><span data-t="qc">«¿Cuánto cuesta?»</span></div>
+<h1 data-th="h1">Las tres preguntas de siempre, <em>contestadas en un minuto.</em></h1>
+<p class="lead" data-t="lead">Un asistente en vuestro WhatsApp que, a cualquier hora, recomienda curso y nivel con vuestros precios, enseña los grupos con plaza y reserva la clase de prueba. Durante el curso, avisa a los padres y prepara a cada alumno para su examen de Cambridge.</p>
+<div class="cta"><a class="btn br" href="#curso" data-t="c1">Encontrar mi curso</a><a class="btn bw" href="#padres" data-t="c2">Ver lo que reciben los padres</a></div>
+</div>
+<div class="phone"><div class="scr"><div class="ph"><span class="av"><svg viewBox="0 0 38 42"><path d="M19 1L36 7v14c0 10-7.4 17-17 20C9.4 38 2 31 2 21V7z" fill="#14213D"/><path d="M19 5v32M6 19h26" stroke="#C8102E" stroke-width="4"/></svg></span><div><b>Royal English Academy</b><small data-t="online">asistente · responde al momento</small></div></div><div class="chat" id="hchat"></div></div></div>
+</div>
+<div class="strip">
+<div><b>4,9</b><span data-t="s1">con 159 opiniones en Google</span></div>
+<div><b>100 %</b><span data-t="s2">de aprobados en B1, B2 y C1, según vuestra web</span></div>
+<div><b data-t="s3b">+10</b><span data-t="s3">años en Fuengirola</span></div>
+<div><b data-t="s4b">desde 45 €</b><span data-t="s4">niños · adultos desde 89 € · intensivos desde 99 €</span></div>
+</div>
+</div></section>
+
+<section id="curso" style="background:#fff"><div class="wrap">
+<span class="eye" data-t="f_eye">Pruébalo como alumno</span>
+<h2 class="big rv" data-th="f_h">¿Qué curso es el mío? <em>Cuatro toques.</em></h2>
+<p class="sub" data-t="f_p">Quién es, para qué lo quiere y tres frases rápidas. El asistente lo sitúa en vuestra escalera de Cambridge y le dice curso, precio y clase de prueba.</p>
+<div class="fd">
+<div class="card">
+<p class="qn" data-t="q_who">1 · ¿Para quién es?</p><div class="ch" id="who"></div>
+<p class="qn" data-t="q_goal">2 · ¿Qué busca?</p><div class="ch" id="goal"></div>
+<div class="mini"><p class="qn" data-t="q_test">3 · Mini prueba de nivel</p><p class="mq" id="mq"></p><div class="ans" id="ans"></div><div class="dots" id="dots"></div></div>
+</div>
+<div><div class="ladder" id="lad"></div><div class="rec" id="rec"></div></div>
+</div>
+<p class="note" data-t="note1">Niveles, exámenes y precios «desde» de vuestra web. La prueba es una muestra: el nivel definitivo lo confirmáis vosotros en la clase de prueba.</p>
+</div></section>
+
+<section class="dark" id="padres"><div class="wrap">
+<span class="eye" data-t="p_eye">Para las familias</span>
+<h2 class="big rv" data-th="p_h">Lo que reciben los padres, <em>sin que nadie lo escriba</em></h2>
+<p class="sub" data-t="p_p">Vuestras reseñas son, en buena parte, de padres contentos. Esto les da más motivos: saben qué pasa en clase sin tener que preguntar.</p>
+<div class="par" id="par"></div>
+</div></section>
+
+<section id="oficina"><div class="wrap">
+<span class="eye" data-t="o_eye">Para la secretaría</span>
+<h2 class="big rv" data-th="o_h">Grupos, plazas y recibos <em>de un vistazo</em></h2>
+<p class="sub" data-t="o_p">El asistente ofrece solo los grupos que tienen plaza, apunta a la lista de espera los que están llenos y recuerda los recibos con buen tono. Vosotros veis el resumen.</p>
+<div class="off">
+<div class="grp"><div class="gh"><span data-t="gh1">GRUPOS 2026/27 · EJEMPLO</span><span id="ghn"></span></div><div id="grows"></div></div>
+<div class="recv"><h3 data-t="rc_h">Recibos de diciembre</h3><p class="note" style="margin:0 0 6px" data-t="rc_p">Recordatorio automático el día 3, solo a quien no ha pagado.</p><div id="rcv"></div></div>
+</div>
+</div></section>
+
+<section style="background:var(--cream2)"><div class="wrap">
+<span class="eye" data-t="e_eye">Examen de Cambridge</span>
+<h2 class="big rv" data-th="e_h">Del primer día <em>al aprobado</em></h2>
+<p class="sub" data-t="e_p">Cada alumno que se prepara un examen recibe sus fechas clave y un empujón cuando toca. Elige un examen.</p>
+<div class="ex">
+<div class="cd"><small data-t="cd_s">FALTAN</small><b id="cdn">0</b><span data-t="cd_d">días para el examen</span><div class="lv" id="lv"></div></div>
+<div class="tl" id="etl"></div>
+</div>
+<p class="note" data-t="note3">Fechas de ejemplo: se pondrían las de vuestra convocatoria.</p>
+</div></section>
+
+<section style="padding-top:60px"><div class="wrap">
+<span class="eye" data-t="g_eye">Vuestra academia</span>
+<div class="gal">
+<figure><img src="img/fachada.webp" alt="Fachada de Royal English Academy" loading="lazy"></figure>
+<figure><img src="img/clase.webp" alt="Alumnos con sus certificados en clase" loading="lazy"></figure>
+<figure><img src="img/grupo.webp" alt="Grupo de adultos celebrando" loading="lazy"></figure>
+<figure><img src="img/diplomas.webp" alt="Alumnos con diplomas" loading="lazy"></figure>
+<figure><img src="img/puerta.webp" alt="Entrada de Royal English" loading="lazy"></figure>
+</div>
+<div class="revs">
+<div class="rev"><div class="sr"></div><p data-t="r1">«Gracias al intensivo conseguí sacarme el C1 y las profes son geniales.»</p><b>Google</b></div>
+<div class="rev"><div class="sr"></div><p data-t="r2">«Todo el profesorado es muy amable y cercano. Es una gran ventaja que cuenten con docentes nativos.»</p><b>Karol B. · Google</b></div>
+<div class="rev"><div class="sr"></div><p data-t="r3">«Muy buena academia con grandes profesionales, serios y amables.»</p><b>Google</b></div>
+</div>
+</div></section>
+
+<section id="prop" style="padding-top:20px"><div class="wrap"><div class="prop">
+<div><span class="eye" data-t="pr_eye">Propuesta</span>
+<h2 data-t="pr_h">Boceto preparado por Nokoko para Royal English Academy</h2>
+<p data-t="pr_p1">Es un boceto: los alumnos, grupos, horarios, recibos y fechas son de ejemplo; los niveles y precios «desde» son los de vuestra web. Funcionaría en vuestro WhatsApp (603 10 81 25) y cualquiera de la academia puede entrar en la conversación cuando quiera.</p>
+<p data-t="pr_p2">Si os encaja, lo adaptamos a vuestros grupos, horarios y forma de trabajar.</p>
+<a class="btn" id="waBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg><span data-t="pr_cta">Me interesa, hablamos</span></a></div>
+<ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span data-t="li1">Curso, nivel y precio recomendados en un minuto</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span data-t="li2">Grupos con plaza, lista de espera y clase de prueba</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span data-t="li3">Resumen semanal y avisos para los padres</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span data-t="li4">Recordatorio de recibos, solo a quien falta</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span data-t="li5">Fechas y simulacros del examen de Cambridge</span></li>
+</ul>
+</div></div></section>
+
+<!-- nokoko:privacidad -->
+<section class="nk-priv" aria-label="Privacidad">
+<style>
+.nk-priv{max-width:1100px;margin:0 auto;padding:44px 22px 28px;box-sizing:border-box;font-size:15px;line-height:1.55}
+.nk-priv .nk-in{display:flex;gap:16px;align-items:flex-start;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent);border-radius:18px;padding:20px 22px}
+.nk-priv .nk-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,currentColor 9%,transparent)}
+.nk-priv .nk-ic svg{width:20px;height:20px}
+.nk-priv b{display:block;font-size:16px;margin-bottom:4px}
+.nk-priv p{margin:0;opacity:.82;max-width:72ch}
+@media (max-width:480px){.nk-priv{padding:32px 16px 20px;font-size:14px}.nk-priv .nk-in{padding:16px;gap:12px}.nk-priv .nk-ic{width:34px;height:34px}}
+</style>
+<div class="nk-in">
+<span class="nk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
+<div><b class="nk-t">Propuesta privada</b><p class="nk-p">Esta página es un boceto preparado solo para vosotros. No aparece en Google ni está enlazada desde ninguna otra web: solo se puede abrir con el enlace privado que os hemos enviado, así que únicamente la veis vosotros y quien la ha creado. No la compartimos con nadie; si vosotros reenviáis el enlace, quien lo reciba también podrá verla.</p></div>
+</div>
+<script>
+(function(){var T={es:["Propuesta privada","Esta página es un boceto preparado solo para vosotros. No aparece en Google ni está enlazada desde ninguna otra web: solo se puede abrir con el enlace privado que os hemos enviado, así que únicamente la veis vosotros y quien la ha creado. No la compartimos con nadie; si vosotros reenviáis el enlace, quien lo reciba también podrá verla."],en:["Private proposal","This page is a draft made only for you. It isn't on Google or linked from any other website: it can only be opened with the private link we sent you, so only you and its creator can see it. We don't share it with anyone; if you forward the link, whoever receives it will be able to see it too."]};
+var s=document.currentScript.closest('.nk-priv');function u(){var l=(document.documentElement.lang||'es').slice(0,2)==='en'?'en':'es';s.querySelector('.nk-t').textContent=T[l][0];s.querySelector('.nk-p').textContent=T[l][1];s.setAttribute('aria-label',l==='en'?'Privacy':'Privacidad');}
+u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();
+</script>
+</section>
+<!-- /nokoko:privacidad -->
+
+<footer><div class="wrap"><span data-t="foot">Boceto de propuesta para Royal English Academy, Fuengirola · no es la web oficial · fotos de su ficha de Google</span><span>Nokoko · nokoko.es</span></div></footer>
+<div class="badge"><span data-t="badge">Boceto de propuesta · por Nokoko</span><a id="wa2" href="#" target="_blank" rel="noopener" data-t="badge_cta">Me interesa</a></div>
+
+<script>
+const D={es:{nav:"Ver la propuesta",logo_s:"ACADEMY · FUENGIROLA · BOCETO",qa:"«¿Qué nivel tengo?»",qb:"«¿Hay plaza los martes?»",qc:"«¿Cuánto cuesta?»",h1:"Las tres preguntas de siempre, <em>contestadas en un minuto.</em>",lead:"Un asistente en vuestro WhatsApp que, a cualquier hora, recomienda curso y nivel con vuestros precios, enseña los grupos con plaza y reserva la clase de prueba. Durante el curso, avisa a los padres y prepara a cada alumno para su examen de Cambridge.",c1:"Encontrar mi curso",c2:"Ver lo que reciben los padres",online:"asistente · responde al momento",s1:"con 159 opiniones en Google",s2:"de aprobados en B1, B2 y C1, según vuestra web",s3b:"+10",s3:"años ayudando a sus alumnos",s4b:"desde 45 €",s4:"niños · adultos desde 89 € · intensivos desde 99 €",f_eye:"Pruébalo como alumno",f_h:"¿Qué curso es el mío? <em>Cuatro toques.</em>",f_p:"Quién es, para qué lo quiere y tres frases rápidas. El asistente lo sitúa en vuestra escalera de Cambridge y le dice curso, precio y clase de prueba.",q_who:"1 · ¿Para quién es?",q_goal:"2 · ¿Qué busca?",q_test:"3 · Mini prueba de nivel",note1:"Niveles, exámenes y precios «desde» de vuestra web. La prueba es una muestra: el nivel definitivo lo confirmáis vosotros en la clase de prueba.",p_eye:"Para las familias",p_h:"Lo que reciben los padres, <em>sin que nadie lo escriba</em>",p_p:"Vuestras reseñas son, en buena parte, de padres contentos. Esto les da más motivos: saben qué pasa en clase sin tener que preguntar.",o_eye:"Para la secretaría",o_h:"Grupos, plazas y recibos <em>de un vistazo</em>",o_p:"El asistente ofrece solo los grupos que tienen plaza, apunta a la lista de espera los que están llenos y recuerda los recibos con buen tono. Vosotros veis el resumen.",gh1:"GRUPOS 2026/27 · EJEMPLO",rc_h:"Recibos de diciembre",rc_p:"Recordatorio automático el día 3, solo a quien no ha pagado.",e_eye:"Examen de Cambridge",e_h:"Del primer día <em>al aprobado</em>",e_p:"Cada alumno que se prepara un examen recibe sus fechas clave y un empujón cuando toca. Elige un examen.",cd_s:"FALTAN",cd_d:"días para el examen",note3:"Fechas de ejemplo: se pondrían las de vuestra convocatoria.",g_eye:"Vuestra academia",r1:"«Gracias al intensivo conseguí sacarme el C1 y las profes son geniales.»",r2:"«Todo el profesorado es muy amable y cercano. Es una gran ventaja que cuenten con docentes nativos.»",r3:"«Muy buena academia con grandes profesionales, serios y amables.»",pr_eye:"Propuesta",pr_h:"Boceto preparado por Nokoko para Royal English Academy",pr_p1:"Es un boceto: los alumnos, grupos, horarios, recibos y fechas son de ejemplo; los niveles y precios «desde» son los de vuestra web. Funcionaría en vuestro WhatsApp (603 10 81 25) y cualquiera de la academia puede entrar en la conversación cuando quiera.",pr_p2:"Si os encaja, lo adaptamos a vuestros grupos, horarios y forma de trabajar.",pr_cta:"Me interesa, hablamos",li1:"Curso, nivel y precio recomendados en un minuto",li2:"Grupos con plaza, lista de espera y clase de prueba",li3:"Resumen semanal y avisos para los padres",li4:"Recordatorio de recibos, solo a quien falta",li5:"Fechas y simulacros del examen de Cambridge",foot:"Boceto de propuesta para Royal English Academy, Fuengirola · no es la web oficial · fotos de su ficha de Google",badge:"Boceto de propuesta · por Nokoko",badge_cta:"Me interesa"},
+en:{nav:"See the proposal",logo_s:"ACADEMY · FUENGIROLA · DRAFT",qa:"“What's my level?”",qb:"“Any places on Tuesdays?”",qc:"“How much is it?”",h1:"The same three questions, <em>answered in a minute.</em>",lead:"An assistant on your WhatsApp that, at any hour, recommends a course and level with your prices, shows the groups with places and books the trial class. During the year, it updates parents and gets each student ready for their Cambridge exam.",c1:"Find my course",c2:"See what parents receive",online:"assistant · replies instantly",s1:"from 159 Google reviews",s2:"pass rate in B1, B2 and C1, according to your website",s3b:"10+",s3:"years helping students",s4b:"from €45",s4:"children · adults from €89 · intensives from €99",f_eye:"Try it as a student",f_h:"Which course is mine? <em>Four taps.</em>",f_p:"Who it's for, what they want and three quick sentences. The assistant places them on your Cambridge ladder and gives the course, price and trial class.",q_who:"1 · Who is it for?",q_goal:"2 · What are they after?",q_test:"3 · Mini level check",note1:"Levels, exams and “from” prices from your website. The check is a sample: you confirm the final level in the trial class.",p_eye:"For families",p_h:"What parents receive, <em>without anyone writing it</em>",p_p:"Many of your reviews come from happy parents. This gives them even more reasons: they know what happens in class without having to ask.",o_eye:"For the front desk",o_h:"Groups, places and fees <em>at a glance</em>",o_p:"The assistant only offers groups with places, adds people to the waiting list when a group is full and sends polite fee reminders. You see the summary.",gh1:"GROUPS 2026/27 · EXAMPLE",rc_h:"December fees",rc_p:"Automatic reminder on the 3rd, only to those who haven't paid.",e_eye:"Cambridge exam",e_h:"From day one <em>to the pass</em>",e_p:"Every student preparing for an exam gets their key dates and a nudge at the right moment. Pick an exam.",cd_s:"ONLY",cd_d:"days to the exam",note3:"Sample dates: your session dates would be used.",g_eye:"Your academy",r1:"“Thanks to the intensive course I passed C1, and the teachers are great.”",r2:"“All the teachers are very kind and approachable. Having native teachers is a big advantage.”",r3:"“A very good academy with great professionals, serious and kind.”",pr_eye:"Proposal",pr_h:"Draft prepared by Nokoko for Royal English Academy",pr_p1:"It's a draft: students, groups, timetables, fees and dates are examples; levels and “from” prices are from your website. It would run on your WhatsApp (603 10 81 25) and anyone at the academy can step into the conversation at any time.",pr_p2:"If it suits you, we adapt it to your groups, timetables and the way you work.",pr_cta:"I'm interested, let's talk",li1:"Course, level and price recommended in a minute",li2:"Groups with places, waiting list and trial class",li3:"Weekly summary and updates for parents",li4:"Fee reminders, only to those who haven't paid",li5:"Cambridge exam dates and mock tests",foot:"Proposal draft for Royal English Academy, Fuengirola · not the official website · photos from their Google listing",badge:"Proposal draft · by Nokoko",badge_cta:"I'm interested"}};
+let L='es';const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const star='<svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>';$$('.rev .sr').forEach(e=>e.innerHTML=star.repeat(5));
+function mkChat(el){let tm=[];return{clear(){tm.forEach(clearTimeout);tm=[];el.innerHTML=''},at(ms,fn){tm.push(setTimeout(fn,ms))},
+add(h,me,t){const d=document.createElement('div');d.className='bub'+(me?' me':'');d.innerHTML=h+(t?`<span class="tm">${t}</span>`:'');el.appendChild(d);el.scrollTop=el.scrollHeight;return d},
+typing(){const d=document.createElement('div');d.className='typing';d.innerHTML='<i></i><i></i><i></i>';el.appendChild(d);el.scrollTop=el.scrollHeight;return d}}}
+const HC={es:[[1,'Hola, mi hija tiene 9 años y quiere empezar inglés. ¿Qué grupo le toca y cuánto cuesta?','22:31'],[0,'¡Hola! Con 9 años, según su nivel, iría a <b>YLE Starters o Movers</b>, en grupo reducido con profesora nativa. Las clases de niños son desde 45 €/mes. ¿Ha dado inglés en el cole?','22:31'],[1,'Sí, lo normal del cole. Se defiende un poco.','22:33'],[0,'Entonces seguramente Movers. Estos grupos tienen plaza:<div class="opt"><span class="pick">Lun y mié 17:00</span><span>Mar y jue 18:00</span></div>¿Le reservo la clase de prueba?','22:33'],[1,'¡Sí, el lunes!','22:34'],[0,'Reservado ✓ Lunes 17:00, clase de prueba. La profesora confirma el nivel ese día.','22:34']],
+en:[[1,'Hi, my daughter is 9 and wants to start English. Which group would she join and how much is it?','22:31'],[0,'Hi! At 9, depending on her level, she\'d join <b>YLE Starters or Movers</b>, in a small group with a native teacher. Children\'s classes start at €45/month. Has she done English at school?','22:31'],[1,'Yes, the usual school English. She gets by a bit.','22:33'],[0,'Then probably Movers. These groups have places:<div class="opt"><span class="pick">Mon & Wed 17:00</span><span>Tue & Thu 18:00</span></div>Shall I book her trial class?','22:33'],[1,'Yes, Monday!','22:34'],[0,'Booked ✓ Monday 17:00, trial class. The teacher confirms her level on the day.','22:34']]};
+const hc=mkChat($('#hchat'));let hT;
+function hero(){clearTimeout(hT);hc.clear();let t=400;HC[L].forEach(m=>{if(!m[0]){t+=500;hc.at(t,()=>{hc._ty=hc.typing()});t+=1100}else t+=1500;hc.at(t,()=>{if(hc._ty){hc._ty.remove();hc._ty=null}hc.add(m[1],m[0],m[2])})});hT=setTimeout(hero,t+5000)}
+/* finder */
+const LAD=[['Starters','YLE','kid'],['Movers','YLE','kid'],['Flyers','YLE','kid'],['A1',{es:'Principiantes',en:'Beginners'},'all'],['A2','KET','all'],['B1','PET','all'],['B2','First','all'],['C1','Advanced','all'],['C2','Proficiency','all']];
+const WHO=[['kid',{es:'Niño/a',en:'Child'},{es:'5 a 12 años',en:'5 to 12'}],['teen',{es:'Adolescente',en:'Teenager'},{es:'13 a 17',en:'13 to 17'}],['adult',{es:'Adulto',en:'Adult'},{es:'18 o más',en:'18+'}]];
+const GOAL=[['learn',{es:'Aprender y hablar',en:'Learn and speak'},{es:'curso normal',en:'regular course'}],['exam',{es:'Aprobar Cambridge',en:'Pass Cambridge'},{es:'preparación de examen',en:'exam prep'}],['fast',{es:'Ir rápido',en:'Go fast'},{es:'intensivo',en:'intensive'}]];
+const MQ=[{q:'I ___ from Fuengirola.',a:['am','is','are','be'],k:0},{q:'She ___ to the beach yesterday.',a:['go','goes','went','going'],k:2},{q:'If I ___ more time, I would travel.',a:['have','had','will have','am having'],k:1}];
+let F={who:'adult',goal:'exam',qi:0,score:0,done:false};
+function renderF(){$('#who').innerHTML=WHO.map(w=>`<button class="${F.who===w[0]?'on':''}" data-v="${w[0]}">${w[1][L]}<small>${w[2][L]}</small></button>`).join('');
+$('#goal').innerHTML=GOAL.map(w=>`<button class="${F.goal===w[0]?'on':''}" data-v="${w[0]}">${w[1][L]}<small>${w[2][L]}</small></button>`).join('');
+$$('#who button').forEach(b=>b.onclick=()=>{F.who=b.dataset.v;renderF()});$$('#goal button').forEach(b=>b.onclick=()=>{F.goal=b.dataset.v;renderF()});
+if(F.qi<MQ.length){const q=MQ[F.qi];$('#mq').innerHTML=`<b>${F.qi+1}/3</b> · ${q.q}`;$('#ans').innerHTML=q.a.map((a,i)=>`<button data-i="${i}">${a}</button>`).join('');
+$$('#ans button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===q.k;b.classList.add(ok?'ok':'ko');if(!ok)$$('#ans button')[q.k].classList.add('ok');if(ok)F.score++;setTimeout(()=>{F.qi++;renderF()},650)})}
+else{$('#mq').innerHTML=(L==='en'?`<b>Done</b> · ${F.score}/3 correct`:`<b>Hecho</b> · ${F.score}/3 bien`);$('#ans').innerHTML=`<button id="again" style="grid-column:1/-1">${L==='en'?'Repeat the check':'Repetir la prueba'}</button>`;$('#again').onclick=()=>{F.qi=0;F.score=0;renderF()}}
+$('#dots').innerHTML=MQ.map((_,i)=>`<i class="${i<F.qi?'on':''}"></i>`).join('');
+/* level */
+let idx;if(F.who==='kid'){idx=F.qi<3?1:[0,1,2,2][F.score]}else{idx=F.qi<3?5:[3,4,5,6][F.score];if(F.goal==='exam'&&F.qi>=3)idx=Math.min(idx+1,8)}
+$('#lad').innerHTML=LAD.map((r,i)=>{const fam=typeof r[1]==='string'?r[1]:r[1][L];const dim=(F.who==='kid'&&r[2]!=='kid'&&i>4)||(F.who!=='kid'&&r[2]==='kid');return `<div class="rung${i===idx?' hit':''}${dim?' dim':''}"><b>${r[0]}</b><span>${fam}</span><small>${r[2]==='kid'?(L==='en'?'children':'niños'):'Cambridge'}</small></div>`}).join('');
+const lv=LAD[idx],course=F.who==='kid'?(L==='en'?'Children\'s course':'Curso de niños'):F.goal==='fast'?(L==='en'?'Intensive course':'Curso intensivo'):F.goal==='exam'?(L==='en'?`${lv[0]} exam preparation`:`Preparación del ${lv[0]}`):(L==='en'?'Regular adult course':'Curso normal de adultos');
+const price=F.who==='kid'?45:F.goal==='fast'?99:89;
+$('#rec').innerHTML=`<small>${L==='en'?'RECOMMENDATION':'RECOMENDACIÓN'}${F.qi<3?(L==='en'?' · finish the check':' · termina la prueba'):''}</small><h3>${course} · ${lv[0]} ${typeof lv[1]==='string'?lv[1]:''}</h3><p>${L==='en'?`From €${price}/month · native teacher · trial class this week.`:`Desde ${price} €/mes · profesor nativo · clase de prueba esta semana.`}</p>`}
+/* parents */
+const PAR={es:[['Cada viernes','El resumen de la semana','«Hola, Ana: esta semana Lucía ha trabajado los animales y el pasado simple. Ha participado mucho 👏 Deberes: ficha 12 para el lunes.»','vie 18:30'],['El mismo día','Si falta a clase','«Hola, Ana: hoy Lucía no ha venido a clase. ¿Todo bien? Si queréis, le mandamos lo que hemos visto.»','lun 17:15'],['Una vez al trimestre','Cómo va de verdad','«Lucía ha mejorado mucho hablando. Para el siguiente trimestre trabajaremos la escritura. ¿Os va bien una tutoría de 10 minutos?»','dic']],
+en:[['Every Friday','The week\'s summary','“Hi Ana: this week Lucía worked on animals and the past simple. She took part a lot 👏 Homework: worksheet 12 for Monday.”','Fri 18:30'],['Same day','If they miss class','“Hi Ana: Lucía wasn\'t in class today. Is everything OK? We can send you what we covered.”','Mon 17:15'],['Once a term','How it\'s really going','“Lucía has improved a lot when speaking. Next term we\'ll work on writing. Would a 10-minute meeting suit you?”','Dec']]};
+function renderPar(){$('#par').innerHTML=PAR[L].map(p=>`<div class="pm"><span class="k">${p[0]}</span><h3>${p[1]}</h3><div class="ms">${p[2]}<span class="tm">${p[3]}</span></div></div>`).join('')}
+/* office */
+const GR=[{n:'Movers',d:{es:'Lun y mié 17:00',en:'Mon & Wed 17:00'},o:6,c:8},{n:'Flyers',d:{es:'Mar y jue 17:00',en:'Tue & Thu 17:00'},o:8,c:8},{n:'B1 PET',d:{es:'Lun y mié 19:00',en:'Mon & Wed 19:00'},o:7,c:10},{n:'B2 First',d:{es:'Mar y jue 19:30',en:'Tue & Thu 19:30'},o:10,c:10},{n:{es:'Intensivo C1',en:'C1 intensive'},d:{es:'Lun a jue 10:00',en:'Mon–Thu 10:00'},o:5,c:8}];
+const RC={es:[['Familia García','Pagado ✓','#E3F4EA'],['Daniel R. (B2)','Pagado ✓','#E3F4EA'],['Familia Moreno','Recordado el día 3','#FFF4D6'],['Sofía L. (C1)','Pagado tras el aviso ✓','#E3F4EA'],['Familia Ruiz','Pide pagar el día 10','#E8EDF8']],en:[['García family','Paid ✓','#E3F4EA'],['Daniel R. (B2)','Paid ✓','#E3F4EA'],['Moreno family','Reminded on the 3rd','#FFF4D6'],['Sofía L. (C1)','Paid after reminder ✓','#E3F4EA'],['Ruiz family','Asked to pay on the 10th','#E8EDF8']]};
+function renderOff(){const free=GR.reduce((a,g)=>a+g.c-g.o,0);$('#ghn').textContent=L==='en'?`${free} places free`:`${free} plazas libres`;
+$('#grows').innerHTML=GR.map(g=>{const full=g.o>=g.c,n=typeof g.n==='string'?g.n:g.n[L];return `<div class="gr"><div><b>${n}</b><small>${g.d[L]}</small></div><div class="bar"><i style="width:${g.o/g.c*100}%"></i></div><span class="pl${full?' full':''}">${full?(L==='en'?'full · waitlist':'lleno · espera'):(L==='en'?`${g.c-g.o} free`:`${g.c-g.o} libres`)}</span></div>`}).join('');
+$('#rcv').innerHTML=RC[L].map(r=>`<div class="rr"><b style="font-weight:500">${r[0]}</b><span style="background:${r[2]}">${r[1]}</span></div>`).join('')}
+/* exam */
+const EX=[['A2 KET',120],['B1 PET',95],['B2 First',74],['C1 Advanced',58]];let EI=2,cdI;
+function renderEx(){$('#lv').innerHTML=EX.map((e,i)=>`<button class="${i===EI?'on':''}" data-i="${i}">${e[0]}</button>`).join('');$$('#lv button').forEach(b=>b.onclick=()=>{EI=+b.dataset.i;renderEx()});
+const n=EX[EI][1];clearInterval(cdI);let c=0;cdI=setInterval(()=>{c=Math.min(n,c+Math.ceil(n/25));$('#cdn').textContent=c;if(c>=n)clearInterval(cdI)},30);
+const ex=EX[EI][0],en=L==='en';
+$('#etl').innerHTML=[[en?`${n+30} days before`:`${n+30} días antes`,en?`“Registration for ${ex} closes in 2 weeks. Shall I sign you up?”`:`«La inscripción del ${ex} cierra en 2 semanas. ¿Te apunto?»`],[en?'every 3 weeks':'cada 3 semanas',en?'Mock test in class + your score by WhatsApp.':'Simulacro en clase + tu nota por WhatsApp.'],[en?'1 week before':'1 semana antes',en?'“What to bring: ID, pencils and an eraser. Arrive 30 minutes early.”':'«Qué llevar: DNI, lápices y goma. Llega 30 minutos antes.»'],[en?'results day':'día de notas',en?`“Results are out! Tell us how it went and we'll help with the next step.”`:`«¡Ya están las notas! Cuéntanos y te ayudamos con el siguiente paso.»`]].map(r=>`<div><small>${r[0]}</small><p>${r[1]}</p></div>`).join('')}
+function waLink(){return 'https://wa.me/34625494511?text='+encodeURIComponent(L==='en'?'Hi Romeo, I saw the draft for Royal English Academy and I\'d like to talk.':'Hola Romeo, he visto el boceto para Royal English Academy y me gustaría hablarlo.')}
+function setLang(l){L=l;document.documentElement.lang=l;$$('[data-t]').forEach(e=>{const v=D[l][e.dataset.t];if(v!=null)e.textContent=v});$$('[data-th]').forEach(e=>e.innerHTML=D[l][e.dataset.th]);$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+$('#waBtn').href=waLink();$('#wa2').href=waLink();hero();renderF();renderPar();renderOff();renderEx()}
+$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(e=>io.observe(e));
+setLang((navigator.language||'es').toLowerCase().startsWith('es')?'es':'en');
+</script>
+</body>
+</html>
