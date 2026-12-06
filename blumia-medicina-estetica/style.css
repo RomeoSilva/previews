@@ -170,7 +170,8 @@ em{font-style:italic;color:var(--gold2)}
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.5) sepia(.15)}
 
 /* PROP / FOOT / PILL */
-.prop{background:var(--sand);padding:84px 0 130px;text-align:center}
+.prop{background:var(--sand);padding:84px 0 40px;text-align:center}
+.priv-wrap{background:var(--sand);color:var(--petrol);padding-bottom:90px}
 .prop svg{color:var(--petrol);margin:0 auto 16px}
 .prop h2{margin-bottom:16px}
 .prop h2 em{color:var(--petrol)}
