@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>El Garaje Málaga · El taller que contesta en 6 idiomas · Boceto</title>
+<meta name="description" content="Boceto para El Garaje Málaga: un asistente en vuestro WhatsApp que atiende en el idioma de cada cliente, recoge fotos, matrícula y síntomas y deja la ficha hecha para el taller.">
+<meta property="og:title" content="El Garaje Málaga · Contestar en 6 idiomas, también a las 21:40">
+<meta property="og:description" content="Boceto preparado para El Garaje Málaga, Cruz de Humilladero.">
+<meta property="og:image" content="https://propuestas.nokoko.es/el-garaje/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--asf:#0F1114;--car:#181C21;--pan:#21262D;--pan2:#2B313A;--chalk:#F3F1EC;--chalk2:#E6E2D9;--red:#E0241B;--amb:#FFB224;--ok:#38D98F;--mut:#9AA3AE;--ink:#14171B;--line:rgba(255,255,255,.1);--lineD:rgba(20,23,27,.12)}
+*{box-sizing:border-box}html{overflow-x:clip;scroll-behavior:smooth}
+body{margin:0;background:var(--asf);color:#EDEFF2;font:400 16px/1.6 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:.95;margin:0;text-transform:uppercase;letter-spacing:.005em}
+h1 em,h2 em{font-style:normal;color:var(--red)}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:84px 0}
+.eye{display:inline-flex;align-items:center;gap:10px;font:700 12px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--amb)}
+.eye:before{content:"";width:22px;height:3px;background:var(--red)}
+h2.big{font-size:min(64px,12.5vw);margin:16px 0 16px}
+.sub{color:var(--mut);max-width:62ch;margin:0;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;border-radius:6px;padding:15px 20px;font:700 15px/1.2 Onest,sans-serif;text-decoration:none;text-align:center}
+.btn svg{width:18px;height:18px;flex:none}
+.br{background:var(--red);color:#fff}.bo{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+/* top */
+.top{position:sticky;top:0;z-index:40;background:rgba(15,17,20,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;min-width:0}
+.logo svg{width:40px;height:40px;flex:none}
+.logo b{display:block;font:900 19px/.9 "Big Shoulders Display",sans-serif;letter-spacing:.06em}
+.logo small{display:block;font:500 10px/1.2 "JetBrains Mono",monospace;letter-spacing:.22em;color:var(--mut)}
+.tr{display:flex;gap:10px;align-items:center}
+.lang{display:flex;border:1.5px solid rgba(255,255,255,.3);border-radius:6px;overflow:hidden}
+.lang button{border:0;background:none;color:#fff;font:700 12px/1 Onest,sans-serif;padding:9px 11px;cursor:pointer}
+.lang button.on{background:#fff;color:var(--asf)}
+.top .btn{padding:10px 14px;font-size:13px}
+@media(max-width:560px){.top .btn{display:none}.logo small{letter-spacing:.14em}}
+/* hero */
+.hero{position:relative;padding:0;overflow:hidden;isolation:isolate}
+.hbg{position:absolute;inset:0;z-index:-2;background:url(img/fachada.webp) center 40%/cover;animation:kb 26s ease-in-out infinite alternate;transform-origin:60% 50%}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translate(-1.5%,1%)}}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,17,20,.97) 0%,rgba(15,17,20,.88) 45%,rgba(15,17,20,.55) 100%),linear-gradient(0deg,var(--asf) 0%,transparent 30%)}
+.scan{position:absolute;left:0;right:0;height:120px;z-index:-1;background:linear-gradient(180deg,transparent,rgba(224,36,27,.10),transparent);animation:scan 7s linear infinite;pointer-events:none}
+@keyframes scan{from{top:-120px}to{top:100%}}
+.hgrid{display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:center;padding:72px 0 64px}
+.hgrid>*{min-width:0}
+.clock{display:inline-flex;align-items:center;gap:10px;font:700 13px/1 "JetBrains Mono",monospace;color:var(--amb);background:rgba(255,178,36,.1);border:1px solid rgba(255,178,36,.35);padding:9px 12px;border-radius:4px}
+.clock i{width:8px;height:8px;border-radius:50%;background:var(--amb);animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.2}}
+.hero h1{font-size:min(84px,15vw);margin:20px 0 18px}
+.lead{font-size:18px;color:#C9CED5;max-width:56ch;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:8px}
+.stats div{padding:22px 16px 26px;border-right:1px solid var(--line);min-width:0}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:800 40px/1 "Big Shoulders Display",sans-serif;color:#fff}
+.stats span{font-size:13px;color:var(--mut);display:block;margin-top:6px}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr;gap:36px;padding:48px 0 40px}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+/* phone */
+.phone{width:min(100%,370px);margin:0 auto;background:#0B0D10;border-radius:34px;padding:10px;box-shadow:0 0 0 1.5px #333a44,0 40px 80px rgba(0,0,0,.55)}
+.scr{background:#0E1A17 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 20h40M20 0v40' stroke='%23ffffff' stroke-opacity='.025'/%3E%3C/svg%3E");border-radius:26px;overflow:hidden;display:flex;flex-direction:column;height:520px}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#1B2A26;color:#fff}
+.ph .av{width:34px;height:34px;border-radius:50%;background:var(--red);display:grid;place-items:center;flex:none}
+.ph .av svg{width:22px;height:22px}
+.ph b{font-size:14px;display:block;line-height:1.2}.ph small{font-size:11.5px;color:#9FC5B8}
+.chat{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.chat>*{flex-shrink:0}
+.bub{max-width:86%;background:#1F2C33;color:#E9EDEF;border-radius:10px 10px 10px 2px;padding:8px 11px;font-size:14px;line-height:1.42;animation:pop .28s ease-out;overflow-wrap:anywhere}
+.bub.me{align-self:flex-end;background:#005C4B;border-radius:10px 10px 2px 10px}
+.bub .tl{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed rgba(255,255,255,.18);font-size:12px;color:#A9C9BF;font-style:italic}
+.bub .att{display:flex;gap:8px;align-items:center;font:500 12.5px/1.3 "JetBrains Mono",monospace;background:rgba(0,0,0,.25);padding:7px 8px;border-radius:6px;margin-bottom:6px}
+.bub .att svg{width:18px;height:18px;flex:none}
+.bub .tm{display:block;text-align:right;font-size:10.5px;color:rgba(233,237,239,.55);margin-top:2px}
+.typing{align-self:flex-start;background:#1F2C33;border-radius:10px;padding:10px 12px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#8696a0;animation:ty 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes ty{50%{transform:translateY(-4px);opacity:.5}}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.sys{align-self:center;font:500 11px/1.3 "JetBrains Mono",monospace;color:#9FC5B8;background:rgba(0,0,0,.3);padding:5px 9px;border-radius:6px;text-align:center}
+/* sim */
+.sim{display:grid;grid-template-columns:1fr;gap:30px;margin-top:36px;align-items:start}
+.sim>*{min-width:0}
+.ctrl{display:flex;flex-wrap:wrap;gap:22px 34px;align-items:flex-end}
+.lbl{font:700 11px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid rgba(255,255,255,.2);background:var(--car);color:#fff;border-radius:6px;padding:10px 12px;font:600 14px/1.1 Onest,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip small{font:700 11px/1 "JetBrains Mono",monospace;color:var(--amb)}
+.chip.on{border-color:var(--red);background:rgba(224,36,27,.14)}
+.chip svg{width:18px;height:18px;flex:none}
+.ficha{background:var(--chalk);color:var(--ink);border-radius:6px;padding:0;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--red);color:#fff;padding:12px 16px;font:700 12px/1.2 "JetBrains Mono",monospace;letter-spacing:.08em}
+.fb{padding:18px 18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+.fb>div{min-width:0}
+.fb .full{grid-column:1/-1}
+.fb small{display:block;font:700 10.5px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#7A808A;margin-bottom:5px}
+.fb b{font-weight:600;font-size:15px;line-height:1.35;display:block}
+.urg{display:inline-flex;align-items:center;gap:7px;font:700 12px/1 "JetBrains Mono",monospace;padding:6px 9px;border-radius:4px;color:#fff}
+.fill{transition:opacity .4s}.fill.off{opacity:.15}
+.sim .phone{margin:0}
+.wtwo{display:grid;grid-template-columns:370px 1fr;gap:28px;align-items:start}
+.wtwo>*{min-width:0}
+@media(max-width:1000px){.sim{grid-template-columns:1fr}.wtwo{grid-template-columns:1fr}.wtwo .phone{margin:0 auto}}
+.note{font-size:13px;color:var(--mut);margin-top:16px}
+/* light band */
+.light{background:var(--chalk);color:var(--ink)}
+.light .sub{color:#555C66}
+.light .eye{color:#A8180F}
+/* inbox */
+.inbox{margin-top:36px;border:1px solid var(--lineD);border-radius:6px;overflow:hidden;background:#fff}
+.ibh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:14px 18px;background:var(--ink);color:#fff;font:700 12px/1.3 "JetBrains Mono",monospace;letter-spacing:.06em}
+.ibh span:last-child{color:var(--amb)}
+.row{display:grid;grid-template-columns:56px 1.2fr 1.6fr auto;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid var(--lineD);cursor:pointer}
+.row>*{min-width:0}
+.row:hover{background:#FAF8F4}
+.lg{font:700 12px/1 "JetBrains Mono",monospace;border:1.5px solid var(--ink);border-radius:4px;padding:6px 0;text-align:center}
+.row b{display:block;font-size:15px}.row small{color:#6B717B;font-size:13px}
+.row .pr{font:700 11px/1 "JetBrains Mono",monospace;padding:7px 9px;border-radius:4px;color:#fff;white-space:nowrap}
+.det{grid-column:1/-1;display:none;background:#F4F1EA;border-radius:4px;padding:12px 14px;font-size:14px;color:#383D45}
+.row.open .det{display:block}
+@media(max-width:640px){.row{grid-template-columns:44px 1fr;gap:10px 12px}.row .c3{grid-column:2}.row .pr{grid-column:2;justify-self:start}}
+/* quote */
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:36px;align-items:start}
+.qgrid>*{min-width:0}
+.quote{background:#fff;color:var(--ink);border-radius:6px;border:1px solid var(--lineD);overflow:hidden}
+.qh{padding:16px 18px;border-bottom:2px dashed var(--lineD);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.qh b{font:800 24px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase}
+.qh small{font:500 12px/1.3 "JetBrains Mono",monospace;color:#6B717B}
+.ql{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--lineD);cursor:pointer}
+.ql>*{min-width:0}
+.ql .cb{width:22px;height:22px;border-radius:4px;border:2px solid var(--ink);display:grid;place-items:center}
+.ql.on .cb{background:var(--ink)}
+.ql .cb svg{width:14px;height:14px;opacity:0}.ql.on .cb svg{opacity:1}
+.ql span{font-size:15px}.ql small{display:block;color:#7A808A;font-size:12.5px}
+.ql em{font:700 14px/1 "JetBrains Mono",monospace;font-style:normal;white-space:nowrap}
+.ql.opt span:after{content:attr(data-o);margin-left:8px;font:700 10px/1 "JetBrains Mono",monospace;background:var(--amb);color:var(--ink);padding:3px 5px;border-radius:3px;vertical-align:2px}
+.qt{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;background:var(--ink);color:#fff;gap:10px}
+.qt b{font:800 30px/1 "Big Shoulders Display",sans-serif}
+.qbtn{margin:16px 18px 18px;width:calc(100% - 36px)}
+.wa-light{background:#E9E3D8;border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:8px;min-height:220px}
+.wa-light .bub{background:#fff;color:#1A1D21}
+.wa-light .bub.me{background:#D9FDD3}
+.wa-light .bub .tm{color:#7A808A}
+/* status */
+.stw{margin-top:36px;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:start}
+.stw>*{min-width:0}
+.track{position:relative;padding:6px 0}
+.st{display:grid;grid-template-columns:40px 1fr;gap:14px;padding:12px 0;opacity:.38;transition:opacity .3s}
+.st.done,.st.now{opacity:1}
+.st .dt{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.3);display:grid;place-items:center;font:700 14px/1 "JetBrains Mono",monospace;background:var(--asf)}
+.st.done .dt{background:var(--ok);border-color:var(--ok);color:var(--asf)}
+.st.now .dt{background:var(--red);border-color:var(--red);animation:pul 1.6s infinite}
+@keyframes pul{0%{box-shadow:0 0 0 0 rgba(224,36,27,.55)}100%{box-shadow:0 0 0 14px rgba(224,36,27,0)}}
+.st b{display:block;font-size:17px}.st p{margin:2px 0 0;color:var(--mut);font-size:14px}
+input[type=range]{width:100%;accent-color:var(--red);margin:18px 0 4px;height:30px}
+.rl{display:flex;justify-content:space-between;font:500 11px/1 "JetBrains Mono",monospace;color:var(--mut)}
+.pm{border-radius:8px;overflow:hidden;margin-bottom:6px;aspect-ratio:4/3;background:#000}
+.pm img{width:100%;height:100%;object-fit:cover}
+/* reminders */
+.rem{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+.rem>div{background:var(--car);border:1px solid var(--line);border-radius:6px;padding:20px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.rem .k{font:700 11px/1 "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--amb);text-transform:uppercase}
+.rem h3{font-size:28px}
+.rem p{margin:0;color:var(--mut);font-size:14px}
+.rem .ms{margin-top:auto;background:#005C4B;color:#E9EDEF;border-radius:10px 10px 2px 10px;padding:9px 11px;font-size:13.5px;line-height:1.4}
+@media(max-width:1000px){.rem{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.rem{grid-template-columns:1fr}.qgrid,.stw{grid-template-columns:1fr}}
+@media(max-width:900px){.qgrid,.stw{grid-template-columns:1fr}}
+/* gallery */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:10px;margin-top:30px}
+.gal figure{margin:0;border-radius:6px;overflow:hidden;min-width:0}
+.gal figure:first-child{grid-row:1/3}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gal figure:hover img{transform:scale(1.05)}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.rev{background:var(--car);border:1px solid var(--line);border-radius:6px;padding:20px;min-width:0}
+.rev .sr{display:flex;gap:2px;color:var(--amb)}.rev .sr svg{width:15px;height:15px;fill:currentColor}
+.rev p{margin:10px 0 10px;font-size:15px;color:#D5D9DE}
+.rev b{font:700 12px/1 "JetBrains Mono",monospace;color:var(--mut)}
+.swipe{display:none;font:500 12px/1 "JetBrains Mono",monospace;color:var(--mut);margin-top:8px}
+@media(max-width:760px){.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;grid-template-rows:none}.gal figure{flex:0 0 78%;height:260px;scroll-snap-align:start}.swipe{display:block}.revs{grid-template-columns:1fr}}
+/* proposal */
+.prop{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;background:var(--chalk);color:var(--ink);border-radius:8px;padding:40px;align-items:center}
+.prop>*{min-width:0}
+.prop .eye{color:#A8180F}
+.prop h2{font-size:min(46px,10vw);margin:14px 0}
+.prop p{color:#4A505A}
+.prop ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.prop li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.prop li svg{width:22px;height:22px;flex:none;stroke:var(--red)}
+@media(max-width:860px){.prop{grid-template-columns:1fr;padding:26px 20px}}
+footer{border-top:1px solid var(--line);padding:26px 0 96px;font-size:13px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.badge{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:12px;background:rgba(24,28,33,.95);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:7px 7px 7px 16px;font:500 12.5px/1.2 Onest,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:calc(100% - 24px);white-space:nowrap}
+.badge a{background:var(--red);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:9px 14px}
+@media(max-width:400px){.badge{font-size:11.5px;gap:8px;padding-left:12px}.badge a{padding:8px 11px}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.hbg,.scan{animation:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="#"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="6" fill="#E0241B"/><path d="M11 40V19l13-8 13 8v21" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M16 26h16M16 31h16M16 36h16" stroke="#fff" stroke-width="2.6"/></svg><span><b>EL GARAJE</b><small>MÁLAGA · BOCETO</small></span></a>
+<div class="tr"><div class="lang"><button data-l="es" class="on">ES</button><button data-l="en">EN</button></div><a class="btn br" href="#prop" data-t="nav">Ver la propuesta</a></div>
+</div></header>
+
+<section class="hero"><div class="hbg"></div><div class="scan"></div>
+<div class="wrap"><div class="hgrid">
+<div>
+<span class="clock"><i></i><span data-t="clock">MIÉRCOLES · 21:40 · TALLER CERRADO</span></span>
+<h1 data-th="h1">Os escribe en polaco. <em>Y le contestáis.</em></h1>
+<p class="lead" data-t="lead">Un asistente en vuestro WhatsApp que atiende en los idiomas de vuestros clientes cuando el taller está cerrado: pide foto o vídeo del fallo, matrícula y síntomas, y propone hora. A las 7:00 Nauris encuentra la ficha hecha, en español.</p>
+<div class="cta"><a class="btn br" href="#probar"><span data-t="c1">Probar como cliente</span></a><a class="btn bo" href="#bandeja" data-t="c2">Ver la bandeja de las 7:00</a></div>
+</div>
+<div class="phone"><div class="scr"><div class="ph"><span class="av"><svg viewBox="0 0 48 48"><path d="M11 40V19l13-8 13 8v21" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/><path d="M16 27h16M16 33h16" stroke="#fff" stroke-width="3"/></svg></span><div><b>El Garaje Málaga</b><small data-t="online">asistente · responde al momento</small></div></div><div class="chat" id="hchat"></div></div></div>
+</div>
+<div class="stats">
+<div><b>4,9</b><span data-t="s1">con 180 opiniones en Google</span></div>
+<div><b>6</b><span data-t="s2">idiomas que habláis con vuestros clientes</span></div>
+<div><b>15:00</b><span data-t="s3">cierre de lunes a miércoles</span></div>
+<div><b data-t="s4b">SÁB</b><span data-t="s4">solo con cita previa</span></div>
+</div>
+</div></section>
+
+<section id="probar"><div class="wrap">
+<span class="eye" data-t="p_eye">Pruébalo como cliente</span>
+<h2 class="big rv" data-th="p_h">Elige idioma y avería. <em>Mira la ficha llenarse.</em></h2>
+<p class="sub" data-t="p_p">Así lo vive un cliente vuestro a las tantas: escribe en su idioma, manda la foto o el vídeo y deja la cita pedida. Junto al chat, lo que os llega a vosotros: la ficha ordenada y en español.</p>
+<div class="sim">
+<div class="ctrl">
+<div><p class="lbl" data-t="l_lang">Idioma del cliente</p><div class="chips" id="clang"></div></div>
+<div><p class="lbl" data-t="l_prob">Qué le pasa al coche</p><div class="chips" id="cprob"></div></div>
+<button class="btn bo" id="replay" style="align-self:flex-start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg><span data-t="replay">Repetir conversación</span></button>
+</div>
+<div class="wtwo">
+<div class="phone"><div class="scr"><div class="ph"><span class="av"><svg viewBox="0 0 48 48"><path d="M11 40V19l13-8 13 8v21" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/><path d="M16 27h16M16 33h16" stroke="#fff" stroke-width="3"/></svg></span><div><b>El Garaje Málaga</b><small data-t="online">asistente · responde al momento</small></div></div><div class="chat" id="schat"></div></div></div>
+<div class="ficha" id="ficha"></div>
+</div>
+</div>
+<p class="note" data-t="note1">Conversación de ejemplo. Las respuestas, los horarios y los huecos serían los vuestros; cualquiera del taller puede entrar en la conversación cuando quiera.</p>
+</div></section>
+
+<section id="bandeja" class="light"><div class="wrap">
+<span class="eye" data-t="b_eye">Para Nauris y el equipo</span>
+<h2 class="big rv" data-th="b_h">Jueves, 7:00. <em>Lo que entró anoche,</em> ya ordenado.</h2>
+<p class="sub" data-t="b_p">De lunes a miércoles cerráis a las 15:00 y el domingo no abrís. Todo lo que llega en ese tiempo espera hoy en el móvil. Con el asistente, al abrir la persiana tenéis la lista: idioma, coche, qué le pasa, con fotos y por urgencia. Toca una fila.</p>
+<div class="inbox"><div class="ibh"><span data-t="ib1">BANDEJA · DESDE EL CIERRE HASTA LAS 7:00</span><span id="ibn"></span></div><div id="rows"></div></div>
+<p class="note" style="color:#6B717B" data-t="note2">Clientes, coches y matrículas de ejemplo.</p>
+</div></section>
+
+<section id="presu"><div class="wrap">
+<span class="eye" data-t="q_eye">Vuestra promesa, por WhatsApp</span>
+<h2 class="big rv" data-th="q_h">Presupuesto <em>antes de tocar nada.</em></h2>
+<p class="sub" data-t="q_p">En vuestra web lo decís: preparáis un presupuesto detallado y lo confirmáis con el cliente antes de empezar. El asistente se lo manda partida a partida en su idioma, y el cliente marca qué hacer y acepta con un toque. Prueba a quitar lo opcional.</p>
+<div class="qgrid">
+<div class="quote"><div class="qh"><b data-t="qh">Presupuesto · BMW X5</b><small class="mono">4821 LMK · <span data-t="qex">precios de ejemplo</span></small></div><div id="qlines"></div><div class="qt"><span data-t="qtot">Total con IVA</span><b id="qtot"></b></div><button class="btn br qbtn" id="qok" data-t="qok">Aceptar por WhatsApp</button></div>
+<div><p class="lbl" style="color:var(--mut)" data-t="q_lbl">Lo que ve el cliente (en inglés)</p><div class="wa-light" id="qchat"></div></div>
+</div>
+</div></section>
+
+<section id="estado" style="background:var(--car)"><div class="wrap">
+<span class="eye" data-t="e_eye">El coche, paso a paso</span>
+<h2 class="big rv" data-th="e_h">Sin llamar para preguntar <em>«¿cómo va?»</em></h2>
+<p class="sub" data-t="e_p">Ya mandáis fotos y vídeos por WhatsApp. Con esto, cada vez que el coche cambia de paso, el cliente recibe el aviso en su idioma, con la foto que hacéis en el taller. Mueve la barra.</p>
+<div class="stw">
+<div><div class="track" id="steps"></div><input type="range" id="stp" min="0" max="4" value="1" aria-label="Paso"><div class="rl"><span data-t="r0">Recibido</span><span data-t="r4">Listo</span></div></div>
+<div class="phone"><div class="scr" style="height:500px"><div class="ph"><span class="av"><svg viewBox="0 0 48 48"><path d="M11 40V19l13-8 13 8v21" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/><path d="M16 27h16M16 33h16" stroke="#fff" stroke-width="3"/></svg></span><div><b>El Garaje Málaga</b><small data-t="online">asistente · responde al momento</small></div></div><div class="chat" id="echat"></div></div></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<span class="eye" data-t="a_eye">Que vuelvan solos</span>
+<h2 class="big rv" data-th="a_h">Avisos que salen <em>sin que nadie se acuerde</em></h2>
+<p class="sub" data-t="a_p">Cada coche que pasa por el taller queda con su fecha y sus kilómetros. El aviso sale en el idioma del cliente cuando toca, y la cita se pide desde el mismo mensaje.</p>
+<div class="rem" id="rem"></div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+<span class="eye" data-t="g_eye">Vuestro taller</span>
+<div class="gal">
+<figure><img src="img/teslas.webp" alt="Dos Tesla en El Garaje Málaga" loading="lazy"></figure>
+<figure><img src="img/bmw.webp" alt="BMW en el elevador" loading="lazy"></figure>
+<figure><img src="img/model3.webp" alt="Tesla Model 3 en el taller" loading="lazy"></figure>
+<figure><img src="img/abarth.webp" alt="Abarth en el elevador" loading="lazy"></figure>
+<figure><img src="img/entrada.webp" alt="Entrada del taller" loading="lazy"></figure>
+</div>
+<p class="swipe" data-t="swipe">Desliza →</p>
+<div class="revs">
+<div class="rev"><div class="sr"></div><p data-t="q1">«Especialistas en Tesla e híbridos, pero también reparan motores convencionales. Hablan ucraniano, ruso, español, inglés, polaco y letón.»</p><b>Pavlo D. · Google</b></div>
+<div class="rev"><div class="sr"></div><p data-t="q2">«Hacen muy buena diagnosis del problema, lo solucionan rápido y dan la información de forma clara.»</p><b>Sara G. · Google</b></div>
+<div class="rev"><div class="sr"></div><p data-t="q3">«Fui a cambiar el aceite, los filtros y hacer una revisión completa, y todo se hizo de manera rápida y profesional.»</p><b>Oksana P. · Google</b></div>
+</div>
+</div></section>
+
+<section id="prop" style="padding-top:20px"><div class="wrap"><div class="prop">
+<div><span class="eye" data-t="pr_eye">Propuesta</span>
+<h2 data-t="pr_h">Boceto preparado por Nokoko para El Garaje Málaga</h2>
+<p data-t="pr_p1">Es un boceto: las conversaciones, coches y precios son de ejemplo. Funcionaría en vuestro WhatsApp de siempre (680 78 07 21), con vuestros horarios, y cualquiera del taller puede contestar en persona cuando quiera.</p>
+<p data-t="pr_p2">Si os encaja, lo adaptamos a vuestros servicios, precios y forma de trabajar.</p>
+<a class="btn br" id="waBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg><span data-t="pr_cta">Me interesa, hablamos</span></a></div>
+<ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span data-t="li1">Atención en 6 idiomas, también con el taller cerrado</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span data-t="li2">Ficha en español con foto, vídeo, matrícula y síntomas</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span data-t="li3">Presupuesto por partidas que el cliente acepta con un toque</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span data-t="li4">Avisos de estado con foto hasta «listo para recoger»</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span data-t="li5">Recordatorios de aceite, pre-ITV y revisiones</span></li>
+</ul>
+</div></div></section>
+
+<!-- nokoko:privacidad -->
+<section class="nk-priv" aria-label="Privacidad">
+<style>
+.nk-priv{max-width:1100px;margin:0 auto;padding:44px 22px 28px;box-sizing:border-box;font-size:15px;line-height:1.55}
+.nk-priv .nk-in{display:flex;gap:16px;align-items:flex-start;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent);border-radius:18px;padding:20px 22px}
+.nk-priv .nk-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,currentColor 9%,transparent)}
+.nk-priv .nk-ic svg{width:20px;height:20px}
+.nk-priv b{display:block;font-size:16px;margin-bottom:4px}
+.nk-priv p{margin:0;opacity:.82;max-width:72ch}
+@media (max-width:480px){.nk-priv{padding:32px 16px 20px;font-size:14px}.nk-priv .nk-in{padding:16px;gap:12px}.nk-priv .nk-ic{width:34px;height:34px}}
+</style>
+<div class="nk-in">
+<span class="nk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
+<div><b class="nk-t">Propuesta privada</b><p class="nk-p">Esta página es un boceto preparado solo para vosotros. No aparece en Google ni está enlazada desde ninguna otra web: solo se puede abrir con el enlace privado que os hemos enviado, así que únicamente la veis vosotros y quien la ha creado. No la compartimos con nadie; si vosotros reenviáis el enlace, quien lo reciba también podrá verla.</p></div>
+</div>
+<script>
+(function(){var T={es:["Propuesta privada","Esta página es un boceto preparado solo para vosotros. No aparece en Google ni está enlazada desde ninguna otra web: solo se puede abrir con el enlace privado que os hemos enviado, así que únicamente la veis vosotros y quien la ha creado. No la compartimos con nadie; si vosotros reenviáis el enlace, quien lo reciba también podrá verla."],en:["Private proposal","This page is a draft made only for you. It isn't on Google or linked from any other website: it can only be opened with the private link we sent you, so only you and its creator can see it. We don't share it with anyone; if you forward the link, whoever receives it will be able to see it too."]};
+var s=document.currentScript.closest('.nk-priv');function u(){var l=(document.documentElement.lang||'es').slice(0,2)==='en'?'en':'es';s.querySelector('.nk-t').textContent=T[l][0];s.querySelector('.nk-p').textContent=T[l][1];s.setAttribute('aria-label',l==='en'?'Privacy':'Privacidad');}
+u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();
+</script>
+</section>
+<!-- /nokoko:privacidad -->
+
+<footer><div class="wrap"><span data-t="foot">Boceto de propuesta para El Garaje Málaga · no es la web oficial · fotos de su ficha de Google</span><span>Nokoko · nokoko.es</span></div></footer>
+<div class="badge"><span data-t="badge">Boceto de propuesta · por Nokoko</span><a id="wa2" href="#" target="_blank" rel="noopener" data-t="badge_cta">Me interesa</a></div>
+
+<script>
+const D={es:{nav:"Ver la propuesta",clock:"MIÉRCOLES · 21:40 · TALLER CERRADO",h1:"Os escribe en polaco. <em>Y le contestáis.</em>",lead:"Un asistente en vuestro WhatsApp que atiende en los idiomas de vuestros clientes cuando el taller está cerrado: pide foto o vídeo del fallo, matrícula y síntomas, y propone hora. A las 7:00 Nauris encuentra la ficha hecha, en español.",c1:"Probar como cliente",c2:"Ver la bandeja de las 7:00",online:"asistente · responde al momento",s1:"con 180 opiniones en Google",s2:"idiomas que habláis con vuestros clientes",s3:"cierre de lunes a miércoles",s4b:"SÁB",s4:"solo con cita previa",p_eye:"Pruébalo como cliente",p_h:"Elige idioma y avería. <em>Mira la ficha llenarse.</em>",p_p:"Así lo vive un cliente vuestro a las tantas: escribe en su idioma, manda la foto o el vídeo y deja la cita pedida. Junto al chat, lo que os llega a vosotros: la ficha ordenada y en español.",l_lang:"Idioma del cliente",l_prob:"Qué le pasa al coche",replay:"Repetir conversación",note1:"Conversación de ejemplo. Las respuestas, los horarios y los huecos serían los vuestros; cualquiera del taller puede entrar en la conversación cuando quiera.",b_eye:"Para Nauris y el equipo",b_h:"Jueves, 7:00. <em>Lo que entró anoche,</em> ya ordenado.",b_p:"De lunes a miércoles cerráis a las 15:00 y el domingo no abrís. Todo lo que llega en ese tiempo espera hoy en el móvil. Con el asistente, al abrir la persiana tenéis la lista: idioma, coche, qué le pasa, con fotos y por urgencia. Toca una fila.",ib1:"BANDEJA · DESDE EL CIERRE HASTA LAS 7:00",note2:"Clientes, coches y matrículas de ejemplo.",q_eye:"Vuestra promesa, por WhatsApp",q_h:"Presupuesto <em>antes de tocar nada.</em>",q_p:"En vuestra web lo decís: preparáis un presupuesto detallado y lo confirmáis con el cliente antes de empezar. El asistente se lo manda partida a partida en su idioma, y el cliente marca qué hacer y acepta con un toque. Prueba a quitar lo opcional.",qh:"Presupuesto · BMW X5",qex:"precios de ejemplo",qtot:"Total con IVA",qok:"Aceptar por WhatsApp",q_lbl:"Lo que ve el cliente (en inglés)",e_eye:"El coche, paso a paso",e_h:"Sin llamar para preguntar <em>«¿cómo va?»</em>",e_p:"Ya mandáis fotos y vídeos por WhatsApp. Con esto, cada vez que el coche cambia de paso, el cliente recibe el aviso en su idioma, con la foto que hacéis en el taller. Mueve la barra.",r0:"Recibido",r4:"Listo",a_eye:"Que vuelvan solos",a_h:"Avisos que salen <em>sin que nadie se acuerde</em>",a_p:"Cada coche que pasa por el taller queda con su fecha y sus kilómetros. El aviso sale en el idioma del cliente cuando toca, y la cita se pide desde el mismo mensaje.",g_eye:"Vuestro taller",swipe:"Desliza →",q1:"«Especialistas en Tesla e híbridos, pero también reparan motores convencionales. Hablan ucraniano, ruso, español, inglés, polaco y letón.»",q2:"«Hacen muy buena diagnosis del problema, lo solucionan rápido y dan la información de forma clara.»",q3:"«Fui a cambiar el aceite, los filtros y hacer una revisión completa, y todo se hizo de manera rápida y profesional.»",pr_eye:"Propuesta",pr_h:"Boceto preparado por Nokoko para El Garaje Málaga",pr_p1:"Es un boceto: las conversaciones, coches y precios son de ejemplo. Funcionaría en vuestro WhatsApp de siempre (680 78 07 21), con vuestros horarios, y cualquiera del taller puede contestar en persona cuando quiera.",pr_p2:"Si os encaja, lo adaptamos a vuestros servicios, precios y forma de trabajar.",pr_cta:"Me interesa, hablamos",li1:"Atención en 6 idiomas, también con el taller cerrado",li2:"Ficha en español con foto, vídeo, matrícula y síntomas",li3:"Presupuesto por partidas que el cliente acepta con un toque",li4:"Avisos de estado con foto hasta «listo para recoger»",li5:"Recordatorios de aceite, pre-ITV y revisiones",foot:"Boceto de propuesta para El Garaje Málaga · no es la web oficial · fotos de su ficha de Google",badge:"Boceto de propuesta · por Nokoko",badge_cta:"Me interesa"},
+en:{nav:"See the proposal",clock:"WEDNESDAY · 21:40 · WORKSHOP CLOSED",h1:"They message you in Polish. <em>And you answer.</em>",lead:"An assistant on your WhatsApp that speaks your clients' languages while the workshop is closed: it asks for a photo or video of the fault, the number plate and symptoms, and offers a time. At 7:00 Nauris finds the job card ready, in Spanish.",c1:"Try it as a client",c2:"See the 7:00 inbox",online:"assistant · replies instantly",s1:"from 180 Google reviews",s2:"languages you speak with your clients",s3:"closing time Monday to Wednesday",s4b:"SAT",s4:"by appointment only",p_eye:"Try it as a client",p_h:"Pick a language and a fault. <em>Watch the job card fill in.</em>",p_p:"This is what one of your clients goes through late at night: they write in their language, send a photo or video and book a slot. Next to the chat, what reaches you: a tidy job card in Spanish.",l_lang:"Client's language",l_prob:"What's wrong with the car",replay:"Replay conversation",note1:"Sample conversation. The answers, hours and slots would be yours; anyone in the workshop can step into the chat at any time.",b_eye:"For Nauris and the team",b_h:"Thursday, 7:00. <em>Last night's messages,</em> already sorted.",b_p:"Monday to Wednesday you close at 15:00, and Sundays you're shut. Everything that comes in meanwhile waits on the phone. With the assistant, when the shutter goes up you have the list: language, car, problem, with photos and by urgency. Tap a row.",ib1:"INBOX · FROM CLOSING TIME TO 7:00",note2:"Sample clients, cars and plates.",q_eye:"Your promise, on WhatsApp",q_h:"A quote <em>before touching anything.</em>",q_p:"Your website says it: you prepare a detailed quote and confirm it with the client before starting. The assistant sends it line by line in their language, and the client ticks what to do and accepts with one tap. Try removing the optional items.",qh:"Quote · BMW X5",qex:"sample prices",qtot:"Total incl. VAT",qok:"Accept on WhatsApp",q_lbl:"What the client sees (in English)",e_eye:"The car, step by step",e_h:"No more calls asking <em>“how's it going?”</em>",e_p:"You already send photos and videos on WhatsApp. With this, every time the car moves to the next step, the client gets the update in their language, with the photo you take in the workshop. Move the slider.",r0:"Received",r4:"Ready",a_eye:"Bringing them back",a_h:"Reminders that go out <em>without anyone remembering</em>",a_p:"Every car that comes through the workshop is saved with its date and mileage. The reminder goes out in the client's language when it's due, and they book from the same message.",g_eye:"Your workshop",swipe:"Swipe →",q1:"“Tesla and hybrid specialists, but they also repair conventional engines. They speak Ukrainian, Russian, Spanish, English, Polish and Latvian.”",q2:"“They diagnose the problem really well, fix it fast and explain everything clearly.”",q3:"“I went for an oil change, filters and a full check-up, and everything was done quickly and professionally.”",pr_eye:"Proposal",pr_h:"Draft prepared by Nokoko for El Garaje Málaga",pr_p1:"It's a draft: the conversations, cars and prices are examples. It would run on your usual WhatsApp (680 78 07 21), with your opening hours, and anyone in the workshop can reply in person at any time.",pr_p2:"If it suits you, we adapt it to your services, prices and the way you work.",pr_cta:"I'm interested, let's talk",li1:"Service in 6 languages, even when the workshop is closed",li2:"Job card in Spanish with photo, video, plate and symptoms",li3:"Itemised quote the client accepts with one tap",li4:"Status updates with photos until “ready for pick-up”",li5:"Reminders for oil, pre-MOT and services",foot:"Proposal draft for El Garaje Málaga · not the official website · photos from their Google listing",badge:"Proposal draft · by Nokoko",badge_cta:"I'm interested"}};
+let L='es';const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const star='<svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>';$$('.rev .sr').forEach(e=>e.innerHTML=star.repeat(5));
+const IC={cam:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/>',vid:'<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/>',bolt:'<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',disc:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M21 12h-3M12 21v-3M3 12h3"/>',susp:'<path d="M5 20h14M8 20v-4M16 20v-4M6 16h12M9 16l-2-8h10l-2 8M12 4v4"/>',oil:'<path d="M12 3s5 6 5 10a5 5 0 0 1-10 0c0-4 5-10 5-10z"/>'};
+const sv=(k,c)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c||'currentColor'}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
+/* ===== languages ===== */
+const LG={pl:{n:'Polski',c:'PL',es:'polaco',en:'Polish'},uk:{n:'Українська',c:'UA',es:'ucraniano',en:'Ukrainian'},ru:{n:'Русский',c:'RU',es:'ruso',en:'Russian'},lv:{n:'Latviešu',c:'LV',es:'letón',en:'Latvian'},en:{n:'English',c:'EN',es:'inglés',en:'English'},es:{n:'Español',c:'ES',es:'español',en:'Spanish'}};
+const PB={
+ev:{ic:'bolt',car:'Tesla Model 3 · 2021',att:'cam',
+ t:{pl:'Dzień dobry, na ekranie pojawił się komunikat i auto nie chce się ładować.',uk:'Добрий день, на екрані з\'явилося попередження, і машина не заряджається.',ru:'Здравствуйте, на экране появилось предупреждение, и машина не заряжается.',lv:'Labdien, ekrānā parādījās brīdinājums, un auto nelādējas.',en:'Hi, a warning came up on the screen and the car won\'t charge.',es:'Hola, me ha salido un aviso en la pantalla y el coche no quiere cargar.'},
+ f:{es:{s:'Aviso en pantalla y no carga',u:'Alta · coche sin poder cargar',d:'Diagnóstico de carga (cargador de a bordo / puerto)',a:'Foto del aviso en la pantalla'},en:{s:'Warning on screen, won\'t charge',u:'High · car can\'t charge',d:'Charging diagnosis (on-board charger / port)',a:'Photo of the warning on screen'}},col:'#E0241B',chip:{es:'No carga',en:'Won\'t charge'}},
+br:{ic:'disc',car:'BMW X5 · 2016',att:'vid',
+ t:{pl:'Dzień dobry, przy hamowaniu słychać głośny pisk.',uk:'Добрий день, під час гальмування сильно скрипить.',ru:'Здравствуйте, при торможении сильно скрипит.',lv:'Labdien, bremzējot dzirdama skaļa čīkstēšana.',en:'Hi, there\'s a loud squeal when I brake.',es:'Hola, al frenar suena un chirrido muy fuerte.'},
+ f:{es:{s:'Chirrido fuerte al frenar',u:'Media · revisar esta semana',d:'Revisar pastillas y discos delanteros',a:'Vídeo de 12 s con el sonido'},en:{s:'Loud squeal when braking',u:'Medium · check this week',d:'Check front pads and discs',a:'12-second video with the sound'}},col:'#FFB224',chip:{es:'Ruido al frenar',en:'Brake noise'}},
+su:{ic:'susp',car:'Audi Q7 · 2017',att:'cam',
+ t:{pl:'Dzień dobry, dziś rano auto było obniżone z jednej strony.',uk:'Добрий день, сьогодні зранку машина просіла на один бік.',ru:'Здравствуйте, сегодня утром машина просела на одну сторону.',lv:'Labdien, šorīt auto bija nosēdies uz vienu pusi.',en:'Hi, this morning the car was sitting low on one side.',es:'Hola, esta mañana el coche estaba hundido por un lado.'},
+ f:{es:{s:'Coche hundido por un lado al amanecer',u:'Alta · posible fuga de aire',d:'Suspensión neumática: fuelle o compresor',a:'Foto de la rueda trasera izquierda'},en:{s:'Car sitting low on one side in the morning',u:'High · possible air leak',d:'Air suspension: air spring or compressor',a:'Photo of the rear left wheel'}},col:'#E0241B',chip:{es:'Suspensión baja',en:'Suspension low'}},
+oil:{ic:'oil',car:'Toyota RAV4 híbrido · 2019',att:'cam',
+ t:{pl:'Dzień dobry, chcę wymienić olej i zrobić przegląd przed ITV.',uk:'Добрий день, хочу замінити оливу і пройти пре-ITV.',ru:'Здравствуйте, хочу заменить масло и пройти пре-ITV.',lv:'Labdien, vēlos nomainīt eļļu un veikt pārbaudi pirms ITV.',en:'Hi, I\'d like an oil change and a pre-MOT check.',es:'Hola, quiero hacer el cambio de aceite y la pre-ITV.'},
+ f:{es:{s:'Cambio de aceite y filtros + pre-ITV',u:'Baja · mantenimiento',d:'Mantenimiento + revisión antes de la ITV',a:'Foto del cuentakilómetros: 98.400 km'},en:{s:'Oil and filter change + pre-MOT',u:'Low · maintenance',d:'Service + check before the MOT',a:'Photo of the odometer: 98,400 km'}},col:'#38D98F',chip:{es:'Aceite y pre-ITV',en:'Oil & pre-MOT'}}};
+const G={
+pl:['Dzień dobry! Jestem asystentem El Garaje Málaga. Warsztat jest teraz zamknięty, ale wszystko przygotuję. Proszę wysłać zdjęcie lub film i numer rejestracyjny.','Numer: 4821 LMK','Otrzymane ✓ Jutro o 7:00 Nauris to sprawdzi. Czy może Pan/Pani przyjechać w czwartek o 9:30?','Tak, super, dziękuję.','Zapisane ✓ Zanim cokolwiek zrobimy, wyślemy tu wycenę.'],
+uk:['Добрий день! Я асистент El Garaje Málaga. Зараз майстерня зачинена, але я все підготую. Надішліть, будь ласка, фото або відео і номер авто.','Номер: 4821 LMK','Отримано ✓ Завтра о 7:00 Науріс подивиться. Вам зручно приїхати в четвер о 9:30?','Так, чудово, дякую.','Записав ✓ Перед початком робіт надішлемо кошторис сюди.'],
+ru:['Здравствуйте! Я ассистент El Garaje Málaga. Сейчас мастерская закрыта, но я всё подготовлю. Пришлите, пожалуйста, фото или видео и номер машины.','Номер: 4821 LMK','Получено ✓ Завтра в 7:00 Наурис посмотрит. Вам удобно приехать в четверг в 9:30?','Да, отлично, спасибо.','Записал ✓ Перед началом работ пришлём смету сюда.'],
+lv:['Labdien! Esmu El Garaje Málaga asistents. Darbnīca pašlaik ir slēgta, bet es visu sagatavošu. Lūdzu, atsūtiet foto vai video un auto numuru.','Numurs: 4821 LMK','Saņemts ✓ Rīt plkst. 7:00 Nauris to apskatīs. Vai jums der atbraukt ceturtdien plkst. 9:30?','Jā, lieliski, paldies.','Pierakstīts ✓ Pirms darbu sākšanas atsūtīsim tāmi šeit.'],
+en:['Hi! I\'m El Garaje Málaga\'s assistant. The workshop is closed right now, but I\'ll get everything ready. Could you send a photo or video and your number plate?','Plate: 4821 LMK','Got it ✓ Nauris will look at it tomorrow at 7:00. Can you bring it in on Thursday at 9:30?','Yes, perfect, thanks.','Booked ✓ We\'ll send you the quote here before touching anything.'],
+es:['¡Hola! Soy el asistente de El Garaje Málaga. Ahora el taller está cerrado, pero te lo dejo todo preparado. ¿Me mandas una foto o un vídeo y la matrícula?','Matrícula: 4821 LMK','Recibido ✓ Mañana a las 7:00 lo ve Nauris. ¿Te va bien traerlo el jueves a las 9:30?','Sí, perfecto, gracias.','Apuntado ✓ Antes de tocar nada te mandamos el presupuesto por aquí.']};
+/* chat engine */
+function mkChat(el){let tm=[];return{el,clear(){tm.forEach(clearTimeout);tm=[];el.innerHTML=''},at(ms,fn){tm.push(setTimeout(fn,ms))},
+add(html,me,time){const d=document.createElement('div');d.className='bub'+(me?' me':'');d.innerHTML=html+(time?`<span class="tm">${time}</span>`:'');el.appendChild(d);el.scrollTop=el.scrollHeight;return d},
+sys(t){const d=document.createElement('div');d.className='sys';d.textContent=t;el.appendChild(d);el.scrollTop=el.scrollHeight},
+typing(){const d=document.createElement('div');d.className='typing';d.innerHTML='<i></i><i></i><i></i>';el.appendChild(d);el.scrollTop=el.scrollHeight;return d}}}
+function tl(cl,txt){return (cl===L)?'':`<span class="tl">${txt}</span>`}
+function play(c,cl,pk,opts){c.clear();const p=PB[pk],g=G[cl],tr=L==='en'?G.en:G.es,ptr=p.t[L];let t=400;const times=['21:40','21:40','21:41','21:41','21:42','21:42'];
+c.sys(L==='en'?'Wednesday · workshop closed':'Miércoles · taller cerrado');
+const step=(fn,d)=>{t+=d;c.at(t,fn)};
+step(()=>c.add(p.t[cl]+tl(cl,ptr),true,times[0]),300);
+step(()=>{c._ty=c.typing()},600);
+step(()=>{c._ty.remove();c.add(g[0]+tl(cl,tr[0]),false,times[1]);opts&&opts.f(1)},1300);
+step(()=>{c.add(`<span class="att">${sv(p.att)}${p.f[L].a}</span>${g[1]}`,true,times[2]);opts&&opts.f(2)},1500);
+step(()=>{c._ty=c.typing()},500);
+step(()=>{c._ty.remove();c.add(g[2]+tl(cl,tr[2]),false,times[3]);opts&&opts.f(3)},1300);
+step(()=>{c.add(g[3]+tl(cl,tr[3]),true,times[4])},1500);
+step(()=>{c.add(g[4]+tl(cl,tr[4]),false,times[5]);opts&&opts.f(4)},1100);
+return t}
+/* hero loop: cycles languages */
+const hc=mkChat($('#hchat'));const HL=['pl','uk','lv','ru'],HP=['ev','su','br','oil'];let hi=0,hT;
+function heroLoop(){clearTimeout(hT);const t=play(hc,HL[hi%4],HP[hi%4]);hi++;hT=setTimeout(heroLoop,t+3200)}
+/* simulator */
+let CL='pl',PK='ev';const sc=mkChat($('#schat'));
+function renderChips(){$('#clang').innerHTML=Object.keys(LG).map(k=>`<button class="chip${k===CL?' on':''}" data-k="${k}"><small>${LG[k].c}</small>${LG[k].n}</button>`).join('');
+$$('#clang .chip').forEach(b=>b.onclick=()=>{CL=b.dataset.k;renderChips();runSim()});
+$('#cprob').innerHTML=Object.keys(PB).map(k=>`<button class="chip${k===PK?' on':''}" data-k="${k}">${sv(PB[k].ic)}${PB[k].chip[L]}</button>`).join('');
+$$('#cprob .chip').forEach(b=>b.onclick=()=>{PK=b.dataset.k;renderChips();runSim()})}
+function ficha(stage){const p=PB[PK],f=p.f[L],en=L==='en';const o=n=>stage>=n?'':' off';
+$('#ficha').innerHTML=`<div class="fh"><span>${en?'JOB CARD':'FICHA'} · 2026/0412</span><span>${en?'via WhatsApp':'por WhatsApp'}</span></div><div class="fb">
+<div class="fill"><small>${en?'Client\'s language':'Idioma del cliente'}</small><b>${LG[CL][L]} · ${en?'answered in':'atendido en'} ${LG[CL][L]}</b></div>
+<div class="fill${o(2)}"><small>${en?'Plate':'Matrícula'}</small><b class="mono">4821 LMK</b></div>
+<div class="fill full"><small>${en?'Car':'Coche'}</small><b>${p.car}</b></div>
+<div class="fill full"><small>${en?'What the client says (translated)':'Qué dice el cliente (traducido)'}</small><b>${f.s}</b></div>
+<div class="fill${o(2)}"><small>${en?'Attachment':'Adjunto'}</small><b>${f.a}</b></div>
+<div class="fill${o(1)}"><small>${en?'Urgency':'Urgencia'}</small><span class="urg" style="background:${p.col};${p.col==='#FFB224'||p.col==='#38D98F'?'color:#14171B':''}">${f.u}</span></div>
+<div class="fill full${o(1)}"><small>${en?'First check':'Primera revisión'}</small><b>${f.d}</b></div>
+<div class="fill full${o(3)}"><small>${en?'Appointment':'Cita'}</small><b>${stage>=4?(en?'Thursday 9:30 · confirmed ✓':'Jueves 9:30 · confirmada ✓'):(en?'Thursday 9:30 · offered':'Jueves 9:30 · propuesta')}</b></div>
+</div>`}
+function runSim(){ficha(0);play(sc,CL,PK,{f:ficha})}
+$('#replay').onclick=runSim;
+/* inbox */
+const RW=[{lg:'UA',n:'Oleksandr',car:'Tesla Model Y',pr:{es:'Pide revisión de suspensión: ruido en baches',en:'Asks for a suspension check: noise over bumps'},at:{es:'vídeo 20 s',en:'20 s video'},tm:'23:12',p:{es:'CITA JUE 8:00',en:'THU 8:00'},c:'#38D98F',det:{es:'Escribió en ucraniano. Ha aceptado el jueves a las 8:00. Primera revisión: silentblocks y amortiguadores delanteros.',en:'Wrote in Ukrainian. Accepted Thursday 8:00. First check: front bushes and shock absorbers.'}},
+{lg:'PL',n:'Marta',car:'Tesla Model 3',pr:{es:'Aviso en pantalla y no carga',en:'Warning on screen, won\'t charge'},at:{es:'foto del aviso',en:'photo of warning'},tm:'21:40',p:{es:'URGENTE',en:'URGENT'},c:'#E0241B',det:{es:'Escribió en polaco. Coche sin poder cargar: le hemos propuesto el jueves 9:30. Foto del aviso adjunta.',en:'Wrote in Polish. Car can\'t charge: offered Thursday 9:30. Photo of the warning attached.'}},
+{lg:'EN',n:'Christian',car:'Tesla Model X',pr:{es:'Turista: aviso de la puerta trasera',en:'Tourist: rear door warning'},at:{es:'2 fotos',en:'2 photos'},tm:'19:05',p:{es:'URGENTE',en:'URGENT'},c:'#E0241B',det:{es:'De paso en Málaga, se va el sábado. Pide que lo veáis hoy. Tiene la foto del mensaje de error.',en:'Visiting Málaga, leaving on Saturday. Asks if you can see it today. Photo of the error message attached.'}},
+{lg:'RU',n:'Irina',car:'Lexus RX 450h',pr:{es:'Cambio de aceite y filtros',en:'Oil and filter change'},at:{es:'foto km',en:'odometer photo'},tm:'16:30',p:{es:'CITA VIE 10:00',en:'FRI 10:00'},c:'#38D98F',det:{es:'Escribió en ruso. 112.000 km. Ha elegido el viernes a las 10:00.',en:'Wrote in Russian. 112,000 km. Chose Friday 10:00.'}},
+{lg:'ES',n:'Antonio',car:'Seat León',pr:{es:'¿Precio de la pre-ITV?',en:'Pre-MOT price?'},at:{es:'—',en:'—'},tm:'15:22',p:{es:'RESPONDIDO',en:'ANSWERED'},c:'#7A808A',det:{es:'Se le contestó con la información que tenéis guardada y pidió hueco para la semana que viene.',en:'Answered with the info you have saved; asked for a slot next week.'}},
+{lg:'LV',n:'Jānis',car:'Subaru Outback',pr:{es:'Ruido de la caja de cambios',en:'Gearbox noise'},at:{es:'vídeo 35 s',en:'35 s video'},tm:'01:47',p:{es:'VER HOY',en:'SEE TODAY'},c:'#FFB224',det:{es:'Escribió en letón. Ruido al cambiar de 2.ª a 3.ª. Pide diagnóstico; espera a que le digáis hora.',en:'Wrote in Latvian. Noise shifting from 2nd to 3rd. Wants a diagnosis; waiting for you to give a time.'}}];
+function renderRows(){$('#ibn').textContent=(L==='en'?`${RW.length} messages · answered in their language`:`${RW.length} mensajes · contestados en su idioma`);
+$('#rows').innerHTML=RW.map((r,i)=>`<div class="row" data-i="${i}"><span class="lg">${r.lg}</span><div><b>${r.n} · ${r.car}</b><small>${r.tm} · ${r.at[L]}</small></div><span class="c3">${r.pr[L]}</span><span class="pr" style="background:${r.c};${r.c==='#FFB224'||r.c==='#38D98F'?'color:#14171B':''}">${r.p[L]}</span><div class="det">${r.det[L]}</div></div>`).join('');
+$$('.row').forEach(r=>r.onclick=()=>r.classList.toggle('open'));$$('.row')[1].classList.add('open')}
+/* quote */
+const QL=[{n:{es:'Diagnóstico de frenos',en:'Brake diagnosis'},s:{es:'con lectura de averías',en:'including fault scan'},p:45,on:1},
+{n:{es:'Pastillas delanteras',en:'Front brake pads'},s:{es:'pieza certificada',en:'certified part'},p:89,on:1},
+{n:{es:'Discos delanteros (par)',en:'Front discs (pair)'},s:{es:'desgaste por debajo del mínimo',en:'worn below minimum'},p:186,on:1},
+{n:{es:'Mano de obra',en:'Labour'},s:{es:'1,5 h',en:'1.5 h'},p:84,on:1},
+{n:{es:'Líquido de frenos',en:'Brake fluid'},s:{es:'recomendado: tiene 3 años',en:'recommended: 3 years old'},p:39,on:1,opt:1}];
+function renderQ(){$('#qlines').innerHTML=QL.map((q,i)=>`<div class="ql${q.on?' on':''}${q.opt?' opt':''}" data-i="${i}"><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></span><span data-o="${L==='en'?'OPTIONAL':'OPCIONAL'}">${q.n[L]}<small>${q.s[L]}</small></span><em>${q.p} €</em></div>`).join('');
+$$('.ql').forEach(r=>r.onclick=()=>{const q=QL[+r.dataset.i];if(!q.opt&&q.on&&QL.filter(x=>x.on).length<=1)return;q.on=!q.on;renderQ();qchat(false)});
+const tot=QL.filter(q=>q.on).reduce((a,q)=>a+q.p,0);$('#qtot').textContent=(tot*1.21).toFixed(2).replace('.',L==='en'?'.':',')+' €';}
+function qchat(acc){const on=QL.filter(q=>q.on),tot=(on.reduce((a,q)=>a+q.p,0)*1.21).toFixed(2);
+$('#qchat').innerHTML=`<div class="bub">Hi Tom! Here's the quote for your BMW X5 (4821 LMK):<br>${on.map(q=>`• ${q.n.en} — ${q.p} €`).join('<br>')}<br><b>Total incl. VAT: ${tot} €</b><br>Reply OK and we'll start today.<span class="tm">10:12</span></div>`+(acc?`<div class="bub me">OK 👍<span class="tm">10:14</span></div><div class="bub">Thanks! We're starting now. I'll send you photos as we go ✓<span class="tm">10:14</span></div>`:'')}
+$('#qok').onclick=()=>{qchat(true)};
+/* status */
+const ST={es:[['Recibido','El coche está en el taller. Hora de entrada guardada.','Hemos recibido tu coche ✓ Te aviso en cuanto tengamos el diagnóstico.','modely'],['Diagnóstico','Nauris revisa y apunta qué hace falta.','Diagnóstico hecho: pastillas y discos delanteros. Te mando el presupuesto ahora.','bmw'],['Esperando pieza','Pieza pedida, con día de llegada.','La pieza llega mañana por la mañana. Seguimos con tu coche en cuanto esté.','llanta'],['En reparación','Manos a la obra, con foto del trabajo.','Estamos con ello. Mira cómo va 📷','abarth'],['Listo para recoger','Factura y garantía, por WhatsApp.','¡Tu coche está listo! Puedes pasar hasta las 17:00. Te mando la factura y la garantía.','modelx']],
+en:[['Received','The car is in the workshop. Drop-off time saved.','We have your car ✓ I\'ll let you know as soon as we have the diagnosis.','modely'],['Diagnosis','Nauris checks it and notes what\'s needed.','Diagnosis done: front pads and discs. Sending you the quote now.','bmw'],['Waiting for a part','Part ordered, with arrival day.','The part arrives tomorrow morning. We\'ll carry on as soon as it\'s here.','llanta'],['Being repaired','Work in progress, with a photo.','We\'re on it. Here\'s how it\'s going 📷','abarth'],['Ready for pick-up','Invoice and warranty, on WhatsApp.','Your car is ready! You can collect it until 17:00. Sending the invoice and warranty.','modelx']]};
+const ec=mkChat($('#echat'));
+function renderSt(){const v=+$('#stp').value,S=ST[L];$('#steps').innerHTML=S.map((s,i)=>`<div class="st ${i<v?'done':i===v?'now':''}"><span class="dt">${i<v?'✓':i+1}</span><div><b>${s[0]}</b><p>${s[1]}</p></div></div>`).join('');
+ec.clear();for(let i=0;i<=v;i++){ec.add((i===v?`<div class="pm"><img src="img/${S[i][3]}.webp" alt=""></div>`:'')+S[i][2],false,['9:31','11:05','11:20','12:40','16:10'][i])}const el=$('#echat');setTimeout(()=>el.scrollTop=el.scrollHeight,60);el.querySelectorAll('img').forEach(im=>im.onload=()=>el.scrollTop=el.scrollHeight)}
+$('#stp').oninput=renderSt;
+/* reminders */
+const RM={es:[['Aceite','cada 15.000 km o 1 año','Calculado con los kilómetros que dejó el coche y lo que suele hacer.','«Hola, Irina: a tu Lexus le toca el cambio de aceite. ¿Te va el martes a las 8:00?»'],['Pre-ITV','un mes antes de la ITV','Revisión para que pase a la primera.','«Christian, tu ITV vence en marzo. ¿Hacemos la pre-ITV antes?»'],['Revisión Tesla','cada 2 años','Líquido de frenos, filtro del habitáculo y suspensión.','«Marta, a tu Model 3 le toca revisión: frenos y filtro. ¿Reservamos?»'],['Opinión','al día siguiente','Un toque para dejar la reseña en Google, en su idioma.','«¿Qué tal el coche? Si te ha gustado, nos ayudas mucho con una opinión ⭐»']],
+en:[['Oil','every 15,000 km or 1 year','Worked out from the mileage at drop-off and the client\'s usual driving.','“Hi Irina: your Lexus is due an oil change. Does Tuesday at 8:00 work?”'],['Pre-MOT','a month before the MOT','A check so it passes first time.','“Christian, your MOT is due in March. Shall we do the pre-MOT first?”'],['Tesla service','every 2 years','Brake fluid, cabin filter and suspension.','“Marta, your Model 3 is due a service: brakes and filter. Shall we book?”'],['Review','the next day','One tap to leave a Google review, in their language.','“How\'s the car? If you liked it, a review helps us a lot ⭐”']]};
+function renderRem(){$('#rem').innerHTML=RM[L].map(r=>`<div><span class="k">${r[1]}</span><h3>${r[0]}</h3><p>${r[2]}</p><div class="ms">${r[3]}</div></div>`).join('')}
+/* wa + lang */
+function waLink(){return 'https://wa.me/34625494511?text='+encodeURIComponent(L==='en'?'Hi Romeo, I saw the draft for El Garaje Málaga and I\'d like to talk.':'Hola Romeo, he visto el boceto para El Garaje Málaga y me gustaría hablarlo.')}
+function setLang(l){L=l;document.documentElement.lang=l;$$('[data-t]').forEach(e=>{const v=D[l][e.dataset.t];if(v!=null)e.textContent=v});$$('[data-th]').forEach(e=>e.innerHTML=D[l][e.dataset.th]);$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+$('#waBtn').href=waLink();$('#wa2').href=waLink();hi=0;heroLoop();renderChips();runSim();renderRows();renderQ();qchat(false);renderSt();renderRem()}
+$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});$$('.rv').forEach(e=>io.observe(e));
+setLang((navigator.language||'es').toLowerCase().startsWith('es')?'es':'en');
+</script>
+</body>
+</html>
