@@ -1,4 +1,4 @@
-:root{--ink:#14110F;--ink2:#1E1915;--gold:#C9A24A;--goldl:#E3C77E;--cream:#F2EAD8;--paper:#FAF6EE;--ox:#7A1E22;--tob:#8B5E3C;--line:rgba(201,162,74,.28);--serif:'Bodoni Moda',Georgia,serif;--sans:'Archivo',system-ui,sans-serif}
+:root{--ink:#14110F;--ink2:#1E1915;--gold:#C9A24A;--goldl:#E3C77E;--cream:#F2EAD8;--paper:#FAF6EE;--ox:#7A1E22;--tob:#8B5E3C;--line:rgba(201,162,74,.28);--serif:'Playfair Display',Georgia,serif;--sans:'Archivo',system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:16px;line-height:1.55;overflow-x:clip}
