@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Real Deal Estates · El comprador de las 3:00 · Boceto</title>
+<meta name="description" content="Boceto para Real Deal Estates (Marbella): un asistente que contesta al momento a compradores internacionales en su idioma, los cualifica con vuestra cartera real y deja la visita pedida.">
+<meta property="og:title" content="Real Deal Estates · Ningún comprador sin respuesta">
+<meta property="og:description" content="Boceto preparado para Real Deal Estates, Marbella.">
+<meta property="og:image" content="https://propuestas.nokoko.es/real-deal-estates/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Albert+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--iv:#F7F3EC;--iv2:#EDE6DA;--ch:#1C1B19;--ch2:#2A2825;--br:#B08D57;--br2:#D9C3A0;--sea:#2F6F7E;--cor:#D9714F;--mut:#6E6A63;--line:rgba(28,27,25,.12)}
+*{box-sizing:border-box}html{overflow-x:clip;scroll-behavior:smooth}
+body{margin:0;background:var(--iv);color:var(--ch);font:400 16px/1.6 "Albert Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:400;line-height:1.02;margin:0;letter-spacing:-.015em}
+h1 i,h2 i{color:var(--br)}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:90px 0}
+.eye{font:500 11.5px/1 "IBM Plex Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--br);display:inline-flex;gap:12px;align-items:center}
+.eye:before{content:"";width:28px;height:1px;background:currentColor}
+h2.big{font-size:min(58px,11vw);margin:18px 0 16px}
+.sub{color:var(--mut);max-width:62ch;margin:0;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;border-radius:999px;padding:15px 24px;font:600 15px/1.2 "Albert Sans",sans-serif;text-decoration:none;text-align:center}
+.btn svg{width:18px;height:18px;flex:none}
+.bd{background:var(--ch);color:var(--iv)}.bb{background:var(--br);color:#fff}.bl{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.top{position:sticky;top:0;z-index:40;background:rgba(247,243,236,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
+.logo{display:flex;align-items:center;gap:11px;color:var(--ch);text-decoration:none;min-width:0}
+.logo svg{width:38px;height:38px;flex:none}
+.logo b{display:block;font:500 19px/1 "Bodoni Moda",serif;letter-spacing:.02em;white-space:nowrap}
+.logo small{display:block;font:500 9.5px/1.3 "IBM Plex Mono",monospace;letter-spacing:.2em;color:var(--mut)}
+.tr{display:flex;gap:10px;align-items:center}
+.lang{display:flex;border:1px solid var(--ch);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;font:600 12px/1 "Albert Sans",sans-serif;padding:9px 12px;cursor:pointer;color:var(--ch)}
+.lang button.on{background:var(--ch);color:var(--iv)}
+.top .btn{padding:10px 16px;font-size:13px}
+@media(max-width:600px){.top .btn{display:none}}
+/* hero */
+.hero{position:relative;padding:0;color:#fff;overflow:hidden;isolation:isolate;background:#0d0c0b}
+.hbg{position:absolute;inset:0;z-index:-2;background:url(img/rd5.webp) center/cover;animation:kb 28s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.15) translate(1%,-1%)}}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(14,13,12,.92) 0%,rgba(14,13,12,.72) 48%,rgba(14,13,12,.25) 100%)}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;padding:84px 0 70px}
+.hgrid>*{min-width:0}
+.tz{display:flex;gap:8px;flex-wrap:wrap}
+.tz span{font:500 12px/1 "IBM Plex Mono",monospace;padding:8px 11px;border:1px solid rgba(255,255,255,.25);border-radius:999px;color:#E8E1D4}
+.tz span b{color:var(--br2);font-weight:500}
+.hero h1{font-size:min(76px,13.5vw);margin:22px 0 20px}
+.hero h1 i{color:var(--br2)}
+.lead{font-size:18px;color:#D9D3C8;max-width:54ch;margin:0 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.16)}
+.facts div{padding:22px 16px 28px;border-right:1px solid rgba(255,255,255,.16);min-width:0}.facts div:last-child{border:0}
+.facts b{display:block;font:400 38px/1 "Bodoni Moda",serif;color:#fff}
+.facts span{display:block;margin-top:8px;font-size:13px;color:#BDB5A8}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr;padding:52px 0 40px;gap:36px}.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.16)}}
+/* phone */
+.phone{width:min(100%,370px);margin:0 auto;background:#111;border-radius:36px;padding:10px;box-shadow:0 0 0 1px #3a3631,0 40px 90px rgba(0,0,0,.5)}
+.scr{background:#EFE9DF;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;height:540px}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--ch);color:#fff}
+.ph .av{width:34px;height:34px;border-radius:50%;background:var(--br);display:grid;place-items:center;flex:none;font:500 14px/1 "Bodoni Moda",serif}
+.ph b{display:block;font-size:14px;line-height:1.2}.ph small{font-size:11.5px;color:#C9BFAE}
+.chat{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.chat>*{flex-shrink:0}
+.bub{max-width:86%;background:#fff;color:#1d1c1a;border-radius:12px 12px 12px 3px;padding:8px 11px;font-size:14px;line-height:1.42;animation:pop .28s ease-out;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.bub.me{align-self:flex-end;background:#DCF3D5;border-radius:12px 12px 3px 12px}
+.bub .tm{display:block;text-align:right;font-size:10.5px;color:#8B867D;margin-top:2px}
+.bub .tl{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed rgba(0,0,0,.15);font-size:12px;color:#6E6A63;font-style:italic}
+.pc{display:flex;gap:9px;align-items:center;background:#F6F2EA;border-radius:8px;padding:6px;margin:6px 0 2px}
+.pc img{width:62px;height:46px;object-fit:cover;border-radius:5px;flex:none}
+.pc b{display:block;font-size:12.5px;line-height:1.25}.pc small{font:500 11.5px/1.2 "IBM Plex Mono",monospace;color:var(--br)}
+.sys{align-self:center;font:500 11px/1.3 "IBM Plex Mono",monospace;color:#6E6A63;background:rgba(0,0,0,.06);padding:5px 9px;border-radius:6px;text-align:center}
+.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 12px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#aaa;animation:ty 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes ty{50%{transform:translateY(-4px);opacity:.5}}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+/* qualifier */
+.qz{display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;margin-top:40px;align-items:start}
+.qz>*{min-width:0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+.fld{margin-bottom:22px}.fld:last-child{margin-bottom:0}
+.lbl{display:flex;justify-content:space-between;gap:10px;font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 11px}
+.lbl output{color:var(--ch);letter-spacing:0;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--line);background:var(--iv);color:var(--ch);border-radius:999px;padding:9px 13px;font:500 14px/1 "Albert Sans",sans-serif;cursor:pointer}
+.chip.on{background:var(--ch);color:var(--iv);border-color:var(--ch)}
+input[type=range]{width:100%;accent-color:var(--br);height:30px;margin:0}
+.res h3{font-size:30px;margin:0 0 4px}
+.res .cnt{font:500 12px/1 "IBM Plex Mono",monospace;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0;animation:pop .35s ease-out}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.card div{padding:10px 12px 12px}
+.card b{display:block;font:500 17px/1.1 "Bodoni Moda",serif}
+.card small{display:block;font-size:12.5px;color:var(--mut);margin-top:3px}
+.card em{display:block;font:500 13px/1 "IBM Plex Mono",monospace;font-style:normal;color:var(--sea);margin-top:7px}
+.none{grid-column:1/-1;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:18px;font-size:14px;color:var(--mut)}
+.lead-card{background:var(--ch);color:var(--iv);border-radius:16px;padding:20px 22px}
+.lead-card .h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.lead-card .h span:first-child{font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;color:#BDB5A8}
+.temp{font:600 12px/1 "IBM Plex Mono",monospace;padding:7px 11px;border-radius:999px}
+.lead-card p{margin:0;color:#E5DED2;font-size:15px}
+.lead-card ul{margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:13.5px;color:#BDB5A8}
+.lead-card ul b{color:#fff;font-weight:600;display:block}
+@media(max-width:980px){.qz{grid-template-columns:1fr}}
+@media(max-width:620px){.cards{grid-template-columns:1fr 1fr}.cards .card:nth-child(3){display:none}.lead-card ul{grid-template-columns:1fr}}
+/* dark band: speed */
+.dark{background:var(--ch);color:var(--iv)}
+.dark .sub{color:#BDB5A8}
+.race{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.race>div{background:var(--ch2);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:24px;min-width:0}
+.race h3{font-size:28px;margin:0 0 6px}
+.race p{margin:0 0 16px;color:#BDB5A8;font-size:14.5px}
+.tl2{position:relative;padding-left:22px;display:flex;flex-direction:column;gap:12px}
+.tl2:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:rgba(255,255,255,.2)}
+.tl2 div{position:relative;font-size:14.5px;color:#E5DED2;opacity:.25;transition:opacity .5s}
+.tl2 div.on{opacity:1}
+.tl2 div:before{content:"";position:absolute;left:-20px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--br)}
+.tl2 .bad:before{background:var(--cor)}
+.tl2 small{font:500 11.5px/1 "IBM Plex Mono",monospace;color:var(--br2);display:block;margin-bottom:2px}
+.race .go{margin-top:20px}
+@media(max-width:820px){.race{grid-template-columns:1fr}}
+/* viewing day */
+.vd{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;margin-top:40px;align-items:start}
+.vd>*{min-width:0}
+.map{background:#E6EEF0;border-radius:18px;overflow:hidden;position:relative;aspect-ratio:16/11}
+.map svg{width:100%;height:100%;display:block}
+.stops{display:flex;flex-direction:column;gap:10px}
+.stop{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;transition:border-color .2s}
+.stop.on{border-color:var(--br);box-shadow:0 0 0 3px rgba(176,141,87,.15)}
+.stop img{width:64px;height:52px;object-fit:cover;border-radius:8px}
+.stop b{display:block;font-size:15px}.stop small{font-size:12.5px;color:var(--mut)}
+.msgs{margin-top:14px;background:#EFE9DF;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:150px}
+@media(max-width:900px){.vd{grid-template-columns:1fr}}
+/* owners */
+.own{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center;margin-top:10px}
+.own>*{min-width:0}
+.rep{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.rep .rh{display:flex;gap:12px;align-items:center;padding:14px;border-bottom:1px solid var(--line)}
+.rep .rh img{width:84px;height:60px;object-fit:cover;border-radius:10px;flex:none}
+.rep .rh b{display:block;font:500 18px/1.1 "Bodoni Moda",serif}.rep .rh small{color:var(--mut);font-size:12.5px}
+.kp{display:grid;grid-template-columns:repeat(3,1fr)}
+.kp div{padding:16px;border-right:1px solid var(--line);min-width:0}.kp div:last-child{border:0}
+.kp b{display:block;font:400 32px/1 "Bodoni Moda",serif}.kp span{font-size:12px;color:var(--mut)}
+.bars{padding:14px 16px 18px;border-top:1px solid var(--line);display:flex;align-items:flex-end;gap:8px;height:130px}
+.bars i{flex:1;background:var(--iv2);border-radius:4px 4px 0 0;position:relative;transition:height .8s}
+.bars i.hi{background:var(--br)}
+.rep .rn{padding:14px 16px;background:var(--iv);font-size:14px;color:#3f3c37;border-top:1px solid var(--line)}
+@media(max-width:900px){.own{grid-template-columns:1fr}}
+/* gallery + reviews */
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-top:28px}
+.strip figure{margin:0;flex:0 0 260px;scroll-snap-align:start;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.strip img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.strip figcaption{padding:9px 12px 11px;font-size:13px;color:var(--mut)}
+.strip figcaption b{display:block;color:var(--ch);font:500 15px/1.2 "Bodoni Moda",serif}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.rev{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+.rev .sr{display:flex;gap:2px;color:var(--br)}.rev .sr svg{width:15px;height:15px;fill:currentColor}
+.rev p{margin:10px 0;font:400 17px/1.45 "Bodoni Moda",serif}
+.rev b{font:500 12px/1 "IBM Plex Mono",monospace;color:var(--mut)}
+@media(max-width:820px){.revs{grid-template-columns:1fr}}
+.swipe{font:500 12px/1 "IBM Plex Mono",monospace;color:var(--mut);margin-top:6px}
+/* proposal */
+.prop{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;background:var(--ch);color:var(--iv);border-radius:22px;padding:44px;align-items:center}
+.prop>*{min-width:0}
+.prop h2{font-size:min(44px,9.5vw);margin:16px 0}
+.prop p{color:#CFC7BA}
+.prop ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.prop li{display:flex;gap:12px;align-items:flex-start}
+.prop li svg{width:22px;height:22px;flex:none;stroke:var(--br2)}
+@media(max-width:860px){.prop{grid-template-columns:1fr;padding:28px 20px}}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+footer{border-top:1px solid var(--line);padding:26px 0 96px;font-size:13px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.badge{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:12px;background:rgba(28,27,25,.95);color:#fff;border-radius:999px;padding:7px 7px 7px 16px;font:500 12.5px/1.2 "Albert Sans",sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100% - 24px);white-space:nowrap}
+.badge a{background:var(--br);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:9px 14px}
+@media(max-width:400px){.badge{font-size:11.5px;gap:8px;padding-left:12px}.badge a{padding:8px 11px}}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.hbg{animation:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x=".5" y=".5" width="39" height="39" rx="19.5" fill="#1C1B19"/><path d="M11 27V17l9-6 9 6v10" fill="none" stroke="#D9C3A0" stroke-width="1.6"/><path d="M8 29.5h24" stroke="#D9C3A0" stroke-width="1.6"/><circle cx="20" cy="20" r="2.4" fill="#B08D57"/></svg><span><b>Real Deal Estates</b><small>MARBELLA · BOCETO</small></span></a>
+<div class="tr"><div class="lang"><button data-l="es" class="on">ES</button><button data-l="en">EN</button></div><a class="btn bd" href="#prop" data-t="nav">Ver la propuesta</a></div>
+</div></header>
+
+<section class="hero"><div class="hbg"></div>
+<div class="wrap"><div class="hgrid">
+<div>
+<div class="tz"><span>Oslo <b>03:12</b></span><span>Dubai <b>06:12</b></span><span>Marbella <b>03:12</b></span><span>New York <b>21:12</b></span></div>
+<h1 data-th="h1">El comprador pregunta a las 3:00. <i>A las 9:00 ya tiene visita.</i></h1>
+<p class="lead" data-t="lead">Vuestros compradores viven en otros países y otros horarios. Un asistente en vuestro WhatsApp les contesta al momento y en su idioma, les enseña lo que encaja de vuestra cartera, les pregunta presupuesto, zona y plazos, y deja la visita pedida. Bilal empieza el día con compradores ya cualificados.</p>
+<div class="cta"><a class="btn bb" href="#cualificar" data-t="c1">Probar el cualificador</a><a class="btn bl" href="#visitas" data-t="c2">Ver un día de visitas</a></div>
+</div>
+<div class="phone"><div class="scr"><div class="ph"><span class="av">R</span><div><b>Real Deal Estates</b><small data-t="online">asistente · responde al momento</small></div></div><div class="chat" id="hchat"></div></div></div>
+</div>
+<div class="facts">
+<div><b>4,9</b><span data-t="f1">con 157 opiniones en Google</span></div>
+<div><b>24 h</b><span data-t="f2">«abierto 24 horas» en vuestra ficha</span></div>
+<div><b data-t="f3b">475 k–23,7 M</b><span data-t="f3">vuestra cartera publicada (€)</span></div>
+<div><b>18</b><span data-t="f4">villas, áticos y pisos en la web</span></div>
+</div>
+</div></section>
+
+<section id="cualificar"><div class="wrap">
+<span class="eye" data-t="q_eye">Pruébalo como comprador</span>
+<h2 class="big rv" data-th="q_h">Vuestra cartera, <i>filtrada en la conversación</i></h2>
+<p class="sub" data-t="q_p">El asistente hace las preguntas que haría Bilal y enseña solo lo que encaja, con vuestros inmuebles reales. Cambia el presupuesto, la zona o los dormitorios: abajo verás la ficha del comprador que os llega.</p>
+<div class="qz">
+<div class="panel">
+<div class="fld"><p class="lbl"><span data-t="l_bud">Presupuesto máximo</span><output id="budo"></output></p><input type="range" id="bud" min="0" max="9" value="3" aria-label="Presupuesto"></div>
+<div class="fld"><p class="lbl" data-t="l_zone">Zona</p><div class="chips" id="zone"></div></div>
+<div class="fld"><p class="lbl" data-t="l_bed">Dormitorios (mínimo)</p><div class="chips" id="bed"></div></div>
+<div class="fld"><p class="lbl" data-t="l_use">Para qué</p><div class="chips" id="use"></div></div>
+<div class="fld"><p class="lbl" data-t="l_when">Cuándo quiere comprar</p><div class="chips" id="when"></div></div>
+</div>
+<div class="res">
+<h3 data-t="r_h">Lo que le enseñaría</h3><span class="cnt" id="cnt"></span>
+<div class="cards" id="cards"></div>
+<div class="lead-card"><div class="h"><span data-t="lc">FICHA DEL COMPRADOR · PARA BILAL</span><span class="temp" id="temp"></span></div><p id="lsum"></p><ul id="lul"></ul></div>
+</div>
+</div>
+<p class="note" data-t="note1">Inmuebles y precios de vuestra web (diciembre 2026). El comprador y sus respuestas son de ejemplo.</p>
+</div></section>
+
+<section class="dark" id="rapidez"><div class="wrap">
+<span class="eye" data-t="s_eye">El mismo comprador, dos noches</span>
+<h2 class="big rv" data-th="s_h">En lujo gana <i>quien contesta primero</i></h2>
+<p class="sub" data-t="s_p">Un comprador de Dubái pregunta por la misma villa en tres agencias antes de dormir. Pulsa el botón y mira cómo se reparte la noche.</p>
+<div class="race">
+<div><h3 data-t="s1h">Sin asistente</h3><p data-t="s1p">El mensaje espera a que alguien lo vea.</p><div class="tl2" id="ta"></div></div>
+<div><h3 data-t="s2h">Con asistente</h3><p data-t="s2p">Respuesta en su idioma al momento.</p><div class="tl2" id="tb"></div></div>
+</div>
+<button class="btn bb go" id="go" data-t="go">Pasar la noche</button>
+<p class="note" style="color:#9C958A" data-t="note2">Escena de ejemplo para enseñar el funcionamiento; no son datos de vuestra agencia.</p>
+</div></section>
+
+<section id="visitas"><div class="wrap">
+<span class="eye" data-t="v_eye">El día de las visitas</span>
+<h2 class="big rv" data-th="v_h">Tres casas, una ruta <i>y nadie esperando en la puerta</i></h2>
+<p class="sub" data-t="v_p">El asistente confirma la víspera, manda la ubicación de cada casa, avisa si Bilal llega tarde y, al terminar, pregunta qué le ha parecido. Toca cada parada.</p>
+<div class="vd">
+<div class="map"><svg viewBox="0 0 640 440" id="map" role="img" aria-label="Mapa"></svg></div>
+<div><div class="stops" id="stops"></div><div class="msgs" id="vmsg"></div></div>
+</div>
+</div></section>
+
+<section style="background:var(--iv2)"><div class="wrap"><div class="own">
+<div><span class="eye" data-t="o_eye">Para los propietarios y promotores</span>
+<h2 class="big rv" data-th="o_h">El informe del viernes, <i>sin escribirlo</i></h2>
+<p class="sub" data-t="o_p">Quien os confía su casa o su promoción quiere saber cómo va. Cada viernes le llega un resumen por WhatsApp: consultas, visitas, qué dicen los compradores y el siguiente paso. Vuestras reseñas ya hablan de proyectos vendidos más rápido de lo previsto; esto lo hace visible cada semana.</p></div>
+<div class="rep"><div class="rh"><img src="img/p4.webp" alt=""><div><b data-t="rp_t">Villa en Nueva Andalucía</b><small data-t="rp_s">3.450.000 € · semana 6 en venta</small></div></div>
+<div class="kp"><div><b id="k1">0</b><span data-t="k1">consultas</span></div><div><b id="k2">0</b><span data-t="k2">visitas</span></div><div><b id="k3">0</b><span data-t="k3">segunda visita</span></div></div>
+<div class="bars" id="bars"></div>
+<div class="rn" data-t="rn">«Esta semana: 3 visitas, una familia de Suecia pide segunda visita el martes. Lo que más gusta: la luz del salón. Lo que más preguntan: gastos de comunidad.»</div></div>
+</div></div></section>
+
+<section style="padding-top:70px"><div class="wrap">
+<span class="eye" data-t="g_eye">Vuestra cartera</span>
+<div class="strip" id="strip"></div>
+<p class="swipe" data-t="swipe">Desliza →</p>
+<div class="revs">
+<div class="rev"><div class="sr"></div><p data-t="q1">«Gracias Bilal por acompañarnos en el proceso de compra de nuestra primera vivienda.»</p><b>Ayla M. · Google</b></div>
+<div class="rev"><div class="sr"></div><p data-t="q2">«El proyecto ha avanzado más rápido de lo previsto y los inmuebles se han vendido en un plazo muy breve.»</p><b>Paula P. · Google</b></div>
+<div class="rev"><div class="sr"></div><p data-t="q3">«Ya es el segundo proyecto en el que trabajamos junto con Bilal y todo su equipo.»</p><b>Javier · Google</b></div>
+</div>
+</div></section>
+
+<section id="prop" style="padding-top:20px"><div class="wrap"><div class="prop">
+<div><span class="eye" data-t="pr_eye">Propuesta</span>
+<h2 data-t="pr_h">Boceto preparado por Nokoko para Real Deal Estates</h2>
+<p data-t="pr_p1">Es un boceto: los compradores, mensajes y cifras de visitas son de ejemplo; los inmuebles son los de vuestra web. Funcionaría en vuestro WhatsApp (611 34 79 14), conectado a vuestra cartera, y Bilal o cualquiera del equipo puede entrar en la conversación cuando quiera.</p>
+<p data-t="pr_p2">Si os encaja, lo adaptamos a vuestras preguntas, idiomas y forma de trabajar.</p>
+<a class="btn bb" id="waBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg><span data-t="pr_cta">Me interesa, hablamos</span></a></div>
+<ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span data-t="li1">Respuesta al momento, de día y de noche, en el idioma del comprador</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span data-t="li2">Cualificación: presupuesto, zona, dormitorios, uso y plazos</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span data-t="li3">Inmuebles de vuestra cartera que encajan, con foto y precio</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span data-t="li4">Visitas confirmadas, ubicación y opinión después</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span data-t="li5">Informe semanal para propietarios y promotores</span></li>
+</ul>
+</div></div></section>
+
+<!-- nokoko:privacidad -->
+<section class="nk-priv" aria-label="Privacidad">
+<style>
+.nk-priv{max-width:1100px;margin:0 auto;padding:44px 22px 28px;box-sizing:border-box;font-size:15px;line-height:1.55}
+.nk-priv .nk-in{display:flex;gap:16px;align-items:flex-start;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent);border-radius:18px;padding:20px 22px}
+.nk-priv .nk-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,currentColor 9%,transparent)}
+.nk-priv .nk-ic svg{width:20px;height:20px}
+.nk-priv b{display:block;font-size:16px;margin-bottom:4px}
+.nk-priv p{margin:0;opacity:.82;max-width:72ch}
+@media (max-width:480px){.nk-priv{padding:32px 16px 20px;font-size:14px}.nk-priv .nk-in{padding:16px;gap:12px}.nk-priv .nk-ic{width:34px;height:34px}}
+</style>
+<div class="nk-in">
+<span class="nk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
+<div><b class="nk-t">Propuesta privada</b><p class="nk-p">Esta página es un boceto preparado solo para vosotros. No aparece en Google ni está enlazada desde ninguna otra web: solo se puede abrir con el enlace privado que os hemos enviado, así que únicamente la veis vosotros y quien la ha creado. No la compartimos con nadie; si vosotros reenviáis el enlace, quien lo reciba también podrá verla.</p></div>
+</div>
+<script>
+(function(){var T={es:["Propuesta privada","Esta página es un boceto preparado solo para vosotros. No aparece en Google ni está enlazada desde ninguna otra web: solo se puede abrir con el enlace privado que os hemos enviado, así que únicamente la veis vosotros y quien la ha creado. No la compartimos con nadie; si vosotros reenviáis el enlace, quien lo reciba también podrá verla."],en:["Private proposal","This page is a draft made only for you. It isn't on Google or linked from any other website: it can only be opened with the private link we sent you, so only you and its creator can see it. We don't share it with anyone; if you forward the link, whoever receives it will be able to see it too."]};
+var s=document.currentScript.closest('.nk-priv');function u(){var l=(document.documentElement.lang||'es').slice(0,2)==='en'?'en':'es';s.querySelector('.nk-t').textContent=T[l][0];s.querySelector('.nk-p').textContent=T[l][1];s.setAttribute('aria-label',l==='en'?'Privacy':'Privacidad');}
+u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();
+</script>
+</section>
+<!-- /nokoko:privacidad -->
+
+<footer><div class="wrap"><span data-t="foot">Boceto de propuesta para Real Deal Estates, Marbella · no es la web oficial · inmuebles e imágenes de vuestra web</span><span>Nokoko · nokoko.es</span></div></footer>
+<div class="badge"><span data-t="badge">Boceto de propuesta · por Nokoko</span><a id="wa2" href="#" target="_blank" rel="noopener" data-t="badge_cta">Me interesa</a></div>
+
+<script>
+const D={es:{nav:"Ver la propuesta",h1:"El comprador pregunta a las 3:00. <i>A las 9:00 ya tiene visita.</i>",lead:"Vuestros compradores viven en otros países y otros horarios. Un asistente en vuestro WhatsApp les contesta al momento y en su idioma, les enseña lo que encaja de vuestra cartera, les pregunta presupuesto, zona y plazos, y deja la visita pedida. Bilal empieza el día con compradores ya cualificados.",c1:"Probar el cualificador",c2:"Ver un día de visitas",online:"asistente · responde al momento",f1:"con 157 opiniones en Google",f2:"«abierto 24 horas» en vuestra ficha",f3b:"475 k–23,7 M",f3:"vuestra cartera publicada (€)",f4:"villas, áticos y pisos en la web",q_eye:"Pruébalo como comprador",q_h:"Vuestra cartera, <i>filtrada en la conversación</i>",q_p:"El asistente hace las preguntas que haría Bilal y enseña solo lo que encaja, con vuestros inmuebles reales. Cambia el presupuesto, la zona o los dormitorios: abajo verás la ficha del comprador que os llega.",l_bud:"Presupuesto máximo",l_zone:"Zona",l_bed:"Dormitorios (mínimo)",l_use:"Para qué",l_when:"Cuándo quiere comprar",r_h:"Lo que le enseñaría",lc:"FICHA DEL COMPRADOR · PARA BILAL",note1:"Inmuebles y precios de vuestra web (diciembre 2026). El comprador y sus respuestas son de ejemplo.",s_eye:"El mismo comprador, dos noches",s_h:"En lujo gana <i>quien contesta primero</i>",s_p:"Un comprador de Dubái pregunta por la misma villa en tres agencias antes de dormir. Pulsa el botón y mira cómo se reparte la noche.",s1h:"Sin asistente",s1p:"El mensaje espera a que alguien lo vea.",s2h:"Con asistente",s2p:"Respuesta en su idioma al momento.",go:"Pasar la noche",note2:"Escena de ejemplo para enseñar el funcionamiento; no son datos de vuestra agencia.",v_eye:"El día de las visitas",v_h:"Tres casas, una ruta <i>y nadie esperando en la puerta</i>",v_p:"El asistente confirma la víspera, manda la ubicación de cada casa, avisa si Bilal llega tarde y, al terminar, pregunta qué le ha parecido. Toca cada parada.",o_eye:"Para los propietarios y promotores",o_h:"El informe del viernes, <i>sin escribirlo</i>",o_p:"Quien os confía su casa o su promoción quiere saber cómo va. Cada viernes le llega un resumen por WhatsApp: consultas, visitas, qué dicen los compradores y el siguiente paso. Vuestras reseñas ya hablan de proyectos vendidos más rápido de lo previsto; esto lo hace visible cada semana.",rp_t:"Villa en Nueva Andalucía",rp_s:"3.450.000 € · semana 6 en venta",k1:"consultas",k2:"visitas",k3:"segunda visita",rn:"«Esta semana: 3 visitas, una familia de Suecia pide segunda visita el martes. Lo que más gusta: la luz del salón. Lo que más preguntan: gastos de comunidad.»",g_eye:"Vuestra cartera",swipe:"Desliza →",q1:"«Gracias Bilal por acompañarnos en el proceso de compra de nuestra primera vivienda.»",q2:"«El proyecto ha avanzado más rápido de lo previsto y los inmuebles se han vendido en un plazo muy breve.»",q3:"«Ya es el segundo proyecto en el que trabajamos junto con Bilal y todo su equipo.»",pr_eye:"Propuesta",pr_h:"Boceto preparado por Nokoko para Real Deal Estates",pr_p1:"Es un boceto: los compradores, mensajes y cifras de visitas son de ejemplo; los inmuebles son los de vuestra web. Funcionaría en vuestro WhatsApp (611 34 79 14), conectado a vuestra cartera, y Bilal o cualquiera del equipo puede entrar en la conversación cuando quiera.",pr_p2:"Si os encaja, lo adaptamos a vuestras preguntas, idiomas y forma de trabajar.",pr_cta:"Me interesa, hablamos",li1:"Respuesta al momento, de día y de noche, en el idioma del comprador",li2:"Cualificación: presupuesto, zona, dormitorios, uso y plazos",li3:"Inmuebles de vuestra cartera que encajan, con foto y precio",li4:"Visitas confirmadas, ubicación y opinión después",li5:"Informe semanal para propietarios y promotores",foot:"Boceto de propuesta para Real Deal Estates, Marbella · no es la web oficial · inmuebles e imágenes de vuestra web",badge:"Boceto de propuesta · por Nokoko",badge_cta:"Me interesa"},
+en:{nav:"See the proposal",h1:"The buyer asks at 3:00. <i>By 9:00 the viewing is booked.</i>",lead:"Your buyers live in other countries and other time zones. An assistant on your WhatsApp answers them instantly in their language, shows them what fits from your portfolio, asks budget, area and timing, and books the viewing. Bilal starts the day with buyers already qualified.",c1:"Try the qualifier",c2:"See a viewing day",online:"assistant · replies instantly",f1:"from 157 Google reviews",f2:"“open 24 hours” on your listing",f3b:"475k–23.7M",f3:"your published portfolio (€)",f4:"villas, penthouses and flats online",q_eye:"Try it as a buyer",q_h:"Your portfolio, <i>filtered inside the chat</i>",q_p:"The assistant asks the questions Bilal would ask and only shows what fits, using your real properties. Change the budget, area or bedrooms: below you'll see the buyer card that reaches you.",l_bud:"Maximum budget",l_zone:"Area",l_bed:"Bedrooms (minimum)",l_use:"Purpose",l_when:"When they want to buy",r_h:"What it would show",lc:"BUYER CARD · FOR BILAL",note1:"Properties and prices from your website (December 2026). The buyer and their answers are examples.",s_eye:"Same buyer, two nights",s_h:"In luxury, <i>whoever answers first</i> wins",s_p:"A buyer in Dubai asks three agencies about the same villa before going to sleep. Press the button and watch how the night plays out.",s1h:"Without the assistant",s1p:"The message waits until someone sees it.",s2h:"With the assistant",s2p:"Instant answer in their language.",go:"Play the night",note2:"Example scene to show how it works; not data from your agency.",v_eye:"Viewing day",v_h:"Three homes, one route <i>and nobody waiting at the door</i>",v_p:"The assistant confirms the day before, sends each home's location, warns if Bilal is running late and, afterwards, asks what they thought. Tap each stop.",o_eye:"For owners and developers",o_h:"The Friday report, <i>without writing it</i>",o_p:"Whoever trusts you with their home or development wants to know how it's going. Every Friday they get a WhatsApp summary: enquiries, viewings, what buyers say and the next step. Your reviews already mention projects sold faster than expected; this makes it visible every week.",rp_t:"Villa in Nueva Andalucía",rp_s:"€3,450,000 · week 6 on the market",k1:"enquiries",k2:"viewings",k3:"second viewing",rn:"“This week: 3 viewings, a Swedish family wants a second viewing on Tuesday. What they like most: the light in the living room. What they ask most: community fees.”",g_eye:"Your portfolio",swipe:"Swipe →",q1:"“Thank you Bilal for guiding us through buying our first home.”",q2:"“The project moved even faster than expected and the properties sold in a very short time.”",q3:"“This is already the second project we've worked on with Bilal and his whole team.”",pr_eye:"Proposal",pr_h:"Draft prepared by Nokoko for Real Deal Estates",pr_p1:"It's a draft: the buyers, messages and viewing figures are examples; the properties are the ones on your website. It would run on your WhatsApp (611 34 79 14), connected to your portfolio, and Bilal or anyone on the team can step into the conversation at any time.",pr_p2:"If it suits you, we adapt it to your questions, languages and the way you work.",pr_cta:"I'm interested, let's talk",li1:"Instant replies, day and night, in the buyer's language",li2:"Qualification: budget, area, bedrooms, purpose and timing",li3:"Matching properties from your portfolio, with photo and price",li4:"Confirmed viewings, location and feedback afterwards",li5:"Weekly report for owners and developers",foot:"Proposal draft for Real Deal Estates, Marbella · not the official website · properties and images from your website",badge:"Proposal draft · by Nokoko",badge_cta:"I'm interested"}};
+let L='es';const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const star='<svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>';$$('.rev .sr').forEach(e=>e.innerHTML=star.repeat(5));
+/* portfolio from realdealestates.com (Dec 2026) */
+const P=[[1,'v','Benahavís',23750000,16,1337],[2,'v','Nueva Andalucía',875000,3,103],[3,'v','Nueva Andalucía',3750000,4,290],[4,'v','Nueva Andalucía',3450000,5,285],[5,'a','Puerto Banús',656000,1,85],[6,'s','Atalaya',845000,3,213],[7,'t','Nueva Andalucía',645000,3,117],[8,'a','San Pedro de Alcántara',695000,3,150],[9,'a','Nueva Andalucía',585000,2,174],[10,'v','Sierra Blanca',22000000,7,1200],[11,'v','Río Real',2890000,6,900],[12,'v','Benahavís',7950000,11,885],[13,'a','Atalaya',475000,2,100],[14,'v','Marbella',1690000,5,283],[15,'v','El Paraiso',3250000,10,1000],[16,'a','Marbella',295000,1,50],[17,'s','Nueva Andalucía',990000,3,120],[18,'s','Sierra Blanca',3300000,5,531]];
+const TY={v:{es:'Villa',en:'Villa'},a:{es:'Apartamento',en:'Apartment'},s:{es:'Pareada',en:'Semi-detached'},t:{es:'Adosada',en:'Townhouse'}};
+const eur=n=>L==='en'?'€'+n.toLocaleString('en-GB'):n.toLocaleString('es-ES')+' €';
+const short=n=>n>=1e6?(L==='en'?'€'+(n/1e6).toLocaleString('en-GB',{maximumFractionDigits:2})+'M':(n/1e6).toLocaleString('es-ES',{maximumFractionDigits:2})+' M€'):(L==='en'?'€'+Math.round(n/1e3)+'k':Math.round(n/1e3)+' k€');
+/* chat engine */
+function mkChat(el){let tm=[];return{clear(){tm.forEach(clearTimeout);tm=[];el.innerHTML=''},at(ms,fn){tm.push(setTimeout(fn,ms))},
+add(h,me,t){const d=document.createElement('div');d.className='bub'+(me?' me':'');d.innerHTML=h+(t?`<span class="tm">${t}</span>`:'');el.appendChild(d);el.scrollTop=el.scrollHeight;d.querySelectorAll('img').forEach(i=>i.onload=()=>el.scrollTop=el.scrollHeight);return d},
+sys(t){const d=document.createElement('div');d.className='sys';d.textContent=t;el.appendChild(d)},typing(){const d=document.createElement('div');d.className='typing';d.innerHTML='<i></i><i></i><i></i>';el.appendChild(d);el.scrollTop=el.scrollHeight;return d}}}
+const pc=(i)=>{const p=P[i-1];return `<div class="pc"><img src="img/p${i}.webp" alt=""><div><b>${TY[p[1]][L]} · ${p[2]}</b><small>${eur(p[3])} · ${p[4]} ${L==='en'?'bed':'dorm.'}</small></div></div>`};
+/* hero script: German buyer */
+const HS=[
+{me:1,t:'03:12',de:'Hallo, ist die Villa in Río Real noch verfügbar? Wir sind eine Familie mit drei Kindern.',tr:{es:'Hola, ¿sigue disponible la villa de Río Real? Somos una familia con tres hijos.',en:'Hi, is the villa in Río Real still available? We are a family with three children.'}},
+{me:0,t:'03:12',de:'Guten Morgen! Ja, sie ist verfügbar: 6 Schlafzimmer, 900 m².'+'%P11%'+'Darf ich fragen: Wollen Sie dort wohnen oder ist es eine Investition?',tr:{es:'¡Buenos días! Sí, está disponible: 6 dormitorios, 900 m². ¿Es para vivir o como inversión?',en:'Good morning! Yes, it\'s available: 6 bedrooms, 900 m². Is it to live in or an investment?'}},
+{me:1,t:'03:14',de:'Zum Wohnen, ab Sommer. Budget bis 3,5 Mio.',tr:{es:'Para vivir, desde el verano. Presupuesto hasta 3,5 M.',en:'To live in, from summer. Budget up to 3.5M.'}},
+{me:0,t:'03:14',de:'Perfekt. Mit 3 Kindern könnte auch diese Villa passen:'+'%P3%'+'Bilal kann Ihnen beide am Donnerstag zeigen. 10:00 oder 16:00?',tr:{es:'Perfecto. Con 3 hijos también podría encajar esta villa. Bilal puede enseñaros las dos el jueves. ¿10:00 o 16:00?',en:'Perfect. With 3 children this villa could also fit. Bilal can show you both on Thursday. 10:00 or 16:00?'}},
+{me:1,t:'03:15',de:'16:00, danke!',tr:{es:'¡A las 16:00, gracias!',en:'16:00, thanks!'}},
+{me:0,t:'03:15',de:'Notiert ✓ Donnerstag 16:00 mit Bilal. Ich schicke Ihnen am Vortag den Standort.',tr:{es:'Apuntado ✓ Jueves 16:00 con Bilal. La víspera te mando la ubicación.',en:'Booked ✓ Thursday 16:00 with Bilal. I\'ll send the location the day before.'}}];
+const hc=mkChat($('#hchat'));let hT;
+function hero(){clearTimeout(hT);hc.clear();hc.sys(L==='en'?'Buyer from Hamburg · writes in German':'Comprador de Hamburgo · escribe en alemán');let t=500;
+HS.forEach((m,i)=>{if(!m.me){t+=500;hc.at(t,()=>{hc._ty=hc.typing()});t+=1100}else t+=1300;
+hc.at(t,()=>{if(hc._ty){hc._ty.remove();hc._ty=null}const txt=m.de.replace(/%P(\d+)%/g,(_,n)=>pc(+n));hc.add(txt+`<span class="tl">${m.tr[L]}</span>`,m.me,m.t)})});
+hT=setTimeout(hero,t+5000)}
+/* qualifier */
+const BUD=[500000,750000,1000000,2000000,3000000,4000000,5000000,8000000,15000000,25000000];
+const ZN=[['all',{es:'Cualquiera',en:'Any'}],['Nueva Andalucía'],['Benahavís'],['Sierra Blanca'],['Marbella'],['Atalaya'],['Río Real'],['Puerto Banús'],['San Pedro de Alcántara']];
+const BD=[1,2,3,4,5];const US=[['live',{es:'Vivir',en:'Live'}],['hol',{es:'Vacaciones',en:'Holidays'}],['inv',{es:'Inversión',en:'Investment'}]];
+const WH=[['now',{es:'Ya (0–3 meses)',en:'Now (0–3 months)'}],['mid',{es:'3–12 meses',en:'3–12 months'}],['look',{es:'Solo mirando',en:'Just looking'}]];
+let Q={b:3,z:'Nueva Andalucía',bd:3,u:'live',w:'now'};
+function chips(id,arr,key){$(id).innerHTML=arr.map(a=>{const v=Array.isArray(a)?a[0]:a;const lab=Array.isArray(a)?(a[1]?a[1][L]:a[0]):a+'+';return `<button class="chip${Q[key]===v?' on':''}" data-v="${v}">${lab}</button>`}).join('');
+$$(id+' .chip').forEach(b=>b.onclick=()=>{let v=b.dataset.v;if(key==='bd')v=+v;Q[key]=v;renderQ()})}
+function renderQ(){chips('#zone',ZN,'z');chips('#bed',BD,'bd');chips('#use',US,'u');chips('#when',WH,'w');
+const max=BUD[Q.b];$('#budo').textContent=eur(max);
+let m=P.filter(p=>p[3]<=max&&p[4]>=Q.bd&&(Q.z==='all'||p[2]===Q.z)).sort((a,b)=>b[3]-a[3]);
+$('#cnt').textContent=L==='en'?`${m.length} of 18 properties match`:`${m.length} de 18 inmuebles encajan`;
+$('#cards').innerHTML=m.length?m.slice(0,3).map(p=>`<div class="card"><img src="img/p${p[0]}.webp" alt=""><div><b>${TY[p[1]][L]}</b><small>${p[2]} · ${p[4]} ${L==='en'?'bed':'dorm.'} · ${p[5]} m²</small><em>${eur(p[3])}</em></div></div>`).join(''):`<div class="none">${L==='en'?'Nothing in the portfolio matches yet. The assistant says so honestly, saves the search and lets the buyer know as soon as something comes in.':'Ahora mismo nada de la cartera encaja. El asistente lo dice claro, guarda la búsqueda y avisa al comprador en cuanto entre algo.'}</div>`;
+let sc=0;if(Q.w==='now')sc+=2;else if(Q.w==='mid')sc+=1;if(m.length)sc+=1;if(max>=1000000)sc+=1;
+const T=sc>=4?{c:'#D9714F',es:'CALIENTE',en:'HOT'}:sc>=2?{c:'#B08D57',es:'TEMPLADO',en:'WARM'}:{c:'#6E6A63',es:'FRÍO',en:'COLD'};
+$('#temp').textContent=T[L];$('#temp').style.background=T.c;
+const uz=US.find(u=>u[0]===Q.u)[1][L].toLowerCase(),wz=WH.find(w=>w[0]===Q.w)[1][L].toLowerCase(),zz=Q.z==='all'?(L==='en'?'any area':'cualquier zona'):Q.z;
+$('#lsum').textContent=L==='en'?`Family from Hamburg, writes in German. Wants to buy to ${uz==='live'?'live in':uz==='holidays'?'use for holidays':'invest'}, ${wz}. Up to ${short(max)} in ${zz}, ${Q.bd}+ bedrooms.`:`Familia de Hamburgo, escribe en alemán. Quiere comprar para ${uz==='vivir'?'vivir':uz==='vacaciones'?'las vacaciones':'invertir'}, ${wz}. Hasta ${short(max)} en ${zz}, ${Q.bd} dormitorios o más.`;
+$('#lul').innerHTML=(L==='en'?[['Seen in chat',m.length?m.slice(0,3).map(p=>'#'+p[0]).join(', '):'none yet'],['Next step',m.length?'Viewing Thursday 16:00':'Saved search'],['Language','German'],['Financing','Asks about a Spanish mortgage']]:[['Visto en el chat',m.length?m.slice(0,3).map(p=>'n.º '+p[0]).join(', '):'nada aún'],['Siguiente paso',m.length?'Visita jueves 16:00':'Búsqueda guardada'],['Idioma','Alemán'],['Financiación','Pregunta por hipoteca en España']]).map(x=>`<li><b>${x[1]}</b>${x[0]}</li>`).join('')}
+$('#bud').oninput=e=>{Q.b=+e.target.value;renderQ()};
+/* race */
+const RA={es:[['21:40','Pregunta por la villa en tres agencias.',0],['21:41','Agencia 1 y 2: sin respuesta. Se va a dormir.',1],['07:30','Agencia 2 le contesta. Ya ha quedado con otra.',1],['09:15','Vuestro equipo lo ve. Llamáis: «ya tengo visita, gracias».',1]],en:[['21:40','Asks three agencies about the villa.',0],['21:41','Agencies 1 and 2: no reply. Goes to sleep.',1],['07:30','Agency 2 replies. They\'ve already booked with someone else.',1],['09:15','Your team sees it. You call: “I already have a viewing, thanks.”',1]]};
+const RB={es:[['21:40','Pregunta por la villa en tres agencias.'],['21:40','Le contestáis en inglés con fotos, precio y 2 alternativas.'],['21:46','Presupuesto, plazos y financiación: cualificado.'],['21:48','Visita el sábado a las 11:00 con Bilal ✓']],en:[['21:40','Asks three agencies about the villa.'],['21:40','You reply in English with photos, price and 2 alternatives.'],['21:46','Budget, timing and financing: qualified.'],['21:48','Viewing on Saturday at 11:00 with Bilal ✓']]};
+let rT=[];function race(play){rT.forEach(clearTimeout);rT=[];$('#ta').innerHTML=RA[L].map(r=>`<div class="${r[2]?'bad':''}"><small>${r[0]}</small>${r[1]}</div>`).join('');$('#tb').innerHTML=RB[L].map(r=>`<div><small>${r[0]}</small>${r[1]}</div>`).join('');
+if(!play){$$('#ta div,#tb div').forEach(d=>d.classList.add('on'));return}
+const a=$$('#ta div'),b=$$('#tb div');a.concat(b).forEach(d=>d.classList.remove('on'));
+b.forEach((d,i)=>rT.push(setTimeout(()=>d.classList.add('on'),300+i*500)));a.forEach((d,i)=>rT.push(setTimeout(()=>d.classList.add('on'),300+i*1300)))}
+$('#go').onclick=()=>race(true);
+/* viewing day */
+const VS=[{p:11,x:420,y:170,t:'10:00',m:{es:['Mañana a las 10:00 ves la villa de Río Real con Bilal. Aquí tienes la ubicación 📍','Bilal llega en 10 minutos ✓'],en:['Tomorrow at 10:00 you\'re viewing the Río Real villa with Bilal. Here\'s the location 📍','Bilal is 10 minutes away ✓']}},
+{p:3,x:205,y:205,t:'11:30',m:{es:['Siguiente parada: villa en Nueva Andalucía, a 15 minutos. Te mando la ruta 📍','Bilal va 10 minutos tarde por tráfico en la A-7. Disculpa 🙏'],en:['Next stop: villa in Nueva Andalucía, 15 minutes away. Sending you the route 📍','Bilal is running 10 minutes late due to traffic on the A-7. Sorry 🙏']}},
+{p:18,x:285,y:130,t:'13:00',m:{es:['Última: pareada en Sierra Blanca. Vistas al mar desde la terraza ☀️','¿Qué te han parecido las tres? Contéstame con un número del 1 al 5 para cada una.'],en:['Last one: semi-detached in Sierra Blanca. Sea views from the terrace ☀️','What did you think of the three? Reply with a number from 1 to 5 for each.']}}];
+let VI=0;
+function renderMap(){const z=[['Benahavís',120,120],['Nueva Andalucía',200,240],['Sierra Blanca',290,110],['Marbella',360,235],['Río Real',450,205],['San Pedro',95,280],['Puerto Banús',205,300],['Elviria',560,215]];
+$('#map').innerHTML=`<rect width="640" height="440" fill="#E9EEE9"/><path d="M0 330 C120 300 200 330 300 310 S480 270 640 260 V440 H0Z" fill="#BFD6DC"/><path d="M0 330 C120 300 200 330 300 310 S480 270 640 260" fill="none" stroke="#9BBCC5" stroke-width="2"/><path d="M20 260 C150 250 260 250 360 225 S520 200 630 190" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><text x="600" y="182" font-family="IBM Plex Mono" font-size="12" fill="#8B867D">A-7</text><path d="M60 60 C140 30 260 40 330 70 S470 80 600 50" fill="none" stroke="#D3D8C9" stroke-width="40" stroke-linecap="round" opacity=".6"/>`+
+z.map(a=>`<text x="${a[1]}" y="${a[2]}" font-family="Albert Sans" font-size="13" fill="#8B867D" text-anchor="middle">${a[0]}</text>`).join('')+
+`<path d="M${VS[0].x} ${VS[0].y} Q 320 230 ${VS[1].x} ${VS[1].y} Q 240 150 ${VS[2].x} ${VS[2].y}" fill="none" stroke="#B08D57" stroke-width="2.5" stroke-dasharray="6 6"/>`+
+VS.map((s,i)=>`<g style="cursor:pointer" data-i="${i}"><circle cx="${s.x}" cy="${s.y}" r="${i===VI?19:15}" fill="${i===VI?'#1C1B19':'#fff'}" stroke="#1C1B19" stroke-width="2"/><text x="${s.x}" y="${s.y+5}" text-anchor="middle" font-family="Bodoni Moda" font-size="15" fill="${i===VI?'#D9C3A0':'#1C1B19'}">${i+1}</text></g>`).join('');
+$$('#map g').forEach(g=>g.onclick=()=>{VI=+g.dataset.i;renderV()})}
+function renderV(){renderMap();$('#stops').innerHTML=VS.map((s,i)=>{const p=P[s.p-1];return `<div class="stop${i===VI?' on':''}" data-i="${i}"><img src="img/p${s.p}.webp" alt=""><div><b>${s.t} · ${TY[p[1]][L]} · ${p[2]}</b><small>${eur(p[3])} · ${p[4]} ${L==='en'?'bed':'dorm.'}</small></div></div>`}).join('');
+$$('.stop').forEach(d=>d.onclick=()=>{VI=+d.dataset.i;renderV()});
+const s=VS[VI];$('#vmsg').innerHTML=s.m[L].map((x,i)=>`<div class="bub">${x}<span class="tm">${i===0?(VI===0?(L==='en'?'yesterday 19:00':'ayer 19:00'):s.t):(['09:50','11:38','13:45'][VI])}</span></div>`).join('')}
+/* owner report */
+function renderOwn(){const v=[2,4,3,6,5,9];$('#bars').innerHTML=v.map((n,i)=>`<i class="${i===5?'hi':''}" style="height:0%" title="${n}"></i>`).join('');
+setTimeout(()=>$$('#bars i').forEach((b,i)=>b.style.height=(v[i]/9*100)+'%'),100);
+[['#k1',9],['#k2',3],['#k3',1]].forEach(([s,n])=>{let c=0;const el=$(s);const it=setInterval(()=>{c++;el.textContent=c;if(c>=n)clearInterval(it)},90)})}
+/* strip */
+function renderStrip(){$('#strip').innerHTML=P.map(p=>`<figure><img src="img/p${p[0]}.webp" alt="" loading="lazy"><figcaption><b>${TY[p[1]][L]} · ${p[2]}</b>${eur(p[3])} · ${p[4]} ${L==='en'?'bed':'dorm.'} · ${p[5]} m²</figcaption></figure>`).join('')}
+function waLink(){return 'https://wa.me/34625494511?text='+encodeURIComponent(L==='en'?'Hi Romeo, I saw the draft for Real Deal Estates and I\'d like to talk.':'Hola Romeo, he visto el boceto para Real Deal Estates y me gustaría hablarlo.')}
+function setLang(l){L=l;document.documentElement.lang=l;$$('[data-t]').forEach(e=>{const v=D[l][e.dataset.t];if(v!=null)e.textContent=v});$$('[data-th]').forEach(e=>e.innerHTML=D[l][e.dataset.th]);$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+$('#waBtn').href=waLink();$('#wa2').href=waLink();hero();renderQ();race(false);renderV();renderStrip()}
+$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});$$('.rv').forEach(e=>io.observe(e));
+let ownDone=false;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!ownDone){ownDone=true;renderOwn()}}),{threshold:.3}).observe($('.rep'));renderOwn();
+setLang((navigator.language||'es').toLowerCase().startsWith('es')?'es':'en');
+</script>
+</body>
+</html>
