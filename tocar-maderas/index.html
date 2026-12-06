@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Tocar Maderas · Carpintería a medida en Málaga-Este — Boceto</title>
+<meta name="description" content="Puertas, armarios a medida y baldas en Málaga-Este. José Antonio, 4,9 en Google con 43 reseñas.">
+<meta property="og:title" content="Tocar Maderas · Carpintería a medida en Málaga">
+<meta property="og:description" content="Boceto de web: presupuesto con una foto y tus medidas, directo a José Antonio por WhatsApp.">
+<meta property="og:image" content="https://propuestas.nokoko.es/tocar-maderas/img/og.jpg">
+<meta name="theme-color" content="#2A1F18">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,500;0,600;0,700;1,500&family=Commissioner:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --serrin:#F4EEE4;--papel:#FBF8F2;--nogal:#2A1F18;--nogal2:#3A2C22;--roble:#B9783F;--roble2:#D9A66F;--lapiz:#D5482A;--linea:#E3D8C8;--texto:#2A1F18;--suave:#6F6257;
+ --r:18px;--sombra:0 18px 40px -22px rgba(42,31,24,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--papel);color:var(--texto);font:400 16px/1.6 Commissioner,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;line-height:1.05;margin:0;letter-spacing:-.01em}
+.wrap{width:min(1160px,100%);margin:0 auto;padding:0 20px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.k{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--roble)}
+.k:before{content:"";width:18px;height:2px;background:var(--lapiz)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:14px;font-weight:700;font-size:16px;border:0;cursor:pointer;white-space:normal;text-align:center;transition:transform .2s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-l{background:var(--lapiz);color:#fff;box-shadow:0 10px 24px -10px rgba(213,72,42,.7)}
+.btn-o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.btn-d{background:var(--nogal);color:#fff}
+.pad{padding:84px 0}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+/* top */
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.top.solid{background:rgba(42,31,24,.94);backdrop-filter:blur(8px);box-shadow:0 6px 20px -12px rgba(0,0,0,.6)}
+.logo{display:flex;align-items:center;gap:10px;color:#fff}
+.logo svg{width:38px;height:38px}
+.logo b{font:700 19px/1 "Zilla Slab",serif;display:block}
+.logo small{font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.14em;opacity:.7;text-transform:uppercase}
+.lang{display:flex;border:1px solid rgba(255,255,255,.3);border-radius:10px;overflow:hidden}
+.lang button{background:none;border:0;color:#fff;font:700 12px "JetBrains Mono",monospace;padding:8px 10px;cursor:pointer;opacity:.6}
+.lang button.on{background:rgba(255,255,255,.14);opacity:1}
+
+/* hero */
+.hero{position:relative;min-height:100svh;background:var(--nogal);color:#fff;display:flex;align-items:flex-end;overflow:hidden;padding:96px 0 34px}
+.hero-ph{position:absolute;inset:0;overflow:hidden}
+.hero-ph img{width:100%;height:100%;object-fit:cover;animation:kb 22s ease-in-out infinite alternate;transform-origin:60% 40%}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translate(-2%,1%)}}
+.hero-ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,31,24,.55) 0%,rgba(42,31,24,.35) 30%,rgba(42,31,24,.86) 62%,#2A1F18 100%)}
+.grain{position:absolute;inset:0;opacity:.22;pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.hero .chip{display:inline-flex;align-items:center;gap:8px;background:rgba(20,14,10,.6);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:7px 13px;font-size:13px;font-weight:600}
+.hero .chip .st{color:#FFC861;letter-spacing:1px}
+.hero h1{font-size:min(84px,19vw);margin:18px 0 6px;font-weight:700}
+.hero h1 em{font-style:italic;color:var(--roble2);font-weight:500}
+.hero p.lead{font-size:18px;max-width:560px;opacity:.9;margin:0 0 22px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.hero .ctas .btn{flex:1 1 auto}
+/* knock plank */
+.plank{margin-top:24px;position:relative;display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#8A5530,#B9783F 40%,#9C6236);border-radius:14px;padding:14px 16px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 12px 28px -14px rgba(0,0,0,.8);overflow:hidden;max-width:560px}
+.plank svg.vet{position:absolute;inset:0;width:100%;height:100%;opacity:.35;pointer-events:none}
+.plank .kn{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:rgba(42,31,24,.25);display:grid;place-items:center}
+.plank .kn svg{width:24px;height:24px}
+.plank .tx{position:relative;font-size:14px;line-height:1.35}
+.plank .tx b{display:block;font:700 16px "Zilla Slab",serif}
+.plank.hit{animation:knock .32s}
+@keyframes knock{0%{transform:translateX(0)}25%{transform:translateX(-3px) rotate(-.4deg)}50%{transform:translateX(2px)}100%{transform:none}}
+.ring{position:absolute;border:2px solid rgba(255,255,255,.7);border-radius:50%;width:20px;height:20px;transform:translate(-50%,-50%);animation:ring .7s ease-out forwards;pointer-events:none}
+@keyframes ring{to{width:180px;height:180px;opacity:0}}
+.toc{position:absolute;font:700 15px "Zilla Slab",serif;color:#fff;pointer-events:none;animation:toc .9s ease-out forwards}
+@keyframes toc{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-46px)}}
+
+/* trust */
+.trust{background:var(--nogal2);color:#fff}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.trust div{padding:22px 16px;border-left:1px solid rgba(255,255,255,.1)}
+.trust div:first-child{border-left:0}
+.trust b{display:block;font:700 30px/1 "Zilla Slab",serif;color:var(--roble2)}
+.trust span{font-size:13px;opacity:.8}
+
+/* services */
+.sv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.sv-head h2{font-size:clamp(34px,6vw,56px);max-width:640px}
+.sv-head p{max-width:380px;color:var(--suave);margin:0}
+.sv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sv article{min-width:0;background:#fff;border:1px solid var(--linea);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.sv .ph{aspect-ratio:4/3;overflow:hidden;background:var(--serrin);position:relative}
+.sv .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.sv article:hover .ph img{transform:scale(1.05)}
+.sv .ph .tag{position:absolute;left:12px;top:12px;background:var(--nogal);color:#fff;font:700 11px "JetBrains Mono",monospace;padding:6px 9px;border-radius:8px;letter-spacing:.06em}
+.sv .bd{padding:18px 18px 20px}
+.sv h3{font-size:25px;margin-bottom:6px}
+.sv p{margin:0;color:var(--suave);font-size:15px}
+.sv .ic{width:46px;height:46px;border-radius:12px;background:var(--serrin);display:grid;place-items:center;margin-bottom:12px}
+.sv .ic svg{width:26px;height:26px;color:var(--roble)}
+.sv article.noimg .bd{padding-top:22px}
+
+/* configurador */
+.mide{background:var(--serrin);position:relative;overflow:hidden}
+.mide h2{font-size:clamp(34px,6vw,56px);margin:10px 0 10px}
+.mide .sub{color:var(--suave);max-width:560px;margin:0 0 30px}
+.cfg{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+.cfg>*{min-width:0}
+.panel{background:#fff;border:1px solid var(--linea);border-radius:22px;padding:20px;box-shadow:var(--sombra)}
+.step{margin-bottom:20px}
+.step:last-child{margin-bottom:0}
+.step .lbl{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:10px}
+.step .lbl i{font:700 12px "JetBrains Mono",monospace;font-style:normal;width:26px;height:26px;border-radius:8px;background:var(--nogal);color:#fff;display:grid;place-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:600 14px Commissioner,sans-serif;border:1.5px solid var(--linea);background:var(--papel);color:var(--texto);border-radius:11px;padding:10px 13px;cursor:pointer;min-height:44px}
+.chips button.on{border-color:var(--nogal);background:var(--nogal);color:#fff}
+.sl{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin-bottom:12px}
+.sl label{font-size:14px;color:var(--suave);min-width:44px}
+.sl output{font:700 15px "JetBrains Mono",monospace;min-width:74px;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:6px;background:repeating-linear-gradient(90deg,#E8C887 0 9px,#D9B46E 9px 10px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+input[type=range]::-moz-range-track{height:10px;border-radius:6px;background:repeating-linear-gradient(90deg,#E8C887 0 9px,#D9B46E 9px 10px)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--lapiz);border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);margin-top:-9px}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--lapiz);border:4px solid #fff}
+.fin{display:flex;gap:10px;flex-wrap:wrap}
+.fin button{display:flex;align-items:center;gap:8px;border:1.5px solid var(--linea);background:var(--papel);border-radius:11px;padding:8px 12px 8px 8px;font:600 14px Commissioner;cursor:pointer;min-height:44px;color:var(--texto)}
+.fin button i{width:26px;height:26px;border-radius:7px;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.fin button.on{border-color:var(--nogal);box-shadow:0 0 0 2px var(--nogal) inset}
+.foto{display:flex;align-items:center;gap:12px;border:2px dashed var(--roble2);border-radius:14px;padding:14px;cursor:pointer;background:var(--papel)}
+.foto svg{width:30px;height:30px;color:var(--roble);flex:none}
+.foto small{display:block;color:var(--suave)}
+.foto.ok{border-style:solid;border-color:#3F8F5A;background:#EFF7F1}
+.foto input{display:none}
+.draw{background:var(--nogal);border-radius:22px;padding:18px;color:#fff;position:sticky;top:84px}
+.draw .stage{background:#FBF8F2;border-radius:14px;aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden}
+.draw svg#plano{width:92%;height:92%}
+.draw .res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.draw .res div{background:rgba(255,255,255,.07);border-radius:10px;padding:10px 12px}
+.draw .res small{display:block;font-size:11px;opacity:.65;text-transform:uppercase;letter-spacing:.08em}
+.draw .res b{font:700 15px "JetBrains Mono",monospace}
+.draw .note{font-size:13px;opacity:.75;margin:10px 0 0;text-align:center}
+.draw .btn{width:100%}
+
+/* trabajos */
+.jobs h2{font-size:clamp(34px,6vw,56px);margin:10px 0 24px}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.strip figure{margin:0;flex:0 0 min(300px,78vw);scroll-snap-align:start;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:var(--serrin)}
+.strip figure img{width:100%;height:100%;object-fit:cover}
+.strip figcaption{position:absolute;inset:auto 0 0;padding:40px 14px 14px;color:#fff;background:linear-gradient(transparent,rgba(42,31,24,.85));font-weight:600;font-size:15px}
+.strip figcaption small{display:block;font:500 11px "JetBrains Mono",monospace;opacity:.8;letter-spacing:.08em;text-transform:uppercase}
+.swipe{display:none;font:600 13px Commissioner;color:var(--suave);margin-top:6px}
+
+/* obra */
+.obra{background:var(--nogal);color:#fff}
+.obra h2{font-size:clamp(34px,6vw,56px);margin:10px 0 12px}
+.obra .sub{opacity:.75;max-width:560px;margin:0 0 34px}
+.ob{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.ob>*{min-width:0}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:2px;background:repeating-linear-gradient(transparent 0 6px,rgba(255,255,255,.25) 6px 12px)}
+.tl li{position:relative;padding:0 0 20px 56px;cursor:pointer}
+.tl li .dot{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:12px;background:var(--nogal2);border:1.5px solid rgba(255,255,255,.18);display:grid;place-items:center;font:700 13px "JetBrains Mono",monospace;transition:.3s}
+.tl li b{display:block;font:700 19px "Zilla Slab",serif}
+.tl li span{font-size:14px;opacity:.7}
+.tl li.on .dot{background:var(--lapiz);border-color:var(--lapiz)}
+.phone{background:#E9E1D4;border-radius:26px;padding:12px;color:var(--texto);max-width:420px;width:100%;margin:0 auto;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.phone .bar{display:flex;align-items:center;gap:10px;background:#2F4B3D;color:#fff;border-radius:16px 16px 6px 6px;padding:10px 12px}
+.phone .bar i{width:34px;height:34px;border-radius:50%;background:var(--roble);display:grid;place-items:center;font:700 13px "Zilla Slab";font-style:normal}
+.phone .bar b{display:block;font-size:14px}
+.phone .bar small{font-size:11px;opacity:.8}
+.chat{min-height:330px;padding:12px 4px 4px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:86%;padding:9px 12px 18px;border-radius:12px;font-size:14px;line-height:1.4;position:relative;animation:pop .35s ease-out both;color:var(--texto)}
+.msg.in{background:#fff;align-self:flex-start;border-top-left-radius:3px}
+.msg.out{background:#D9F2C9;align-self:flex-end;border-top-right-radius:3px}
+.msg time{position:absolute;right:9px;bottom:3px;font-size:10px;opacity:.55}
+.msg .att{display:block;border-radius:8px;overflow:hidden;margin:-3px -6px 6px;aspect-ratio:4/3}
+.msg .att img{width:100%;height:100%;object-fit:cover}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+
+/* reseñas */
+.rev h2{font-size:clamp(34px,6vw,56px);margin:10px 0 8px}
+.rev .score{display:flex;align-items:center;gap:14px;margin-bottom:28px;flex-wrap:wrap}
+.rev .score b{font:700 54px/1 "Zilla Slab"}
+.rev .score .st{color:#E3A126;font-size:20px;letter-spacing:2px}
+.rv-grid{columns:3 280px;column-gap:16px}
+.rv-grid blockquote{break-inside:avoid;margin:0 0 16px;background:#fff;border:1px solid var(--linea);border-radius:18px;padding:18px}
+.rv-grid blockquote p{margin:0 0 12px}
+.rv-grid footer{font-size:13px;color:var(--suave);display:flex;justify-content:space-between;gap:10px}
+.rv-grid .rep{margin-top:12px;padding:10px 12px;border-left:3px solid var(--roble);background:var(--serrin);border-radius:0 10px 10px 0;font-size:13px}
+.rv-grid .rep b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--roble)}
+
+/* donde */
+.donde{background:var(--serrin)}
+.dn{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.dn>*{min-width:0}
+.dn .card{background:#fff;border:1px solid var(--linea);border-radius:22px;padding:24px}
+.dn h2{font-size:clamp(32px,5vw,48px);margin:10px 0 14px}
+.dn ul{list-style:none;padding:0;margin:0 0 18px}
+.dn li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--linea)}
+.dn li svg{width:22px;height:22px;color:var(--roble);flex:none;margin-top:2px}
+.map{border-radius:22px;overflow:hidden;min-height:320px;border:1px solid var(--linea)}
+.map iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+
+/* propuesta */
+.prop{background:var(--nogal);color:#fff;border-radius:26px;padding:34px 24px;position:relative;overflow:hidden}
+.prop h2{font-size:clamp(30px,5vw,46px);margin:12px 0 22px;max-width:760px}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.pg>div{min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px}
+.pg b{display:block;font:700 18px "Zilla Slab";margin-bottom:4px;color:var(--roble2)}
+.pg span{font-size:14px;opacity:.8}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.nums>div{min-width:0;border-top:2px solid var(--lapiz);padding-top:12px}
+.nums b{font:700 34px/1 "Zilla Slab"}
+.nums span{display:block;font-size:13px;opacity:.75;margin-top:6px}
+footer.ft{padding:26px 0 110px;font-size:13px;color:var(--suave);text-align:center}
+.badge{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:12px;background:#fff;color:var(--nogal);border:1px solid var(--linea);border-radius:14px;padding:7px 7px 7px 14px;font-size:13px;box-shadow:0 14px 30px -12px rgba(0,0,0,.35)}
+.badge b{font-weight:600}
+.badge a{background:var(--lapiz);color:#fff;border-radius:9px;padding:9px 13px;font-weight:700;white-space:nowrap}
+
+@media (max-width:900px){
+ .pad{padding:64px 0}
+ .trust .wrap{grid-template-columns:1fr 1fr}
+ .trust div:nth-child(3){border-left:0}
+ .trust div{border-top:1px solid rgba(255,255,255,.1)}
+ .trust div:nth-child(-n+2){border-top:0}
+ .sv{grid-template-columns:1fr}
+ .sv article{flex-direction:row}
+ .sv .ph{flex:0 0 38%;aspect-ratio:auto}
+ .sv article.noimg{flex-direction:column}
+ .cfg,.ob,.dn{grid-template-columns:1fr}
+ .draw{position:relative;top:0}
+ .pg{grid-template-columns:1fr 1fr}
+ .nums{grid-template-columns:1fr}
+ .swipe{display:block}
+}
+@media (max-width:560px){
+ .wrap{padding:0 16px}
+ .hero{padding-bottom:26px}
+ .hero p.lead{font-size:16.5px}
+ .hero h1{font-size:min(64px,15vw);margin-top:14px}
+ .plank{margin-top:18px}
+ .hero .ctas .btn{width:100%}
+ .sv article{flex-direction:column}
+ .sv .ph{aspect-ratio:16/10}
+ .sv h3{font-size:22px}
+ .pg{grid-template-columns:1fr}
+ .panel{padding:16px}
+ .badge{left:10px;right:10px;bottom:10px;justify-content:space-between;font-size:12px}
+ .prop{padding:28px 18px}
+ .rv-grid{columns:1}
+}
+@media (prefers-reduced-motion:reduce){.hero-ph img{animation:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+ <div class="wrap">
+  <a class="logo" href="#inicio" aria-label="Tocar Maderas">
+   <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+    <circle cx="24" cy="24" r="22" fill="#B9783F"/>
+    <g stroke="#2A1F18" stroke-width="1.6" fill="none" opacity=".8">
+     <ellipse cx="22" cy="25" rx="17" ry="16"/><ellipse cx="21.5" cy="25.5" rx="12.5" ry="11.5"/><ellipse cx="21" cy="26" rx="8" ry="7.5"/><ellipse cx="20.5" cy="26.5" rx="3.6" ry="3.4"/>
+    </g>
+    <path d="M14 15h20M24 15v20" stroke="#FBF8F2" stroke-width="3.4" stroke-linecap="round"/>
+   </svg>
+   <span><b>Tocar Maderas</b><small data-t="lg">Carpintería · Málaga</small></span>
+  </a>
+  <div class="lang" role="group" aria-label="Idioma"><button data-l="es" class="on">ES</button><button data-l="en">EN</button></div>
+ </div>
+</header>
+
+<section class="hero" id="inicio">
+ <div class="hero-ph"><img src="img/cocina2.webp?v=1" alt="Cocina a medida terminada por Tocar Maderas" fetchpriority="high"></div>
+ <svg class="grain" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 800"><g fill="none" stroke="#D9A66F" stroke-width=".8"><path d="M0 120 C120 100 200 160 400 130"/><path d="M0 170 C140 150 220 210 400 175"/><path d="M0 215 C110 205 260 250 400 225"/><path d="M0 610 C130 590 230 650 400 620"/><path d="M0 660 C150 640 240 700 400 668"/><path d="M0 705 C120 695 260 740 400 715"/></g></svg>
+ <div class="wrap">
+  <span class="chip"><span class="st">★★★★★</span><span data-t="hc">4,9 en Google · 43 reseñas</span></span>
+  <h1 data-t="h1">Toca madera.<br><em>Y que quede para siempre.</em></h1>
+  <p class="lead" data-t="hl">Puertas, armarios a medida y baldas en Málaga-Este. Te lo hace José Antonio, el mismo que contesta cada reseña, y cumple el presupuesto que te da.</p>
+  <div class="ctas">
+   <a class="btn btn-l" href="#mide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v10H3z"/><path d="M7 7v4M11 7v6M15 7v4M19 7v6"/></svg><span data-t="c1">Presupuesto con tus medidas</span></a>
+   <a class="btn btn-o" href="#trabajos" data-t="c2">Ver trabajos</a>
+  </div>
+  <div class="plank" id="plank" role="button" tabindex="0" aria-label="Toca la madera">
+   <svg class="vet" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#5A3A20" stroke-width="1"><path d="M0 12 C60 6 120 20 300 10"/><path d="M0 26 C80 20 150 36 300 24"/><path d="M0 42 C90 36 170 52 300 40"/><ellipse cx="210" cy="30" rx="16" ry="7"/><ellipse cx="210" cy="30" rx="8" ry="3.5"/></g></svg>
+   <span class="kn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a5 5 0 0 1-4.3-2.5L4 14.5a1.5 1.5 0 0 1 2.6-1.5L8 15"/></svg></span>
+   <span class="tx"><b data-t="pk">Toca aquí: toc, toc</b><span id="pkx" data-t="pks">Pino, roble o nogal: suena distinto. José Antonio lo sabe a la primera.</span></span>
+  </div>
+ </div>
+</section>
+
+<section class="trust">
+ <div class="wrap">
+  <div><b>4,9★</b><span data-t="t1">nota media en Google</span></div>
+  <div><b>43</b><span data-t="t2">reseñas, 42 de cinco estrellas</span></div>
+  <div><b>10</b><span data-t="t3">reseñas hablan de sus puertas</span></div>
+  <div><b data-t="t4b">Él</b><span data-t="t4">contesta en persona sus reseñas</span></div>
+ </div>
+</section>
+
+<section class="pad" id="servicios">
+ <div class="wrap">
+  <div class="sv-head rv">
+   <div><span class="k" data-t="sk">Lo que hace</span><h2 data-t="sh">Madera a medida, de la puerta a la última balda.</h2></div>
+   <p data-t="sp">Todo lo que sus clientes cuentan en Google, ordenado para que quien busca carpintero en Málaga lo vea en diez segundos.</p>
+  </div>
+  <div class="sv">
+   <article class="rv"><div class="ph"><img loading="lazy" src="img/puertas.webp" alt=""><span class="tag" data-t="tg1">Lo más pedido</span></div><div class="bd"><h3 data-t="s1">Puertas de interior</h3><p data-t="s1p">Cambio de todas las puertas de casa, colocación y arreglo de las que están en mal estado, «como nuevas».</p></div></article>
+   <article class="rv"><div class="ph"><img loading="lazy" src="img/armario-blanco.webp" alt=""></div><div class="bd"><h3 data-t="s2">Armarios a medida</h3><p data-t="s2p">Empotrados de suelo a techo, correderas con espejo y el interior completo, paredes incluidas.</p></div></article>
+   <article class="rv"><div class="ph"><img loading="lazy" src="img/cocina3.webp" alt=""></div><div class="bd"><h3 data-t="s3">Cocinas y columnas</h3><p data-t="s3p">Muebles de cocina, columnas de horno y microondas, frentes lacados y encimera.</p></div></article>
+   <article class="rv"><div class="ph"><img loading="lazy" src="img/escalera.webp" alt=""></div><div class="bd"><h3 data-t="s4">Escaleras y peldaños</h3><p data-t="s4p">Peldaños de madera maciza sobre estructura, a la medida de tu hueco.</p></div></article>
+   <article class="rv noimg"><div class="bd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M6 6v12M18 6v12"/></svg></div><h3 data-t="s5">Baldas y estanterías</h3><p data-t="s5p">Baldas a medida para ese rincón que no encaja con nada de tienda.</p></div></article>
+   <article class="rv noimg"><div class="bd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="17" r="3"/><path d="M9.5 15.5 20 5M14 6l4 4"/></svg></div><h3 data-t="s6">Corte al momento</h3><p data-t="s6p">¿Necesitas cortar unos tableros? Pásate por el taller de la calle Ciudad Real y te atiende en el momento.</p></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="mide pad" id="mide">
+ <div class="wrap">
+  <span class="k rv" data-t="mk">Presupuesto en 1 minuto</span>
+  <h2 class="rv" data-t="mh">Mide, haz una foto y listo.</h2>
+  <p class="sub rv" data-t="ms">Hoy, para pedir presupuesto hay que llamar y quedar para que venga a medir. Aquí el cliente elige el trabajo, mueve las medidas y manda una foto: a José Antonio le llega todo ordenado por WhatsApp.</p>
+  <div class="cfg">
+   <div class="panel rv">
+    <div class="step"><div class="lbl"><i>1</i><span data-t="q1">¿Qué necesitas?</span></div>
+     <div class="chips" id="tipo">
+      <button data-v="armario" class="on" data-t="o1">Armario</button><button data-v="puerta" data-t="o2">Puerta</button><button data-v="baldas" data-t="o3">Baldas</button><button data-v="arreglo" data-t="o4">Arreglar algo</button>
+     </div></div>
+    <div class="step"><div class="lbl"><i>2</i><span data-t="q2">Medidas aproximadas</span></div>
+     <div class="sl"><label data-t="w">Ancho</label><input type="range" id="an" min="40" max="400" step="5" value="200" aria-label="Ancho"><output id="ano" class="mono">200 cm</output></div>
+     <div class="sl"><label data-t="hgt">Alto</label><input type="range" id="al" min="40" max="280" step="5" value="250" aria-label="Alto"><output id="alo" class="mono">250 cm</output></div>
+     <div class="sl" id="hjrow"><label data-t="hj">Hojas</label><input type="range" id="hj" min="1" max="4" step="1" value="2" aria-label="Hojas"><output id="hjo" class="mono">2</output></div>
+    </div>
+    <div class="step"><div class="lbl"><i>3</i><span data-t="q3">Acabado</span></div>
+     <div class="fin" id="fin">
+      <button data-v="blanco" data-c="#F3F1EC" class="on"><i style="background:#F3F1EC"></i><span data-t="f1">Lacado blanco</span></button>
+      <button data-v="roble" data-c="#C99A63"><i style="background:linear-gradient(90deg,#C99A63,#B58450)"></i><span data-t="f2">Roble</span></button>
+      <button data-v="nogal" data-c="#6B4630"><i style="background:linear-gradient(90deg,#6B4630,#563726)"></i><span data-t="f3">Nogal</span></button>
+      <button data-v="espejo" data-c="#C9D6DC"><i style="background:linear-gradient(135deg,#E6EEF2,#AFC1C9)"></i><span data-t="f4">Con espejo</span></button>
+     </div></div>
+    <div class="step"><div class="lbl"><i>4</i><span data-t="q4">Una foto del sitio</span></div>
+     <label class="foto" id="fotoL"><input type="file" accept="image/*" id="fotoI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b data-t="ft">Hacer o subir foto</b><small data-t="fts">Del hueco, la puerta o el armario que quieras cambiar</small></span></label>
+    </div>
+   </div>
+   <div class="draw rv">
+    <div class="stage"><svg id="plano" viewBox="0 0 300 300" aria-label="Dibujo a escala"></svg></div>
+    <div class="res">
+     <div><small data-t="r1">Trabajo</small><b id="rT">Armario</b></div>
+     <div><small data-t="r2">Medidas</small><b id="rM">200 × 250</b></div>
+     <div><small data-t="r3">Acabado</small><b id="rA">Lacado blanco</b></div>
+     <div><small data-t="r4">Foto</small><b id="rF">—</b></div>
+    </div>
+    <a class="btn btn-l" id="sendCfg" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.9 11.9 0 0 1-4.6-4.1c-.4-.6-.9-1.6-.9-2.6s.5-1.5.7-1.7a.8.8 0 0 1 .6-.3h.4c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6a8 8 0 0 0 1.5 1.8 7.2 7.2 0 0 0 2.1 1.3c.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3a2.3 2.3 0 0 1-.1 1.2z"/></svg><span data-t="snd">Enviar a José Antonio</span></a>
+    <p class="note" data-t="nt">Le llega con las medidas, el acabado y tu foto. Él te contesta con el presupuesto cerrado.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="pad jobs" id="trabajos">
+ <div class="wrap">
+  <span class="k rv" data-t="jk">Trabajos reales</span>
+  <h2 class="rv" data-t="jh">Hecho en casas de Málaga.</h2>
+  <div class="strip" id="strip">
+   <figure><img loading="lazy" src="img/cocina2.webp" alt=""><figcaption><small data-t="j1s">Cocina</small><span data-t="j1">Frentes lacados sin tiradores y encimera tipo mármol</span></figcaption></figure>
+   <figure><img loading="lazy" src="img/puertas.webp" alt=""><figcaption><small data-t="j2s">Puertas</small><span data-t="j2">Todas las puertas de la casa, lacadas en blanco</span></figcaption></figure>
+   <figure><img loading="lazy" src="img/escalera.webp" alt=""><figcaption><small data-t="j3s">Escalera</small><span data-t="j3">Peldaños de madera maciza</span></figcaption></figure>
+   <figure><img loading="lazy" src="img/armario-espejo.webp" alt=""><figcaption><small data-t="j4s">Armario</small><span data-t="j4">Corredera con espejo y madera</span></figcaption></figure>
+   <figure><img loading="lazy" src="img/columna.webp" alt=""><figcaption><small data-t="j5s">Cocina</small><span data-t="j5">Columna de horno y microondas</span></figcaption></figure>
+   <figure><img loading="lazy" src="img/armario-blanco.webp" alt=""><figcaption><small data-t="j6s">Empotrado</small><span data-t="j6">De suelo a techo, aprovechando el hueco</span></figcaption></figure>
+  </div>
+  <p class="swipe" data-t="sw">Desliza →</p>
+ </div>
+</section>
+
+<section class="obra pad" id="obra">
+ <div class="wrap">
+  <span class="k" data-t="ok">Cada trabajo, avisado</span>
+  <h2 data-t="oh">El cliente sabe en qué punto está su armario. Sin llamar.</h2>
+  <p class="sub" data-t="os">Mensajes automáticos por WhatsApp en cada paso. José Antonio solo hace una foto; el resto sale solo. Y al terminar, pide la reseña.</p>
+  <div class="ob">
+   <ol class="tl" id="tl">
+    <li data-i="0"><span class="dot">01</span><b data-t="e1">Presupuesto recibido</b><span data-t="e1s">Medidas, acabado y foto, en un solo mensaje.</span></li>
+    <li data-i="1"><span class="dot">02</span><b data-t="e2">Visita para medir</b><span data-t="e2s">Recordatorio el día antes con la hora.</span></li>
+    <li data-i="2"><span class="dot">03</span><b data-t="e3">En el taller</b><span data-t="e3s">Una foto del trabajo a mitad y fecha de montaje.</span></li>
+    <li data-i="3"><span class="dot">04</span><b data-t="e4">Montado</b><span data-t="e4s">Foto final y, dos días después, la reseña.</span></li>
+   </ol>
+   <div class="phone" aria-live="polite">
+    <div class="bar"><i>TM</i><span><b>Tocar Maderas</b><small data-t="online">en línea</small></span></div>
+    <div class="chat" id="chat"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="pad rev" id="resenas">
+ <div class="wrap">
+  <span class="k rv" data-t="rk">Lo que dicen</span>
+  <h2 class="rv" data-t="rh">«Honesto y muy formal.»</h2>
+  <div class="score rv"><b>4,9</b><span><span class="st">★★★★★</span><br><span data-t="rs">43 reseñas en Google</span></span></div>
+  <div class="rv-grid">
+   <blockquote class="rv"><p data-t="v1">«Le pedimos un armario a medida y unas baldas de estantería y hemos quedado muy satisfechos con el resultado. José Antonio es de las personas que te inspiran confianza.»</p><footer><b>Chema</b><span data-t="ago1">hace un mes</span></footer><div class="rep"><b data-t="rp">Respuesta de José Antonio</b><span data-t="v1r">«Muchas gracias, otro diez para ti.»</span></div></blockquote>
+   <blockquote class="rv"><p data-t="v2">«Excelente profesional, honesto y muy formal. Le pedí arreglar una puerta en muy mal estado y la ha dejado como nueva. Ha respetado el presupuesto del principio.»</p><footer><b>Aurora Romero</b><span data-t="ago2">hace 8 meses</span></footer></blockquote>
+   <blockquote class="rv"><p data-t="v3">«Mi pareja y yo decidimos cambiar todas las puertas de nuestra casa. Un excelente y puntual trabajador. Repetiremos sin dudar.»</p><footer><b>Luis Serrano</b><span data-t="ago3">hace un año</span></footer></blockquote>
+   <blockquote class="rv"><p data-t="v4">«Ha sido rápido para hacernos el trabajo antes de Navidad. Lo recomiendo 100%.»</p><footer><b>Eva</b><span data-t="ago4">hace 11 meses</span></footer></blockquote>
+   <blockquote class="rv"><p data-t="v5">«Detallista, cumple con el presupuesto. El trabajo fue suelo completo y todas las puertas.»</p><footer><b>Alfonso Olinet</b><span data-t="ago5">hace 9 meses</span></footer></blockquote>
+   <blockquote class="rv"><p data-t="v6">«José Antonio es un gran profesional, atento y disponible. ¡Un lujo tenerlo en el barrio!»</p><footer><b>Yoann Gevaert</b><span data-t="ago6">hace 4 días</span></footer><div class="rep"><b data-t="rp">Respuesta de José Antonio</b><span data-t="v6r">«Un lujo es trabajar para clientes como usted.»</span></div></blockquote>
+  </div>
+ </div>
+</section>
+
+<section class="pad donde" id="donde">
+ <div class="wrap dn">
+  <div class="card rv">
+   <span class="k" data-t="dk">El taller</span>
+   <h2 data-t="dh">En el barrio, de toda la vida.</h2>
+   <ul>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>C. Ciudad Real, 28 · Málaga-Este, 29017</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t="hr">Abre a las 9:00</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>641 17 40 36 · WhatsApp</span></li>
+   </ul>
+   <a class="btn btn-d" href="#mide" data-t="dc">Pedir presupuesto</a>
+  </div>
+  <div class="map rv"><iframe loading="lazy" title="Mapa" src="https://www.google.com/maps?q=36.7221673,-4.3496037&z=16&output=embed"></iframe></div>
+ </div>
+</section>
+
+<section class="pad" style="padding-top:0" id="propuesta">
+ <div class="wrap"><div class="prop rv">
+  <span class="k" data-t="xk">Boceto preparado por Nokoko para Tocar Maderas</span>
+  <h2 data-t="xh">43 clientes encantados y ni una web. Esto es lo que te traerían los siguientes.</h2>
+  <div class="pg">
+   <div><b data-t="x1">Web propia ES/EN</b><span data-t="x1s">Para salir cuando alguien busca «carpintero en Málaga» en Google, también extranjeros de la zona.</span></div>
+   <div><b data-t="x2">Presupuesto con foto</b><span data-t="x2s">El cliente manda medidas, acabado y foto: tú contestas sin desplazarte a medir para nada.</span></div>
+   <div><b data-t="x3">Avisos de obra</b><span data-t="x3s">Mensajes automáticos en cada paso: menos llamadas de «¿cómo va lo mío?».</span></div>
+   <div><b data-t="x4">Reseñas solas</b><span data-t="x4s">Al montar, se pide la reseña con el enlace directo. Sin acordarte tú.</span></div>
+  </div>
+  <div class="nums">
+   <div><b>≈12 h</b><span data-t="y1">al mes en visitas para medir trabajos que luego no salen</span></div>
+   <div><b>0</b><span data-t="y2">presupuestos perdidos por no poder coger el teléfono en el taller</span></div>
+   <div><b>+1</b><span data-t="y3">canal nuevo: gente que busca carpintero en Google y hoy no te encuentra</span></div>
+  </div>
+  <a class="btn btn-l" id="waBtn" href="#" target="_blank" rel="noopener"><span data-t="xc">Hablarlo con Romeo por WhatsApp</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+ </div></div>
+</section>
+
+<!-- nokoko:privacidad -->
+<section class="nk-priv" aria-label="Privacidad">
+<style>
+.nk-priv{max-width:1100px;margin:0 auto;padding:44px 22px 28px;box-sizing:border-box;font-size:15px;line-height:1.55}
+.nk-priv .nk-in{display:flex;gap:16px;align-items:flex-start;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent);border-radius:18px;padding:20px 22px}
+.nk-priv .nk-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,currentColor 9%,transparent)}
+.nk-priv .nk-ic svg{width:20px;height:20px}
+.nk-priv b{display:block;font-size:16px;margin-bottom:4px}
+.nk-priv p{margin:0;opacity:.82;max-width:72ch}
+@media (max-width:480px){.nk-priv{padding:32px 16px 20px;font-size:14px}.nk-priv .nk-in{padding:16px;gap:12px}.nk-priv .nk-ic{width:34px;height:34px}}
+</style>
+<div class="nk-in">
+<span class="nk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
+<div><b class="nk-t">Propuesta privada</b><p class="nk-p">Esta página es un boceto preparado solo para vosotros. No aparece en Google ni está enlazada desde ninguna otra web: solo se puede abrir con el enlace privado que os hemos enviado, así que únicamente la veis vosotros y quien la ha creado. No la compartimos con nadie; si vosotros reenviáis el enlace, quien lo reciba también podrá verla.</p></div>
+</div>
+<script>
+(function(){var T={es:["Propuesta privada","Esta página es un boceto preparado solo para vosotros. No aparece en Google ni está enlazada desde ninguna otra web: solo se puede abrir con el enlace privado que os hemos enviado, así que únicamente la veis vosotros y quien la ha creado. No la compartimos con nadie; si vosotros reenviáis el enlace, quien lo reciba también podrá verla."],en:["Private proposal","This page is a draft made only for you. It isn't on Google or linked from any other website: it can only be opened with the private link we sent you, so only you and its creator can see it. We don't share it with anyone; if you forward the link, whoever receives it will be able to see it too."]};
+var s=document.currentScript.closest('.nk-priv');function u(){var l=(document.documentElement.lang||'es').slice(0,2)==='en'?'en':'es';s.querySelector('.nk-t').textContent=T[l][0];s.querySelector('.nk-p').textContent=T[l][1];s.setAttribute('aria-label',l==='en'?'Privacy':'Privacidad');}
+u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();
+</script>
+</section>
+<!-- /nokoko:privacidad -->
+
+<footer class="ft"><span data-t="fo">Boceto de propuesta. No es la web oficial de Tocar Maderas. Reseñas y fotos tomadas de su ficha pública de Google.</span></footer>
+
+<div class="badge"><b data-t="bd">Boceto de propuesta · por Nokoko</b><a href="#propuesta" data-t="bdc">Me interesa</a></div>
+
+<script>
+const D={
+es:{lg:"Carpintería · Málaga",hc:"4,9 en Google · 43 reseñas",h1:"Toca madera.<br><em>Y que quede para siempre.</em>",hl:"Puertas, armarios a medida y baldas en Málaga-Este. Te lo hace José Antonio, el mismo que contesta cada reseña, y cumple el presupuesto que te da.",c1:"Presupuesto con tus medidas",c2:"Ver trabajos",pk:"Toca aquí: toc, toc",pks:"Pino, roble o nogal: suena distinto. José Antonio lo sabe a la primera.",
+t1:"nota media en Google",t2:"reseñas, 42 de cinco estrellas",t3:"reseñas hablan de sus puertas",t4b:"Él",t4:"contesta en persona sus reseñas",
+sk:"Lo que hace",sh:"Madera a medida, de la puerta a la última balda.",sp:"Todo lo que sus clientes cuentan en Google, ordenado para que quien busca carpintero en Málaga lo vea en diez segundos.",tg1:"Lo más pedido",
+s1:"Puertas de interior",s1p:"Cambio de todas las puertas de casa, colocación y arreglo de las que están en mal estado, «como nuevas».",s2:"Armarios a medida",s2p:"Empotrados de suelo a techo, correderas con espejo y el interior completo, paredes incluidas.",s3:"Cocinas y columnas",s3p:"Muebles de cocina, columnas de horno y microondas, frentes lacados y encimera.",s4:"Escaleras y peldaños",s4p:"Peldaños de madera maciza sobre estructura, a la medida de tu hueco.",s5:"Baldas y estanterías",s5p:"Baldas a medida para ese rincón que no encaja con nada de tienda.",s6:"Corte al momento",s6p:"¿Necesitas cortar unos tableros? Pásate por el taller de la calle Ciudad Real y te atiende en el momento.",
+mk:"Presupuesto en 1 minuto",mh:"Mide, haz una foto y listo.",ms:"Hoy, para pedir presupuesto hay que llamar y quedar para que venga a medir. Aquí el cliente elige el trabajo, mueve las medidas y manda una foto: a José Antonio le llega todo ordenado por WhatsApp.",
+q1:"¿Qué necesitas?",o1:"Armario",o2:"Puerta",o3:"Baldas",o4:"Arreglar algo",q2:"Medidas aproximadas",w:"Ancho",hgt:"Alto",hj:"Hojas",q3:"Acabado",f1:"Lacado blanco",f2:"Roble",f3:"Nogal",f4:"Con espejo",q4:"Una foto del sitio",ft:"Hacer o subir foto",fts:"Del hueco, la puerta o el armario que quieras cambiar",fok:"Foto lista",
+r1:"Trabajo",r2:"Medidas",r3:"Acabado",r4:"Foto",yes:"Sí",snd:"Enviar a José Antonio",nt:"Le llega con las medidas, el acabado y tu foto. Él te contesta con el presupuesto cerrado.",
+jk:"Trabajos reales",jh:"Hecho en casas de Málaga.",j1s:"Cocina",j1:"Frentes lacados sin tiradores y encimera tipo mármol",j2s:"Puertas",j2:"Todas las puertas de la casa, lacadas en blanco",j3s:"Escalera",j3:"Peldaños de madera maciza",j4s:"Armario",j4:"Corredera con espejo y madera",j5s:"Cocina",j5:"Columna de horno y microondas",j6s:"Empotrado",j6:"De suelo a techo, aprovechando el hueco",sw:"Desliza →",
+ok:"Cada trabajo, avisado",oh:"El cliente sabe en qué punto está su armario. Sin llamar.",os:"Mensajes automáticos por WhatsApp en cada paso. José Antonio solo hace una foto; el resto sale solo. Y al terminar, pide la reseña.",
+e1:"Presupuesto recibido",e1s:"Medidas, acabado y foto, en un solo mensaje.",e2:"Visita para medir",e2s:"Recordatorio el día antes con la hora.",e3:"En el taller",e3s:"Una foto del trabajo a mitad y fecha de montaje.",e4:"Montado",e4s:"Foto final y, dos días después, la reseña.",online:"en línea",
+rk:"Lo que dicen",rh:"«Honesto y muy formal.»",rs:"43 reseñas en Google",rp:"Respuesta de José Antonio",
+v1:"«Le pedimos un armario a medida y unas baldas de estantería y hemos quedado muy satisfechos con el resultado. José Antonio es de las personas que te inspiran confianza.»",v1r:"«Muchas gracias, otro diez para ti.»",v2:"«Excelente profesional, honesto y muy formal. Le pedí arreglar una puerta en muy mal estado y la ha dejado como nueva. Ha respetado el presupuesto del principio.»",v3:"«Mi pareja y yo decidimos cambiar todas las puertas de nuestra casa. Un excelente y puntual trabajador. Repetiremos sin dudar.»",v4:"«Ha sido rápido para hacernos el trabajo antes de Navidad. Lo recomiendo 100%.»",v5:"«Detallista, cumple con el presupuesto. El trabajo fue suelo completo y todas las puertas.»",v6:"«José Antonio es un gran profesional, atento y disponible. ¡Un lujo tenerlo en el barrio!»",v6r:"«Un lujo es trabajar para clientes como usted.»",
+ago1:"hace un mes",ago2:"hace 8 meses",ago3:"hace un año",ago4:"hace 11 meses",ago5:"hace 9 meses",ago6:"hace 4 días",
+dk:"El taller",dh:"En el barrio, de toda la vida.",hr:"Abre a las 9:00",dc:"Pedir presupuesto",
+xk:"Boceto preparado por Nokoko para Tocar Maderas",xh:"43 clientes encantados y ni una web. Esto es lo que te traerían los siguientes.",x1:"Web propia ES/EN",x1s:"Para salir cuando alguien busca «carpintero en Málaga» en Google, también extranjeros de la zona.",x2:"Presupuesto con foto",x2s:"El cliente manda medidas, acabado y foto: tú contestas sin desplazarte a medir para nada.",x3:"Avisos de obra",x3s:"Mensajes automáticos en cada paso: menos llamadas de «¿cómo va lo mío?».",x4:"Reseñas solas",x4s:"Al montar, se pide la reseña con el enlace directo. Sin acordarte tú.",
+y1:"al mes en visitas para medir trabajos que luego no salen",y2:"presupuestos perdidos por no poder coger el teléfono en el taller",y3:"canal nuevo: gente que busca carpintero en Google y hoy no te encuentra",xc:"Hablarlo con Romeo por WhatsApp",
+fo:"Boceto de propuesta. No es la web oficial de Tocar Maderas. Reseñas y fotos tomadas de su ficha pública de Google.",bd:"Boceto de propuesta · por Nokoko",bdc:"Me interesa",
+wa:"Hola Romeo, he visto el boceto para Tocar Maderas y me gustaría hablarlo.",
+pkHits:["Toc, toc. Suena a madera buena.","Roble: suena grave y lleno.","Esto no es aglomerado. Se nota.","Toca madera: que te dure toda la vida."],
+cfgMsg:"Hola José Antonio, quiero presupuesto:",cfgT:"Trabajo",cfgM:"Medidas",cfgH:"hojas",cfgA:"Acabado",cfgF:"Te mando una foto ahora.",
+chat:[
+[["in","Hola, quiero un armario de 200 × 250 cm, lacado blanco, 2 hojas. Te mando foto del hueco.","10:12",1],["out","¡Recibido! Con estas medidas te paso el presupuesto cerrado esta tarde. José Antonio.","10:13"]],
+[["out","Hola Aurora, te recuerdo que mañana a las 9:30 paso a medir el armario. Si no te viene bien, contesta con otra hora.","Lun 18:00"],["in","Perfecto, aquí estaré 👍","Lun 18:04"]],
+[["out","Tu armario ya está en el taller. Así va:","Mié 12:40",2],["out","Montaje previsto: viernes a las 9:00.","Mié 12:40"]],
+[["out","¡Montado! Ha quedado así:","Vie 13:15",3],["out","Si te ha gustado, me ayudas mucho con una reseña en Google (30 segundos): g.page/tocar-maderas","Dom 11:00"],["in","¡Hecha! Ha quedado perfecto, gracias.","Dom 11:20"]]
+]},
+en:{lg:"Carpentry · Málaga",hc:"4.9 on Google · 43 reviews",h1:"Knock on wood.<br><em>Made to last a lifetime.</em>",hl:"Doors, made-to-measure wardrobes and shelving in east Málaga. Made by José Antonio himself, the same man who answers every review, and he sticks to the quote he gives you.",c1:"Get a quote with your sizes",c2:"See our work",pk:"Tap here: knock, knock",pks:"Pine, oak or walnut: each sounds different. José Antonio can tell right away.",
+t1:"average rating on Google",t2:"reviews, 42 of them five-star",t3:"reviews mention his doors",t4b:"Him",t4:"answers his reviews in person",
+sk:"What he does",sh:"Made-to-measure wood, from the door to the last shelf.",sp:"Everything his customers say on Google, laid out so anyone looking for a carpenter in Málaga gets it in ten seconds.",tg1:"Most requested",
+s1:"Interior doors",s1p:"Replacing every door in the house, fitting, and repairing worn-out ones until they look new.",s2:"Fitted wardrobes",s2p:"Floor-to-ceiling built-ins, mirrored sliding doors and the full interior, walls included.",s3:"Kitchens and tall units",s3p:"Kitchen units, oven and microwave towers, lacquered fronts and worktops.",s4:"Stairs and treads",s4p:"Solid-wood treads on a frame, made to fit your space.",s5:"Shelves and shelving",s5p:"Custom shelves for that corner nothing from a shop will fit.",s6:"Cut while you wait",s6p:"Need a few boards cut? Drop by the workshop on Calle Ciudad Real and he'll do it on the spot.",
+mk:"Quote in 1 minute",mh:"Measure, snap a photo, done.",ms:"Today, getting a quote means calling and waiting for a visit to measure. Here the customer picks the job, slides the sizes and sends a photo: José Antonio gets it all, neatly, on WhatsApp.",
+q1:"What do you need?",o1:"Wardrobe",o2:"Door",o3:"Shelves",o4:"Fix something",q2:"Approximate size",w:"Width",hgt:"Height",hj:"Doors",q3:"Finish",f1:"White lacquer",f2:"Oak",f3:"Walnut",f4:"With mirror",q4:"A photo of the space",ft:"Take or upload a photo",fts:"Of the space, door or wardrobe you want to change",fok:"Photo ready",
+r1:"Job",r2:"Size",r3:"Finish",r4:"Photo",yes:"Yes",snd:"Send to José Antonio",nt:"He gets your sizes, finish and photo, and replies with a fixed quote.",
+jk:"Real jobs",jh:"Made in Málaga homes.",j1s:"Kitchen",j1:"Handle-less lacquered fronts and marble-look worktop",j2s:"Doors",j2:"Every door in the house, white lacquer",j3s:"Staircase",j3:"Solid-wood treads",j4s:"Wardrobe",j4:"Sliding doors with mirror and wood",j5s:"Kitchen",j5:"Oven and microwave tower",j6s:"Built-in",j6:"Floor to ceiling, using every inch",sw:"Swipe →",
+ok:"Every job, kept in the loop",oh:"Customers know where their wardrobe is. No calls needed.",os:"Automatic WhatsApp messages at each step. José Antonio just takes a photo; the rest goes out on its own. And when it's done, it asks for the review.",
+e1:"Quote request in",e1s:"Sizes, finish and photo in a single message.",e2:"Measuring visit",e2s:"Reminder the day before, with the time.",e3:"In the workshop",e3s:"A progress photo and the fitting date.",e4:"Fitted",e4s:"Final photo and, two days later, the review.",online:"online",
+rk:"What people say",rh:"“Honest and very reliable.”",rs:"43 reviews on Google",rp:"José Antonio's reply",
+v1:"“We asked him for a fitted wardrobe and some shelves and we're very happy with the result. José Antonio is one of those people you trust straight away.”",v1r:"“Thank you so much, another ten for you.”",v2:"“Excellent professional, honest and very reliable. I asked him to repair a door in very bad shape and it looks brand new. He kept to the original quote.”",v3:"“My partner and I decided to change every door in our house. An excellent, punctual worker. We'll definitely come back.”",v4:"“He was quick to get the job done before Christmas. 100% recommended.”",v5:"“Detail-oriented and sticks to the quote. The job was a full floor and every door.”",v6:"“José Antonio is a great professional, attentive and available. Lucky to have him in the neighbourhood!”",v6r:"“The luck is working for customers like you.”",
+ago1:"a month ago",ago2:"8 months ago",ago3:"a year ago",ago4:"11 months ago",ago5:"9 months ago",ago6:"4 days ago",
+dk:"The workshop",dh:"Right in the neighbourhood.",hr:"Opens at 9:00",dc:"Get a quote",
+xk:"Draft prepared by Nokoko for Tocar Maderas",xh:"43 happy customers and no website. This is what would bring you the next ones.",x1:"Your own site ES/EN",x1s:"So you show up when someone searches “carpenter in Málaga”, including foreign residents nearby.",x2:"Quote by photo",x2s:"Customers send sizes, finish and a photo: you reply without driving out to measure for nothing.",x3:"Job updates",x3s:"Automatic messages at every step: fewer “how's mine going?” calls.",x4:"Reviews on autopilot",x4s:"After fitting, it asks for the review with a direct link. No need to remember.",
+y1:"a month spent on measuring visits for jobs that never happen",y2:"quotes lost because you couldn't pick up the phone in the workshop",y3:"new channel: people searching for a carpenter on Google who can't find you today",xc:"Talk it over with Romeo on WhatsApp",
+fo:"Proposal draft. Not the official Tocar Maderas website. Reviews and photos taken from their public Google listing.",bd:"Proposal draft · by Nokoko",bdc:"I'm interested",
+wa:"Hi Romeo, I've seen the draft for Tocar Maderas and I'd like to talk about it.",
+pkHits:["Knock, knock. That's good wood.","Oak: deep and full.","This isn't chipboard. You can tell.","Knock on wood: may it last forever."],
+cfgMsg:"Hi José Antonio, I'd like a quote:",cfgT:"Job",cfgM:"Size",cfgH:"doors",cfgA:"Finish",cfgF:"I'll send you a photo now.",
+chat:[
+[["in","Hi, I'd like a 200 × 250 cm wardrobe, white lacquer, 2 doors. Sending a photo of the space.","10:12",1],["out","Got it! With these sizes I'll send you a fixed quote this afternoon. José Antonio.","10:13"]],
+[["out","Hi Aurora, just a reminder that I'll come by tomorrow at 9:30 to measure the wardrobe. If that's not good, reply with another time.","Mon 18:00"],["in","Perfect, I'll be here 👍","Mon 18:04"]],
+[["out","Your wardrobe is in the workshop. Here's how it's going:","Wed 12:40",2],["out","Fitting planned for Friday at 9:00.","Wed 12:40"]],
+[["out","All fitted! Here's how it looks:","Fri 13:15",3],["out","If you liked it, a Google review would help me a lot (30 seconds): g.page/tocar-maderas","Sun 11:00"],["in","Done! It's perfect, thank you.","Sun 11:20"]]
+]}};
+const ROMEO="34625494511";
+let L=(navigator.language||"es").toLowerCase().startsWith("es")?"es":"en";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const st={tipo:"armario",an:200,al:250,hj:2,fin:"blanco",col:"#F3F1EC",foto:false};
+const names={es:{armario:"Armario",puerta:"Puerta",baldas:"Baldas",arreglo:"Arreglo",blanco:"Lacado blanco",roble:"Roble",nogal:"Nogal",espejo:"Con espejo"},en:{armario:"Wardrobe",puerta:"Door",baldas:"Shelves",arreglo:"Repair",blanco:"White lacquer",roble:"Oak",nogal:"Walnut",espejo:"With mirror"}};
+function setLang(l){L=l;document.documentElement.lang=l;$$("[data-t]").forEach(e=>{const v=D[l][e.dataset.t];if(v!==undefined)e.innerHTML=v});
+ $$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+ $("#waBtn").href="https://wa.me/"+ROMEO+"?text="+encodeURIComponent(D[l].wa);
+ if(st.foto)$("#fotoL b").textContent=D[l].fok;
+ draw();runChat(cur,true);}
+$$(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+addEventListener("scroll",()=>$("#top").classList.toggle("solid",scrollY>40),{passive:true});
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+$$(".rv").forEach(e=>io.observe(e));
+/* knock */
+let ac,hits=0;function knock(x,y){
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;
+  [0,.16].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();o.type="triangle";o.frequency.setValueAtTime(190,t+d);o.frequency.exponentialRampToValueAtTime(90,t+d+.09);
+   f.type="lowpass";f.frequency.value=900;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.7,t+d+.005);g.gain.exponentialRampToValueAtTime(.0001,t+d+.12);
+   o.connect(f).connect(g).connect(ac.destination);o.start(t+d);o.stop(t+d+.14);});}catch(e){}
+ const p=$("#plank"),r=p.getBoundingClientRect();
+ const rx=(x??r.left+r.width/2)-r.left,ry=(y??r.top+r.height/2)-r.top;
+ const ring=document.createElement("span");ring.className="ring";ring.style.left=rx+"px";ring.style.top=ry+"px";p.appendChild(ring);setTimeout(()=>ring.remove(),720);
+ const tc=document.createElement("span");tc.className="toc";tc.textContent="toc";tc.style.left=rx+"px";tc.style.top=(ry-10)+"px";p.appendChild(tc);setTimeout(()=>tc.remove(),900);
+ p.classList.remove("hit");void p.offsetWidth;p.classList.add("hit");
+ $("#pkx").textContent=D[L].pkHits[hits++%D[L].pkHits.length];
+ if(navigator.vibrate)navigator.vibrate(18);}
+$("#plank").addEventListener("pointerdown",e=>knock(e.clientX,e.clientY));
+$("#plank").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();knock()}});
+/* configurador */
+function draw(){
+ const s=$("#plano"),W=300,H=300,pad=36;
+ const isDoor=st.tipo==="puerta",isSh=st.tipo==="baldas";
+ const an=st.an,al=st.al,sc=Math.min((W-pad*2)/an,(H-pad*2)/al);
+ const w=an*sc,h=al*sc,x=(W-w)/2,y=(H-h)/2;
+ const c=st.col,dark=st.fin==="nogal";
+ const line=dark?"#3a2416":"#2A1F18";
+ let g=`<defs><pattern id="veta" width="40" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 C10 2 22 10 40 5" stroke="${dark?'#4b2f1f':'#a9804f'}" stroke-width=".7" fill="none" opacity="${st.fin==='roble'||dark?'.55':'0'}"/></pattern>
+ <linearGradient id="esp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1F6F8"/><stop offset=".5" stop-color="#C9D6DC"/><stop offset=".52" stop-color="#E4ECEF"/><stop offset="1" stop-color="#AFC1C9"/></linearGradient></defs>`;
+ // floor
+ g+=`<line x1="10" y1="${y+h}" x2="290" y2="${y+h}" stroke="#cbbca6" stroke-width="2"/>`;
+ const fill=st.fin==="espejo"?"url(#esp)":c;
+ if(isSh){const n=Math.max(2,Math.round(al/45));g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#d8cbb8" stroke-dasharray="4 4"/>`;
+  for(let i=1;i<=n;i++){const yy=y+h*i/(n+1);g+=`<rect x="${x}" y="${yy-4}" width="${w}" height="8" rx="2" fill="${st.fin==='espejo'?'#C99A63':c}" stroke="${line}" stroke-width="1.2"/><rect x="${x}" y="${yy-4}" width="${w}" height="8" fill="url(#veta)"/>`;}
+ }else{
+  g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${fill}" stroke="${line}" stroke-width="2"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#veta)"/>`;
+  const n=isDoor?1:st.hj;
+  for(let i=1;i<n;i++){const xx=x+w*i/n;g+=`<line x1="${xx}" y1="${y}" x2="${xx}" y2="${y+h}" stroke="${line}" stroke-width="1.6"/>`;}
+  for(let i=0;i<n;i++){const cx=x+w*(i+.5)/n,hx=n===1?x+w-10:(i%2? x+w*i/n+8 : x+w*(i+1)/n-8);
+   g+=`<rect x="${hx-2}" y="${y+h*.46}" width="4" height="${Math.max(16,h*.09)}" rx="2" fill="${dark?'#e9d9c4':'#2A1F18'}"/>`;}
+  if(st.tipo==="arreglo")g+=`<path d="M${x+w*.2} ${y+h*.3} l14 10 -8 6 16 12" stroke="#D5482A" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+ }
+ // cotas
+ const red="#D5482A";
+ g+=`<g stroke="${red}" stroke-width="1.4"><line x1="${x}" y1="${y-16}" x2="${x+w}" y2="${y-16}"/><line x1="${x}" y1="${y-22}" x2="${x}" y2="${y-10}"/><line x1="${x+w}" y1="${y-22}" x2="${x+w}" y2="${y-10}"/>
+ <line x1="${x+w+16}" y1="${y}" x2="${x+w+16}" y2="${y+h}"/><line x1="${x+w+10}" y1="${y}" x2="${x+w+22}" y2="${y}"/><line x1="${x+w+10}" y1="${y+h}" x2="${x+w+22}" y2="${y+h}"/></g>
+ <g font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="${red}"><rect x="${x+w/2-28}" y="${y-25}" width="56" height="16" fill="#FBF8F2"/><text x="${x+w/2}" y="${y-13}" text-anchor="middle">${an} cm</text>
+ <g transform="translate(${x+w+16} ${y+h/2}) rotate(-90)"><rect x="-28" y="-9" width="56" height="16" fill="#FBF8F2"/><text x="0" y="3" text-anchor="middle">${al} cm</text></g></g>`;
+ s.innerHTML=g;
+ $("#rT").textContent=names[L][st.tipo];$("#rM").textContent=an+" × "+al;$("#rA").textContent=names[L][st.fin];$("#rF").textContent=st.foto?D[L].yes:"—";
+ $("#ano").textContent=an+" cm";$("#alo").textContent=al+" cm";$("#hjo").textContent=st.hj;
+ $("#hjrow").style.display=(st.tipo==="armario")?"":"none";
+ const m=D[L];let msg=`${m.cfgMsg}\n• ${m.cfgT}: ${names[L][st.tipo]}\n• ${m.cfgM}: ${an} × ${al} cm`+(st.tipo==="armario"?` (${st.hj} ${m.cfgH})`:"")+`\n• ${m.cfgA}: ${names[L][st.fin]}`+(st.foto?`\n${m.cfgF}`:"");
+ $("#sendCfg").href="https://wa.me/"+ROMEO+"?text="+encodeURIComponent(msg);
+}
+$$("#tipo button").forEach(b=>b.onclick=()=>{$$("#tipo button").forEach(x=>x.classList.remove("on"));b.classList.add("on");st.tipo=b.dataset.v;
+ if(st.tipo==="puerta"){st.an=80;st.al=205;$("#an").value=80;$("#al").value=205}
+ else if(st.tipo==="baldas"){st.an=120;st.al=180;$("#an").value=120;$("#al").value=180}
+ else if(st.tipo==="armario"){st.an=200;st.al=250;$("#an").value=200;$("#al").value=250}
+ draw();});
+["an","al","hj"].forEach(k=>$("#"+k).addEventListener("input",e=>{st[k]=+e.target.value;draw()}));
+$$("#fin button").forEach(b=>b.onclick=()=>{$$("#fin button").forEach(x=>x.classList.remove("on"));b.classList.add("on");st.fin=b.dataset.v;st.col=b.dataset.c;draw();});
+$("#fotoI").addEventListener("change",e=>{if(e.target.files&&e.target.files[0]){st.foto=true;$("#fotoL").classList.add("ok");$("#fotoL b").textContent=D[L].fok;draw();}});
+/* chat */
+const imgs=[null,"img/armario-blanco.webp","img/armario-espejo.webp","img/columna.webp"];
+let cur=0,tmr=[],auto=null;
+function runChat(i,instant){tmr.forEach(clearTimeout);tmr=[];cur=i;const c=$("#chat");c.innerHTML="";
+ $$("#tl li").forEach(li=>li.classList.toggle("on",+li.dataset.i<=i));
+ D[L].chat[i].forEach((m,k)=>{tmr.push(setTimeout(()=>{const d=document.createElement("div");d.className="msg "+m[0];
+  d.innerHTML=(m[3]?`<span class="att"><img src="${imgs[m[3]]}" alt=""></span>`:"")+m[1].replace(/</g,"&lt;")+`<time>${m[2]}</time>`;c.appendChild(d)},instant?0:450+k*900))});}
+$$("#tl li").forEach(li=>li.onclick=()=>{clearInterval(auto);runChat(+li.dataset.i)});
+const obIo=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!auto){runChat(0);auto=setInterval(()=>runChat((cur+1)%4),5200)}})},{threshold:.3});
+obIo.observe($("#obra"));
+setLang(L);
+</script>
+</body>
+</html>
