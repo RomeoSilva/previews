@@ -187,3 +187,7 @@ em{font-style:normal;color:var(--lime)}
   .pill{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;font-size:12px;bottom:12px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 6-dic: arreglo móvil estrecho (360 px): el título y los botones de la portada no caben */
+@media(max-width:600px){.h-in{align-self:stretch;width:100%;min-width:0;max-width:100%}.hero h1{font-size:min(84px,21.5vw)}.h-cta .btn{flex:1 1 auto}}
+html,body{overflow-x:clip}
