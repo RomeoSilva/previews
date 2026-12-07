@@ -129,7 +129,7 @@ h3{font-size:28px}
 .m{max-width:85%;padding:8px 11px 6px;border-radius:12px;font-size:13.5px;line-height:1.45;background:#fff;align-self:flex-start;border-top-left-radius:3px}
 .m.u{align-self:flex-end;background:#D9F5C8;border-top-left-radius:12px;border-top-right-radius:3px}
 .m small{display:block;text-align:right;font-size:10px;color:#7B857F}
-.m .ph{height:120px;border-radius:9px;margin-bottom:6px;background:radial-gradient(circle at 30% 40%,#3D5BD9 0 18%,transparent 19%),radial-gradient(circle at 55% 30%,#E9DFCF 0 16%,transparent 17%),radial-gradient(circle at 70% 55%,#3D5BD9 0 15%,transparent 16%),radial-gradient(circle at 45% 62%,#fff 0 14%,transparent 15%),linear-gradient(160deg,#355C44,#24412F)}
+.m .ph{height:150px;border-radius:9px;margin-bottom:6px}
 .m .vid{position:relative}.m .vid:after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:26px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
 
 /* FECHAS */
@@ -184,7 +184,7 @@ h3{font-size:28px}
 .prop .k{color:#DDE4FF}
 .prop h2{font-size:clamp(38px,4.6vw,64px);max-width:16ch;margin-top:12px}
 .prop h2 em{color:var(--kraft)}
-.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.pg{display:grid;gap:12px;margin-top:30px}
 .pg div{background:rgba(255,255,255,.12);border-radius:18px;padding:16px}
 .pg b{display:block;font-size:16.5px;margin-bottom:6px}
 .pg span{font-size:14px;opacity:.9}
@@ -206,7 +206,7 @@ footer p{max-width:72ch}
  .prev{position:relative;top:0}
  .ev{grid-template-columns:1fr 1fr}
  .rgrid{grid-template-columns:1fr 1fr}
- .pg{grid-template-columns:1fr 1fr}
+ 
  .bq{max-width:420px}
 }
 @media (max-width:640px){
@@ -216,7 +216,7 @@ footer p{max-width:72ch}
  .hero{padding-top:92px}
  .hero:before{width:120vw;height:120vw;right:-50vw;top:auto;bottom:-10vh}
  .hs{gap:20px}.hs b{font-size:32px}
- .rgrid,.shops,.nums,.pg{grid-template-columns:1fr}
+ .rgrid,.shops,.nums{grid-template-columns:1fr}
  .ev{grid-template-columns:1fr}
  .evc{min-height:150px}
  .dte{grid-template-columns:56px minmax(0,1fr)}.dte em{grid-column:2;justify-self:start}
@@ -226,6 +226,35 @@ footer p{max-width:72ch}
  .badge{left:10px;right:10px;bottom:10px;justify-content:space-between;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv,.hero h1 span,.hero .lead,.hcta,.hs,.tagcard,.clock{opacity:1;transform:none}.stem{stroke-dashoffset:0}.bloom{transform:none}}
+
+/* FOTOS REALES */
+.arch{position:relative;border-radius:260px 260px 28px 28px;overflow:hidden;aspect-ratio:4/5;background:var(--kraft);box-shadow:0 40px 80px -40px rgba(36,65,47,.6)}
+.arch img,.pvimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}
+.arch img.on,.pvimg img.on{opacity:1}
+.arch img.on{animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+.pvimg{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1/1;background:#fff;margin:0 auto}
+.pvimg img{transition:opacity .6s ease,transform .6s ease}
+.m .ph{background-size:cover;background-position:center;background-image:var(--img)}
+.evc:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 20%,rgba(20,30,22,.82));z-index:-1}
+.evc .evi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s}
+.evc:hover .evi{transform:scale(1.06)}
+.evc{isolation:isolate}
+.evc:before{display:none}
+.rp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.rp ul{list-style:none;display:grid;gap:12px;margin-top:22px}
+.rp li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;font-size:16px}
+.rp li i{width:30px;height:30px;border-radius:50%;background:var(--tallo);color:var(--kraft);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}
+.rp li b{display:block}.rp li span{color:var(--mute);font-size:14.5px}
+.rph{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rph .phone{width:100%}
+.rph .msgs{min-height:380px;padding:12px 10px}
+.rph .m{font-size:12.5px}
+.rph .scr{border-radius:26px}
+.m .btns{display:flex;gap:6px;margin-top:6px}.m .btns b{flex:1;text-align:center;background:#E8F2EA;color:var(--tallo);border-radius:8px;padding:5px 4px;font-size:12px}
+@media (max-width:900px){.rp{grid-template-columns:1fr}}
+@media (max-width:640px){.rph{grid-template-columns:1fr}.rph .msgs{min-height:300px}}
+.pg{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 </style>
 </head>
 <body>
@@ -247,23 +276,7 @@ footer p{max-width:72ch}
    <div class="hs"><div><b>4,8</b><small data-t="s1">247 reseñas · Alameda</small></div><div><b>4,9</b><small data-t="s2">72 reseñas · El Perchel</small></div><div><b data-t="s3b">Hoy</b><small data-t="s3">entrega en el día</small></div></div>
   </div>
   <div class="bq">
-   <svg viewBox="0 0 520 600" aria-hidden="true"><g class="sway">
-    <path class="stem" d="M260 560 C 250 420, 200 300, 150 190" stroke="#355C44" stroke-width="5" fill="none"/>
-    <path class="stem" d="M260 560 C 262 400, 255 260, 262 150" stroke="#355C44" stroke-width="5" fill="none" style="animation-delay:.15s"/>
-    <path class="stem" d="M260 560 C 280 420, 330 300, 380 205" stroke="#355C44" stroke-width="5" fill="none" style="animation-delay:.3s"/>
-    <path class="stem" d="M260 560 C 240 440, 170 380, 110 330" stroke="#355C44" stroke-width="5" fill="none" style="animation-delay:.45s"/>
-    <path class="stem" d="M260 560 C 285 450, 360 380, 420 345" stroke="#355C44" stroke-width="5" fill="none" style="animation-delay:.6s"/>
-    <g class="bloom" style="animation-delay:1.2s"><path d="M150 190c-30-40 10-70 0-90 30 10 60 40 30 80 40-20 70 20 40 40-20 20-60 10-70-30z" fill="#355C44" opacity=".25"/></g>
-    <g class="bloom" style="animation-delay:1.3s"><circle cx="150" cy="185" r="44" fill="#3D5BD9"/><circle cx="150" cy="185" r="30" fill="#5B76E8"/><circle cx="150" cy="185" r="14" fill="#2C46B8"/></g>
-    <g class="bloom" style="animation-delay:1.45s"><circle cx="262" cy="140" r="50" fill="#FAF7F1" stroke="#E3DACB" stroke-width="3"/><circle cx="262" cy="140" r="34" fill="#fff" stroke="#E9DFCF" stroke-width="3"/><circle cx="262" cy="140" r="12" fill="#E9DFCF"/></g>
-    <g class="bloom" style="animation-delay:1.6s"><circle cx="380" cy="200" r="42" fill="#3D5BD9"/><circle cx="380" cy="200" r="27" fill="#5B76E8"/><circle cx="380" cy="200" r="11" fill="#2C46B8"/></g>
-    <g class="bloom" style="animation-delay:1.75s"><circle cx="110" cy="330" r="30" fill="#D9442E"/><circle cx="110" cy="330" r="16" fill="#F06A52"/></g>
-    <g class="bloom" style="animation-delay:1.85s"><circle cx="420" cy="345" r="30" fill="#FAF7F1" stroke="#E3DACB" stroke-width="3"/><circle cx="420" cy="345" r="12" fill="#E9DFCF"/></g>
-    <g class="bloom" style="animation-delay:1.95s"><ellipse cx="205" cy="275" rx="26" ry="12" fill="#355C44" transform="rotate(-30 205 275)"/><ellipse cx="318" cy="285" rx="26" ry="12" fill="#355C44" transform="rotate(30 318 285)"/><ellipse cx="200" cy="390" rx="28" ry="12" fill="#24412F" transform="rotate(20 200 390)"/></g>
-    <path d="M190 470 L330 470 L300 590 L220 590 Z" fill="#E9DFCF" stroke="#D3C6B0" stroke-width="2"/>
-    <path d="M190 470 L260 500 L330 470" fill="none" stroke="#D3C6B0" stroke-width="2"/>
-    <path d="M232 520 q28 18 56 0" stroke="#3D5BD9" stroke-width="5" fill="none" stroke-linecap="round"/>
-   </g></svg>
+   <div class="arch" id="arch"><img src="img/rojo.webp" alt="Ramo de rosas rojas y crisantemos" class="on"><img src="img/rosa.webp" alt="Ramo de rosas rosas"><img src="img/blanco.webp" alt="Ramo de hortensias blancas"><img src="img/navidad.webp" alt="Ramo navideño"><img src="img/color.webp" alt="Flores de colores"></div>
    <div class="tagcard"><b data-t="tc1">Feliz 79, mamá</b><span data-t="tc2">Entregado a las 13:00 en punto</span></div>
    <div class="clock"><span data-t="ck1">Pide antes de las</span><b>18:00</b><span data-t="ck2">y llega hoy</span></div>
   </div>
@@ -278,7 +291,7 @@ footer p{max-width:72ch}
   <h2 class="rv d1" style="margin-top:14px;max-width:15ch" data-t="rh">Elige, escribe la tarjeta y <em>listo</em>.</h2>
   <p class="lead rv d2" style="margin-top:16px" data-t="rl">Hoy todo se pide por WhatsApp, preguntando precios y mandando fotos de referencia. Aquí el cliente lo ve armado antes de pedirlo, y a vosotros os llega el pedido completo, con tarjeta y hora.</p>
   <div class="bgrid">
-   <div class="prev rv"><svg viewBox="0 0 300 330" id="pv" aria-label="Vista del ramo"></svg>
+   <div class="prev rv"><div class="pvimg" id="pv" aria-label="Vista del ramo"><img src="img/rojo.webp" data-k="rojo" alt="Ramo rojo"><img src="img/blanco.webp" data-k="blanco" alt="Ramo blanco"><img src="img/rosa.webp" data-k="rosa" alt="Ramo rosa"><img src="img/color.webp" data-k="color" alt="Ramo de mucho color"></div>
     <div class="tot"><div><small data-t="tot">Precio orientativo</small><b id="price"></b></div><div style="text-align:right"><small data-t="del">Entrega</small><b style="font-size:20px" id="when"></b></div></div></div>
    <div class="form rv d1">
     <div class="fs"><small data-t="f1">Ocasión</small><div class="pills" id="occ"></div></div>
@@ -303,6 +316,23 @@ footer p{max-width:72ch}
    <ul class="tl rv" id="tl" style="margin-top:28px"></ul>
   </div>
   <div class="rv d1"><div class="phone"><div class="scr"><div class="wah"><i><svg width="24" height="24" viewBox="0 0 48 48"><path d="M24 40V15" stroke="#24412F" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="12.5" r="6" fill="#3D5BD9"/></svg></i><div><b>Floristería Emilia</b><small data-t="onl">en línea</small></div></div><div class="msgs" id="msgs"></div></div></div></div>
+ </div>
+</section>
+
+
+<!-- REPARTO -->
+<section class="pad" id="reparto">
+ <div class="wrap rp">
+  <div>
+   <span class="k rv" data-t="rpk">Cuando no podéis coger el móvil</span>
+   <h2 class="rv d1" style="margin-top:14px;max-width:15ch" data-t="rph">Un WhatsApp que <em>contesta</em> y avisa al repartidor.</h2>
+   <p class="lead rv d2" style="margin-top:16px" data-t="rpl">Entre ramo y ramo no hay manos para el teléfono. El asistente responde al cliente al momento y, cuando el pedido está pagado, manda la ruta al repartidor sin que nadie la copie.</p>
+   <ul class="rv d2" id="rpl"></ul>
+  </div>
+  <div class="rph rv d1">
+   <div class="phone"><div class="scr"><div class="wah"><i><svg width="22" height="22" viewBox="0 0 48 48"><path d="M24 40V15" stroke="#24412F" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="12.5" r="6" fill="#C6232B"/></svg></i><div><b data-t="rpc">Cliente</b><small data-t="rpa">asistente · responde solo</small></div></div><div class="msgs" id="rpC"></div></div></div>
+   <div class="phone"><div class="scr"><div class="wah"><i>🚲</i><div><b data-t="rpd">Repartidor · Pedro</b><small data-t="rpe">aviso automático</small></div></div><div class="msgs" id="rpD"></div></div></div>
+  </div>
  </div>
 </section>
 
@@ -357,6 +387,7 @@ footer p{max-width:72ch}
   <div><b data-t="x1">Web propia ES/EN</b><span data-t="x1s">Hoy vuestra «web» es un enlace de WhatsApp: muchos clientes de fuera no os encuentran.</span></div>
   <div><b data-t="x2">Pedido completo</b><span data-t="x2s">Ramo, tarjeta, hora y dirección en un solo mensaje, con pago por Bizum.</span></div>
   <div><b data-t="x3">Foto y aviso de entrega</b><span data-t="x3s">El que encarga ve el ramo antes de salir y recibe el «entregado».</span></div>
+  <div><b data-t="x5">WhatsApp que contesta y avisa</b><span data-t="x5s">Responde al cliente y manda el reparto al repartidor con botones.</span></div>
   <div><b data-t="x4">Fechas que vuelven</b><span data-t="x4s">Cumpleaños y aniversarios guardados, con aviso tres días antes.</span></div>
  </div>
  <div class="nums">
@@ -396,9 +427,9 @@ u();new MutationObserver(u).observe(document.documentElement,{attributes:true,at
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let L="es";try{L=localStorage.getItem("emi-lang")||"es"}catch(e){}
-const COLS={azul:["#3D5BD9","#5B76E8","#FAF7F1"],blanco:["#FAF7F1","#FFFFFF","#E9DFCF"],rosa:["#E7809B","#F3A9BD","#FAF7F1"],color:["#D9442E","#F2B233","#3D5BD9"]};
+const COLS={rojo:["#C6232B","#E0525A","#FAF7F1"],blanco:["#FAF7F1","#FFFFFF","#E9DFCF"],rosa:["#E7809B","#F3A9BD","#FAF7F1"],color:["#D9442E","#F2B233","#3D5BD9"]};
 const I={
-es:{lgs:"Floristería · Málaga",n1:"Arma tu ramo",n2:"Entrega",n3:"Tus fechas",n4:"Tiendas",cta:"Enviar flores",
+es:{rpk:"Cuando no podéis coger el móvil",rph:"Un WhatsApp que <em>contesta</em> y avisa al repartidor.",rpl:"Entre ramo y ramo no hay manos para el teléfono. El asistente responde al cliente al momento y, cuando el pedido está pagado, manda la ruta al repartidor sin que nadie la copie.",rpc:"Cliente",rpa:"asistente · responde solo",rpd:"Repartidor · Pedro",rpe:"aviso automático",RPL:[["Responde al instante","Precio, horarios de corte y disponibilidad, también de noche y en fin de semana."],["Pasa a una persona cuando hace falta","Si el cliente pide algo raro, os avisa y contestáis vosotros."],["Avisa al repartidor","Dirección, hora, tarjeta y teléfono en un solo mensaje, con botones «Salgo» y «Entregado»."],["Avisa al cliente","Al pulsar «Salgo» y «Entregado» le llega el aviso, con foto si la hacéis."]],RPC:[["u","Hola, ¿llegáis hoy a Teatinos con un ramo rosa?"],["b","¡Hola! Sí 🌸 Si lo confirmas antes de las 18:00 llega hoy. Ramo M rosa: 55 €. ¿Dirección y tarjeta?"],["u","C/ Larios 4, 2ºB. «Feliz cumple, mamá»"],["b","Anotado. Te paso el Bizum y te aviso cuando salga."]],RPD:[["b","<b>Nuevo reparto · 13:00</b><br>C/ Larios 4, 2ºB<br>Ramo M rosa<br>Tarjeta: «Feliz cumple, mamá»<br>Tel. cliente: 6XX XXX XXX<div class='btns'><b>Salgo</b><b>Entregado</b></div>"],["u","Salgo"],["b","✓ Avisado al cliente: «Tu ramo ya va de camino»"]],lgs:"Floristería · Málaga",n1:"Arma tu ramo",n2:"Entrega",n3:"Tus fechas",n4:"Tiendas",cta:"Enviar flores",
 hk:"Alameda Principal · El Perchel · Málaga",h1:["Flores","a la hora","<em>exacta.</em>"],
 hl:"Ramos hechos a mano en Málaga y entregados a la hora que quedamos. Lo pides por WhatsApp, pagas con Bizum y te mandamos la foto antes de que salga.",
 hc1:"Arma tu ramo",hc2:"Cómo llega",s1:"247 reseñas · Alameda",s2:"72 reseñas · El Perchel",s3b:"Hoy",s3:"entrega en el día",
@@ -407,19 +438,19 @@ strip:["Rosas azules","Ramos de novia","Envíos el mismo día","Centros para com
 rk:"Arma tu ramo",rh:"Elige, escribe la tarjeta y <em>listo</em>.",rl:"Hoy todo se pide por WhatsApp, preguntando precios y mandando fotos de referencia. Aquí el cliente lo ve armado antes de pedirlo, y a vosotros os llega el pedido completo, con tarjeta y hora.",
 f1:"Ocasión",f2:"Colores",f3:"Tamaño",f4:"Tarjeta",f5:"¿Cuándo?",f6:"Así os llega el pedido por WhatsApp",tot:"Precio orientativo",del:"Entrega",send:"Pedir por WhatsApp",ex:"Pago con Bizum o en tienda · precios de ejemplo",
 O:{cumple:"Cumpleaños",amor:"Amor",nace:"Nacimiento",gracias:"Gracias",pesame:"Condolencias",porque:"Porque sí"},
-C:{azul:"Azul",blanco:"Blanco",rosa:"Rosa",color:"Mucho color"},
+C:{rojo:"Rojo",blanco:"Blanco",rosa:"Rosa",color:"Mucho color"},
 S:[["S","Detalle",35],["M","Clásico",55],["L","Espectacular",85]],
 D:{hoy:"Hoy",man:"Mañana",otro:"Otro día"},noteD:"¡Feliz cumpleaños, mamá!",
 waT:(o,c,s,d,n)=>`Hola Emilia 🌸\nRamo ${s} · ${c} · ${o}\nEntrega: ${d}\nTarjeta: «${n}»\nPago: Bizum`,
 ek:"De la tienda a la puerta",eh:"Sabes en todo momento dónde están tus flores.",
 el:"Muchos de vuestros clientes encargan desde fuera de Málaga y no ven el ramo. Una clienta contó que su hermana grabó la entrega a su madre: ahora ese momento puede llegarle a quien lo encarga, sin que tengáis que acordaros.",
 T:[["10:02","Pedido confirmado","Bizum recibido · tarjeta escrita a mano"],["12:15","Foto del ramo","Antes de salir, para que des el visto bueno"],["12:40","En camino","Aviso al que encarga y al que recibe"],["13:00","Entregado","Con foto o vídeo de la entrega, si se puede"]],onl:"en línea",
-CH:[["u","Hola! Quiero mandar un ramo a mi madre en Málaga, es su cumple. Yo vivo en Madrid 🙏"],["b","¡Qué bonito! 🌸 ¿Para hoy? Si nos lo confirmas antes de las 18:00 llega hoy. Pago por Bizum."],["b","<div class='ph'></div>Así ha quedado. ¿Lo mandamos? 💐"],["u","Precioso 😍 Sí!"],["b","<div class='ph vid'></div>Entregado a las 13:00 en punto. Le ha encantado ❤️"]],
+CH:[["u","Hola! Quiero mandar un ramo a mi madre en Málaga, es su cumple. Yo vivo en Madrid 🙏"],["b","¡Qué bonito! 🌸 ¿Para hoy? Si nos lo confirmas antes de las 18:00 llega hoy. Pago por Bizum."],["b","<div class='ph' style='--img:url(img/rosa.webp)'></div>Así ha quedado. ¿Lo mandamos? 💐"],["u","Precioso 😍 Sí!"],["b","<div class='ph vid' style='--img:url(img/rojo.webp)'></div>Entregado a las 13:00 en punto. Le ha encantado ❤️"]],
 dk:"Tus fechas importantes",dh:"Que nunca se te pase <em>un cumpleaños</em>.",dq:"«Tres días antes te escribimos: ¿le mandamos lo del año pasado o algo distinto?»",
 dl:"Quien compra un ramo para un cumpleaños vuelve a necesitarlo al año siguiente. El sistema guarda la fecha y el ramo, avisa por WhatsApp y el pedido se repite con un «sí».",
-DT:[["14","Dic","Cumpleaños de mamá","Ramo M · azul · el año pasado","Aviso en 3 días",1],["14","Feb","San Valentín · Laura","Rosas rojas · 12","Aviso el 11 feb"],["03","May","Día de la Madre","Centro para la comida","Aviso el 28 abr"],["22","Jun","Aniversario","Ramo L · blanco","Aviso el 19 jun"]],
+DT:[["14","Dic","Cumpleaños de mamá","Ramo M · rojo · el año pasado","Aviso en 3 días",1],["14","Feb","San Valentín · Laura","Rosas rojas · 12","Aviso el 11 feb"],["03","May","Día de la Madre","Centro para la comida","Aviso el 28 abr"],["22","Jun","Aniversario","Ramo L · blanco","Aviso el 19 jun"]],
 vk:"También para eventos",vh:"Bodas, comidas y congresos.",
-V:[["Bodas","Ramo de novia, damas de honor y prendidos del novio y el padrino.","#24412F"],["Comidas","Centros de mesa con las flores que te gustan.","#3D5BD9"],["Empresa","Regalos de despedida y ramos para congresos.","#D9442E"],["Pedidas","Nos mandas una foto de inspiración y lo mejoramos.","#355C44"]],
+V:[["Bodas","Ramo de novia, damas de honor y prendidos del novio y el padrino.","img/blanco.webp"],["Comidas","Centros de mesa con las flores que te gustan.","img/rosa.webp"],["Empresa","Regalos de despedida y ramos para congresos.","img/rojo.webp"],["Pedidas","Nos mandas una foto de inspiración y lo mejoramos.","img/navidad.webp"]],
 ok:"Lo que dicen de nosotros",ok2:"reseñas entre las dos tiendas",
 R:[["Lo compré por WhatsApp para el cumpleaños de mi madre y lo enviaron a la hora exacta en que quedamos.","Sara · Alameda"],["Para una pedida les mandamos una foto de inspiración y el ramo quedó aún más bonito, y llegó al día siguiente.","Carolina · Alameda"],["Contacté por WhatsApp, me aconsejaron con el tipo de flor y pagué con Bizum. Muy fácil.","Laura · Alameda"],["Un ramo de rosas azules impresionante. Hay que destacar la atención de Salva.","Sandra · Alameda"],["Salvador me hizo el ramo de novia y los de las damas de honor y los prendidos. Precioso y muy elegante.","Mammen · El Perchel"],["No vivo en Málaga y buscaba una floristería para enviar flores de regalo. Acierto total.","José Antonio · Alameda"]],
 tk:"Dos tiendas en el centro",t1:"Hasta las 21:00. Recogida en tienda y entrega a domicilio.",t2:"Local 2, Distrito Centro. Ramos de novia y centros para eventos.",tel:"WhatsApp de las dos tiendas: 665 48 34 72",
@@ -427,11 +458,11 @@ open:"Abierta ahora",closed:"Cerrada ahora",
 fk:"Preguntas",fh:"Antes de pedir",
 Q:[["¿Hasta qué hora puedo pedir para hoy?","En el boceto ponemos las 18:00 como ejemplo; la hora real la decidís vosotros y la web la aplica sola."],["¿Puedo pedir desde fuera de Málaga o de España?","Sí: pides por la web o por WhatsApp, pagas con Bizum o tarjeta y te mandamos la foto del ramo y el aviso de entrega."],["¿Hacéis flores para bodas y eventos?","Sí: ramos de novia, damas de honor, prendidos, centros de mesa y regalos de empresa."],["¿Puedo mandar una foto de referencia?","Claro. Nos la mandas por WhatsApp y te decimos precio y si tenemos esas flores ese día."],["Do you speak English?","Yes. The website and the WhatsApp assistant work in English for clients ordering from abroad."]],
 xk:"Boceto preparado por Nokoko para Floristería Emilia",xh:"Lo que hoy hacéis a mano por WhatsApp, <em>funcionando solo</em>.",
-x1:"Web propia ES/EN",x1s:"Hoy vuestra «web» es un enlace de WhatsApp: muchos clientes de fuera no os encuentran.",x2:"Pedido completo",x2s:"Ramo, tarjeta, hora y dirección en un solo mensaje, con pago por Bizum.",x3:"Foto y aviso de entrega",x3s:"El que encarga ve el ramo antes de salir y recibe el «entregado».",x4:"Fechas que vuelven",x4s:"Cumpleaños y aniversarios guardados, con aviso tres días antes.",
+x1:"Web propia ES/EN",x1s:"Hoy vuestra «web» es un enlace de WhatsApp: muchos clientes de fuera no os encuentran.",x2:"Pedido completo",x2s:"Ramo, tarjeta, hora y dirección en un solo mensaje, con pago por Bizum.",x3:"Foto y aviso de entrega",x3s:"El que encarga ve el ramo antes de salir y recibe el «entregado».",x5:"WhatsApp que contesta y avisa",x5s:"Responde al cliente y manda el reparto al repartidor con botones.",x4:"Fechas que vuelven",x4s:"Cumpleaños y aniversarios guardados, con aviso tres días antes.",
 y1:"al mes de preguntas de precio, fotos y confirmaciones por WhatsApp",y2:"al mes de tiempo ahorrado (estimación a 20 €/h)",y3:"pedido al año por cada cliente que guarda una fecha",xc:"Hablarlo con Romeo por WhatsApp",
-ft:"Boceto ilustrativo hecho por Nokoko sin acceso a vuestros sistemas. No es la web oficial de Floristería Emilia. Los ramos están dibujados para el boceto; precios, horarios de corte, pedidos y conversaciones son de ejemplo. Las direcciones y las opiniones (resumidas) salen de Google Maps.",
+ft:"Boceto ilustrativo hecho por Nokoko sin acceso a vuestros sistemas. No es la web oficial de Floristería Emilia. Las fotos de flores salen de la ficha de Google de la tienda; precios, horarios de corte, pedidos y conversaciones son de ejemplo. Las direcciones y las opiniones (resumidas) salen de Google Maps.",
 bd:"Boceto de propuesta · por Nokoko",bdc:"Me interesa",wa:"Hola Romeo, he visto el boceto de Floristería Emilia y me gustaría hablarlo."},
-en:{lgs:"Florist · Málaga",n1:"Build your bouquet",n2:"Delivery",n3:"Your dates",n4:"Shops",cta:"Send flowers",
+en:{rpk:"When you can't pick up the phone",rph:"A WhatsApp that <em>answers</em> and alerts the courier.",rpl:"Between one bouquet and the next there are no hands free for the phone. The assistant answers the client at once and, when the order is paid, sends the route to the courier without anyone copying it.",rpc:"Client",rpa:"assistant · answers on its own",rpd:"Courier · Pedro",rpe:"automatic alert",RPL:[["Answers instantly","Price, cut-off times and availability, also at night and on weekends."],["Hands over to a person when needed","If the client asks for something unusual, it alerts you and you reply."],["Alerts the courier","Address, time, card and phone in one message, with «On my way» and «Delivered» buttons."],["Alerts the client","When the courier taps those buttons the client gets the notice, with a photo if you take one."]],RPC:[["u","Hi, can you deliver a pink bouquet to Teatinos today?"],["b","Hi! Yes 🌸 If you confirm before 18:00 it arrives today. Bouquet M pink: €55. Address and card message?"],["u","C/ Larios 4, 2ºB. «Happy birthday, Mum»"],["b","Got it. I'll send the Bizum link and tell you when it leaves."]],RPD:[["b","<b>New delivery · 13:00</b><br>C/ Larios 4, 2ºB<br>Bouquet M pink<br>Card: «Happy birthday, Mum»<br>Client tel.: 6XX XXX XXX<div class='btns'><b>On my way</b><b>Delivered</b></div>"],["u","On my way"],["b","✓ Client notified: «Your bouquet is on its way»"]],lgs:"Florist · Málaga",n1:"Build your bouquet",n2:"Delivery",n3:"Your dates",n4:"Shops",cta:"Send flowers",
 hk:"Alameda Principal · El Perchel · Málaga",h1:["Flowers","right on","<em>time.</em>"],
 hl:"Hand-made bouquets in Málaga, delivered at the time we agree. Order on WhatsApp, pay by Bizum and we send you a photo before it leaves.",
 hc1:"Build your bouquet",hc2:"How it arrives",s1:"247 reviews · Alameda",s2:"72 reviews · El Perchel",s3b:"Today",s3:"same-day delivery",
@@ -440,19 +471,19 @@ strip:["Blue roses","Bridal bouquets","Same-day delivery","Table centrepieces","
 rk:"Build your bouquet",rh:"Choose, write the card and <em>done</em>.",rl:"Today everything is ordered on WhatsApp, asking for prices and sending reference photos. Here the client sees it before ordering, and you get the full order, with card and time.",
 f1:"Occasion",f2:"Colours",f3:"Size",f4:"Card",f5:"When?",f6:"This is how the order reaches you on WhatsApp",tot:"Estimated price",del:"Delivery",send:"Order on WhatsApp",ex:"Pay by Bizum or in store · sample prices",
 O:{cumple:"Birthday",amor:"Love",nace:"New baby",gracias:"Thank you",pesame:"Sympathy",porque:"Just because"},
-C:{azul:"Blue",blanco:"White",rosa:"Pink",color:"Colourful"},
+C:{rojo:"Red",blanco:"White",rosa:"Pink",color:"Colourful"},
 S:[["S","Little touch",35],["M","Classic",55],["L","Showstopper",85]],
 D:{hoy:"Today",man:"Tomorrow",otro:"Another day"},noteD:"Happy birthday, Mum!",
 waT:(o,c,s,d,n)=>`Hi Emilia 🌸\nBouquet ${s} · ${c} · ${o}\nDelivery: ${d}\nCard: “${n}”\nPayment: Bizum`,
 ek:"From the shop to the door",eh:"You always know where your flowers are.",
 el:"Many of your clients order from outside Málaga and never see the bouquet. One client told how her sister filmed the delivery to their mother: now that moment can reach whoever ordered it, without you having to remember.",
 T:[["10:02","Order confirmed","Bizum received · card hand-written"],["12:15","Bouquet photo","Before it leaves, for your OK"],["12:40","On the way","Message to sender and recipient"],["13:00","Delivered","With a photo or video of the delivery when possible"]],onl:"online",
-CH:[["u","Hi! I want to send flowers to my mum in Málaga, it's her birthday. I live in London 🙏"],["b","Lovely! 🌸 For today? Confirm before 18:00 and it arrives today. Payment by Bizum or card."],["b","<div class='ph'></div>Here it is. Shall we send it? 💐"],["u","Gorgeous 😍 Yes!"],["b","<div class='ph vid'></div>Delivered at 13:00 sharp. She loved it ❤️"]],
+CH:[["u","Hi! I want to send flowers to my mum in Málaga, it's her birthday. I live in London 🙏"],["b","Lovely! 🌸 For today? Confirm before 18:00 and it arrives today. Payment by Bizum or card."],["b","<div class='ph' style='--img:url(img/rosa.webp)'></div>Here it is. Shall we send it? 💐"],["u","Gorgeous 😍 Yes!"],["b","<div class='ph vid' style='--img:url(img/rojo.webp)'></div>Delivered at 13:00 sharp. She loved it ❤️"]],
 dk:"Your important dates",dh:"Never miss <em>a birthday</em> again.",dq:"“Three days before, we message you: same as last year or something different?”",
 dl:"Whoever buys flowers for a birthday needs them again next year. The system saves the date and the bouquet, sends a WhatsApp reminder and the order repeats with a “yes”.",
 DT:[["14","Dec","Mum's birthday","Bouquet M · blue · last year","Reminder in 3 days",1],["14","Feb","Valentine's · Laura","12 red roses","Reminder 11 Feb"],["03","May","Mother's Day (Spain)","Lunch centrepiece","Reminder 28 Apr"],["22","Jun","Anniversary","Bouquet L · white","Reminder 19 Jun"]],
 vk:"Events too",vh:"Weddings, lunches and conferences.",
-V:[["Weddings","Bridal bouquet, bridesmaids and buttonholes for groom and best man.","#24412F"],["Lunches","Centrepieces with the flowers you love.","#3D5BD9"],["Corporate","Farewell gifts and bouquets for conferences.","#D9442E"],["Proposals","Send us an inspiration photo and we'll top it.","#355C44"]],
+V:[["Weddings","Bridal bouquet, bridesmaids and buttonholes for groom and best man.","img/blanco.webp"],["Lunches","Centrepieces with the flowers you love.","img/rosa.webp"],["Corporate","Farewell gifts and bouquets for conferences.","img/rojo.webp"],["Proposals","Send us an inspiration photo and we'll top it.","img/navidad.webp"]],
 ok:"What people say",ok2:"reviews across both shops",
 R:[["I bought it on WhatsApp for my mum's birthday and they delivered it at exactly the time we agreed.","Sara · Alameda"],["For a proposal we sent an inspiration photo and the bouquet came out even nicer, delivered the next day.","Carolina · Alameda"],["I got in touch on WhatsApp, they advised me on the flowers and I paid by Bizum. So easy.","Laura · Alameda"],["An amazing bouquet of blue roses. Special mention for Salva's service.","Sandra · Alameda"],["Salvador made my bridal bouquet, the bridesmaids' ones and the buttonholes. Beautiful and elegant.","Mammen · El Perchel"],["I don't live in Málaga and was looking for a florist to send flowers as a gift. Spot on.","José Antonio · Alameda"]],
 tk:"Two shops in the centre",t1:"Open until 21:00. Pick-up in store and home delivery.",t2:"Unit 2, city centre. Bridal bouquets and event flowers.",tel:"WhatsApp for both shops: +34 665 48 34 72",
@@ -460,19 +491,13 @@ open:"Open now",closed:"Closed now",
 fk:"Questions",fh:"Before you order",
 Q:[["What's the cut-off for same-day delivery?","In this draft we show 18:00 as an example; you set the real time and the website applies it."],["Can I order from outside Málaga or Spain?","Yes: order on the website or WhatsApp, pay by Bizum or card, and we send you the bouquet photo and delivery notice."],["Do you do wedding and event flowers?","Yes: bridal bouquets, bridesmaids, buttonholes, centrepieces and corporate gifts."],["Can I send a reference photo?","Of course. Send it on WhatsApp and we'll tell you the price and whether those flowers are in that day."],["¿Habláis español?","Sí, claro: todo el equipo atiende en español."]],
 xk:"Draft prepared by Nokoko for Floristería Emilia",xh:"What you do by hand on WhatsApp today, <em>running on its own</em>.",
-x1:"Your own ES/EN website",x1s:"Today your “website” is a WhatsApp link: many clients from abroad can't find you.",x2:"Complete orders",x2s:"Bouquet, card, time and address in one message, with Bizum payment.",x3:"Photo and delivery notice",x3s:"The sender sees the bouquet before it leaves and gets the “delivered”.",x4:"Dates that come back",x4s:"Birthdays and anniversaries saved, with a reminder three days before.",
+x1:"Your own ES/EN website",x1s:"Today your “website” is a WhatsApp link: many clients from abroad can't find you.",x2:"Complete orders",x2s:"Bouquet, card, time and address in one message, with Bizum payment.",x3:"Photo and delivery notice",x3s:"The sender sees the bouquet before it leaves and gets the “delivered”.",x5:"WhatsApp that answers and alerts",x5s:"Answers the client and sends the delivery to the courier with buttons.",x4:"Dates that come back",x4s:"Birthdays and anniversaries saved, with a reminder three days before.",
 y1:"per month of price questions, photos and confirmations on WhatsApp",y2:"per month of time saved (estimate at €20/h)",y3:"order a year for each client who saves a date",xc:"Talk it over with Romeo on WhatsApp",
-ft:"Illustrative draft made by Nokoko without access to your systems. Not Floristería Emilia's official website. Bouquets are illustrations; prices, cut-off times, orders and conversations are examples. Addresses and reviews (summarised) come from Google Maps.",
+ft:"Illustrative draft made by Nokoko without access to your systems. Not Floristería Emilia's official website. Flower photos come from the shop's Google listing; prices, cut-off times, orders and conversations are examples. Addresses and reviews (summarised) come from Google Maps.",
 bd:"Proposal draft · by Nokoko",bdc:"I'm interested",wa:"Hi Romeo, I've seen the Floristería Emilia draft and I'd like to talk about it."}};
 const T=k=>I[L][k];
-let occ="cumple",col="azul",siz=1,day="hoy",note=null;
-function bouquet(){const c=COLS[col],k=[.8,1,1.18][siz];const pts=[[150,90],[100,120],[200,118],[125,165],[178,162],[150,140],[82,175],[218,172]].slice(0,[5,6,8][siz]);
- let s=`<g transform="translate(150 300) scale(${k}) translate(-150 -300)">`;
- pts.forEach(([x,y])=>s+=`<path d="M150 260 Q ${(x+150)/2} ${(y+260)/2+10} ${x} ${y}" stroke="#355C44" stroke-width="4" fill="none"/>`);
- [[110,200,-30],[190,205,30],[150,215,0]].forEach(([x,y,r])=>s+=`<ellipse cx="${x}" cy="${y}" rx="22" ry="9" fill="#355C44" transform="rotate(${r} ${x} ${y})"/>`);
- pts.forEach(([x,y],i)=>{const a=c[i%3];s+=`<circle cx="${x}" cy="${y}" r="${i%2?24:30}" fill="${a}" stroke="${a==="#FAF7F1"||a==="#FFFFFF"?"#E3DACB":"none"}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${i%2?10:13}" fill="${i%3===2?"#E9DFCF":c[(i+1)%3]}" opacity=".8"/>`;});
- s+=`<path d="M105 235 L195 235 L175 315 L125 315 Z" fill="#E9DFCF" stroke="#D3C6B0" stroke-width="2"/><path d="M128 262 q22 14 44 0" stroke="#3D5BD9" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
- $("#pv").innerHTML=s;}
+let occ="cumple",col="rojo",siz=1,day="hoy",note=null;
+function bouquet(){const sc=[1.18,1.08,1][siz];$$("#pv img").forEach(i=>{const on=i.dataset.k===col;i.classList.toggle("on",on);i.style.transform=on?"scale("+sc+")":"scale(1.2)";});}
 function builder(){const O=T("O"),C=T("C"),S=T("S"),D=T("D");if(note===null)note=T("noteD");
  $("#occ").innerHTML=Object.entries(O).map(([k,v])=>`<button type="button" data-k="${k}" class="${k===occ?"on":""}">${v}</button>`).join("");
  $("#col").innerHTML=Object.entries(C).map(([k,v])=>`<button type="button" data-k="${k}" class="${k===col?"on":""}" title="${v}" aria-label="${v}" style="background:${k==="color"?"conic-gradient(#D9442E 0 33%,#F2B233 0 66%,#3D5BD9 0)":COLS[k][0]}"></button>`).join("");
@@ -493,20 +518,22 @@ let ct=[];function chat(){ct.forEach(clearTimeout);ct=[];const box=$("#msgs");bo
  T("CH").forEach(([w,t],i)=>ct.push(setTimeout(()=>{const d=document.createElement("div");d.className="m "+w;d.innerHTML=t+"<small>"+["10:00","10:01","12:15","12:16","13:00"][i]+"</small>";box.appendChild(d);
   const map=[null,0,1,null,3];if(map[i]!==null){for(let j=0;j<=map[i];j++)li[j]&&li[j].classList.add("on");if(i===4)li[2].classList.add("on");}},400+i*1300)));
  ct.push(setTimeout(chat,400+5*1300+4500));}
+function reparto(){$("#rpl").innerHTML=T("RPL").map((r,i)=>`<li><i>${i+1}</i><div><b>${r[0]}</b><span>${r[1]}</span></div></li>`).join("");const fill=(id,arr,times)=>{const b=$(id);b.innerHTML=arr.map((m,i)=>`<div class="m ${m[0]}">${m[1]}<small>${times[i]}</small></div>`).join("");};fill("#rpC",T("RPC"),["12:31","12:31","12:32","12:32"]);fill("#rpD",T("RPD"),["12:40","12:52","12:52"]);}
 function dates(){$("#dates").innerHTML=T("DT").map(d=>`<div class="dte ${d[5]?"hot":""}"><div class="d"><b>${d[0]}</b>${d[1]}</div><div><b class="n">${d[2]}</b><span>${d[3]}</span></div><em>${d[4]}</em></div>`).join("");}
-function events(){$("#ev").innerHTML=T("V").map(v=>`<div class="evc" style="--bg:${v[2]}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#fff"/><circle cx="50" cy="50" r="12" fill="${v[2]}"/></svg><b>${v[0]}</b><span>${v[1]}</span></div>`).join("");}
+function events(){$("#ev").innerHTML=T("V").map(v=>`<div class="evc"><img class="evi" src="${v[2]}" alt="" loading="lazy"><b>${v[0]}</b><span>${v[1]}</span></div>`).join("");}
 function revs(){$("#revs").innerHTML=T("R").map(r=>`<div class="rc"><span class="st">★★★★★</span><p>${r[0]}</p><small>${r[1]}</small></div>`).join("");}
 function faq(){$("#faq").innerHTML=T("Q").map(q=>`<div class="q"><button type="button">${q[0]}<i>+</i></button><div class="a"><div><p>${q[1]}</p></div></div></div>`).join("");$$(".q button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("op"));}
 function shops(){const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Madrid"}));const h=now.getHours();
  const o1=h>=9&&h<21,o2=h>=11&&h<20;[["#o1",o1],["#o2",o2]].forEach(([s,o])=>{$(s).classList.toggle("on",o);$(s+" span").textContent=o?T("open"):T("closed");});}
 function strip(){const h=T("strip").map(x=>`<span>${x}</span>`).join("");$("#strip").innerHTML=h+h;}
+let ai=0;setInterval(()=>{const im=$$("#arch img");if(!im.length)return;im[ai].classList.remove("on");ai=(ai+1)%im.length;im[ai].classList.add("on");},3800);
 function h1(){$("#h1").innerHTML=T("h1").map((w,i)=>`<span>${w}</span>`).join("");}
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}}),{threshold:.15});$$(".rv").forEach(x=>io.observe(x));
 let chatOn=false;const io2=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!chatOn){chatOn=true;chat();}}),{threshold:.3});io2.observe($(".phone"));
 addEventListener("scroll",()=>$("#nav").classList.toggle("solid",scrollY>30),{passive:true});
 function apply(){document.documentElement.lang=L;$$("[data-t]").forEach(el=>{const v=I[L][el.dataset.t];if(typeof v==="string")el.innerHTML=v;});
  $$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===L));$("#waBtn").href="https://wa.me/34625494511?text="+encodeURIComponent(T("wa"));
- note=null;h1();strip();builder();track();dates();events();revs();faq();shops();if(chatOn)chat();try{localStorage.setItem("emi-lang",L)}catch(e){}}
+ note=null;h1();strip();builder();track();reparto();dates();events();revs();faq();shops();if(chatOn)chat();try{localStorage.setItem("emi-lang",L)}catch(e){}}
 $$(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.lang;apply();});apply();
 })();
 </script>
