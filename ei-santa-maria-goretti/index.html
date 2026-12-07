@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Escuela Infantil Santa María Goretti · Málaga</title>
+<meta name="theme-color" content="#FBF4E8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF4E8;--paper:#FFFDF8;--terra:#E2704A;--sage:#6E9B6A;--sun:#F4B740;--sky:#8CC5E3;--ink:#2E2A25;--mute:#6F675C;--line:#EADFCB}
+*{box-sizing:border-box}html{overflow-x:clip;scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Fraunces,serif;line-height:1.08;margin:0;font-weight:800;letter-spacing:-.01em}
+.ey{display:inline-flex;align-items:center;gap:8px;font:800 13px Nunito;letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}
+.ey:before{content:"";width:18px;height:18px;border-radius:50%;background:var(--sun);box-shadow:6px 0 0 -2px var(--terra)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:800 16px Nunito;border:0;border-radius:18px;padding:15px 22px;text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--terra);color:#fff;box-shadow:0 6px 0 #B9512F}
+.btn.g{background:var(--paper);border:2px solid var(--ink)}
+.btn svg{width:20px;height:20px}
+nav{position:sticky;top:0;z-index:40;background:rgba(251,244,232,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 16px Fraunces;line-height:1.1}
+.logo svg{width:40px;height:40px;flex:none}
+.logo small{display:block;font:700 11px Nunito;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.lang{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:3px}
+.lang button{border:0;background:none;font:800 12px Nunito;padding:7px 10px;border-radius:9px;cursor:pointer;color:var(--mute)}
+.lang button.on{background:var(--ink);color:#fff}
+/* hero */
+.hero{padding:48px 0 70px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(42px,7.4vw,84px)}
+.hero h1 span{color:var(--terra);font-style:italic}
+.hero p.l{font-size:19px;color:var(--mute);max-width:500px;margin:18px 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chips span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-weight:700;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.chips svg{width:16px;height:16px;color:var(--sage)}
+.st{color:var(--sun);letter-spacing:1px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.pol{position:relative;height:500px}
+.pol figure{position:absolute;margin:0;background:#fff;padding:10px 10px 38px;border-radius:6px;box-shadow:0 18px 40px -18px rgba(46,42,37,.45);width:62%;transition:transform .9s cubic-bezier(.2,.8,.2,1),z-index 0s .3s}
+.pol figure img{aspect-ratio:1;object-fit:cover;width:100%;border-radius:3px}
+.pol figcaption{position:absolute;bottom:8px;left:0;right:0;text-align:center;font:600 15px Fraunces;font-style:italic;color:var(--mute)}
+.pol figure:nth-child(1){left:2%;top:6%;transform:rotate(-7deg)}
+.pol figure:nth-child(2){right:0;top:0;transform:rotate(6deg)}
+.pol figure:nth-child(3){left:18%;bottom:0;transform:rotate(-2deg)}
+.pol figure.top{z-index:3}
+.doodle{position:absolute;pointer-events:none}
+/* wave */
+.wave{display:block;width:100%;height:40px}
+/* day timeline */
+.day{background:var(--paper);padding:80px 0}
+.sh{max-width:700px;margin-bottom:34px;display:flex;flex-direction:column;gap:12px}
+.sh h2{font-size:clamp(32px,5vw,52px)}
+.sh p{color:var(--mute);margin:0}
+.tl{display:grid;grid-template-columns:330px 1fr;gap:30px;align-items:stretch}
+.hours{display:flex;flex-direction:column;gap:6px;position:relative}
+.hours button{display:flex;gap:14px;align-items:center;text-align:left;border:2px solid transparent;background:none;padding:10px 12px;border-radius:16px;cursor:pointer;font:700 16px Nunito;color:var(--ink)}
+.hours button b{font:800 15px Fraunces;min-width:52px;color:var(--mute)}
+.hours button.on{background:var(--cream);border-color:var(--ink)}
+.hours button.on b{color:var(--terra)}
+.scene{border-radius:28px;overflow:hidden;position:relative;min-height:420px;background:var(--cream)}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.scene .cap{position:absolute;left:16px;right:16px;bottom:16px;background:var(--paper);border-radius:20px;padding:18px 20px;box-shadow:0 10px 30px -14px rgba(0,0,0,.35)}
+.scene .cap b{font:800 22px Fraunces;display:block;margin-bottom:4px}
+.scene .cap p{margin:0;color:var(--mute);font-size:16px}
+.small{font-size:13px;color:var(--mute);margin-top:12px}
+/* menu */
+.menu{padding:80px 0}
+.mgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center}
+.valle{position:relative;border-radius:28px;overflow:hidden}
+.valle img{width:100%;aspect-ratio:4/3.4;object-fit:cover}
+.valle .tag{position:absolute;top:16px;left:16px;background:var(--sun);font:800 14px Nunito;padding:8px 14px;border-radius:999px}
+.days{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.days button{border:2px solid var(--ink);background:var(--paper);border-radius:14px;width:52px;height:52px;font:800 16px Fraunces;cursor:pointer}
+.days button.on{background:var(--ink);color:#fff}
+.plate{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px}
+.plate div{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line)}
+.plate div:last-child{border:0}
+.plate i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px}
+.plate small{display:block;color:var(--mute);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.plate span{font-weight:700}
+/* app */
+.app{background:var(--ink);color:#F7F0E3;padding:84px 0;position:relative;overflow:hidden}
+.app .sh p{color:#BFB6A6}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.phone{width:300px;max-width:100%;aspect-ratio:9/18.5;margin:0 auto;border-radius:44px;background:#111;padding:11px;box-shadow:0 30px 80px -30px #000,inset 0 0 0 2px #3A352E}
+.scr{height:100%;border-radius:34px;background:var(--cream);color:var(--ink);overflow:hidden;padding:16px 14px;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.scr .hd{display:flex;justify-content:space-between;font-weight:800}
+.scr h4{margin:0;font:800 19px Fraunces}
+.it{background:var(--paper);border-radius:16px;padding:10px 12px;display:flex;gap:10px;align-items:center;opacity:0;transform:translateY(10px);transition:.5s}
+.it.in{opacity:1;transform:none}
+.it i{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:#fff}
+.it b{display:block;font-size:13px}
+.it small{color:var(--mute)}
+.ph-img{border-radius:14px;height:90px;object-fit:cover;width:100%}
+.ap{display:grid;gap:16px}
+.ap div{display:flex;gap:14px}
+.ap svg{flex:none;width:44px;height:44px;padding:10px;border-radius:14px;background:rgba(244,183,64,.16);color:var(--sun)}
+.ap b{display:block;font-size:18px}
+.ap p{margin:2px 0 0;color:#BFB6A6;font-size:15px}
+/* reviews */
+.rev{padding:84px 0}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rc{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.rc:nth-child(2){transform:rotate(1deg)}.rc:nth-child(3){transform:rotate(-1deg)}
+.rc q{quotes:none;font:600 18px/1.45 Fraunces}
+.rc small{color:var(--mute);font-weight:700}
+.reply{background:var(--cream);border-radius:14px;padding:10px 12px;font-size:14px;color:var(--mute)}
+.reply b{color:var(--ink)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stats span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+.stats b{color:var(--terra)}
+/* visit */
+.visit{padding:20px 0 84px}
+.vbox{background:var(--sage);color:#fff;border-radius:32px;padding:40px 32px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;position:relative;overflow:hidden}
+.vbox h2{font-size:clamp(30px,4.6vw,46px)}
+.vbox p{opacity:.92}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.slots button{border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.1);color:#fff;border-radius:14px;padding:10px 6px;font:700 14px Nunito;cursor:pointer;line-height:1.25}
+.slots button b{display:block;font:800 16px Fraunces}
+.slots button.on{background:#fff;color:var(--ink);border-color:#fff}
+.vbox .btn.p{background:var(--ink);box-shadow:0 6px 0 #000}
+.wa{background:#fff;color:var(--ink);border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:14px;margin-top:14px;display:none}
+/* auto */
+.auto{padding:84px 0;background:var(--paper)}
+.ag2{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ac{border:2px solid var(--ink);border-radius:24px;padding:22px;background:var(--cream);position:relative}
+.ac .n{position:absolute;top:-16px;left:18px;background:var(--sun);border:2px solid var(--ink);border-radius:12px;font:800 15px Fraunces;padding:2px 10px}
+.ac b{display:block;font:800 20px Fraunces;margin:8px 0 6px}
+.ac p{margin:0;color:var(--mute);font-size:15px}
+.bub{margin-top:12px;background:#DCF8C6;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:14px}
+/* place */
+.place{padding:84px 0}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pl .info{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.pl .info div{display:flex;gap:12px}
+.pl .info svg{flex:none;width:22px;height:22px;color:var(--terra)}
+.pl .pi{border-radius:26px;overflow:hidden;min-height:280px}
+.pl .pi img{width:100%;height:100%;object-fit:cover}
+/* proposal */
+.prop{background:var(--ink);color:#F7F0E3;padding:84px 0}
+.prop .sh p{color:#BFB6A6}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.pc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:22px}
+.pc b{display:block;font:800 19px Fraunces;margin-bottom:6px;color:var(--sun)}
+.pc p{margin:0;color:#BFB6A6;font-size:15px}
+.priv-wrap{background:var(--cream)}
+footer{padding:26px 0 120px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+footer p{margin:4px 0}
+.badge{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:12px;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:6px 6px 6px 16px;font-size:13px;white-space:nowrap;max-width:calc(100vw - 20px);box-shadow:0 10px 30px -12px rgba(0,0,0,.4)}
+.badge b{font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.badge a{background:var(--terra);color:#fff;text-decoration:none;font-weight:800;padding:9px 14px;border-radius:999px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media (max-width:900px){
+ .hero .wrap,.tl,.mgrid,.ag,.vbox,.pl{grid-template-columns:1fr}
+ .rg,.ag2{grid-template-columns:1fr}
+ .rc:nth-child(n){transform:none}
+ .pol{height:400px;max-width:460px;margin:0 auto;width:100%}
+ .hours{flex-direction:row;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+ .hours::-webkit-scrollbar{display:none}
+ .hours button{flex:none;flex-direction:column;gap:2px;align-items:flex-start;padding:10px 14px;font-size:14px}
+ .scene{min-height:380px}
+}
+@media (max-width:560px){
+ .hero{padding:28px 0 50px}
+ .hero p.l{font-size:17px}
+ .pol{height:330px}
+ .ctas .btn{flex:1}
+ .day,.menu,.app,.rev,.auto,.place,.prop{padding:60px 0}
+ .vbox{padding:30px 18px}
+ .logo .t2{display:none}
+ .badge{font-size:12px;gap:8px}
+ .slots{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.it{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="#top"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#F4B740"/><path d="M24 12c5 0 8 4 8 8s-3 9-8 15c-5-6-8-11-8-15s3-8 8-8z" fill="#E2704A"/><circle cx="24" cy="20" r="3.4" fill="#FBF4E8"/><path d="M10 36c5-3 9-3 14 0s9 3 14 0" stroke="#6E9B6A" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>Santa María Goretti<small class="t2" data-t="nv">Escuela infantil · Málaga</small></span></a>
+ <div class="lang"><button data-l="es" class="on">ES</button><button data-l="en">EN</button></div>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <span class="ey" data-t="he">Escuela infantil en Cruz de Humilladero</span>
+   <h1 style="margin-top:14px" data-t="h1">Aquí crecen <span>felices</span>, con las manos en todo.</h1>
+   <p class="l" data-t="hl">Comida casera hecha cada día por Valle, nuestra cocinera, actividades para tocar, pintar y descubrir, y un equipo que conoce a cada peque por su nombre.</p>
+   <div class="chips">
+    <span><b class="st">★★★★★</b> <span data-t="ch1">5,0 · 57 familias en Google</span></span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t="ch2">Abrimos a las 7:30</span></span>
+   </div>
+   <div class="ctas">
+    <a class="btn p" href="#visita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="c1">Reservar una visita</span></a>
+    <a class="btn g" href="#dia" data-t="c2">Ver un día aquí</a>
+   </div>
+  </div>
+  <div class="pol" id="pol">
+   <figure><img src="img/pintura.webp" alt=""><figcaption data-t="pc1">pintar con los pies</figcaption></figure>
+   <figure><img src="img/picnic.webp" alt=""><figcaption data-t="pc2">merienda de fruta</figcaption></figure>
+   <figure class="top"><img src="img/patio.webp" alt=""><figcaption data-t="pc3">nuestro patio</figcaption></figure>
+  </div>
+ </div>
+</header>
+
+<section class="day" id="dia">
+ <div class="wrap">
+  <div class="sh rv"><span class="ey" data-t="e1">Un día en la escuela</span><h2 data-t="t1">De la acogida de las 7:30 a la recogida.</h2><p data-t="s1">Lo que más preguntan las familias antes de apuntar a su peque, contado de un vistazo.</p></div>
+  <div class="tl rv">
+   <div class="hours" id="hours"></div>
+   <div class="scene"><img id="scImg" src="img/patio.webp" alt=""><div class="cap"><b id="scT"></b><p id="scP"></p></div></div>
+  </div>
+  <p class="small" data-t="nt1">Horario orientativo para el boceto: se ajusta al vuestro.</p>
+ </div>
+</section>
+
+<section class="menu" id="menu">
+ <div class="wrap mgrid">
+  <div class="valle rv"><img src="img/picnic.webp" alt=""><span class="tag" data-t="vt">La cocina de Valle</span></div>
+  <div class="rv">
+   <div class="sh" style="margin-bottom:20px"><span class="ey" data-t="e2">Menú de la semana</span><h2 data-t="t2">Comida casera, hecha aquí cada día.</h2><p data-t="s2">Una familia lo cuenta así: su hijo repite dos y tres veces. Que cada familia vea el menú desde casa.</p></div>
+   <div class="days" id="days"></div>
+   <div class="plate" id="plate"></div>
+   <p class="small" data-t="nt2">Menú de ejemplo: Valle lo sube cada lunes y aparece aquí y en la app.</p>
+  </div>
+ </div>
+</section>
+
+<section class="app" id="app">
+ <div class="wrap ag">
+  <div class="rv">
+   <div class="sh"><span class="ey" style="color:var(--sun)" data-t="e3">App diaria para familias</span><h2 data-t="t3">Saber cómo ha ido el día, sin preguntar en la puerta.</h2><p data-t="s3">Lo que hoy se cuenta a la salida, en el móvil de cada familia durante el día.</p></div>
+   <div class="ap">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11h16M6 11a6 6 0 0 0 12 0M12 3v3"/></svg><span><b data-t="a1">Qué ha comido</b><p data-t="a1s">Primero, segundo y si ha repetido.</p></span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 15A8 8 0 1 1 9 4a6 6 0 0 0 11 11z"/></svg><span><b data-t="a2">Siesta y cambios</b><p data-t="a2s">A qué hora se ha dormido y cuánto.</p></span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg><span><b data-t="a3">La foto de la actividad</b><p data-t="a3s">Solo para su familia, nunca en grupos.</p></span></div>
+   </div>
+  </div>
+  <div class="phone rv"><div class="scr" id="scr"></div></div>
+ </div>
+</section>
+
+<section class="rev" id="familias">
+ <div class="wrap">
+  <div class="sh rv"><span class="ey" data-t="e4">Lo que dicen las familias</span><h2 data-t="t4">57 reseñas, todas de 5 estrellas.</h2><p data-t="s4">Y la dirección contesta cada una, con el nombre del peque.</p></div>
+  <div class="rg">
+   <div class="rc rv"><span class="st">★★★★★</span><q data-t="r1">Todas las seños son fantásticas, cariñosas y profesionales. Se nota el amor y la dedicación.</q><small>Itziar A. · Google</small><div class="reply" data-t="rr1"><b>Respuesta:</b> «Saber que Hugo es feliz es lo que más nos motiva».</div></div>
+   <div class="rc rv"><span class="st">★★★★★</span><q data-t="r2">La mejor guarde a la que podría haber apuntado a mi hijo. La comida, fantástica y casera.</q><small>Paula C. · Google</small><div class="reply" data-t="rr2"><b>Respuesta:</b> «Para nosotras es un regalo saber que lleva dos años tan feliz».</div></div>
+   <div class="rc rv"><span class="st">★★★★★</span><q data-t="r3">Mi hijo va cada día con ilusión y vuelve a casa feliz.</q><small>Viktoria O. · Google</small><div class="reply" data-t="rr3"><b>Respuesta:</b> «Gracias de corazón por recomendarnos».</div></div>
+  </div>
+  <div class="stats rv"><span data-t="g1"><b>22</b> hablan de las actividades</span><span data-t="g2"><b>15</b> de lo feliz que va</span><span data-t="g3"><b>5</b> del equipo</span></div>
+ </div>
+</section>
+
+<section class="visit" id="visita">
+ <div class="wrap">
+  <div class="vbox rv">
+   <div><h2 data-t="t5">Ven a conocernos antes de decidir.</h2><p data-t="s5">Elige un hueco y te enseñamos las clases, el patio y la cocina. Te llega la confirmación por WhatsApp.</p></div>
+   <div>
+    <div class="slots" id="slots"></div>
+    <button class="btn p" id="vbtn" style="width:100%" data-t="vb">Pedir esta visita</button>
+    <div class="wa" id="vwa"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="auto" id="auto">
+ <div class="wrap">
+  <div class="sh rv"><span class="ey" data-t="e6">Automatización a medida</span><h2 data-t="t6">Matrícula y plazas, sin papeles ni llamadas.</h2></div>
+  <div class="ag2">
+   <div class="ac rv"><span class="n">1</span><b data-t="u1">Lista de espera</b><p data-t="u1s">Si un aula está completa, la familia se apunta y le avisamos sola en cuanto hay plaza.</p><div class="bub" data-t="u1w">¡Buenas noticias! Ha quedado una plaza en el aula de 1-2 años. ¿Os la guardamos?</div></div>
+   <div class="ac rv"><span class="n">2</span><b data-t="u2">Matrícula en el móvil</b><p data-t="u2s">Datos, alergias y autorizaciones rellenados desde casa, una sola vez.</p></div>
+   <div class="ac rv"><span class="n">3</span><b data-t="u3">Avisos que llegan</b><p data-t="u3s">Recibos, festivos y lo que hay que traer, por WhatsApp, a cada familia.</p><div class="bub" data-t="u3w">Mañana traemos ropa de cambio y gorra: ¡salimos al patio con agua!</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="place" id="donde">
+ <div class="wrap pl">
+  <div class="info rv">
+   <span class="ey" data-t="e7">Dónde estamos</span>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>C. Corregidor Paz Guzmán, 13<br>Cruz de Humilladero · 29006 Málaga</span></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t="hr">Abrimos a las 7:30 · cerramos a las 17:00</span></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19l1.3-3.9A8 8 0 1 1 9 18.6z"/></svg><span>+34 600 22 78 44 · WhatsApp</span></div>
+   <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=Escuela+Infantil+Santa+Maria+Goretti+Malaga" target="_blank" rel="noopener" data-t="mp">Cómo llegar</a>
+  </div>
+  <div class="pi rv"><img src="img/garbanzos.webp" alt="" loading="lazy"></div>
+ </div>
+</section>
+
+<section class="prop" id="propuesta">
+ <div class="wrap">
+  <div class="sh rv"><span class="ey" style="color:var(--sun)" data-t="e8">La propuesta</span><h2 data-t="t8">Lo que hemos preparado para la escuela</h2><p data-t="s8">Hoy, quien os busca en Google solo encuentra un teléfono: ni web, ni menú, ni forma de pedir una visita.</p></div>
+  <div class="pg">
+   <div class="pc rv"><b data-t="p1">Web propia</b><p data-t="p1s">Con vuestras fotos, el día a día y las reseñas, en español e inglés.</p></div>
+   <div class="pc rv"><b data-t="p2">Menú semanal</b><p data-t="p2s">Valle lo sube una vez y lo ven todas las familias.</p></div>
+   <div class="pc rv"><b data-t="p3">Visitas por WhatsApp</b><p data-t="p3s">Las familias eligen hueco y os llega ordenado.</p></div>
+   <div class="pc rv"><b data-t="p4">App diaria</b><p data-t="p4s">Comida, siesta y la foto del día para cada familia.</p></div>
+   <div class="pc rv"><b data-t="p5">Matrícula y lista de espera</b><p data-t="p5s">Automática, sin papeles ni llamadas.</p></div>
+  </div>
+  <div class="ctas" style="margin-top:28px"><a class="btn p" id="waBtn" href="#" target="_blank" rel="noopener" data-t="wb">Me interesa, hablamos</a></div>
+ </div>
+</section>
+
+<div class="priv-wrap">
+<!-- nokoko:privacidad -->
+<section class="nk-priv" aria-label="Privacidad">
+<style>
+.nk-priv{max-width:1100px;margin:0 auto;padding:44px 22px 28px;box-sizing:border-box;font-size:15px;line-height:1.55}
+.nk-priv .nk-in{display:flex;gap:16px;align-items:flex-start;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent);border-radius:18px;padding:20px 22px}
+.nk-priv .nk-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,currentColor 9%,transparent)}
+.nk-priv .nk-ic svg{width:20px;height:20px}
+.nk-priv b{display:block;font-size:16px;margin-bottom:4px}
+.nk-priv p{margin:0;opacity:.82;max-width:72ch}
+@media (max-width:480px){.nk-priv{padding:32px 16px 20px;font-size:14px}.nk-priv .nk-in{padding:16px;gap:12px}.nk-priv .nk-ic{width:34px;height:34px}}
+</style>
+<div class="nk-in">
+<span class="nk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
+<div><b class="nk-t">Propuesta privada</b><p class="nk-p">Esta página es un boceto preparado solo para vosotros. No aparece en Google ni está enlazada desde ninguna otra web: solo se puede abrir con el enlace privado que os hemos enviado, así que únicamente la veis vosotros y quien la ha creado. No la compartimos con nadie; si vosotros reenviáis el enlace, quien lo reciba también podrá verla.</p></div>
+</div>
+<script>
+(function(){var T={es:["Propuesta privada","Esta página es un boceto preparado solo para vosotros. No aparece en Google ni está enlazada desde ninguna otra web: solo se puede abrir con el enlace privado que os hemos enviado, así que únicamente la veis vosotros y quien la ha creado. No la compartimos con nadie; si vosotros reenviáis el enlace, quien lo reciba también podrá verla."],en:["Private proposal","This page is a draft made only for you. It isn't on Google or linked from any other website: it can only be opened with the private link we sent you, so only you and its creator can see it. We don't share it with anyone; if you forward the link, whoever receives it will be able to see it too."]};
+var s=document.currentScript.closest('.nk-priv');function u(){var l=(document.documentElement.lang||'es').slice(0,2)==='en'?'en':'es';s.querySelector('.nk-t').textContent=T[l][0];s.querySelector('.nk-p').textContent=T[l][1];s.setAttribute('aria-label',l==='en'?'Privacy':'Privacidad');}
+u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();
+</script>
+</section>
+<!-- /nokoko:privacidad -->
+<footer><div class="wrap"><p data-t="ft">Boceto de propuesta preparado por Nokoko para la Escuela Infantil Santa María Goretti. No es la web oficial del centro.</p><p>© Nokoko · nokoko.es</p></div></footer>
+</div>
+<div class="badge"><b data-t="bd">Boceto de propuesta · por Nokoko</b><a href="#propuesta" data-t="bdc">Me interesa</a></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const I={es:{nv:"Escuela infantil · Málaga",he:"Escuela infantil en Cruz de Humilladero",h1:"Aquí crecen <span>felices</span>, con las manos en todo.",hl:"Comida casera hecha cada día por Valle, nuestra cocinera, actividades para tocar, pintar y descubrir, y un equipo que conoce a cada peque por su nombre.",ch1:"5,0 · 57 familias en Google",ch2:"Abrimos a las 7:30",c1:"Reservar una visita",c2:"Ver un día aquí",pc1:"pintar con los pies",pc2:"merienda de fruta",pc3:"nuestro patio",
+e1:"Un día en la escuela",t1:"De la acogida de las 7:30 a la recogida.",s1:"Lo que más preguntan las familias antes de apuntar a su peque, contado de un vistazo.",nt1:"Horario orientativo para el boceto: se ajusta al vuestro.",
+vt:"La cocina de Valle",e2:"Menú de la semana",t2:"Comida casera, hecha aquí cada día.",s2:"Una familia lo cuenta así: su hijo repite dos y tres veces. Que cada familia vea el menú desde casa.",nt2:"Menú de ejemplo: Valle lo sube cada lunes y aparece aquí y en la app.",
+e3:"App diaria para familias",t3:"Saber cómo ha ido el día, sin preguntar en la puerta.",s3:"Lo que hoy se cuenta a la salida, en el móvil de cada familia durante el día.",a1:"Qué ha comido",a1s:"Primero, segundo y si ha repetido.",a2:"Siesta y cambios",a2s:"A qué hora se ha dormido y cuánto.",a3:"La foto de la actividad",a3s:"Solo para su familia, nunca en grupos.",
+e4:"Lo que dicen las familias",t4:"57 reseñas, todas de 5 estrellas.",s4:"Y la dirección contesta cada una, con el nombre del peque.",r1:"Todas las seños son fantásticas, cariñosas y profesionales. Se nota el amor y la dedicación.",r2:"La mejor guarde a la que podría haber apuntado a mi hijo. La comida, fantástica y casera.",r3:"Mi hijo va cada día con ilusión y vuelve a casa feliz.",rr1:"<b>Respuesta:</b> «Saber que Hugo es feliz es lo que más nos motiva».",rr2:"<b>Respuesta:</b> «Para nosotras es un regalo saber que lleva dos años tan feliz».",rr3:"<b>Respuesta:</b> «Gracias de corazón por recomendarnos».",g1:"<b>22</b> hablan de las actividades",g2:"<b>15</b> de lo feliz que va",g3:"<b>5</b> del equipo",
+t5:"Ven a conocernos antes de decidir.",s5:"Elige un hueco y te enseñamos las clases, el patio y la cocina. Te llega la confirmación por WhatsApp.",vb:"Pedir esta visita",
+e6:"Automatización a medida",t6:"Matrícula y plazas, sin papeles ni llamadas.",u1:"Lista de espera",u1s:"Si un aula está completa, la familia se apunta y le avisamos sola en cuanto hay plaza.",u1w:"¡Buenas noticias! Ha quedado una plaza en el aula de 1-2 años. ¿Os la guardamos?",u2:"Matrícula en el móvil",u2s:"Datos, alergias y autorizaciones rellenados desde casa, una sola vez.",u3:"Avisos que llegan",u3s:"Recibos, festivos y lo que hay que traer, por WhatsApp, a cada familia.",u3w:"Mañana traemos ropa de cambio y gorra: ¡salimos al patio con agua!",
+e7:"Dónde estamos",hr:"Abrimos a las 7:30 · cerramos a las 17:00",mp:"Cómo llegar",
+e8:"La propuesta",t8:"Lo que hemos preparado para la escuela",s8:"Hoy, quien os busca en Google solo encuentra un teléfono: ni web, ni menú, ni forma de pedir una visita.",p1:"Web propia",p1s:"Con vuestras fotos, el día a día y las reseñas, en español e inglés.",p2:"Menú semanal",p2s:"Valle lo sube una vez y lo ven todas las familias.",p3:"Visitas por WhatsApp",p3s:"Las familias eligen hueco y os llega ordenado.",p4:"App diaria",p4s:"Comida, siesta y la foto del día para cada familia.",p5:"Matrícula y lista de espera",p5s:"Automática, sin papeles ni llamadas.",wb:"Me interesa, hablamos",
+ft:"Boceto de propuesta preparado por Nokoko para la Escuela Infantil Santa María Goretti. No es la web oficial del centro.",bd:"Boceto de propuesta · por Nokoko",bdc:"Me interesa",wa:"Hola Romeo, he visto el boceto de la Escuela Infantil Santa María Goretti y me gustaría hablarlo."},
+en:{nv:"Nursery school · Málaga",he:"Nursery school in Cruz de Humilladero",h1:"Where little ones grow up <span>happy</span>, hands in everything.",hl:"Home-cooked food made every day by Valle, our cook, activities to touch, paint and discover, and a team that knows every child by name.",ch1:"5.0 · 57 families on Google",ch2:"Open from 7:30",c1:"Book a visit",c2:"See a day here",pc1:"painting with our feet",pc2:"fruit snack",pc3:"our playground",
+e1:"A day at school",t1:"From 7:30 drop-off to pick-up.",s1:"What families ask most before enrolling, at a glance.",nt1:"Sample timetable for this draft: adjusted to yours.",
+vt:"Valle's kitchen",e2:"This week's menu",t2:"Home cooking, made here every day.",s2:"As one family puts it: their son has seconds and thirds. Let every family see the menu from home.",nt2:"Sample menu: Valle uploads it every Monday and it shows here and in the app.",
+e3:"Daily family app",t3:"Know how the day went, without asking at the door.",s3:"What's told at pick-up today, on every family's phone during the day.",a1:"What they ate",a1s:"Starter, main and whether they had seconds.",a2:"Nap & changes",a2s:"When they fell asleep and for how long.",a3:"The activity photo",a3s:"Only for their family, never in groups.",
+e4:"What families say",t4:"57 reviews, all 5 stars.",s4:"And the school replies to every one, using the child's name.",r1:"All the teachers are fantastic, caring and professional. You can feel the love and dedication.",r2:"The best nursery I could have chosen for my son. The food is fantastic and home-made.",r3:"My son goes in excited every day and comes home happy.",rr1:"<b>Reply:</b> “Knowing Hugo is happy is what motivates us most.”",rr2:"<b>Reply:</b> “It's a gift to know he's been so happy for two years.”",rr3:"<b>Reply:</b> “Thank you from the heart for recommending us.”",g1:"<b>22</b> mention the activities",g2:"<b>15</b> how happy their child is",g3:"<b>5</b> the team",
+t5:"Come and meet us before deciding.",s5:"Pick a slot and we'll show you the classrooms, playground and kitchen. Confirmation arrives on WhatsApp.",vb:"Request this visit",
+e6:"Custom automation",t6:"Enrolment and places, no paperwork or calls.",u1:"Waiting list",u1s:"If a classroom is full, families join the list and are told automatically when a place opens.",u1w:"Good news! A place has opened in the 1–2 year-old class. Shall we keep it for you?",u2:"Enrolment on the phone",u2s:"Details, allergies and permissions filled in from home, just once.",u3:"Notices that arrive",u3s:"Fees, holidays and what to bring, via WhatsApp, to every family.",u3w:"Tomorrow please bring spare clothes and a cap: water play in the playground!",
+e7:"Where we are",hr:"Open 7:30 · close 17:00",mp:"Get directions",
+e8:"The proposal",t8:"What we've prepared for the school",s8:"Today, anyone searching for you on Google only finds a phone number: no website, no menu, no way to request a visit.",p1:"Your own website",p1s:"With your photos, daily life and reviews, in Spanish and English.",p2:"Weekly menu",p2s:"Valle uploads it once and every family sees it.",p3:"Visits via WhatsApp",p3s:"Families pick a slot and it reaches you organised.",p4:"Daily app",p4s:"Meals, nap and the photo of the day for every family.",p5:"Enrolment & waiting list",p5s:"Automatic, no paperwork or calls.",wb:"I'm interested, let's talk",
+ft:"Draft proposal prepared by Nokoko for Escuela Infantil Santa María Goretti. This is not the school's official website.",bd:"Draft proposal · by Nokoko",bdc:"I'm interested",wa:"Hi Romeo, I've seen the draft for Escuela Infantil Santa María Goretti and I'd like to talk about it."}};
+let L="es";
+/* day */
+const DAY=[["7:30","img/patio.webp",{es:["Acogida","Llegada tranquila: cada peque entra a su ritmo."],en:["Drop-off","A calm arrival: every child settles in at their own pace."]}],
+["9:30","img/garbanzos.webp",{es:["Rincones de exploración","Garbanzos, cucharas, aros: aprender tocando."],en:["Discovery corners","Chickpeas, spoons, rings: learning by touching."]}],
+["10:30","img/pintura.webp",{es:["Arte sin miedo a mancharse","Pintura con manos y pies, mucho color."],en:["Art, mess allowed","Painting with hands and feet, lots of colour."]}],
+["11:30","img/pelotas.webp",{es:["Patio y juego","Al aire libre, con juegos que cambian cada semana."],en:["Playground","Outdoors, with games that change every week."]}],
+["12:30","img/picnic.webp",{es:["Comida de Valle","Casera, hecha aquí el mismo día."],en:["Valle's lunch","Home-made, cooked here that same day."]}],
+["13:30","img/manos.webp",{es:["Siesta y calma","Descanso y actividades tranquilas para los que no duermen."],en:["Nap & quiet time","Rest, and calm activities for those who don't sleep."]}]];
+let di=0;
+function day(){$("#hours").innerHTML=DAY.map((d,i)=>`<button class="${i==di?"on":""}" data-i="${i}"><b>${d[0]}</b>${d[2][L][0]}</button>`).join("");const d=DAY[di];$("#scImg").src=d[1];$("#scT").textContent=d[0]+" · "+d[2][L][0];$("#scP").textContent=d[2][L][1];}
+$("#hours").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;di=+b.dataset.i;day();});
+/* menu */
+const MD={es:["L","M","X","J","V"],en:["M","T","W","T","F"]};
+const MENU={es:[["Lentejas con verduras","Tortilla de patatas","Plátano"],["Crema de calabaza","Pescado al horno con arroz","Yogur natural"],["Macarrones con tomate","Pollo guisado","Mandarina"],["Puchero","Albóndigas caseras","Pera"],["Arroz caldoso","Merluza rebozada","Fresas"]],
+en:[["Lentil & veg stew","Spanish omelette","Banana"],["Pumpkin soup","Baked fish with rice","Plain yogurt"],["Pasta with tomato","Chicken stew","Tangerine"],["Andalusian “puchero” stew","Home-made meatballs","Pear"],["Brothy rice","Battered hake","Strawberries"]]};
+let md=0;
+function menu(){$("#days").innerHTML=MD[L].map((d,i)=>`<button class="${i==md?"on":""}" data-i="${i}">${d}</button>`).join("");const lab={es:["Primero","Segundo","Postre"],en:["Starter","Main","Dessert"]}[L],col=["var(--sage)","var(--terra)","var(--sun)"];
+$("#plate").innerHTML=MENU[L][md].map((x,i)=>`<div><i style="background:${col[i]};color:#fff">${i+1}</i><span><small>${lab[i]}</small>${x}</span></div>`).join("");}
+$("#days").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;md=+b.dataset.i;menu();});
+/* phone */
+function phone(){const t={es:{h:"Hoy en la escuela",i:[["#6E9B6A","12:40","Ha comido todo","Y ha repetido de lentejas"],["#8CC5E3","13:35","Siesta","1 h 40 min, muy tranquilo"],["#E2704A","10:50","Actividad","Pintura con las manos"],["#F4B740","16:30","Recordatorio","Mañana: ropa de cambio"]]},en:{h:"Today at school",i:[["#6E9B6A","12:40","Ate everything","And had seconds of lentils"],["#8CC5E3","13:35","Nap","1 h 40 min, very calm"],["#E2704A","10:50","Activity","Hand painting"],["#F4B740","16:30","Reminder","Tomorrow: spare clothes"]]}}[L];
+$("#scr").innerHTML=`<div class="hd"><span>9:41</span><span>Goretti</span></div><h4>${t.h}</h4><img class="ph-img" src="img/manos.webp" alt="">`+t.i.map(x=>`<div class="it"><i style="background:${x[0]}">${x[1].split(":")[0]}h</i><span><b>${x[2]}</b><small>${x[1]} · ${x[3]}</small></span></div>`).join("");
+$$("#scr .it").forEach((e,i)=>setTimeout(()=>e.classList.add("in"),250+i*350));}
+/* visit */
+const SL={es:[["Lun","9:30"],["Lun","16:00"],["Mar","10:00"],["Mié","9:30"],["Jue","16:00"],["Vie","10:00"]],en:[["Mon","9:30"],["Mon","16:00"],["Tue","10:00"],["Wed","9:30"],["Thu","16:00"],["Fri","10:00"]]};
+let vs=0;function slots(){$("#slots").innerHTML=SL[L].map((s,i)=>`<button class="${i==vs?"on":""}" data-i="${i}"><b>${s[0]}</b>${s[1]}</button>`).join("");}
+$("#slots").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;vs=+b.dataset.i;slots();$("#vwa").style.display="none";});
+$("#vbtn").onclick=()=>{const s=SL[L][vs];$("#vwa").style.display="block";$("#vwa").textContent=L=="es"?`✓ Visita apartada: ${s[0]} a las ${s[1]}. Te esperamos en C. Corregidor Paz Guzmán 13. (Ejemplo de confirmación por WhatsApp)`:`✓ Visit booked: ${s[0]} at ${s[1]}. See you at C. Corregidor Paz Guzmán 13. (Sample WhatsApp confirmation)`;};
+/* polaroids */
+const pf=$$("#pol figure");let pt=2;setInterval(()=>{pf[pt].classList.remove("top");pt=(pt+1)%pf.length;pf[pt].classList.add("top");},3200);
+/* i18n */
+function apply(){document.documentElement.lang=L;const d=I[L];$$("[data-t]").forEach(e=>{const v=d[e.dataset.t];if(v!=null)e.innerHTML=v;});$("#waBtn").href="https://wa.me/34625494511?text="+encodeURIComponent(d.wa);$$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l==L));day();menu();phone();slots();$("#vwa").style.display="none";}
+$$(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;apply();});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);if(e.target.classList.contains("phone"))phone();}}),{threshold:.12});$$(".rv").forEach(e=>io.observe(e));
+if((navigator.language||"").startsWith("en"))L="en";apply();
+</script>
+</body>
+</html>

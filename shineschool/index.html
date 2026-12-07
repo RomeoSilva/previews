@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>ShineSchool · Dance Studio · Churriana</title>
+<meta name="theme-color" content="#0D0A18">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0D0A18;--ink:#16112A;--pink:#FF2E88;--violet:#8B5CF6;--blue:#3A5BFF;--cream:#F6F1FF;--mute:#A79FC0;--line:rgba(246,241,255,.12)}
+*{box-sizing:border-box}html{overflow-x:clip;scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--cream);font:16px/1.55 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Unbounded,sans-serif;line-height:1.05;margin:0;letter-spacing:-.01em}
+.eyebrow{font:600 12px/1 Figtree;letter-spacing:.22em;text-transform:uppercase;color:var(--pink)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font:700 15px Figtree;padding:15px 22px;border-radius:999px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn.p{background:var(--pink);color:#fff;box-shadow:0 10px 34px -8px rgba(255,46,136,.7)}
+.btn.g{background:transparent;color:var(--cream);border:1px solid var(--line)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:linear-gradient(var(--night),rgba(13,10,24,0));transition:background .3s}
+nav.sc{background:rgba(13,10,24,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:900 17px Unbounded;letter-spacing:.02em}
+.logo svg{width:26px;height:26px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mute);font:700 12px Figtree;padding:8px 12px;cursor:pointer}
+.lang button.on{background:var(--cream);color:var(--night)}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.stage{position:absolute;inset:0;z-index:-2}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;transform:scale(1.08)}
+.stage img.on{opacity:1;animation:kb 9s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 45% at var(--sx,50%) var(--sy,30%),rgba(13,10,24,0) 0,rgba(13,10,24,.55) 55%,rgba(13,10,24,.92) 100%),linear-gradient(transparent 40%,var(--night) 96%)}
+.beams{position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:screen;opacity:.55}
+.beams i{position:absolute;top:-10%;width:34vw;height:120%;background:linear-gradient(rgba(255,46,136,.5),transparent 70%);filter:blur(18px);transform-origin:top center;animation:sw 7s ease-in-out infinite alternate}
+.beams i:nth-child(1){left:6%;transform:rotate(18deg)}
+.beams i:nth-child(2){right:4%;background:linear-gradient(rgba(58,91,255,.55),transparent 70%);animation-delay:-3s;transform:rotate(-18deg)}
+@keyframes sw{0%{rotate:-8deg}100%{rotate:8deg}}
+.hero .wrap{width:100%;padding-bottom:64px;padding-top:110px}
+.hero h1{font-size:clamp(46px,11vw,128px);font-weight:900;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--cream)}
+.hero p.l{max-width:520px;font-size:18px;color:#DCD4F2;margin:18px 0 26px}
+.rate{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);backdrop-filter:blur(8px);font-weight:600;font-size:14px;margin-bottom:20px}
+.rate .st{color:#FFC93C;letter-spacing:2px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.dots{position:absolute;right:20px;bottom:28px;display:flex;gap:6px}
+.dots b{width:22px;height:3px;border-radius:3px;background:rgba(255,255,255,.25);transition:background .3s}
+.dots b.on{background:var(--pink)}
+/* sections */
+section{padding:90px 0}
+.sh{display:flex;flex-direction:column;gap:14px;margin-bottom:38px;max-width:720px}
+.sh h2{font-size:clamp(30px,5.4vw,56px)}
+.sh p{color:var(--mute);margin:0;font-size:17px}
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;padding:16px 0;background:var(--ink)}
+.mq div{display:flex;gap:40px;white-space:nowrap;width:max-content;animation:mq 26s linear infinite;font:700 clamp(18px,3vw,26px) Unbounded;text-transform:uppercase}
+.mq span{display:inline-flex;align-items:center;gap:40px}
+.mq span:after{content:"";width:12px;height:12px;background:var(--pink);transform:rotate(45deg);display:inline-block}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* reviews */
+.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rc{background:var(--ink);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.rc q{font-size:17px;quotes:none;color:#EDE7FF}
+.rc small{color:var(--mute);font-weight:600}
+.rc .st{color:#FFC93C;letter-spacing:2px;font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;color:#DCD4F2}
+.tags b{color:var(--pink)}
+/* finder */
+.fnd{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start}
+.panel{background:var(--ink);border:1px solid var(--line);border-radius:26px;padding:26px}
+.q{margin-bottom:22px}
+.q label{display:block;font-weight:700;margin-bottom:10px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{background:transparent;border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:10px 15px;font:600 14px Figtree;cursor:pointer;transition:.2s}
+.ch button.on{background:var(--cream);color:var(--night);border-color:var(--cream)}
+.res{position:relative;border-radius:26px;overflow:hidden;min-height:420px;display:flex;align-items:flex-end;isolation:isolate}
+.res img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:opacity .5s}
+.res:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 20%,rgba(13,10,24,.95))}
+.res .in{padding:26px;width:100%}
+.res h3{font-size:26px;margin:8px 0 10px}
+.res ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
+.res li{display:flex;gap:10px;align-items:center;font-size:15px}
+.res li svg{width:16px;height:16px;flex:none;color:var(--pink)}
+.note{font-size:12px;color:var(--mute);margin-top:12px}
+/* gallery */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 10px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:none;width:min(78vw,380px);aspect-ratio:3/4;margin:0;border-radius:22px;overflow:hidden;scroll-snap-align:start;position:relative}
+.gal figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;left:14px;bottom:14px;background:rgba(13,10,24,.7);backdrop-filter:blur(6px);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.swipe{display:none;color:var(--mute);font-size:13px;font-weight:600;margin:0 20px 12px}
+/* app */
+.app{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.phone{width:300px;max-width:100%;margin:0 auto;aspect-ratio:9/18.5;border-radius:44px;background:#05040A;padding:12px;box-shadow:0 40px 90px -30px rgba(139,92,246,.6),inset 0 0 0 2px #2A2340;position:relative}
+.scr{height:100%;border-radius:34px;background:linear-gradient(180deg,#1C1533,#0D0A18);overflow:hidden;padding:18px 16px;display:flex;flex-direction:column;gap:12px;font-size:13px}
+.scr .top{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.scr .hi{font:700 18px Unbounded}
+.card{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:12px}
+.card b{display:block;font-size:14px}
+.card small{color:var(--mute)}
+.card.hot{background:linear-gradient(135deg,rgba(255,46,136,.3),rgba(139,92,246,.25));border-color:rgba(255,46,136,.5)}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:72%;background:var(--pink);border-radius:6px}
+.tabs{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap}
+.tabs button{background:var(--ink);border:1px solid var(--line);color:var(--cream);border-radius:14px;padding:12px 14px;font:600 14px Figtree;cursor:pointer;text-align:left}
+.tabs button.on{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink) inset}
+.feat{display:grid;gap:14px}
+.feat div{display:flex;gap:14px}
+.feat svg{flex:none;width:40px;height:40px;padding:9px;border-radius:12px;background:rgba(255,46,136,.14);color:var(--pink)}
+.feat b{display:block}
+.feat p{margin:2px 0 0;color:var(--mute);font-size:15px}
+/* trial */
+.trial{position:relative;border-radius:30px;overflow:hidden;isolation:isolate;padding:46px 28px}
+.trial>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.trial:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(13,10,24,.96) 30%,rgba(13,10,24,.55))}
+.steps{display:flex;gap:8px;margin:20px 0}
+.steps i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.15)}
+.steps i.on{background:var(--pink)}
+.tq{max-width:560px}
+.tq h3{font-size:24px;margin-bottom:14px}
+.out{margin-top:16px;background:rgba(255,255,255,.07);border:1px dashed rgba(255,255,255,.25);border-radius:16px;padding:14px;font-size:14px;white-space:pre-line;display:none}
+/* auto */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:f}
+.fl{background:var(--ink);border:1px solid var(--line);border-radius:22px;padding:22px;position:relative}
+.fl:before{counter-increment:f;content:"0" counter(f);font:900 30px Unbounded;color:transparent;-webkit-text-stroke:1px var(--pink);display:block;margin-bottom:12px}
+.fl b{display:block;margin-bottom:6px}
+.fl p{margin:0;color:var(--mute);font-size:15px}
+.wa{margin-top:10px;background:#0B2A1E;color:#D9FBE7;border-radius:12px 12px 12px 2px;padding:10px 12px;font-size:13px}
+/* place */
+.place{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.place .ph{border-radius:26px;overflow:hidden;min-height:300px}
+.place .ph img{width:100%;height:100%;object-fit:cover}
+.info{background:var(--ink);border:1px solid var(--line);border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.info div{display:flex;gap:12px}
+.info svg{flex:none;width:22px;height:22px;color:var(--pink)}
+/* proposal */
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.pc{border:1px solid var(--line);border-radius:22px;padding:22px;background:linear-gradient(160deg,rgba(139,92,246,.12),transparent)}
+.pc b{display:block;font:700 17px Unbounded;margin-bottom:8px}
+.pc p{margin:0;color:var(--mute);font-size:15px}
+footer{padding:30px 0 120px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+footer p{margin:4px 0}
+.badge{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:12px;background:rgba(22,17,42,.92);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:7px 7px 7px 16px;font-size:13px;white-space:nowrap;max-width:calc(100vw - 20px)}
+.badge b{font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.badge a{background:var(--pink);color:#fff;text-decoration:none;font-weight:700;padding:9px 14px;border-radius:999px}
+.rev{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.rev.in{opacity:1;transform:none}
+@media (max-width:900px){
+ .rv,.fnd,.app,.place{grid-template-columns:1fr}
+ .flow{grid-template-columns:1fr 1fr}
+ .res{min-height:380px}
+ .swipe{display:block}
+}
+@media (max-width:560px){
+ section{padding:64px 0}
+ .hero .wrap{padding-bottom:70px}
+ .hero p.l{font-size:16px}
+ .flow{grid-template-columns:1fr}
+ .ctas .btn{flex:1;justify-content:center}
+ .beams{display:none}
+ .trial{padding:32px 18px}
+ .badge{font-size:12px;gap:8px}
+ .logo span{display:none}
+ .dots{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav>
+ <a class="logo" href="#top" aria-label="ShineSchool"><svg viewBox="0 0 32 32" fill="none"><path d="M16 29 3 12l5-7h16l5 7z" fill="#FF2E88"/><path d="M3 12h26M11 5l-2 7 7 17 7-17-2-7" stroke="#0D0A18" stroke-width="1.6" stroke-linejoin="round"/></svg><span>SHINE SCHOOL</span></a>
+ <div class="lang"><button data-l="es" class="on">ES</button><button data-l="en">EN</button></div>
+</nav>
+
+<header class="hero" id="top">
+ <div class="stage" id="stage">
+  <img src="img/escena-rosa.webp" alt="" class="on">
+  <img src="img/escena-adultas.webp" alt="">
+  <img src="img/escena-azul.webp" alt="">
+  <img src="img/profes.webp" alt="">
+ </div>
+ <div class="beams"><i></i><i></i></div>
+ <div class="wrap">
+  <div class="rate"><span class="st">★★★★★</span><span data-t="rate">5,0 · 188 reseñas en Google</span></div>
+  <h1 data-h="h1">Aquí se<br><em>brilla.</em></h1>
+  <p class="l" data-t="hl">Escuela de baile en Churriana. Profesoras que se dejan la piel, coreografías que se suben al escenario y familias que llevan años con nosotras.</p>
+  <div class="ctas">
+   <a class="btn p" href="#prueba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span data-t="c1">Reservar clase de prueba</span></a>
+   <a class="btn g" href="#clases" data-t="c2">Encontrar mi clase</a>
+  </div>
+ </div>
+ <div class="dots" id="dots"><b class="on"></b><b></b><b></b><b></b></div>
+</header>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="familias">
+ <div class="wrap">
+  <div class="sh rev"><span class="eyebrow" data-t="e1">Lo que dicen en Google</span><h2 data-t="t1">188 reseñas. Todas de 5 estrellas de media.</h2><p data-t="s1">No lo decimos nosotras: lo dicen las alumnas y sus familias.</p></div>
+  <div class="rv">
+   <div class="rc rev"><span class="st">★★★★★</span><q data-t="r1">Desde el primer día, el trato ha sido maravilloso: las profesoras son increíbles y la chica de recepción es un encanto.</q><small>Rocío C. · Google</small></div>
+   <div class="rc rev"><span class="st">★★★★★</span><q data-t="r2">Llevo cerca de cinco años y mis hijos seis. Es el lugar donde desconecto del ruido del día a día.</q><small>Nieves T. · Google</small></div>
+   <div class="rc rev"><span class="st">★★★★★</span><q data-t="r3">Profesoras súper majas, coreografías chulísimas y hay aire acondicionado. ¡Viva Shine School!</q><small>Ainhoa P. · Google</small></div>
+  </div>
+  <div class="tags rev"><span data-t="g1"><b>13</b> hablan del ambiente</span><span data-t="g2"><b>11</b> del equipo</span><span data-t="g3"><b>10</b> de las alumnas</span><span data-t="g4"><b>9</b> de las coreografías</span></div>
+ </div>
+</section>
+
+<section id="clases" style="background:var(--ink)">
+ <div class="wrap">
+  <div class="sh rev"><span class="eyebrow" data-t="e2">Encuentra tu clase</span><h2 data-t="t2">Tres preguntas y te decimos dónde encajas.</h2><p data-t="s2">Hoy el horario no está en ningún sitio: hay que escribir y esperar. Así lo ve cualquiera en 10 segundos.</p></div>
+  <div class="fnd">
+   <div class="panel rev">
+    <div class="q"><label data-t="q1">¿Para quién es?</label><div class="ch" data-g="who"><button data-v="kids" class="on" data-t="w1">Peques</button><button data-v="teen" data-t="w2">Teens</button><button data-v="adult" data-t="w3">Adultas</button></div></div>
+    <div class="q"><label data-t="q2">¿Has bailado antes?</label><div class="ch" data-g="lvl"><button data-v="0" class="on" data-t="l1">Nunca</button><button data-v="1" data-t="l2">Un poco</button><button data-v="2" data-t="l3">Bastante</button></div></div>
+    <div class="q"><label data-t="q3">¿Qué tardes te vienen bien?</label><div class="ch" data-g="day"><button data-v="lx" class="on" data-t="d1">Lunes y miércoles</button><button data-v="mj" data-t="d2">Martes y jueves</button><button data-v="v" data-t="d3">Viernes</button></div></div>
+    <p class="note" data-t="nt">Horario de ejemplo para el boceto: lo rellenáis con el vuestro y se actualiza solo.</p>
+   </div>
+   <div class="res rev" id="res">
+    <img id="resImg" src="img/grupo-naranja.webp" alt="">
+    <div class="in">
+     <span class="eyebrow" id="resE"></span>
+     <h3 id="resT"></h3>
+     <ul id="resL"></ul>
+     <a class="btn p" href="#prueba" data-t="rb">Probar esta clase gratis</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="escenario">
+ <div class="wrap"><div class="sh rev"><span class="eyebrow" data-t="e3">Sobre el escenario</span><h2 data-t="t3">Lo que se ensaya en la nave, se luce en el teatro.</h2></div></div>
+ <p class="swipe" data-t="sw">Desliza →</p>
+ <div class="gal">
+  <figure><img src="img/escena-rosa.webp" alt="" loading="lazy"><figcaption data-t="f1">Festival</figcaption></figure>
+  <figure><img src="img/escena-adultas.webp" alt="" loading="lazy"><figcaption data-t="f2">Grupo de adultas</figcaption></figure>
+  <figure><img src="img/grupo-amarillo.webp" alt="" loading="lazy"><figcaption data-t="f3">Competición</figcaption></figure>
+  <figure><img src="img/profes.webp" alt="" loading="lazy"><figcaption data-t="f4">Las profes</figcaption></figure>
+  <figure><img src="img/chaquetas.webp" alt="" loading="lazy"><figcaption data-t="f5">Equipo Shine</figcaption></figure>
+  <figure><img src="img/escena-azul.webp" alt="" loading="lazy"><figcaption data-t="f6">Fin de curso</figcaption></figure>
+ </div>
+</section>
+
+<section id="app" style="background:var(--ink)">
+ <div class="wrap app">
+  <div class="rev">
+   <div class="sh"><span class="eyebrow" data-t="e4">App para familias</span><h2 data-t="t4">Todo lo del grupo de WhatsApp, pero ordenado.</h2><p data-t="s4">Horarios, ensayos, vestuario y cuotas en el móvil de cada familia. Sin mensajes que se pierden.</p></div>
+   <div class="tabs" id="tabs"><button class="on" data-k="hoy" data-t="a1">Hoy</button><button data-k="fest" data-t="a2">Festival</button><button data-k="cuota" data-t="a3">Cuotas</button></div>
+   <div class="feat">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b data-t="ft1">Horario y avisos</b><p data-t="fd1">Si se cambia una clase, lo sabe cada familia al momento.</p></span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3l-4 4 3 2v12h10V9l3-2-4-4c0 2-2 3-4 3S8 5 8 3z"/></svg><span><b data-t="ft2">Vestuario del festival</b><p data-t="fd2">Qué lleva cada grupo, tallas y fecha de entrega.</p></span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg><span><b data-t="ft3">Cuotas al día</b><p data-t="fd3">Recordatorio amable antes de que venza; recepción ve quién falta.</p></span></div>
+   </div>
+  </div>
+  <div class="phone rev"><div class="scr" id="scr"></div></div>
+ </div>
+</section>
+
+<section id="prueba">
+ <div class="wrap">
+  <div class="trial rev">
+   <img src="img/grupo-amarillo.webp" alt="">
+   <span class="eyebrow" data-t="e5">Clase de prueba</span>
+   <div class="steps" id="steps"><i class="on"></i><i></i><i></i></div>
+   <div class="tq" id="tq"></div>
+   <div class="out" id="out"></div>
+  </div>
+ </div>
+</section>
+
+<section id="auto" style="background:var(--ink)">
+ <div class="wrap">
+  <div class="sh rev"><span class="eyebrow" data-t="e6">Automatización a medida</span><h2 data-t="t6">Recepción deja de perseguir mensajes.</h2><p data-t="s6">Un WhatsApp que trabaja solo, con vuestro tono.</p></div>
+  <div class="flow">
+   <div class="fl rev"><b data-t="x1">Alguien pregunta por el horario</b><p data-t="x1s">Responde al momento con las clases de su edad, también a las 23:00.</p><div class="wa" data-t="x1w">¡Hola! Para 8 años tenemos lunes y miércoles a las 17:30. ¿Te reservo la clase de prueba?</div></div>
+   <div class="fl rev"><b data-t="x2">Reserva la prueba</b><p data-t="x2s">Queda apuntada y la profe lo ve en su lista.</p></div>
+   <div class="fl rev"><b data-t="x3">Recordatorio la víspera</b><p data-t="x3s">Con la dirección de la nave y qué ropa traer.</p><div class="wa" data-t="x3w">Mañana es tu clase 💃 Ctra. de Coín 32, nave 4. Ropa cómoda y agua.</div></div>
+   <div class="fl rev"><b data-t="x4">¿Qué tal fue?</b><p data-t="x4s">Al día siguiente le ofrece matricularse en su grupo.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="donde">
+ <div class="wrap place">
+  <div class="ph rev"><img src="img/fachada.webp" alt="ShineSchool dance studio" loading="lazy"></div>
+  <div class="info rev">
+   <span class="eyebrow" data-t="e7">Dónde estamos</span>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Ctra. de Coín, 32, nave 4<br>29140 Churriana, Málaga</span></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M6 12h12M8 16h8"/></svg><span data-t="ac">Sala con aire acondicionado y recepción para las familias.</span></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19l1.3-3.9A8 8 0 1 1 9 18.6z"/></svg><span>+34 676 27 23 77 · WhatsApp</span></div>
+   <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=ShineSchool+Ctra+Coin+32+Churriana" target="_blank" rel="noopener" data-t="mp">Cómo llegar</a>
+  </div>
+ </div>
+</section>
+
+<section id="propuesta" style="background:var(--ink)">
+ <div class="wrap">
+  <div class="sh rev"><span class="eyebrow" data-t="e8">La propuesta</span><h2 data-t="t8">Lo que hemos preparado para ShineSchool</h2><p data-t="s8">Hoy en Google solo aparece un enlace de WhatsApp: ni horario ni web. Esto es lo que cambiaría.</p></div>
+  <div class="pg">
+   <div class="pc rev"><b data-t="p1">Web propia</b><p data-t="p1s">Con vuestras fotos, reseñas y horario siempre al día, en español e inglés.</p></div>
+   <div class="pc rev"><b data-t="p2">Buscador de clases</b><p data-t="p2s">Cada familia ve qué grupo le toca por edad, nivel y día.</p></div>
+   <div class="pc rev"><b data-t="p3">Clase de prueba</b><p data-t="p3s">Reserva en tres toques que llega directa a recepción.</p></div>
+   <div class="pc rev"><b data-t="p4">App para familias</b><p data-t="p4s">Avisos, festival, vestuario y cuotas en un solo sitio.</p></div>
+   <div class="pc rev"><b data-t="p5">WhatsApp automático</b><p data-t="p5s">Contesta horarios, recuerda clases y cuotas sin que nadie lo tenga que hacer a mano.</p></div>
+  </div>
+  <div class="ctas" style="margin-top:28px"><a class="btn p" id="waBtn" href="#" target="_blank" rel="noopener"><span data-t="wb">Me interesa, hablamos</span></a></div>
+ </div>
+</section>
+
+<!-- nokoko:privacidad -->
+<section class="nk-priv" aria-label="Privacidad">
+<style>
+.nk-priv{max-width:1100px;margin:0 auto;padding:44px 22px 28px;box-sizing:border-box;font-size:15px;line-height:1.55}
+.nk-priv .nk-in{display:flex;gap:16px;align-items:flex-start;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent);border-radius:18px;padding:20px 22px}
+.nk-priv .nk-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,currentColor 9%,transparent)}
+.nk-priv .nk-ic svg{width:20px;height:20px}
+.nk-priv b{display:block;font-size:16px;margin-bottom:4px}
+.nk-priv p{margin:0;opacity:.82;max-width:72ch}
+@media (max-width:480px){.nk-priv{padding:32px 16px 20px;font-size:14px}.nk-priv .nk-in{padding:16px;gap:12px}.nk-priv .nk-ic{width:34px;height:34px}}
+</style>
+<div class="nk-in">
+<span class="nk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
+<div><b class="nk-t">Propuesta privada</b><p class="nk-p">Esta página es un boceto preparado solo para vosotros. No aparece en Google ni está enlazada desde ninguna otra web: solo se puede abrir con el enlace privado que os hemos enviado, así que únicamente la veis vosotros y quien la ha creado. No la compartimos con nadie; si vosotros reenviáis el enlace, quien lo reciba también podrá verla.</p></div>
+</div>
+<script>
+(function(){var T={es:["Propuesta privada","Esta página es un boceto preparado solo para vosotros. No aparece en Google ni está enlazada desde ninguna otra web: solo se puede abrir con el enlace privado que os hemos enviado, así que únicamente la veis vosotros y quien la ha creado. No la compartimos con nadie; si vosotros reenviáis el enlace, quien lo reciba también podrá verla."],en:["Private proposal","This page is a draft made only for you. It isn't on Google or linked from any other website: it can only be opened with the private link we sent you, so only you and its creator can see it. We don't share it with anyone; if you forward the link, whoever receives it will be able to see it too."]};
+var s=document.currentScript.closest('.nk-priv');function u(){var l=(document.documentElement.lang||'es').slice(0,2)==='en'?'en':'es';s.querySelector('.nk-t').textContent=T[l][0];s.querySelector('.nk-p').textContent=T[l][1];s.setAttribute('aria-label',l==='en'?'Privacy':'Privacidad');}
+u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();
+</script>
+</section>
+<!-- /nokoko:privacidad -->
+<footer><div class="wrap"><p data-t="ft">Boceto de propuesta preparado por Nokoko para ShineSchool. No es la web oficial del negocio.</p><p>© Nokoko · nokoko.es</p></div></footer>
+<div class="badge"><b data-t="bd">Boceto de propuesta · por Nokoko</b><a href="#propuesta" data-t="bdc">Me interesa</a></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const I={es:{rate:"5,0 · 188 reseñas en Google",h1:"Aquí se<br><em>brilla.</em>",hl:"Escuela de baile en Churriana. Profesoras que se dejan la piel, coreografías que se suben al escenario y familias que llevan años con nosotras.",c1:"Reservar clase de prueba",c2:"Encontrar mi clase",
+e1:"Lo que dicen en Google",t1:"188 reseñas. Todas de 5 estrellas de media.",s1:"No lo decimos nosotras: lo dicen las alumnas y sus familias.",
+r1:"Desde el primer día, el trato ha sido maravilloso: las profesoras son increíbles y la chica de recepción es un encanto.",r2:"Llevo cerca de cinco años y mis hijos seis. Es el lugar donde desconecto del ruido del día a día.",r3:"Profesoras súper majas, coreografías chulísimas y hay aire acondicionado. ¡Viva Shine School!",
+g1:"<b>13</b> hablan del ambiente",g2:"<b>11</b> del equipo",g3:"<b>10</b> de las alumnas",g4:"<b>9</b> de las coreografías",
+e2:"Encuentra tu clase",t2:"Tres preguntas y te decimos dónde encajas.",s2:"Hoy el horario no está en ningún sitio: hay que escribir y esperar. Así lo ve cualquiera en 10 segundos.",
+q1:"¿Para quién es?",w1:"Peques",w2:"Teens",w3:"Adultas",q2:"¿Has bailado antes?",l1:"Nunca",l2:"Un poco",l3:"Bastante",q3:"¿Qué tardes te vienen bien?",d1:"Lunes y miércoles",d2:"Martes y jueves",d3:"Viernes",nt:"Horario de ejemplo para el boceto: lo rellenáis con el vuestro y se actualiza solo.",rb:"Probar esta clase gratis",
+e3:"Sobre el escenario",t3:"Lo que se ensaya en la nave, se luce en el teatro.",sw:"Desliza →",f1:"Festival",f2:"Grupo de adultas",f3:"Competición",f4:"Las profes",f5:"Equipo Shine",f6:"Fin de curso",
+e4:"App para familias",t4:"Todo lo del grupo de WhatsApp, pero ordenado.",s4:"Horarios, ensayos, vestuario y cuotas en el móvil de cada familia. Sin mensajes que se pierden.",a1:"Hoy",a2:"Festival",a3:"Cuotas",ft1:"Horario y avisos",fd1:"Si se cambia una clase, lo sabe cada familia al momento.",ft2:"Vestuario del festival",fd2:"Qué lleva cada grupo, tallas y fecha de entrega.",ft3:"Cuotas al día",fd3:"Recordatorio amable antes de que venza; recepción ve quién falta.",
+e5:"Clase de prueba",e6:"Automatización a medida",t6:"Recepción deja de perseguir mensajes.",s6:"Un WhatsApp que trabaja solo, con vuestro tono.",
+x1:"Alguien pregunta por el horario",x1s:"Responde al momento con las clases de su edad, también a las 23:00.",x1w:"¡Hola! Para 8 años tenemos lunes y miércoles a las 17:30. ¿Te reservo la clase de prueba?",x2:"Reserva la prueba",x2s:"Queda apuntada y la profe lo ve en su lista.",x3:"Recordatorio la víspera",x3s:"Con la dirección de la nave y qué ropa traer.",x3w:"Mañana es tu clase 💃 Ctra. de Coín 32, nave 4. Ropa cómoda y agua.",x4:"¿Qué tal fue?",x4s:"Al día siguiente le ofrece matricularse en su grupo.",
+e7:"Dónde estamos",ac:"Sala con aire acondicionado y recepción para las familias.",mp:"Cómo llegar",
+e8:"La propuesta",t8:"Lo que hemos preparado para ShineSchool",s8:"Hoy en Google solo aparece un enlace de WhatsApp: ni horario ni web. Esto es lo que cambiaría.",p1:"Web propia",p1s:"Con vuestras fotos, reseñas y horario siempre al día, en español e inglés.",p2:"Buscador de clases",p2s:"Cada familia ve qué grupo le toca por edad, nivel y día.",p3:"Clase de prueba",p3s:"Reserva en tres toques que llega directa a recepción.",p4:"App para familias",p4s:"Avisos, festival, vestuario y cuotas en un solo sitio.",p5:"WhatsApp automático",p5s:"Contesta horarios, recuerda clases y cuotas sin que nadie lo tenga que hacer a mano.",wb:"Me interesa, hablamos",
+ft:"Boceto de propuesta preparado por Nokoko para ShineSchool. No es la web oficial del negocio.",bd:"Boceto de propuesta · por Nokoko",bdc:"Me interesa",wa:"Hola Romeo, he visto el boceto de ShineSchool y me gustaría hablarlo.",
+mq:["Clase de prueba","Peques","Teens","Adultas","Festival","Coreografías","Churriana"]},
+en:{rate:"5.0 · 188 Google reviews",h1:"This is where<br><em>you shine.</em>",hl:"Dance school in Churriana, Málaga. Teachers who give it everything, choreographies made for the stage and families who've been with us for years.",c1:"Book a free trial class",c2:"Find my class",
+e1:"What Google says",t1:"188 reviews. A perfect 5-star average.",s1:"Not our words: our students and their families'.",
+r1:"From day one the treatment has been wonderful: the teachers are amazing and the girl at reception is lovely.",r2:"I've been coming for almost five years and my kids for six. It's where I switch off from the noise of the day.",r3:"Super nice teachers, awesome choreographies and there's air conditioning. Long live Shine School!",
+g1:"<b>13</b> mention the atmosphere",g2:"<b>11</b> the team",g3:"<b>10</b> the students",g4:"<b>9</b> the choreographies",
+e2:"Find your class",t2:"Three questions and we'll tell you where you fit.",s2:"Today the timetable isn't anywhere: you have to message and wait. This way anyone sees it in 10 seconds.",
+q1:"Who is it for?",w1:"Little ones",w2:"Teens",w3:"Adults",q2:"Have you danced before?",l1:"Never",l2:"A bit",l3:"Quite a lot",q3:"Which afternoons suit you?",d1:"Mon & Wed",d2:"Tue & Thu",d3:"Friday",nt:"Sample timetable for this draft: you fill in yours and it updates itself.",rb:"Try this class for free",
+e3:"On stage",t3:"What we rehearse in the studio shines in the theatre.",sw:"Swipe →",f1:"Festival",f2:"Adult group",f3:"Competition",f4:"The teachers",f5:"Team Shine",f6:"End of year",
+e4:"Family app",t4:"Everything from the WhatsApp group, but organised.",s4:"Timetables, rehearsals, costumes and fees on every family's phone. No more lost messages.",a1:"Today",a2:"Festival",a3:"Fees",ft1:"Timetable & notices",fd1:"If a class changes, every family knows instantly.",ft2:"Festival costumes",fd2:"What each group wears, sizes and delivery date.",ft3:"Fees up to date",fd3:"A friendly reminder before it's due; reception sees who's missing.",
+e5:"Trial class",e6:"Custom automation",t6:"Reception stops chasing messages.",s6:"A WhatsApp that works on its own, in your tone.",
+x1:"Someone asks about the timetable",x1s:"It replies instantly with the classes for their age, even at 11pm.",x1w:"Hi! For 8-year-olds we have Mon & Wed at 5:30pm. Shall I book a trial class?",x2:"They book the trial",x2s:"It's saved and the teacher sees it on her list.",x3:"Reminder the day before",x3s:"With the studio address and what to wear.",x3w:"Your class is tomorrow 💃 Ctra. de Coín 32, unit 4. Comfy clothes and water.",x4:"How did it go?",x4s:"The next day it offers to enrol them in their group.",
+e7:"Where we are",ac:"Air-conditioned studio and a reception desk for families.",mp:"Get directions",
+e8:"The proposal",t8:"What we've prepared for ShineSchool",s8:"Today Google only shows a WhatsApp link: no timetable, no website. Here's what would change.",p1:"Your own website",p1s:"With your photos, reviews and an always up-to-date timetable, in Spanish and English.",p2:"Class finder",p2s:"Every family sees which group fits by age, level and day.",p3:"Trial class",p3s:"Booking in three taps, straight to reception.",p4:"Family app",p4s:"Notices, festival, costumes and fees in one place.",p5:"Automatic WhatsApp",p5s:"Answers timetable questions and sends class and fee reminders with nobody doing it by hand.",wb:"I'm interested, let's talk",
+ft:"Draft proposal prepared by Nokoko for ShineSchool. This is not the business's official website.",bd:"Draft proposal · by Nokoko",bdc:"I'm interested",wa:"Hi Romeo, I've seen the ShineSchool draft and I'd like to talk about it.",
+mq:["Trial class","Little ones","Teens","Adults","Festival","Choreography","Churriana"]}};
+let L="es";const D=()=>I[L];
+/* class finder */
+const CL={kids:{img:"img/escena-rosa.webp",es:["Peques · 4 a 10 años","Primeros pasos con mucho ritmo"],en:["Little ones · ages 4 to 10","First steps with plenty of rhythm"]},teen:{img:"img/grupo-amarillo.webp",es:["Teens · 11 a 17 años","Coreografías para el escenario"],en:["Teens · ages 11 to 17","Choreographies for the stage"]},adult:{img:"img/grupo-naranja.webp",es:["Adultas","Para desconectar del día a día"],en:["Adults","Switch off from the daily grind"]}};
+const HR={kids:{lx:"17:30",mj:"17:30",v:"17:00"},teen:{lx:"18:30",mj:"18:45",v:"18:00"},adult:{lx:"20:00",mj:"20:15",v:"19:30"}};
+const sel={who:"kids",lvl:"0",day:"lx"};
+const ico='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>';
+function finder(){const c=CL[sel.who],t=c[L],d={es:{lx:"Lunes y miércoles",mj:"Martes y jueves",v:"Viernes"},en:{lx:"Mon & Wed",mj:"Tue & Thu",v:"Friday"}}[L][sel.day];
+const lv={es:["Grupo de iniciación","Grupo intermedio","Grupo avanzado"],en:["Beginners group","Intermediate group","Advanced group"]}[L][+sel.lvl];
+$("#resImg").src=c.img;$("#resE").textContent=t[0];$("#resT").textContent=t[1];
+$("#resL").innerHTML=[lv,d+" · "+HR[sel.who][sel.day],L=="es"?"Primera clase gratis":"First class free",L=="es"?"Quedan 3 plazas (ejemplo)":"3 spots left (sample)"].map(x=>"<li>"+ico+"<span>"+x+"</span></li>").join("");}
+$$(".ch").forEach(g=>g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;g.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));sel[g.dataset.g]=b.dataset.v;finder();}));
+/* app phone */
+const APP={hoy:{es:`<div class="top"><span>9:41</span><span>Shine</span></div><div class="hi">Hola, familia</div><div class="card hot"><b>Hoy · Teens 18:30</b><small>Sala principal · grupo de ejemplo</small></div><div class="card"><b>Aviso</b><small>El viernes se ensaya con la ropa del festival.</small></div><div class="card"><b>Asistencia del mes</b><small>8 de 11 clases</small><div class="bar"><i></i></div></div>`,en:`<div class="top"><span>9:41</span><span>Shine</span></div><div class="hi">Hi, family</div><div class="card hot"><b>Today · Teens 6:30pm</b><small>Main studio · sample group</small></div><div class="card"><b>Notice</b><small>Friday's rehearsal is in festival outfits.</small></div><div class="card"><b>Attendance this month</b><small>8 of 11 classes</small><div class="bar"><i></i></div></div>`},
+fest:{es:`<div class="top"><span>9:41</span><span>Festival</span></div><div class="hi">Faltan 18 días</div><div class="card hot"><b>Ensayo general</b><small>Sábado · 10:00 · teatro</small></div><div class="card"><b>Vestuario · Teens</b><small>Top rosa, pantalón negro, zapatillas blancas</small></div><div class="card"><b>Entradas</b><small>4 reservadas para tu familia</small></div>`,en:`<div class="top"><span>9:41</span><span>Festival</span></div><div class="hi">18 days to go</div><div class="card hot"><b>Dress rehearsal</b><small>Saturday · 10:00 · theatre</small></div><div class="card"><b>Costume · Teens</b><small>Pink top, black trousers, white trainers</small></div><div class="card"><b>Tickets</b><small>4 booked for your family</small></div>`},
+cuota:{es:`<div class="top"><span>9:41</span><span>Cuotas</span></div><div class="hi">Todo al día</div><div class="card"><b>Diciembre</b><small>Pagada ✓</small></div><div class="card hot"><b>Enero</b><small>Te avisamos el día 28 por WhatsApp</small></div><div class="card"><b>Hermanos</b><small>2 alumnos en la misma cuota</small></div>`,en:`<div class="top"><span>9:41</span><span>Fees</span></div><div class="hi">All up to date</div><div class="card"><b>December</b><small>Paid ✓</small></div><div class="card hot"><b>January</b><small>We'll remind you on the 28th via WhatsApp</small></div><div class="card"><b>Siblings</b><small>2 students on one fee</small></div>`}};
+let tab="hoy";function phone(){$("#scr").innerHTML=APP[tab][L];}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.k;$$("#tabs button").forEach(x=>x.classList.toggle("on",x===b));phone();});
+/* trial wizard */
+const TQ={es:[["¿Quién viene a probar?",["Yo","Mi hija","Mi hijo"]],["¿Qué edad tiene?",["4–7","8–12","13–17","18+"]],["¿Cuándo te viene mejor?",["Lunes","Martes","Miércoles","Jueves","Viernes"]]],en:[["Who's coming to try?",["Me","My daughter","My son"]],["How old?",["4–7","8–12","13–17","18+"]],["When suits you best?",["Monday","Tuesday","Wednesday","Thursday","Friday"]]]};
+let st=0,ans=[];
+function trial(){const q=TQ[L];$$("#steps i").forEach((x,i)=>x.classList.toggle("on",i<=Math.min(st,2)));
+ if(st<3){$("#tq").innerHTML="<h3>"+q[st][0]+"</h3><div class='ch'>"+q[st][1].map((o,i)=>"<button data-i='"+i+"'>"+o+"</button>").join("")+"</div>";$("#out").style.display="none";}
+ else{const a=ans.map((v,i)=>q[i][1][v]);$("#tq").innerHTML="<h3>"+(L=="es"?"¡Listo! Así le llega a recepción:":"Done! This is what reception receives:")+"</h3><button class='btn g' id='again'>"+(L=="es"?"Empezar de nuevo":"Start again")+"</button>";
+ $("#out").style.display="block";$("#out").textContent=(L=="es"?"Nueva clase de prueba\nPara: "+a[0]+"\nEdad: "+a[1]+"\nDía: "+a[2]+"\nRecordatorio automático la víspera ✓":"New trial class\nFor: "+a[0]+"\nAge: "+a[1]+"\nDay: "+a[2]+"\nAutomatic reminder the day before ✓");}}
+$("#tq").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id=="again"){st=0;ans=[];}else{ans[st]=+b.dataset.i;st++;}trial();});
+/* i18n */
+function apply(){document.documentElement.lang=L;const d=D();$$("[data-t]").forEach(e=>{const v=d[e.dataset.t];if(v!=null)e.innerHTML=v;});$$("[data-h]").forEach(e=>e.innerHTML=d[e.dataset.h]);
+ const m=d.mq.map(x=>"<span>"+x+"</span>").join("");$("#mq").innerHTML=m+m;
+ $("#waBtn").href="https://wa.me/34625494511?text="+encodeURIComponent(d.wa);$$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l==L));finder();phone();trial();}
+$$(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;apply();});
+/* hero crossfade + spotlight */
+const sl=$$("#stage img"),dt=$$("#dots b");let k=0;setInterval(()=>{sl[k].classList.remove("on");dt[k].classList.remove("on");k=(k+1)%sl.length;sl[k].classList.add("on");dt[k].classList.add("on");},4200);
+const hero=$(".hero");if(matchMedia("(pointer:fine)").matches)hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();hero.style.setProperty("--sx",(e.clientX-r.left)/r.width*100+"%");hero.style.setProperty("--sy",(e.clientY-r.top)/r.height*100+"%");});
+addEventListener('scroll',()=>$('nav').classList.toggle('sc',scrollY>60),{passive:true});
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});$$(".rev").forEach(e=>io.observe(e));
+if((navigator.language||"").startsWith("en"))L="en";apply();
+</script>
+</body>
+</html>
