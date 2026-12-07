@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AP Électricité · Antoine Passerieux · Électricien à Nantes</title>
+<meta name="description" content="Proposition de site pour AP Électricité à Nantes : votre rénovation pièce par pièce, la lumière à tester et les réalisations par catégorie.">
+<meta property="og:title" content="AP Électricité · voilà à quoi pourrait ressembler votre site">
+<meta property="og:description" content="Rénovation électrique pièce par pièce, éclairage d'ambiance et réalisations. Proposition pour AP Électricité, Nantes.">
+<meta property="og:image" content="img/share.jpg">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#F5F2EC">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <a class="brand" href="#top"><span class="dot"></span><span><b>AP Électricité</b><small>Nantes</small></span></a>
+  <nav class="nav"><a href="#projet" data-en="Your project">Votre projet</a><a href="#lumiere" data-en="Light">Lumière</a><a href="#realisations" data-en="Work">Réalisations</a><a href="#contact">Contact</a></nav>
+  <button class="lang" id="lang" type="button">EN</button>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hx">
+    <p class="kick" data-en="Antoine Passerieux · Electrician in Nantes">Antoine Passerieux · Électricien à Nantes</p>
+    <h1 data-en="Electricity<br>you don't see.<br><em>Light you feel.</em>">L'électricité<br>qu'on ne voit pas.<br><em>La lumière qu'on ressent.</em></h1>
+    <p class="lead" data-en="Full renovations, switchboards, earthing, heating and lighting design, explained with patience.">Rénovations complètes, tableaux, mise à la terre, chauffage et mise en lumière, expliqués avec pédagogie.</p>
+    <div class="cta"><a class="btn amb" href="#projet" data-en="Plan my renovation">Préparer ma rénovation</a><a class="btn ln" href="#realisations" data-en="See the work">Voir les réalisations</a></div>
+    <ul class="st"><li><b>5,0</b><span data-en="on Google">sur Google</span></li><li><b>83</b><span data-en="reviews">avis</span></li></ul>
+  </div>
+  <figure class="hi"><picture><source media="(max-width:760px)" srcset="img/hero-m.webp"><img src="img/hero.webp" alt="Escalier éclairé par une applique murale, réalisation AP Électricité" fetchpriority="high"></picture><figcaption data-en="Staircase lighting · Nantes">Mise en lumière d'escalier · Nantes</figcaption></figure>
+</section>
+
+<section class="sec projet" id="projet">
+  <div class="wrap">
+    <p class="ey rv">01</p>
+    <h2 class="rv" data-en="Your renovation,<br>room by room.">Votre rénovation,<br>pièce par pièce.</h2>
+    <p class="sub rv" data-en="Choose the rooms and what each one needs. Antoine receives a clear list and prepares the visit with you.">Choisissez les pièces et ce dont chacune a besoin. Antoine reçoit une liste claire et prépare la visite avec vous.</p>
+    <div class="planner rv">
+      <div class="rooms" id="rooms">
+        <button type="button" data-r="salon" data-en="Living room">Salon</button>
+        <button type="button" data-r="cuisine" data-en="Kitchen">Cuisine</button>
+        <button type="button" data-r="chambre" data-en="Bedroom">Chambre</button>
+        <button type="button" data-r="sdb" data-en="Bathroom">Salle de bain</button>
+        <button type="button" data-r="escalier" data-en="Hall / stairs">Entrée / escalier</button>
+        <button type="button" data-r="ext" data-en="Outdoor">Extérieur</button>
+      </div>
+      <div class="needs" id="needs"><p class="empty" data-en="Tap a room to start ↑">Touchez une pièce pour commencer ↑</p></div>
+      <div class="sum">
+        <div class="sum-h"><b data-en="Your list">Votre liste</b><span id="cnt">0</span></div>
+        <ul id="list"></ul>
+        <label class="sz"><span data-en="Surface (approx.)">Surface (approx.)</span><input type="range" id="m2" min="20" max="200" step="5" value="70"><output id="m2o">70 m²</output></label>
+        <a class="btn wa" id="pgo" href="#" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#wa"/></svg><span data-en="Send to Antoine">Envoyer à Antoine</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec lumiere" id="lumiere">
+  <div class="wrap two">
+    <div>
+      <p class="ey rv">02</p>
+      <h2 class="rv" data-en="Move the switch.">Bougez l'interrupteur.</h2>
+      <p class="sub rv" data-en="A stone wall, a staircase, a wall light in the right place: the same space changes completely. That's the difference between installing points and designing light.">Un mur en pierre, un escalier, une applique bien placée : le même espace change complètement. C'est la différence entre poser des points et penser la lumière.</p>
+      <div class="dim rv"><span data-en="Off">Éteint</span><input type="range" id="dim" min="0" max="100" value="15" aria-label="Variateur"><span data-en="On">Allumé</span></div>
+    </div>
+    <figure class="scene rv" id="scene"><img src="img/lumiere.webp" alt="Escalier contre un mur en pierre éclairé, réalisation AP Électricité" loading="lazy"><i class="shade" id="shade"></i><i class="glow" id="glow"></i></figure>
+  </div>
+</section>
+
+<section class="sec reals" id="realisations">
+  <div class="wrap">
+    <p class="ey rv">03</p>
+    <h2 class="rv" data-en="Real jobs,<br>real photos.">Des chantiers réels,<br>de vraies photos.</h2>
+    <div class="filt rv" id="filt">
+      <button type="button" class="on" data-f="all" data-en="All">Tout</button>
+      <button type="button" data-f="int" data-en="Interior">Intérieur</button>
+      <button type="button" data-f="ext" data-en="Outdoor">Extérieur</button>
+      <button type="button" data-f="tab" data-en="Switchboards">Tableaux</button>
+      <button type="button" data-f="chauf" data-en="Heating">Chauffage</button>
+      <button type="button" data-f="com" data-en="Shops &amp; bars">Commerces</button>
+    </div>
+    <div class="grid" id="grid">
+      <figure data-c="int"><img src="img/r7.webp" alt="Suspension design dans un salon" loading="lazy"></figure>
+      <figure data-c="ext"><img src="img/r5.webp" alt="Façade éclairée de nuit" loading="lazy"></figure>
+      <figure data-c="tab"><img src="img/r11.webp" alt="Tableau électrique neuf" loading="lazy"></figure>
+      <figure data-c="int"><img src="img/r9.webp" alt="Ampoule filament sur mur en pierre" loading="lazy"></figure>
+      <figure data-c="chauf"><img src="img/r13.webp" alt="Plancher chauffant électrique" loading="lazy"></figure>
+      <figure data-c="com"><img src="img/r4.webp" alt="Bar avec éclairage LED" loading="lazy"></figure>
+      <figure data-c="ext"><img src="img/r6.webp" alt="Jardin éclairé de nuit" loading="lazy"></figure>
+      <figure data-c="int"><img src="img/r10.webp" alt="Escalier hélicoïdal éclairé" loading="lazy"></figure>
+      <figure data-c="tab"><img src="img/r14.webp" alt="Tableau et compteur Linky" loading="lazy"></figure>
+      <figure data-c="chauf"><img src="img/r17.webp" alt="Radiateur électrique" loading="lazy"></figure>
+      <figure data-c="int"><img src="img/r16.webp" alt="Niche éclairée" loading="lazy"></figure>
+      <figure data-c="ext"><img src="img/r12.webp" alt="Applique extérieure sur bardage bois" loading="lazy"></figure>
+      <figure data-c="com"><img src="img/r18.webp" alt="Cave éclairée" loading="lazy"></figure>
+      <figure data-c="tab"><img src="img/r20.webp" alt="Tableau de communication" loading="lazy"></figure>
+      <figure data-c="chauf"><img src="img/r15.webp" alt="Thermostat" loading="lazy"></figure>
+      <figure data-c="int"><img src="img/r8.webp" alt="Escalier et prise" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec avis">
+  <div class="wrap">
+    <p class="ey rv">04</p>
+    <div class="score rv"><b>5,0</b><div><span>★★★★★</span><small data-en="83 Google reviews">83 avis Google</small></div></div>
+    <div class="av">
+      <blockquote class="rv"><p data-en="Solved our earthing problems with a lot of patience, seriousness and care for a job well done.">Il nous a aidés à résoudre des problèmes de mise à la terre avec beaucoup de pédagogie et le souci du travail bien fait.</p><cite>Louis Eveillard</cite></blockquote>
+      <blockquote class="rv"><p data-en="Complete electrical renovation of a 98 m² flat: his advice helped anticipate many details.">Rénovation électrique complète d'un 98 m² : ses conseils ont permis d'anticiper de nombreux détails.</p><cite>Jeremy Alem</cite></blockquote>
+      <blockquote class="rv"><p>«&nbsp;Un artisan professionnel, de bon conseil, qui aime son métier.&nbsp;»</p><cite>Fanfan Ray</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap two">
+    <div class="rv">
+      <p class="ey">05</p>
+      <h2 data-en="Let's talk about it.">Parlons-en.</h2>
+      <p class="addr">9 Bd de Launay · 44100 Nantes</p>
+      <p class="hr" data-en="Quote and visit by appointment · reply on WhatsApp">Devis et visite sur rendez-vous · réponse sur WhatsApp</p>
+      <div class="row"><a class="btn wa" href="https://wa.me/33675650791" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#wa"/></svg>06 75 65 07 91</a><a class="btn ln" href="https://www.google.com/maps/search/?api=1&query=AP+Electricit%C3%A9+9+Bd+de+Launay+Nantes" target="_blank" rel="noopener" data-en="Directions">Itinéraire</a></div>
+    </div>
+    <figure class="ph rv"><img src="img/r16.webp" alt="Niche éclairée" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="sec prop">
+  <div class="wrap">
+    <p class="ey">Nokoko</p>
+    <h2 class="sm" data-en="What this proposal includes">Ce que comprend cette proposition</h2>
+    <ul class="inc">
+      <li data-en="A website designed for phones first, in French and English.">Un site pensé d'abord pour le téléphone, en français et en anglais.</li>
+      <li data-en="Room-by-room renovation planner, sent on WhatsApp.">Préparation de rénovation pièce par pièce, envoyée sur WhatsApp.</li>
+      <li data-en="Interactive lighting scene and work filtered by category.">Scène d'éclairage interactive et réalisations filtrées par catégorie.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="nk-priv" aria-label="Confidentialité">
+  <div class="nk-in">
+    <span class="nk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
+    <div><b data-en="Private proposal">Proposition privée</b><p data-en="This page is a draft made only for you. It isn't on Google or linked from any other website: it can only be opened with the private link we sent you, so only you and its creator can see it. We don't share it with anyone; if you forward the link, whoever receives it will be able to see it too.">Cette page est une maquette préparée uniquement pour vous. Elle n'apparaît pas sur Google et n'est liée depuis aucun autre site : elle ne s'ouvre qu'avec le lien privé que nous vous avons envoyé, donc seuls vous et son auteur pouvez la voir. Nous ne la partageons avec personne ; si vous transférez le lien, la personne qui le reçoit pourra aussi la voir.</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><b>AP Électricité</b><p>Antoine Passerieux · Nantes</p><p class="fine" data-en="Draft website proposal. Reviews, data and photos from their public Google Maps listing.">Maquette de site. Avis, données et photos issus de leur fiche publique Google Maps.</p></footer>
+<div class="tag">Draft proposal · by Nokoko</div>
+<a class="fab" id="fab" href="https://wa.me/33675650791" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="26" height="26"><use href="#wa"/></svg></a>
+<script src="app.js?v=1"></script>
+</body>
+</html>
