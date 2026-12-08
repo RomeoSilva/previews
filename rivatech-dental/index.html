@@ -83,7 +83,7 @@ h2 em,h1 em{font-style:italic;color:var(--gold)}
 .sth{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .sth b{font-family:var(--h);font-weight:400;font-size:26px}
 .sth span{font-family:var(--m);font-size:11px;color:var(--mute)}
-.mouth{position:relative;background:linear-gradient(180deg,#5A1F26,#3A1218);border-radius:46% 46% 50% 50%/30% 30% 70% 70%;aspect-ratio:2.3;overflow:hidden;display:flex;align-items:flex-start;justify-content:center;padding-top:6%}
+.mouth{position:relative;aspect-ratio:600/476;border-radius:26px;overflow:hidden;background:#C98F86;box-shadow:0 10px 30px rgba(10,20,40,.12)}.mouth img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .2s}
 .lip{position:absolute;inset:-4% -2% auto;height:22%;background:#C97E78;border-radius:0 0 50% 50%/0 0 100% 100%;z-index:3}
 .lip2{position:absolute;inset:auto -2% -6%;height:24%;background:#C97E78;border-radius:50% 50% 0 0/100% 100% 0 0;z-index:3}
 .teeth{display:flex;gap:1.2%;width:88%;align-items:flex-start;position:relative;z-index:2;margin-top:4%}
@@ -261,7 +261,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
  </div>
  <div class="studio rv">
   <div class="sth"><b data-t="stT">Tu sonrisa</b><span id="shadeLbl">VITA A1 · NATURAL</span></div>
-  <div class="mouth" aria-label="Simulación de sonrisa"><div class="lip"></div><div class="gum"></div><div class="teeth" id="teeth"></div><div class="lip2"></div></div>
+  <div class="mouth" aria-label="Simulación de sonrisa"><img id="smileImg" alt="Simulación de sonrisa real" width="600" height="476" decoding="async"></div>
   <div class="ctrl">
    <div><label data-t="cColor">Color</label><div class="shades" id="shades"></div></div>
    <div><label data-t="cShape">Forma</label><div class="shapes" id="shapes"></div></div>
@@ -419,13 +419,13 @@ function langs(){const w=["Hola","Hello","Здравейте","Hallo","Bonjour",
 const SH={BL1:"#FBFBF7",B1:"#F4F0E4",A1:"#F1E9D6",A2:"#EADCBE"};const SHP=[[0.92,1,.88,.8,.72],[0.86,.96,.82,.74,.66],[1,1,.96,.9,.84]];
 let sh="A1",sp=0;
 function renderSmile(){const H=SHP[sp];const order=[4,3,2,1,0,0,1,2,3,4];const W=[.8,.85,.95,1.1,1.35,1.35,1.1,.95,.85,.8];
- $("#teeth").innerHTML=order.map((o,i)=>`<div class="th" style="flex:${W[i]};height:${(sp===2?62:68)*H[o]}%;aspect-ratio:auto;background:linear-gradient(180deg,${SH[sh]},${SH[sh]} 70%,#E8DEC6);min-height:40px;border-radius:${sp===1?"40% 40% 50% 50%/20% 20% 60% 60%":sp===2?"10% 10% 20% 20%/6% 6% 20% 20%":"18% 18% 42% 42%/10% 10% 40% 40%"}"></div>`).join("");
+ $("#smileImg").src="img/sm-"+["nat","ova","cua"][sp]+"-"+sh+".webp";
  $("#shades").innerHTML=Object.keys(SH).map(k=>`<button type="button" class="${k===sh?"on":""}" data-k="${k}" style="background:${SH[k]}">${k}</button>`).join("");
  $$("#shades button").forEach(b=>b.onclick=()=>{sh=b.dataset.k;renderSmile();});
  $("#shapes").innerHTML=T("shapes").map((s,i)=>`<button type="button" class="${i===sp?"on":""}" data-i="${i}">${s}</button>`).join("");
  $$("#shapes button").forEach(b=>b.onclick=()=>{sp=+b.dataset.i;renderSmile();});
  $("#shadeLbl").textContent=`VITA ${sh} · ${T("shadeNames")[sh]}`;$("#sPrice").textContent=T("from")+" "+eur(sh==="BL1"?5200:4900);sizeTeeth();}
-function sizeTeeth(){const m=$(".mouth");const h=m.clientHeight;$$("#teeth .th").forEach((t,i)=>{const order=[4,3,2,1,0,0,1,2,3,4];t.style.height=(h*.52*SHP[sp][order[i]])+"px";});}
+function sizeTeeth(){}
 
 /* chat */
 let ct=[],cur="EN";
