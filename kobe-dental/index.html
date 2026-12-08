@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Kobe Dental · Asistente 24 h y calculadora de retorno (boceto)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B2447;--blue:#1E6BFF;--sky:#E8F0FF;--mint:#12B89C;--coral:#FF6B57;--paper:#F5F8FD;--line:#D7E1F2}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{font:400 16px/1.55 'Red Hat Text',system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-x:clip}
+h1,h2,h3,.disp{font-family:'Red Hat Display',sans-serif;letter-spacing:-.02em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(245,248,253,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;font:900 20px 'Red Hat Display';letter-spacing:.02em}
+.logo svg{width:34px;height:34px}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:#fff}
+.lang button{border:0;background:none;padding:7px 12px;font:700 13px 'Red Hat Text';color:var(--ink);cursor:pointer}
+.lang button.on{background:var(--ink);color:#fff}
+.hero{padding:44px 0 30px}
+.eyebrow{font:500 12px 'Red Hat Mono';text-transform:uppercase;letter-spacing:.08em;color:var(--blue)}
+h1{font-size:clamp(32px,7.2vw,60px);line-height:1.04;font-weight:900;margin:12px 0 16px;max-width:16ch}
+h1 em{font-style:normal;color:var(--coral)}
+.lead{font-size:clamp(16px,2.4vw,19px);max-width:58ch;color:#33496b}
+.day{margin:30px 0 8px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 16px 14px}
+.day .bar{position:relative;height:46px;border-radius:12px;overflow:hidden;display:flex}
+.day .bar i{display:block;height:100%}
+.d-ai{background:repeating-linear-gradient(45deg,var(--mint),var(--mint) 8px,#0fa58b 8px,#0fa58b 16px);flex:10}
+.d-open{background:var(--blue);flex:9}
+.d-ai2{background:repeating-linear-gradient(45deg,var(--mint),var(--mint) 8px,#0fa58b 8px,#0fa58b 16px);flex:5}
+.day .ticks{display:flex;justify-content:space-between;font:500 11px 'Red Hat Mono';color:#5b6f90;margin-top:6px}
+.day .key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:10px}
+.key span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.k1::before{background:var(--blue)}.k2::before{background:var(--mint)}
+.note{font-size:12.5px;color:#5b6f90}
+section{padding:42px 0}
+h2{font-size:clamp(26px,5vw,40px);line-height:1.1;font-weight:900;margin-bottom:10px}
+.sub{max-width:60ch;color:#33496b;margin-bottom:24px}
+.demo{display:grid;gap:22px}
+@media(min-width:880px){.demo{grid-template-columns:330px 1fr;align-items:start}}
+.tabs{display:flex;flex-direction:column;gap:10px}
+.tab{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit;min-height:44px}
+.tab b{display:block;font:700 16px 'Red Hat Display'}
+.tab span{font-size:13.5px;color:#4a6086}
+.tab.on{border-color:var(--blue);box-shadow:0 0 0 3px #1e6bff1f}
+@media(max-width:879px){.tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:0 -20px;padding-left:20px;padding-right:20px}.tab{flex:0 0 78%;scroll-snap-align:start}}
+.phone{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 20px 50px -24px #0b244755;max-width:480px;width:100%}
+.ph-top{background:#0f3d8c;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.ph-top .av{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--blue);font:900 15px 'Red Hat Display'}
+.ph-top small{display:block;opacity:.8;font-size:12px}
+.chat{height:430px;overflow-y:auto;padding:16px 14px;background:#e9eff9;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.m{max-width:84%;padding:9px 12px;border-radius:14px;font-size:14.5px;line-height:1.4;animation:in .3s ease both;white-space:pre-line}
+.m.u{align-self:flex-end;background:#d7ecff;border-bottom-right-radius:4px}
+.m.b{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+.m time{display:block;font:500 10.5px 'Red Hat Mono';color:#6b7f9f;margin-top:3px;text-align:right}
+.sys{align-self:center;font:500 11px 'Red Hat Mono';background:#cfdcf2;color:#27406b;padding:4px 10px;border-radius:99px;text-align:center}
+.typing{align-self:flex-start;background:#fff;border-radius:14px;padding:11px 14px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#7e92b4;animation:bl 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25}}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.ph-foot{padding:10px 14px;display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);font-size:12.5px;color:#4a6086;justify-content:space-between}
+.btn{border:0;border-radius:99px;background:var(--blue);color:#fff;font:700 14px 'Red Hat Text';padding:11px 18px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.calc{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px 18px;display:grid;gap:22px}
+@media(min-width:880px){.calc{grid-template-columns:1.1fr .9fr;padding:28px}}
+.row{display:grid;gap:6px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border:0}
+.row label{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;align-items:flex-start}
+.tag{flex:none;font:500 10.5px 'Red Hat Mono';border-radius:99px;padding:3px 8px;text-transform:uppercase}
+.tag.d{background:#dff6ef;color:#0b7a66}.tag.s{background:#fff0da;color:#9a5b00}
+.row .help{font-size:12.5px;color:#5b6f90}
+.row .ctl{display:flex;align-items:center;gap:12px}
+input[type=range]{flex:1;min-width:0;accent-color:var(--blue);height:30px}
+.val{font:500 15px 'Red Hat Mono';min-width:74px;text-align:right}
+.out{background:var(--ink);color:#fff;border-radius:20px;padding:22px 18px;align-self:start}@media(min-width:880px){.out{position:sticky;top:76px}}
+.out h3{font:700 13px 'Red Hat Mono';text-transform:uppercase;letter-spacing:.07em;color:#8fb2ff;margin-bottom:10px}
+.big{font:900 clamp(36px,9vw,52px)/1 'Red Hat Display';letter-spacing:-.03em}
+.big small{font-size:.4em;font-weight:700;opacity:.8}
+.lines{margin:16px 0;display:grid;gap:8px;font-size:14.5px}
+.lines div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff22;padding-bottom:7px}
+.lines b{font-family:'Red Hat Mono';font-weight:500;white-space:nowrap}
+.pay{background:#ffffff14;border-radius:12px;padding:12px 14px;font-size:14.5px}
+.pay strong{color:#7df0d4}
+.warn{font-size:12.5px;color:#a9bddf;margin-top:12px}
+.jobs{display:grid;gap:12px}
+@media(min-width:760px){.jobs{grid-template-columns:repeat(3,1fr)}}
+.job{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.job svg{width:30px;height:30px;color:var(--blue);margin-bottom:8px}
+.job h3{font-size:18px;margin-bottom:4px}
+.job p{font-size:14.5px;color:#33496b}
+.cta{background:var(--ink);color:#fff;border-radius:26px;padding:30px 22px;display:grid;gap:14px}
+.cta h2{margin:0}
+.cta p{color:#c4d3ef;max-width:60ch}
+.fine{font-size:12.5px;color:#5b6f90;padding:6px 0 30px}
+footer{padding:20px 0 90px;font-size:13px;color:#5b6f90}
+.badge{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:30;background:var(--ink);color:#fff;border-radius:99px;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;font-size:12.5px;box-shadow:0 8px 24px #0b244766;max-width:calc(100vw - 20px);white-space:nowrap}@media(max-width:480px){.badge{font-size:12px;padding-left:12px}.badge a{padding:8px 12px}}
+.badge a{background:#fff;color:var(--ink);border-radius:99px;padding:9px 14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.srcs{font-size:12.5px;color:#5b6f90;margin-top:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1E6BFF"/><path d="M11 10v20M11 21l9-11M14.5 18l8.5 12" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle cx="29" cy="14" r="3" fill="#7df0d4"/></svg>KOBE <span style="font-weight:500;opacity:.6" data-t="logo2"></span></div>
+<div class="lang" role="group" aria-label="Idioma"><button data-l="es" class="on">ES</button><button data-l="en">EN</button></div>
+</div></header>
+
+<main>
+<div class="wrap hero">
+<div class="eyebrow" data-t="eb"></div>
+<h1 data-t="h1"></h1>
+<p class="lead" data-t="lead"></p>
+<div class="day" aria-label="24 h">
+<div class="bar"><i class="d-ai"></i><i class="d-open"></i><i class="d-ai2"></i></div>
+<div class="ticks"><span>00:00</span><span>10:00</span><span>19:00</span><span>24:00</span></div>
+<div class="key"><span class="k1" data-t="k1"></span><span class="k2" data-t="k2"></span></div>
+</div>
+<p class="note" data-t="note1"></p>
+</div>
+
+<section id="demo"><div class="wrap">
+<div class="eyebrow" data-t="e2"></div>
+<h2 data-t="h2a"></h2>
+<p class="sub" data-t="sub2"></p>
+<div class="demo">
+<div class="tabs" id="tabs"></div>
+<div class="phone">
+<div class="ph-top"><div class="av">K</div><div><b>Kobe Dental</b><small data-t="online"></small></div></div>
+<div class="chat" id="chat" aria-live="polite"></div>
+<div class="ph-foot"><span data-t="simnote"></span><button class="btn ghost" id="replay" data-t="replay"></button></div>
+</div>
+</div>
+</div></section>
+
+<section id="calc"><div class="wrap">
+<div class="eyebrow" data-t="e3"></div>
+<h2 data-t="h2b"></h2>
+<p class="sub" data-t="sub3"></p>
+<div class="calc">
+<div id="rows"></div>
+<div class="out">
+<h3 data-t="o1"></h3>
+<div class="big"><span id="oy">0</span> <small data-t="mxn_y"></small></div>
+<div class="lines">
+<div><span data-t="l1"></span><b id="l1"></b></div>
+<div><span data-t="l2"></span><b id="l2"></b></div>
+<div><span data-t="l3"></span><b id="l3"></b></div>
+<div><span data-t="l4"></span><b id="l4"></b></div>
+</div>
+<div class="pay" id="pay"></div>
+<p class="warn" data-t="warn"></p>
+</div>
+</div>
+<p class="srcs" data-t="srcs"></p>
+</div></section>
+
+<section><div class="wrap">
+<h2 data-t="h2c"></h2>
+<div class="jobs" id="jobs"></div>
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+<h2 data-t="h2d"></h2><p data-t="ctap"></p>
+<div><a class="btn" id="wa" style="background:#7df0d4;color:var(--ink)" data-t="ctab"></a></div>
+</div></div></section>
+
+<!-- nokoko:privacidad -->
+<section class="nk-priv" aria-label="Privacidad">
+<style>
+.nk-priv{max-width:1100px;margin:0 auto;padding:44px 22px 28px;box-sizing:border-box;font-size:15px;line-height:1.55}
+.nk-priv .nk-in{display:flex;gap:16px;align-items:flex-start;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent);border-radius:18px;padding:20px 22px}
+.nk-priv .nk-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,currentColor 9%,transparent)}
+.nk-priv .nk-ic svg{width:20px;height:20px}
+.nk-priv b{display:block;font-size:16px;margin-bottom:4px}
+.nk-priv p{margin:0;opacity:.82;max-width:72ch}
+@media (max-width:480px){.nk-priv{padding:32px 16px 20px;font-size:14px}.nk-priv .nk-in{padding:16px;gap:12px}.nk-priv .nk-ic{width:34px;height:34px}}
+</style>
+<div class="nk-in">
+<span class="nk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
+<div><b class="nk-t">Propuesta privada</b><p class="nk-p">Esta página es un boceto preparado solo para ustedes. No aparece en Google ni está enlazada desde ninguna otra web: solo se puede abrir con el enlace privado que les hemos enviado, así que únicamente la ven ustedes y quien la ha creado. No la compartimos con nadie; si ustedes reenvían el enlace, quien lo reciba también podrá verla.</p></div>
+</div>
+<script>
+(function(){var T={es:["Propuesta privada","Esta página es un boceto preparado solo para ustedes. No aparece en Google ni está enlazada desde ninguna otra web: solo se puede abrir con el enlace privado que les hemos enviado, así que únicamente la ven ustedes y quien la ha creado. No la compartimos con nadie; si ustedes reenvían el enlace, quien lo reciba también podrá verla."],en:["Private proposal","This page is a draft made only for you. It isn't on Google or linked from any other website: it can only be opened with the private link we sent you, so only you and its creator can see it. We don't share it with anyone; if you forward the link, whoever receives it will be able to see it too."]};
+var s=document.currentScript.closest('.nk-priv');function u(){var l=(document.documentElement.lang||'es').slice(0,2)==='en'?'en':'es';s.querySelector('.nk-t').textContent=T[l][0];s.querySelector('.nk-p').textContent=T[l][1];s.setAttribute('aria-label',l==='en'?'Privacy':'Privacidad');}
+u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();
+</script>
+</section>
+<!-- /nokoko:privacidad -->
+
+</main>
+<footer><div class="wrap"><span data-t="foot"></span></div></footer>
+<div class="badge"><span data-t="badge"></span><a href="#" id="wa2" data-t="int"></a></div>
+
+<script>
+const I={es:{logo2:"Dental",eb:"Propuesta para Kobe Dental · Monterrey y Apodaca",
+h1:"Hoy abren a las 10:00. ¿Quién contesta antes?",
+lead:"Según Google, la clínica de Av. Simón Bolívar abre a las 10:00. Quien escribe a las 23:00 por un dolor de muelas o por una limpieza para su hija suele preguntar en la siguiente clínica. Este boceto muestra un asistente de WhatsApp que atiende a cualquier hora, agenda y recuerda, y cuánto dinero puede devolverles con sus propios números.",
+k1:"Recepción atendiendo (horario según Google: abre 10:00)",k2:"Asistente respondiendo al instante",
+note1:"Dato público: la ficha de Google marca «Apertura: 10:00». El cierre real lo confirman ustedes; la franja es ilustrativa.",
+e2:"El asistente funcionando",h2a:"Tres situaciones reales de una clínica con dos sedes",
+sub2:"Elija una y pulse reproducir. Es una simulación con datos públicos de Kobe (sedes, doctoras y precios publicados en Doctoralia). No hay nada conectado a su WhatsApp todavía.",
+online:"Asistente de Kobe · responde en segundos",simnote:"Simulación · no es un chat real",replay:"Repetir",
+e3:"Calculadora de retorno",h2b:"¿Cuánto dinero se queda hoy sin recoger?",
+sub3:"Mueva los controles con sus números reales. Lo marcado como «supuesto» es una estimación mía que ustedes deben corregir; «dato» viene de fuentes públicas.",
+o1:"Retorno estimado al año",mxn_y:"MXN / año",l1:"Pacientes nuevos recuperados",l2:"Citas que dejan de perderse",l3:"Horas de recepción liberadas",l4:"Cuota mensual del asistente",
+warn:"Es una estimación con sus supuestos, no una promesa de resultado. Lo real se mide con sus datos durante el primer mes.",
+srcs:"Fuentes: llamadas sin atender 30–38 % (Dental Economics, Oral Health Group); inasistencias dentales 15–20 % (Clerri, AINORA); precios de primera visita y extracciones publicados en Doctoralia (perfil de KOBE); sueldos de recepción dental en Monterrey de ofertas públicas (≈ 8 000–9 600 MXN/mes).",
+h2c:"Qué trabajo hace el software por ustedes",
+h2d:"¿Lo ven con sus propios números?",ctap:"Pueden cambiar los supuestos y decirme cuáles no se ajustan a Kobe. Antes de decidir nada, les invito a mirarlo con calma: creo que tienen mucho potencial y por eso he invertido mi tiempo en este boceto para ustedes. También hacemos automatizaciones a medida, páginas web y más en nokoko.es, sin compromiso.",ctab:"Hablemos por WhatsApp",
+foot:"Boceto de propuesta preparado por Nokoko. No es la web oficial de Kobe Dental ni tiene relación con la clínica.",badge:"Boceto de propuesta · por Nokoko",int:"Me interesa",
+chatfoot:"",
+}};
+I.en={logo2:"Dental",eb:"Proposal for Kobe Dental · Monterrey & Apodaca",
+h1:"You open at 10:00. Who answers before that?",
+lead:"According to Google, the Av. Simón Bolívar clinic opens at 10:00. Someone writing at 11 pm about a toothache or a cleaning for their daughter usually asks the next clinic. This draft shows a WhatsApp assistant that answers at any hour, books and reminds, and how much money it could return using your own numbers.",
+k1:"Front desk working (hours per Google: opens 10:00)",k2:"Assistant answering instantly",
+note1:"Public data: the Google listing shows «Opens: 10:00». The real closing time is yours to confirm; the band is illustrative.",
+e2:"The assistant at work",h2a:"Three real situations for a two-location clinic",
+sub2:"Pick one and press play. It's a simulation with public Kobe data (locations, doctors and prices published on Doctoralia). Nothing is connected to your WhatsApp yet.",
+online:"Kobe assistant · replies in seconds",simnote:"Simulation · not a real chat",replay:"Replay",
+e3:"Return calculator",h2b:"How much money is left on the table today?",
+sub3:"Move the controls to your real numbers. Items tagged «assumption» are my estimate for you to correct; «data» comes from public sources.",
+o1:"Estimated return per year",mxn_y:"MXN / year",l1:"New patients recovered",l2:"Appointments no longer lost",l3:"Front-desk hours freed",l4:"Assistant monthly fee",
+warn:"This is an estimate based on your assumptions, not a promise of results. The real figure is measured with your data during the first month.",
+srcs:"Sources: unanswered calls 30–38% (Dental Economics, Oral Health Group); dental no-shows 15–20% (Clerri, AINORA); first-visit and extraction prices published on Doctoralia (KOBE profile); dental receptionist pay in Monterrey from public job ads (≈ 8,000–9,600 MXN/month).",
+h2c:"What work the software does for you",
+h2d:"Want to see it with your own numbers?",ctap:"You can change the assumptions and tell me which ones don't fit Kobe. Before deciding anything, I invite you to look at it calmly: I think you have great potential, which is why I invested my time in this draft for you. We also build custom automations, websites and more at nokoko.es, no commitment.",ctab:"Let's talk on WhatsApp",
+foot:"Proposal draft prepared by Nokoko. This is not Kobe Dental's official website and is not affiliated with the clinic.",badge:"Proposal draft · by Nokoko",int:"I'm interested"};
+
+const SC={es:[
+{t:"Paciente nuevo a las 23:12",d:"Pregunta por precio y cita; nadie contesta hasta las 10:00.",m:[["u","23:12","Hola, ¿cuánto cuesta una consulta? A mi hija le duele una muela"],["b","23:12","¡Hola! Soy el asistente de Kobe Dental. Lamento lo de su hija 💙 La primera consulta cuesta desde $600 MXN. ¿Cuántos años tiene y en qué sede le queda mejor: Monterrey (Av. Simón Bolívar 1206) o Apodaca (Plaza La Alianza)?"],["u","23:13","Tiene 8, Monterrey"],["b","23:13","Con una doctora que atiende a niños tenemos mañana 10:30 o 12:00. ¿Cuál prefiere?"],["u","23:14","10:30"],["b","23:14","Agendado: mañana 10:30, Av. Simón Bolívar 1206. Le llegará un recordatorio hoy a las 20:00 y mañana 2 h antes. Si el dolor aumenta esta noche, avísenos aquí."],["s","Cita guardada en agenda · aviso a recepción"]]},
+{t:"Recordatorio y confirmación",d:"El día anterior pregunta si va a venir; si no, libera el hueco.",m:[["s","Ayer 18:00 · recordatorio automático"],["b","18:00","Hola Ana, mañana tiene cita en Kobe a las 16:30. ¿Confirma? Responda 1 = confirmo · 2 = cambiar · 3 = cancelar"],["u","18:05","2"],["b","18:05","Sin problema. Tenemos jueves 17:00 o viernes 11:30. ¿Cuál le acomoda?"],["u","18:06","Jueves"],["b","18:06","Listo: jueves 17:00. El hueco de mañana 16:30 queda libre y se ofrece a la lista de espera."],["s","Hueco recuperado · lista de espera notificada"]]},
+{t:"Revisión cada 6 meses",d:"Reactiva pacientes que ya no vuelven.",m:[["s","Mensaje automático · hace 6 meses de su última limpieza"],["b","10:00","Hola Luis, ya pasaron 6 meses desde su limpieza en Kobe 🦷 ¿Le agendamos la revisión? Esta semana hay lugar martes y sábado."],["u","10:20","Sábado por la mañana"],["b","10:20","Sábado 10:00 en Apodaca queda agendado. Le recordamos el viernes."],["s","Cita de revisión añadida · paciente reactivado"]]}
+]};
+SC.en=[
+{t:"New patient at 11:12 pm",d:"Asks about price and a visit; no one replies until 10:00.",m:[["u","23:12","Hi, how much is a consultation? My daughter has a toothache"],["b","23:12","Hi! I'm Kobe Dental's assistant. Sorry to hear that 💙 A first visit starts at $600 MXN. How old is she and which location suits you: Monterrey (Av. Simón Bolívar 1206) or Apodaca (Plaza La Alianza)?"],["u","23:13","She's 8, Monterrey"],["b","23:13","A doctor who treats children has tomorrow 10:30 or 12:00. Which do you prefer?"],["u","23:14","10:30"],["b","23:14","Booked: tomorrow 10:30, Av. Simón Bolívar 1206. You'll get a reminder tonight at 20:00 and 2 h before. If the pain increases tonight, message us here."],["s","Appointment saved · front desk notified"]]},
+{t:"Reminder and confirmation",d:"Asks the day before if they'll come; if not, frees the slot.",m:[["s","Yesterday 18:00 · automatic reminder"],["b","18:00","Hi Ana, you have an appointment at Kobe tomorrow at 16:30. Confirm? Reply 1 = confirm · 2 = change · 3 = cancel"],["u","18:05","2"],["b","18:05","No problem. We have Thursday 17:00 or Friday 11:30. Which suits you?"],["u","18:06","Thursday"],["b","18:06","Done: Thursday 17:00. Tomorrow's 16:30 slot is freed and offered to the waiting list."],["s","Slot recovered · waiting list notified"]]},
+{t:"6-month check-up",d:"Reactivates patients who stopped coming back.",m:[["s","Automatic message · 6 months since last cleaning"],["b","10:00","Hi Luis, it's been 6 months since your cleaning at Kobe 🦷 Shall we book your check-up? This week we have Tuesday and Saturday."],["u","10:20","Saturday morning"],["b","10:20","Saturday 10:00 in Apodaca is booked. We'll remind you on Friday."],["s","Check-up added · patient reactivated"]]}
+];
+const JB={es:[["Contesta llamadas y WhatsApp","Responde dudas de precio y horario a cualquier hora y pasa a recepción solo lo que necesita una persona."],["Agenda y recuerda","Propone huecos libres en cada sede, confirma el día antes y reasigna los huecos que se liberan."],["Reactiva pacientes","Avisa a quien lleva 6 meses sin limpieza o revisión, y a los presupuestos que quedaron sin respuesta."]],
+en:[["Answers calls and WhatsApp","Handles price and hours questions at any hour and hands to the front desk only what needs a person."],["Books and reminds","Offers free slots at each location, confirms the day before and reassigns freed slots."],["Reactivates patients","Pings anyone 6 months past a cleaning or check-up, and quotes left unanswered."]]};
+const IC=['<path d="M4 5h16v11H8l-4 4z"/>','<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>','<path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/>'];
+const CALC={es:[
+["nuevos","Contactos nuevos al mes","supuesto","Personas que escriben o llaman por primera vez.",10,300,80,5,""],
+["perd","% de contactos sin atender","dato","Estudios del sector: 30–38 % en clínicas dentales.",0,60,30,1,"%"],
+["rec","% que el asistente recupera","supuesto","De los que hoy se pierden.",10,80,40,5,"%"],
+["conv","% que acaba pidiendo cita","supuesto","Clínica media: ~1 de cada 3.",10,60,33,1,"%"],
+["valor","Valor del primer año de un paciente","supuesto","Primera visita publicada: $600 MXN (Doctoralia).",600,6000,2500,100," $"],
+["citas","Citas al mes (las dos sedes)","supuesto","Cámbielo por su cifra real.",50,800,300,10,""],
+["falta","% de citas que no llegan","dato","Estudios dentales: 15–20 %.",0,30,15,1,"%"],
+["rf","% que los recordatorios recuperan","dato","Recordatorios con confirmación: 30–50 %.",10,60,35,5,"%"],
+["vcita","Valor medio de una cita","dato","Visita publicada: $600 MXN.",300,2500,600,50," $"],
+["horas","Horas de recepción al mes en confirmar y agendar","supuesto","Cámbielo por su cifra real.",0,120,40,5," h"],
+["horap","Coste por hora de recepción","dato","≈ 11 000 MXN/mes con cargas ÷ 160 h (ofertas públicas de Monterrey).",40,150,70,5," $"],
+["cuota","Cuota mensual del asistente","supuesto","Borrador; el precio se acuerda con ustedes.",1500,12000,4500,250," $"]]};
+CALC.en=CALC.es.map(r=>r.slice());
+const CE=["New contacts per month","% of contacts left unanswered","% the assistant recovers","% who end up booking","First-year value of a patient","Appointments per month (both locations)","% of appointments that don't show","% that reminders recover","Average value of an appointment","Front-desk hours per month on confirming and booking","Front-desk cost per hour","Assistant monthly fee"];
+const CH=["People writing or calling for the first time.","Industry studies: 30–38% at dental clinics.","Of those lost today.","Average clinic: ~1 in 3.","Published first visit: $600 MXN (Doctoralia).","Replace with your real figure.","Dental studies: 15–20%.","Reminders with confirmation: 30–50%.","Published visit: $600 MXN.","Replace with your real figure.","≈ 11,000 MXN/month with payroll costs ÷ 160 h (public Monterrey job ads).","Draft; price agreed with you."];
+const TG={es:{d:"dato",s:"supuesto"},en:{d:"data",s:"assumption"}};
+let L='es',cur=0,timer=null,run=0;
+const $=s=>document.querySelector(s);
+const fmt=n=>Math.round(n).toLocaleString(L==='es'?'es-MX':'en-US');
+function lab(i){return L==='es'?CALC.es[i][1]:CE[i]}
+function hlp(i){return L==='es'?CALC.es[i][3]:CH[i]}
+function buildRows(){const R=$('#rows'),keep={};R.querySelectorAll('input').forEach(x=>keep[x.id]=x.value);R.innerHTML='';
+CALC.es.forEach((r,i)=>{const id=r[0],v=keep[id]??r[6],sfx=r[8];const d=document.createElement('div');d.className='row';
+d.innerHTML=`<label for="${id}"><span>${lab(i)}</span><span class="tag ${r[2]==='dato'?'d':'s'}">${TG[L][r[2]==='dato'?'d':'s']}</span></label><div class="ctl"><input type="range" id="${id}" min="${r[4]}" max="${r[5]}" step="${r[7]}" value="${v}"><span class="val" id="v_${id}"></span></div><div class="help">${hlp(i)}</div>`;
+R.appendChild(d)});R.querySelectorAll('input').forEach(x=>x.addEventListener('input',calc));calc()}
+function g(id){return +$('#'+id).value}
+function calc(){const sfx={};CALC.es.forEach(r=>{const el=$('#v_'+r[0]);if(el){const s=r[8];el.textContent=(s===' $'?'$':'')+fmt(g(r[0]))+(s==='%'?' %':s===' h'?' h':'')}});
+const nuevos=g('nuevos')*g('perd')/100*g('rec')/100*g('conv')/100;
+const ing1=nuevos*g('valor');
+const citas=g('citas')*g('falta')/100*g('rf')/100;const ing2=citas*g('vcita');
+const ah=g('horas')*g('horap');const cuota=g('cuota');
+const mes=ing1+ing2+ah;const año=(mes-cuota)*12;
+$('#oy').textContent=fmt(Math.max(año,0));
+$('#l1').textContent=nuevos.toFixed(1)+(L==='es'?' /mes':' /mo');
+$('#l2').textContent=citas.toFixed(1)+(L==='es'?' /mes':' /mo');
+$('#l3').textContent=g('horas')+' h';
+$('#l4').textContent='−$'+fmt(cuota);
+const gross=mes;const p=$('#pay');
+if(mes<=cuota){p.innerHTML=L==='es'?'Con estos números el asistente <strong>no se paga</strong>. Ajusten los supuestos.':'With these numbers the assistant <strong>doesn\'t pay for itself</strong>. Adjust the assumptions.'}
+else{p.innerHTML=(L==='es'?`Recuperan ≈ <strong>$${fmt(gross)} MXN al mes</strong> brutos; después de la cuota quedan <strong>$${fmt(gross-cuota)}</strong>.`:`You recover ≈ <strong>$${fmt(gross)} MXN per month</strong> gross; after the fee <strong>$${fmt(gross-cuota)}</strong> remain.`)}}
+function apply(){document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>{const v=I[L][e.dataset.t];if(v!=null)e.textContent=v});
+document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+$('#tabs').innerHTML='';SC[L].forEach((s,i)=>{const b=document.createElement('button');b.className='tab'+(i===cur?' on':'');b.innerHTML=`<b>${s.t}</b><span>${s.d}</span>`;b.onclick=()=>{cur=i;apply()};$('#tabs').appendChild(b)});
+$('#jobs').innerHTML=JB[L].map((j,i)=>`<div class="job"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[i]}</svg><h3>${j[0]}</h3><p>${j[1]}</p></div>`).join('');
+const txt=L==='es'?'Hola Romeo, vi el boceto de Kobe Dental y me interesa verlo con mis números.':'Hi Romeo, I saw the Kobe Dental draft and I want to look at it with my numbers.';
+const u='https://wa.me/34625494511?text='+encodeURIComponent(txt);$('#wa').href=u;$('#wa2').href=u;
+buildRows();play()}
+function play(){run++;const my=run;const c=$('#chat');c.innerHTML='';const ms=SC[L][cur].m;let i=0;
+function step(){if(my!==run||i>=ms.length)return;const m=ms[i++];
+const add=()=>{if(my!==run)return;const d=document.createElement('div');
+if(m[0]==='s'){d.className='sys';d.textContent=m[1]}else{d.className='m '+m[0];d.innerHTML=m[2].replace(/</g,'&lt;')+`<time>${m[1]}</time>`}
+c.appendChild(d);c.scrollTop=c.scrollHeight;setTimeout(step,m[0]==='u'?900:500)};
+if(m[0]==='b'){const t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';c.appendChild(t);c.scrollTop=c.scrollHeight;setTimeout(()=>{t.remove();add()},1100)}else add()}
+step()}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;apply()});
+$('#replay').onclick=play;
+L=(navigator.language||'es').slice(0,2)==='en'?'en':'es';apply();
+</script>
+</body>
+</html>
