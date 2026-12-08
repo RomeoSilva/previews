@@ -1,0 +1,132 @@
+1|P.º Reding, 9, 5ª
+2|C. Martínez Maldonado, 79
+3|Av de Sor Teresa Prat, 57
+4|C. dos Aceras, 12
+10|C. Tejón y Rodríguez, 11
+11|Av. de la Aurora, 15
+12|C. Armengual de la Mota, 17
+15|C/ Trinidad Grund, 7
+16|C. Echegaray, 4, 1º A
+17|P.º de la Farola, 3
+18|C. Eslava, 14 (Perchel Plaza)
+19|Calle Salitre, 21
+21|Calle Las Azucenas, 3
+22|Av. Alicia de Larrocha, 15
+23|Calle Don Cristián, 14
+24|Av. de Benyamina, 27
+25|C. Niño del Museo, 6
+27|Av. Hernán Núñez de Toledo, 6
+29|Av. Jane Bowles, 22
+30|C. Luis Barahona de Soto, 15
+31|Av. Dr. Gálvez Ginachero, 8
+33|C. Salamanca, 28
+34|C. Stendhal, 12
+35|Av. Jorge Luis Borges, 15
+36|Calle Poetisa Alfonsina Domínguez, 1
+41|Av. Duque de Ahumada, 26
+42|C. Mallarmé, 3 (Edificio Don Juan)
+46|Av. de Miraflores, 16
+49|C. Cardenal Bueno Monreal, 33
+53|C. Juan de Zoyas, 2
+54|C/ Valle, 2
+55|Av. de Menéndez Pelayo, 50
+56|C. Espinosa y Cárcel, 8
+57|C. Pirotecnia s/n (CC Viapol Center)
+58|C. Luis Montoto, 151
+59|C. Virgen de Aguas Santas, 11
+62|Calle Luis de Morales, 32
+63|Pl. de Cuba, 9
+64|C. Angostillo, 2 (Pasaje Azahares)
+65|Av. de Kansas City, 28
+66|C. Austria, 12
+68|Av. de la Mujer Trabajadora (Parqueflores)
+69|C/ San Juan Bosco, 61
+71|C. Estrella Mizar, 2
+72|Av. de Hytasa, 12
+73|C. Amador de los Ríos, 38
+76|C. Fernando Zóbel, 2 (Sevilla Este)
+77|C. de Sant Vicent Màrtir, 220
+78|C. de Sant Vicent Màrtir, 111
+79|C. de Colón, 35
+81|C. de Borriana, 42
+82|Av. de Jacinto Benavente, 19
+84|C/ de Conca, 52
+85|C. de Guillem Sorolla, 32
+87|C/ dels Sants Just i Pastor, 17
+88|C. de Francesc Llosa i Viguer, 1
+89|Av. del Regne de València, 14
+90|C. d'Amadeu de Savoia, 34
+91|C/ de Bilbao, 44
+92|C. d'Antoni Suárez, 15
+94|Av. d'Aragó, 40
+96|Av. del Regne de València, 21
+98|C/ de Jesús, 65
+100|C. del Pintor Manolo Gil, 4
+102|C. de Vicent Sancho Tello, 6
+106|C. del Padre Damián, 41
+108|C. de Narváez, 65
+109|C. del General Díaz Porlier, 9
+110|C. del Príncipe de Vergara, 67
+111|C. del General Díaz Porlier, 93
+113|C. de Fernando VII, 3
+116|C. Julián Gayarre, 10
+117|C/ de la Estrella Polar, 13
+120|Pl. de Matute, 5
+121|C/ de Emilio Carrere, 5
+122|C. de Diego de León, 23
+123|C. de López de Hoyos, 15
+125|Av. Diagonal, 384
+127|C. de Laforja, 62
+129|Av. Diagonal, 590
+131|Av. de Roma, 136
+132|Rambla de Catalunya, 95
+133|C. de València, 195
+135|C. de Provença, 175
+136|C. de Balmes, 303
+137|C. de la Torre d'En Damians, 11
+138|Passatge de la Independència, 23
+140|C. de Balmes, 372
+141|C. del Rosselló, 372
+142|C. Gran de Sant Andreu, 163
+143|C. de Provença, 360
+144|C. de Bailèn, 194
+145|C. de Lepant, 338
+146|Av. d'Europa, 181
+151|C. de València, 206
+5|El Palo
+6|Alameda Principal, 20
+7|Puerto de la Torre
+8|Pasillo del Matadero, 12
+9|Carril del Capitán, 1 (Teatinos)
+32|C. Villanueva de Tapia, 14
+39|Cam. Prados, 21
+43|Cortijo del Agua, Mijas
+47|Av. de Emilio Lemos, 6
+52|Av. Médicos sin Frontera, 24
+74|C. Julio César, 4
+75|Av. del Aljarafe s/n, Tomares
+80|Gran Via del Marqués del Túria, 5
+83|C/ de St. Josep de Calassanç, 9
+86|C. de Lluís de Santàngel, 29
+93|C. d'Ángel Villena, 36
+101|C/ de Sevilla, 17
+104|C/ de la Pobla de Farnals, 27
+107|C. de Vallehermoso, 9
+112|C. de Isabel Colbrand, 16
+114|Plaza de España, 14
+115|C. Alcalá, 295
+118|C. de la Princesa, 3 (Plaza de los Cubos)
+119|C. de Antonio Maura, 7
+124|Majadahonda
+126|C. de Marià Cubí, 97
+128|Av. Diagonal, 598
+130|C. de Felipe de Paz, 28
+134|Pg. de la Bonanova, 69
+147|Gran Via de Carles III, 78
+148|C. de València, 340
+149|C. de Balmes, 174
+150|C. de Mallorca, 100
+152|C. de Muntaner, 176
+60|A domicilio
+67|A domicilio
+139|A domicilio
