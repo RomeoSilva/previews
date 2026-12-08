@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Interfisio · Asistente 24 h y calculadora de retorno (boceto)</title>
+<meta property="og:title" content="Interfisio · lo que se pierde fuera de horario">
+<meta property="og:description" content="Boceto privado: asistente de WhatsApp 24 h y cuánto dinero recupera, con vuestros datos.">
+<meta property="og:image" content="https://propuestas.nokoko.es/interfisio/img/share.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Hind:wght@400;500;600&family=Martian+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F8F9;--ink:#12343B;--acc:#2C8C99;--acc2:#9AC7CF;--soft:#E5EFF1;--line:#D0E1E4;--card:#fff;--hl:#8FD3DD;--onacc:#fff;--wa:#12343B;--chatbg:#efeae2;--shade:rgba(0,0,0,.78);--shadow:rgba(0,0,0,.35);--fd:'Kanit',sans-serif;--ft:'Hind',system-ui,sans-serif;--fm:'Martian Mono',ui-monospace,monospace;--dw:600;--ls:-0.01em;--emst:normal;--r:18px;--r2:12px;--rp:99px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{font:400 16px/1.58 var(--ft),system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+h1,h2,h3,.disp{font-family:var(--fd);font-weight:var(--dw);letter-spacing:var(--ls);line-height:1.06}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--fm)}
+.eb{font:500 12px/1.3 var(--fm);text-transform:uppercase;letter-spacing:.12em;color:var(--acc)}
+/* header */
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;min-width:0}
+.logo svg{width:36px;height:36px;flex:none}
+.logo b{font:var(--dw) 18px/1.1 var(--fd);letter-spacing:var(--ls);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo small{display:block;font:500 10.5px var(--fm);letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:var(--card);flex:none}
+.lang button{border:0;background:none;padding:8px 12px;font:600 13px var(--ft);color:var(--ink);cursor:pointer;min-height:36px}
+.lang button.on{background:var(--ink);color:var(--bg)}
+/* hero */
+.hero{position:relative}
+.hero h1{font-size:clamp(34px,7.4vw,68px);max-width:15ch;margin:14px 0 16px}
+.hero h1 em{font-style:var(--emst);color:var(--acc)}
+.lead{font-size:clamp(16px,2.3vw,19px);max-width:56ch;opacity:.86}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:var(--rp);padding:7px 12px;font-size:13.5px;color:var(--ink)}
+.chip svg{width:15px;height:15px;color:var(--acc)}
+.ph{overflow:hidden;position:relative;background:var(--soft)}
+.ph img{width:100%;height:100%;object-fit:cover;animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.13) translate(-1.5%,-1%)}}
+@media (prefers-reduced-motion:reduce){.ph img{animation:none}}
+/* layout: bleed */
+.L-bleed .hero{min-height:min(92vh,820px);display:flex;align-items:flex-end;color:#fff}
+.L-bleed .hero .ph{position:absolute;inset:0}
+.L-bleed .hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.15) 30%,var(--shade) 78%)}
+.L-bleed .hero .wrap{position:relative;padding-top:120px;padding-bottom:44px}
+.L-bleed .hero h1 em{color:var(--hl)}
+@media(max-width:700px){.L-bleed .hero .ph::after{background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,var(--shade) 42%)}}
+.L-bleed .hero .eb{color:#fff;background:rgba(0,0,0,.35);display:inline-block;padding:6px 10px;border-radius:var(--rp)}
+.L-bleed .hero .chip{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(6px)}
+.L-bleed .hero .chip svg{color:#fff}
+/* layout: split */
+.L-split .hero .wrap{display:grid;gap:26px;padding-top:34px;padding-bottom:40px;align-items:center}
+.L-split .hero .ph{border-radius:var(--r);aspect-ratio:4/3}
+@media(min-width:900px){.L-split .hero .wrap{grid-template-columns:1.05fr .95fr;padding-top:56px;padding-bottom:64px}.L-split .hero .ph{aspect-ratio:4/5}}
+/* layout: arch */
+.L-arch .hero .wrap{display:grid;gap:26px;padding-top:30px;padding-bottom:40px;align-items:center}
+.L-arch .hero .ph{border-radius:999px 999px var(--r) var(--r);aspect-ratio:4/5;max-width:460px;width:86%;margin:0 auto;box-shadow:0 30px 60px -30px var(--shadow)}
+@media(min-width:900px){.L-arch .hero .wrap{grid-template-columns:1.1fr .9fr;padding-top:56px;padding-bottom:64px}.L-arch .hero .ph{width:100%}}
+/* layout: stack */
+.L-stack .hero .wrap{padding-top:40px;padding-bottom:30px}
+.L-stack .hero h1{max-width:18ch;font-size:clamp(36px,8.4vw,88px)}
+.L-stack .hero .ph{border-radius:var(--r);aspect-ratio:16/9;margin-top:28px}
+@media(max-width:600px){.L-stack .hero .ph{aspect-ratio:4/3}}
+/* layout: frame */
+.L-frame .hero .wrap{display:grid;gap:34px;padding-top:34px;padding-bottom:46px;align-items:center}
+.L-frame .hero .fr{position:relative;margin:0 14px 14px 0}
+.L-frame .hero .fr::before{content:"";position:absolute;inset:14px -14px -14px 14px;background:var(--acc2);border-radius:var(--r)}
+.L-frame .hero .ph{position:relative;border-radius:var(--r);aspect-ratio:5/4}
+.L-frame .stk{position:absolute;left:-6px;bottom:-10px;background:var(--ink);color:var(--bg);border-radius:var(--rp);padding:10px 14px;font:600 14px var(--ft);display:flex;gap:8px;align-items:center;z-index:2}
+@media(min-width:900px){.L-frame .hero .wrap{grid-template-columns:1fr 1fr;padding-top:60px;padding-bottom:70px}}
+/* week band */
+.week{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px 14px;color:var(--ink)}
+.week h3{font-size:clamp(20px,3.4vw,26px);margin-bottom:4px}
+.week .sub2{font-size:14px;opacity:.75;margin-bottom:14px}
+.wk{display:grid;grid-template-columns:30px 1fr;gap:6px 8px;align-items:center}
+.wk span{font:500 11.5px var(--fm);opacity:.7}
+.trk{position:relative;height:18px;border-radius:5px;overflow:hidden;background:repeating-linear-gradient(-45deg,var(--acc) 0 6px,color-mix(in srgb,var(--acc) 70%,var(--bg)) 6px 12px);opacity:.95}
+.trk i{position:absolute;top:0;bottom:0;background:var(--ink);border-radius:3px}
+.tix{display:flex;justify-content:space-between;font:500 10.5px var(--fm);opacity:.6;margin:6px 0 0 38px}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:12px}
+.key b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.bign{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.bign strong{font:var(--dw) clamp(40px,9vw,64px)/1 var(--fd);color:var(--acc);letter-spacing:-.02em}
+.bign span{font-size:15px;opacity:.8;max-width:30ch}
+/* sections */
+section{padding:clamp(44px,7vw,84px) 0}
+.alt{background:var(--soft)}
+h2{font-size:clamp(28px,5vw,46px);margin:10px 0 12px;max-width:20ch}
+.sub{max-width:62ch;opacity:.82;margin-bottom:26px}
+.two{display:grid;gap:28px}
+.two>*,.demo>*,.calc>*{min-width:0}
+@media(min-width:900px){.two{grid-template-columns:1fr 1fr;align-items:center}}
+/* demo */
+.demo{display:grid;gap:22px}
+@media(min-width:900px){.demo{grid-template-columns:340px 1fr;align-items:start}}
+.tabs{display:flex;flex-direction:column;gap:10px}
+.tab{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:var(--r2);padding:14px 16px;cursor:pointer;font:inherit;color:var(--ink);min-height:48px}
+.tab b{display:block;font:600 16px/1.25 var(--ft)}
+.tab span{font-size:13.5px;opacity:.75}
+.tab.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+@media(max-width:899px){.tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px}.tab{flex:0 0 80%;scroll-snap-align:start}}
+.swipe{font:500 11.5px var(--fm);opacity:.6;margin-top:-4px}
+@media(min-width:900px){.swipe{display:none}}
+.phone{background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 24px 60px -30px var(--shadow);max-width:470px;width:100%}
+.ph-top{background:var(--wa);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.ph-top .av{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none}
+.ph-top .av svg{width:30px;height:30px}
+.ph-top b{font-size:15px;display:block;line-height:1.2}
+.ph-top small{display:block;opacity:.85;font-size:12px}
+.chat{height:420px;overflow-y:auto;padding:16px 12px;background:var(--chatbg);display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.m{max-width:85%;padding:8px 11px 6px;border-radius:12px;font-size:14.5px;line-height:1.42;animation:in .3s ease both;white-space:pre-line;color:#111b21;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.m.u{align-self:flex-end;background:#d9fdd3;border-top-right-radius:3px}
+.m.b{align-self:flex-start;background:#fff;border-top-left-radius:3px}
+.m time{display:block;font:500 10.5px var(--fm);color:#667781;margin-top:2px;text-align:right}
+.sys{align-self:center;font:500 11px/1.35 var(--fm);background:#fff8c5;color:#54656f;padding:5px 10px;border-radius:8px;text-align:center;max-width:92%}
+.typing{align-self:flex-start;background:#fff;border-radius:12px;padding:11px 14px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#8696a0;animation:bl 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25}}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.ask{padding:10px 12px 4px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.ask button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 12px;font:500 13px var(--ft);cursor:pointer;min-height:38px}
+.ask button:hover{border-color:var(--acc)}
+.ph-foot{padding:8px 14px 12px;display:flex;gap:10px;align-items:center;font-size:12px;opacity:.85;justify-content:space-between}
+.btn{border:0;border-radius:var(--rp);background:var(--acc);color:var(--onacc);font:600 15px var(--ft);padding:12px 20px;cursor:pointer;min-height:46px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn.gh{background:transparent;color:var(--ink);border:1.5px solid var(--line);padding:8px 14px;min-height:38px;font-size:13.5px}
+/* panel */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.pn-h{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.pn-h b{font:600 15px var(--ft)}
+.pn-h span{font:500 11.5px var(--fm);opacity:.65}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.kpis div{padding:12px 14px;border-right:1px solid var(--line)}
+.kpis div:last-child{border:0}
+.kpis strong{display:block;font:var(--dw) 26px/1.1 var(--fd);color:var(--acc)}
+.kpis small{font-size:12px;opacity:.72;line-height:1.25;display:block}
+.rw{display:grid;grid-template-columns:52px 1fr auto;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line);align-items:center;font-size:14px}
+.rw:last-child{border:0}
+.rw time{font:500 12.5px var(--fm);opacity:.75}
+.rw p{min-width:0}
+.rw p small{display:block;opacity:.65;font-size:12.5px}
+.st{font:600 11.5px var(--ft);padding:4px 9px;border-radius:99px;white-space:nowrap}
+.st.ok{background:#dcf5e6;color:#11643a}.st.mv{background:#fff1d6;color:#8a5300}.st.nw{background:#e3ecff;color:#1d4fb8}.st.rc{background:#f3e3ff;color:#6a2a96}
+@media(max-width:420px){.rw{grid-template-columns:44px 1fr;}.rw .st{grid-column:2;justify-self:start}}
+/* hiring */
+.hire{border:1.5px dashed var(--acc);border-radius:var(--r);padding:20px 18px;display:grid;gap:14px;background:var(--card)}
+.hire .vs{display:grid;gap:12px}
+@media(min-width:700px){.hire .vs{grid-template-columns:1fr 1fr}}
+.hire .bx{background:var(--soft);border-radius:var(--r2);padding:14px 16px}
+.hire .bx strong{display:block;font:var(--dw) 28px/1.1 var(--fd)}
+.hire .bx small{font-size:13px;opacity:.75}
+/* calc */
+.calc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 18px;display:grid;gap:22px}
+@media(min-width:900px){.calc{grid-template-columns:1.1fr .9fr;padding:30px}}
+.row{display:grid;gap:6px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border:0}
+.row label{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px;align-items:flex-start}
+.tag{flex:none;font:500 10.5px var(--fm);border-radius:99px;padding:3px 8px;text-transform:uppercase;letter-spacing:.04em}
+.tag.d{background:#dcf5e6;color:#11643a}.tag.s{background:#fff1d6;color:#8a5300}
+.row .help{font-size:12.5px;opacity:.72}
+.row .ctl{display:flex;align-items:center;gap:12px}
+input[type=range]{flex:1;min-width:0;accent-color:var(--acc);height:32px}
+.val{font:500 15px var(--fm);min-width:82px;text-align:right}
+.out{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:22px 18px;align-self:start}
+@media(min-width:900px){.out{position:sticky;top:80px}}
+.out h3{font:600 12.5px var(--fm);text-transform:uppercase;letter-spacing:.08em;opacity:.75;margin-bottom:10px}
+.big{font:var(--dw) clamp(40px,10vw,58px)/1 var(--fd);letter-spacing:-.02em}
+.big small{font-size:.38em;opacity:.8}
+.lines{margin:16px 0;display:grid;gap:8px;font-size:14.5px}
+.lines div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid color-mix(in srgb,var(--bg) 18%,transparent);padding-bottom:7px}
+.lines b{font:500 14px var(--fm);white-space:nowrap}
+.pay{background:color-mix(in srgb,var(--bg) 10%,transparent);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.pay strong{color:var(--hl)}
+.warn{font-size:12.5px;opacity:.7;margin-top:12px}
+.srcs{font-size:12.5px;opacity:.7;margin-top:14px;max-width:90ch}
+/* jobs & reviews */
+.jobs{display:grid;gap:14px}
+@media(min-width:760px){.jobs{grid-template-columns:repeat(3,1fr)}}
+.job{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:20px}
+.job svg{width:30px;height:30px;color:var(--acc);margin-bottom:10px}
+.job h3{font-size:19px;margin-bottom:6px;font-family:var(--ft);font-weight:700;letter-spacing:0}
+.job p{font-size:14.5px;opacity:.82}
+.revs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 10px}
+.rev{flex:0 0 min(320px,84%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:18px}
+.rev .stars{color:var(--acc);letter-spacing:2px;font-size:14px}
+.rev p{font-size:15px;margin:8px 0 10px}
+.rev small{font:500 12px var(--fm);opacity:.7}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.photos .ph{border-radius:var(--r2);aspect-ratio:4/5}
+.photos .ph:first-child{grid-row:span 2;aspect-ratio:auto}
+/* cta */
+.cta{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:clamp(26px,5vw,48px);display:grid;gap:16px}
+.cta h2{margin:0;max-width:22ch}
+.cta p{opacity:.85;max-width:62ch}
+footer{padding:22px 0 100px;font-size:13px;opacity:.75}
+.badge{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:50;background:var(--ink);color:var(--bg);border-radius:99px;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;font-size:12.5px;box-shadow:0 10px 28px rgba(0,0,0,.28);max-width:calc(100vw - 20px);white-space:nowrap}
+.badge a{background:var(--bg);color:var(--ink);border-radius:99px;padding:9px 14px;font-weight:700;text-decoration:none;white-space:nowrap}
+@media(max-width:480px){.badge{font-size:12px;padding-left:12px}.badge a{padding:8px 12px}}
+.rvl{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rvl.in{opacity:1;transform:none}
+
+</style>
+</head>
+<body class="L-split">
+<header><div class="wrap">
+<div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#2C8C99"/><text x="20" y="21" text-anchor="middle" dominant-baseline="central" font-family="Kanit" font-weight="600" font-size="22" fill="#fff" letter-spacing="0">i</text></svg><div><b>Interfisio</b><small data-t="logo2"></small></div></div>
+<div class="lang" role="group" aria-label="Idioma"><button data-l="es" class="on">ES</button><button data-l="en">EN</button></div>
+</div></header>
+<main>
+<div class="hero"><div class="wrap"><div class="htx"><div class="eb" data-t="eb"></div><h1 data-h="h1"></h1><p class="lead" data-t="lead"></p><div class="chips"><span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>4,9 · <span data-t="nrev"></span></span><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>C. San Lorenzo 27, Málaga</span><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t="offchip"></span></span></div></div><div class="ph"><img src="img/f0.webp" alt="Interfisio" fetchpriority="high"></div></div></div>
+
+<section id="semana"><div class="wrap two">
+<div class="rvl">
+<div class="eb" data-t="e1"></div>
+<h2 data-t="h2w"></h2>
+<p class="sub" data-t="subw"></p>
+<div class="bign"><strong id="offh">0 h</strong><span data-t="offlab"></span></div>
+</div>
+<div class="week rvl"><h3 data-t="wkh"></h3><p class="sub2" data-t="wks"></p><div class="wk" id="wk"></div><div class="tix"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span></div><div class="key"><span><b style="background:var(--ink)"></b><i data-t="k1"></i></span><span><b style="background:var(--acc)"></b><i data-t="k2"></i></span></div></div>
+</div></section>
+
+<section id="demo" class="alt"><div class="wrap">
+<div class="eb" data-t="e2"></div>
+<h2 data-t="h2d"></h2>
+<p class="sub" data-t="subd"></p>
+<div class="demo">
+<div><div class="tabs" id="tabs"></div><p class="swipe" data-t="swipe"></p></div>
+<div class="phone">
+<div class="ph-top"><div class="av"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#2C8C99"/><text x="20" y="21" text-anchor="middle" dominant-baseline="central" font-family="Kanit" font-weight="600" font-size="22" fill="#fff" letter-spacing="0">i</text></svg></div><div><b>Interfisio</b><small data-t="online"></small></div></div>
+<div class="chat" id="chat" aria-live="polite"></div>
+<div class="ask" id="ask"></div>
+<div class="ph-foot"><span data-t="simnote"></span><button class="btn gh" id="replay" data-t="replay"></button></div>
+</div>
+</div>
+</div></section>
+
+<section id="panel"><div class="wrap two">
+<div class="rvl"><div class="eb" data-t="e3"></div><h2 data-t="h2p"></h2><p class="sub" data-t="subp"></p></div>
+<div class="panel rvl"><div class="pn-h"><b data-t="pnh"></b><span data-t="pnd"></span></div><div class="kpis" id="kpis"></div><div id="rows2"></div></div>
+</div></section>
+
+<section id="calc" class="alt"><div class="wrap">
+<div class="eb" data-t="e4"></div>
+<h2 data-t="h2c"></h2>
+<p class="sub" data-t="subc"></p>
+<div class="calc"><div id="rows"></div>
+<div class="out"><h3 data-t="o1"></h3><div class="big"><span id="oy">0</span> <small data-t="eury"></small></div>
+<div class="lines"><div><span data-t="l1"></span><b id="l1"></b></div><div><span data-t="l2"></span><b id="l2"></b></div><div><span data-t="l3"></span><b id="l3"></b></div><div><span data-t="l4"></span><b id="l4"></b></div></div>
+<div class="pay" id="pay"></div><p class="warn" data-t="warn"></p></div></div>
+<p class="srcs" data-t="srcs"></p>
+</div></section>
+
+<section><div class="wrap">
+<div class="eb" data-t="e5"></div>
+<h2 data-t="h2j"></h2>
+<div class="jobs" id="jobs"></div>
+</div></section>
+
+<section class="alt"><div class="wrap two">
+<div class="photos rvl"><div class="ph"><img src="img/f0.webp" alt="Interfisio" loading="lazy"></div><div class="ph"><img src="img/f1.webp" alt="Interfisio" loading="lazy"></div></div>
+<div><div class="eb" data-t="e6"></div><h2 data-t="h2r"></h2><p class="sub" data-t="subr"></p><div class="revs" id="revs"></div></div>
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+<h2 data-t="h2x"></h2><p data-t="ctap"></p>
+<div><a class="btn" id="wa" style="background:var(--hl);color:var(--ink)" data-t="ctab"></a></div>
+</div></div></section>
+
+<!-- nokoko:privacidad -->
+<section class="nk-priv" aria-label="Privacidad">
+<style>
+.nk-priv{max-width:1100px;margin:0 auto;padding:44px 22px 28px;box-sizing:border-box;font-size:15px;line-height:1.55}
+.nk-priv .nk-in{display:flex;gap:16px;align-items:flex-start;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent);border-radius:18px;padding:20px 22px}
+.nk-priv .nk-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,currentColor 9%,transparent)}
+.nk-priv .nk-ic svg{width:20px;height:20px}
+.nk-priv b{display:block;font-size:16px;margin-bottom:4px}
+.nk-priv p{margin:0;opacity:.82;max-width:72ch}
+@media (max-width:480px){.nk-priv{padding:32px 16px 20px;font-size:14px}.nk-priv .nk-in{padding:16px;gap:12px}.nk-priv .nk-ic{width:34px;height:34px}}
+</style>
+<div class="nk-in">
+<span class="nk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
+<div><b class="nk-t">Propuesta privada</b><p class="nk-p">Esta página es un boceto preparado solo para vosotros. No aparece en Google ni está enlazada desde ninguna otra web: solo se puede abrir con el enlace privado que os hemos enviado, así que únicamente la veis vosotros y quien la ha creado. No la compartimos con nadie; si vosotros reenviáis el enlace, quien lo reciba también podrá verla.</p></div>
+</div>
+<script>
+(function(){var T={es:["Propuesta privada","Esta página es un boceto preparado solo para vosotros. No aparece en Google ni está enlazada desde ninguna otra web: solo se puede abrir con el enlace privado que os hemos enviado, así que únicamente la veis vosotros y quien la ha creado. No la compartimos con nadie; si vosotros reenviáis el enlace, quien lo reciba también podrá verla."],en:["Private proposal","This page is a draft made only for you. It isn't on Google or linked from any other website: it can only be opened with the private link we sent you, so only you and its creator can see it. We don't share it with anyone; if you forward the link, whoever receives it will be able to see it too."]};
+var s=document.currentScript.closest('.nk-priv');function u(){var l=(document.documentElement.lang||'es').slice(0,2)==='en'?'en':'es';s.querySelector('.nk-t').textContent=T[l][0];s.querySelector('.nk-p').textContent=T[l][1];s.setAttribute('aria-label',l==='en'?'Privacy':'Privacidad');}
+u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();
+</script>
+</section>
+<!-- /nokoko:privacidad -->
+</main>
+<footer><div class="wrap"><span data-t="foot"></span></div></footer>
+<div class="badge"><span data-t="badge"></span><a href="#" id="wa2" data-t="int"></a></div>
+<script>
+const D={"t": {"es": {"logo2": "Fisioterapia · Málaga Centro", "eb": "Propuesta para Interfisio · Málaga Centro", "h1": "De 14:00 a 16:00 Interfisio descansa. <em>Las contracturas, no.</em>", "lead": "153 reseñas que repiten dos nombres, Natalia y Victoria, y pacientes que llevaban meses con dolor de cuello. Cada mediodía y cada viernes por la tarde el teléfono se queda solo. Este boceto enseña un asistente que contesta y reserva con la fisio adecuada, con cuánto dinero puede devolveros.", "e1": "La semana real", "h2w": "Así está cubierta hoy vuestra atención", "subw": "Horario público de Interfisio en Google (lunes a jueves: 9:00–14:00 y 16:00–20:00; viernes: 9:00–14:00; sábado a domingo: cerrado). Fuera de esas horas, quien escribe o llama no recibe respuesta hasta el día siguiente.", "offlab": "horas a la semana sin nadie al teléfono ni al WhatsApp", "wkh": "Lunes a domingo, 0–24 h", "wks": "En oscuro, vuestro horario; en color, lo que cubriría el asistente.", "k1": "Equipo atendiendo", "k2": "Asistente 24 h", "e2": "El asistente funcionando", "h2d": "Tres situaciones reales, contestadas al momento", "subd": "Elegid una y mirad cómo responde. Debajo podéis preguntarle vosotros. Es una simulación con datos públicos de Interfisio; no hay nada conectado a vuestro WhatsApp.", "swipe": "Desliza para ver más →", "online": "Asistente · responde en segundos", "simnote": "Simulación · no es un chat real", "replay": "Repetir", "asklab": "Pregúntale vosotros:", "e3": "Lo que ve vuestro equipo", "h2p": "Un panel con todo lo que ha hecho el asistente", "subp": "Cada mañana, recepción abre el panel y ve qué se ha contestado, qué está confirmado y qué hueco se ha recuperado. Solo interviene en lo que necesita una persona.", "pnh": "Hoy en Interfisio", "pnd": "Ejemplo ilustrativo", "e4": "Calculadora de retorno", "h2c": "¿Cuánto dinero se queda hoy por el camino?", "subc": "Moved los controles con vuestros números reales. «Dato» viene de fuentes públicas; «supuesto» es una estimación mía que debéis corregir.", "o1": "Retorno estimado al año", "eury": "€ / año", "l1": "Pacientes nuevos recuperados", "l2": "Sesións que dejan de perderse", "l3": "Horas de recepción liberadas", "l4": "Cuota del asistente", "pay": "Con estos números recuperáis ≈ <strong>{m} € al mes</strong>; después de la cuota quedan <strong>{n} €</strong>.", "noPay": "Con estos números el asistente <strong>no se paga</strong>. Ajustad los supuestos.", "warn": "Es una estimación con vuestros supuestos, no una promesa de resultado. Lo real se mide con vuestros datos durante el primer mes.", "srcs": "Fuentes: inasistencias en fisioterapia 5–12 % (estudios de agendas sanitarias); los recordatorios con confirmación recuperan 30–50 %; valor de un paciente nuevo ≈ 6–7 sesiones × 40 € (supuesto); coste de recepción ≈ 15 €/h con Seguridad Social. Lo marcado como «supuesto» es una estimación para que la corrijáis.", "e5": "Qué trabajo hace por vosotros", "h2j": "El trabajo que deja de comerse el día", "e6": "Lo que ya dicen de vosotros", "h2r": "4,9 estrellas y 153 reseñas", "subr": "Vuestro punto fuerte es el trato. El asistente no lo sustituye: le quita a vuestro equipo el teléfono y el papeleo para que tenga más tiempo para eso.", "h2x": "¿Lo veis con vuestros propios números?", "ctap": "Normalmente otras empresas os venden una web; yo he preferido enseñaros cuánto tiempo y dinero podéis ahorrar. Antes de decidir nada, os invito a mirarlo con calma y a decirme qué supuestos no encajan con Interfisio: creo que tenéis mucho potencial y por eso he invertido mi tiempo en este boceto. También hacemos automatizaciones a medida, páginas web y más servicios en nokoko.es, sin compromiso.", "ctab": "Hablemos por WhatsApp", "foot": "Boceto de propuesta preparado por Nokoko. No es la web oficial de Interfisio ni tiene relación con el negocio. Datos públicos de Google Maps y de su web.", "badge": "Boceto de propuesta · por Nokoko", "int": "Me interesa", "watxt": "Hola Romeo, he visto el boceto de Interfisio y me interesa verlo con nuestros números.", "nrev": "153 reseñas", "offchip": "127 h/semana sin atender"}, "en": {"logo2": "Physiotherapy · Málaga Centre", "eb": "Proposal for Interfisio · Málaga Centre", "h1": "From 14:00 to 16:00 Interfisio rests. <em>Muscle knots don’t.</em>", "lead": "153 reviews that repeat two names, Natalia and Victoria, and patients who’d had neck pain for months. Every lunch break and every Friday afternoon the phone is on its own. This draft shows an assistant that answers and books with the right physio, plus how much money it could return.", "e1": "The real week", "h2w": "This is how your front desk is covered today", "subw": "Interfisio’s public hours on Google (Monday to Thursday: 9:00–14:00 and 16:00–20:00; Friday: 9:00–14:00; Saturday to Sunday: closed). Outside those hours, anyone who writes or calls gets no answer until the next day.", "offlab": "hours a week with nobody on the phone or WhatsApp", "wkh": "Monday to Sunday, 0–24 h", "wks": "Dark: your hours. Colour: what the assistant would cover.", "k1": "Team answering", "k2": "24 h assistant", "e2": "The assistant at work", "h2d": "Three real situations, answered instantly", "subd": "Pick one and watch it reply. Below you can ask it yourselves. It’s a simulation with Interfisio’s public data; nothing is connected to your WhatsApp.", "swipe": "Swipe for more →", "online": "Assistant · replies in seconds", "simnote": "Simulation · not a real chat", "replay": "Replay", "asklab": "Ask it yourselves:", "e3": "What your team sees", "h2p": "One dashboard with everything the assistant did", "subp": "Every morning the front desk opens the dashboard and sees what was answered, what’s confirmed and which slot was recovered. They only step in where a person is needed.", "pnh": "Today at Interfisio", "pnd": "Illustrative example", "e4": "Return calculator", "h2c": "How much money is left on the table today?", "subc": "Move the controls to your real numbers. «Data» comes from public sources; «assumption» is my estimate for you to correct.", "o1": "Estimated return per year", "eury": "€ / year", "l1": "New patients recovered", "l2": "Sessions no longer lost", "l3": "Front-desk hours freed", "l4": "Assistant fee", "pay": "With these numbers you recover ≈ <strong>€{m} per month</strong>; after the fee, <strong>€{n}</strong> remain.", "noPay": "With these numbers the assistant <strong>doesn’t pay for itself</strong>. Adjust the assumptions.", "warn": "This is an estimate based on your assumptions, not a promise of results. The real figure is measured with your data during the first month.", "srcs": "Sources: physiotherapy no-shows 5–12% (healthcare scheduling studies); reminders with confirmation recover 30–50%; value of a new patient ≈ 6–7 sessions × €40 (assumption); front-desk cost ≈ €15/h with social security. Items tagged «assumption» are estimates for you to correct.", "e5": "What work it does for you", "h2j": "The work that stops eating the day", "e6": "What people already say about you", "h2r": "4.9 stars and 153 reviews", "subr": "Your strength is how you treat people. The assistant doesn’t replace that: it takes the phone and admin off your team so they have more time for it.", "h2x": "Want to see it with your own numbers?", "ctap": "Other companies usually sell you a website; I preferred to show you how much time and money you could save. Before deciding anything, take a calm look and tell me which assumptions don’t fit Interfisio: I think you have great potential, which is why I invested my time in this draft. We also build custom automations, websites and more at nokoko.es, no commitment.", "ctab": "Let’s talk on WhatsApp", "foot": "Proposal draft prepared by Nokoko. This is not Interfisio’s official website and is not affiliated with the business. Public data from Google Maps and their website.", "badge": "Proposal draft · by Nokoko", "int": "I’m interested", "watxt": "Hi Romeo, I saw the Interfisio draft and I’d like to see it with our numbers.", "nrev": "153 reviews", "offchip": "127 h/week unanswered"}}, "days": {"es": ["L", "M", "X", "J", "V", "S", "D"], "en": ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]}, "hours": [[[9, 14], [16, 20]], [[9, 14], [16, 20]], [[9, 14], [16, 20]], [[9, 14], [16, 20]], [[9, 14]], [], []], "sc": {"es": [{"t": "Contractura a la hora de comer", "d": "Pide cita a las 14:30 y sale con ella hecha.", "m": [["u", "14:31", "Hola, tengo una contractura en el cuello que me da mareos, ¿hay algo hoy?"], ["b", "14:31", "Hola, soy el asistente de Interfisio. Hoy a las 16:00, en cuanto abrimos, Natalia tiene hueco. ¿Te lo reservo? Si el mareo es fuerte o tienes otros síntomas, consulta antes con tu médico."], ["u", "14:32", "Sí, a las 16"], ["b", "14:32", "Hecho: hoy 16:00 con Natalia en C. San Lorenzo 27."], ["s", "Cita reservada en la pausa de mediodía"]]}, {"t": "Cambio de sesión sin llamar", "d": "El paciente mueve su sesión por WhatsApp y el hueco no se pierde.", "m": [["u", "08:02", "Hola, hoy no puedo ir a las 19:00, ¿se puede cambiar?"], ["b", "08:02", "Claro. Para tu sesión con Natalia tengo mañana 9:30 o jueves 19:00. ¿Cuál prefieres?"], ["u", "08:03", "Jueves 19:00"], ["b", "08:03", "Hecho. Te recuerdo el jueves a mediodía. El hueco de hoy a las 19:00 queda libre."], ["s", "Hueco de hoy 19:00 ofrecido a 3 pacientes en espera"], ["s", "Lo ocupa Raúl M. a las 08:15"]]}, {"t": "Bono a punto de acabar", "d": "Avisa de la última sesión del bono y propone continuar.", "m": [["s", "Mensaje automático · última sesión del bono"], ["b", "20:30", "Hola Ana, hoy has hecho la sesión 5 de 5 de tu bono en Interfisio. ¿Cómo va la espalda? Si Natalia te recomendó seguir, te reservo la siguiente semana."], ["u", "21:05", "Mucho mejor, pero quiero seguir 2 semanas más"], ["b", "21:05", "Te propongo martes y jueves a las 18:00. ¿Te los dejo reservados?"], ["u", "21:06", "Sí"], ["s", "2 sesiones reservadas · bono renovado"]]}], "en": [{"t": "A knot at lunchtime", "d": "Asks at 14:30 and leaves with a booking.", "m": [["u", "14:31", "Hi, I have a knot in my neck that makes me dizzy, anything today?"], ["b", "14:31", "Hi, I’m Interfisio’s assistant. Today at 16:00, as soon as we open, Natalia has a slot. Shall I book it? If the dizziness is strong or you have other symptoms, check with your doctor first."], ["u", "14:32", "Yes, at 16:00"], ["b", "14:32", "Done: today 16:00 with Natalia at C. San Lorenzo 27."], ["s", "Booked during the lunch break"]]}, {"t": "Reschedule without calling", "d": "Patients move their session on WhatsApp and the slot isn’t lost.", "m": [["u", "08:02", "Hi, I can’t make it at 19:00 today, can I change it?"], ["b", "08:02", "Of course. For your session with Natalia I have tomorrow 9:30 or Thursday 19:00. Which do you prefer?"], ["u", "08:03", "Thursday 19:00"], ["b", "08:03", "Done. I’ll remind you Thursday at midday. Today’s 19:00 slot is now free."], ["s", "Today’s 19:00 slot offered to 3 waiting patients"], ["s", "Taken by Raúl M. at 08:15"]]}, {"t": "Package about to end", "d": "Flags the last session of a package and offers to continue.", "m": [["s", "Automatic message · last session in package"], ["b", "20:30", "Hi Ana, today was session 5 of 5 of your package at Interfisio. How’s your back? If Natalia recommended continuing, I can book next week."], ["u", "21:05", "Much better, but I want 2 more weeks"], ["b", "21:05", "How about Tuesday and Thursday at 18:00? Shall I book them?"], ["u", "21:06", "Yes"], ["s", "2 sessions booked · package renewed"]]}]}, "faq": {"es": [["¿Qué horario tenéis?", "Abrimos lunes a jueves: 9:00–14:00 y 16:00–20:00; viernes: 9:00–14:00; sábado a domingo: cerrado. Por aquí te respondo a cualquier hora y te dejo la cita reservada."], ["¿Dónde estáis?", "Estamos en C. San Lorenzo 27, Málaga. ¿Te mando la ubicación en el mapa?"], ["¿Cuánto cuesta?", "Depende del tratamiento y de si vienes por seguro o privado; recepción te confirma tarifa y bonos. ¿Te busco hueco para la primera valoración?"], ["Quiero reservar", "¡Genial! ¿Qué día te viene mejor, mañana o pasado? Te enseño los huecos libres."]], "en": [["What are your hours?", "We’re open Monday to Thursday: 9:00–14:00 and 16:00–20:00; Friday: 9:00–14:00; Saturday to Sunday: closed. Here I can reply at any time and book you in."], ["Where are you?", "We’re at C. San Lorenzo 27, Málaga. Shall I send you the map location?"], ["How much is it?", "It depends on the treatment and whether you come through insurance or privately; the front desk confirms rates and packages. Shall I find a slot for your first assessment?"], ["I want to book", "Great! Which day suits you better, tomorrow or the day after? I’ll show you the free slots."]]}, "jobs": {"es": [["chat", "Atiende y reserva por WhatsApp", "Responde dudas, da la primera cita con el fisio adecuado y deja la sesión en la agenda sin llamadas."], ["cal", "Cambios y huecos", "Mueve sesiones al instante y ofrece cada hueco libre a los pacientes en espera."], ["loop", "Bonos y seguimiento", "Avisa del fin de bono, pregunta por la evolución y propone continuar cuando el fisio lo indica."]], "en": [["chat", "Answers and books on WhatsApp", "Answers questions, books the first visit with the right physio and puts it in the diary with no phone calls."], ["cal", "Changes and free slots", "Moves sessions instantly and offers every free slot to waiting patients."], ["loop", "Packages and follow-up", "Flags the end of a package, asks how they’re doing and offers to continue when the physio advises it."]]}, "pan": {"es": [["09:00", "Raúl M. · hueco de las 19:00", "Venía de lista de espera", "rc", "Recuperado"], ["10:00", "Carmen L. · primera visita (rodilla)", "Escribió anoche a las 22:48", "nw", "Nueva"], ["17:00", "Luis P. · sesión 4/5", "Confirmó por WhatsApp", "ok", "Confirmada"], ["19:00", "Ana G. → jueves", "Cambio sin llamar", "mv", "Reprogramada"]], "en": [["09:00", "Raúl M. · 19:00 slot", "From the waiting list", "rc", "Recovered"], ["10:00", "Carmen L. · first visit (knee)", "Wrote last night at 22:48", "nw", "New"], ["17:00", "Luis P. · session 4/5", "Confirmed on WhatsApp", "ok", "Confirmed"], ["19:00", "Ana G. → Thursday", "Changed without calling", "mv", "Rescheduled"]]}, "kpi": {"es": [["6", "mensajes atendidos fuera de horario"], ["3", "huecos rellenados"], ["4", "bonos renovados esta semana"]], "en": [["6", "messages answered after hours"], ["3", "slots refilled"], ["4", "packages renewed this week"]]}, "rev": [["Maze Studios", {"es": "Natalia en 2 sesiones me ha aliviado muchísimo", "en": "In 2 sessions Natalia relieved me so much"}], ["Cinthya Camacho", {"es": "Qué suerte haber dado con Victoria", "en": "So lucky to have found Victoria"}], ["Nuria García", {"es": "Una dedicación impecable", "en": "Impeccable dedication"}]], "calc": [{"k": "leads", "g": "s", "mn": 10, "mx": 1500, "st": 10, "v": 55, "u": "", "es": ["Consultas nuevas al mes (llamadas, WhatsApp, redes)", "Cambiadlo por vuestra cifra real."], "en": ["New enquiries per month (calls, WhatsApp, social)", "Replace with your real figure."]}, {"k": "lost", "g": "s", "mn": 0, "mx": 60, "st": 1, "v": 25, "u": "%", "es": ["% que hoy se queda sin respuesta a tiempo", "Llamadas en consulta, mensajes de noche o en fin de semana."], "en": ["% left without a timely answer today", "Calls during treatments, messages at night or at weekends."]}, {"k": "rec", "g": "s", "mn": 10, "mx": 80, "st": 5, "v": 40, "u": "%", "es": ["% que el asistente recupera", "De los que hoy se pierden."], "en": ["% the assistant recovers", "Of those lost today."]}, {"k": "conv", "g": "s", "mn": 1, "mx": 80, "st": 1, "v": 45, "u": "%", "es": ["% que acaba reservando", "Cambiadlo por vuestra tasa real."], "en": ["% who end up booking", "Replace with your real rate."]}, {"k": "val", "g": "s", "mn": 20, "mx": 2000, "st": 10, "v": 280, "u": "€", "es": ["Valor de un paciente nuevo (primer año)", "Lo que deja de media el primer año."], "en": ["Value of a new patient (first year)", "What they spend on average in the first year."]}, {"k": "appts", "g": "s", "mn": 10, "mx": 1500, "st": 10, "v": 360, "u": "", "es": ["Sesións al mes", "Cambiadlo por vuestra cifra real."], "en": ["Sessions per month", "Replace with your real figure."]}, {"k": "ns", "g": "d", "mn": 0, "mx": 30, "st": 1, "v": 8, "u": "%", "es": ["% de sesións que no se presentan", "Media del sector (ver fuentes)."], "en": ["% of sessions that don’t show", "Industry average (see sources)."]}, {"k": "nsr", "g": "d", "mn": 10, "mx": 60, "st": 5, "v": 40, "u": "%", "es": ["% que los recordatorios recuperan", "Recordatorios con confirmación: 30–50 %."], "en": ["% that reminders recover", "Reminders with confirmation: 30–50%."]}, {"k": "aval", "g": "s", "mn": 10, "mx": 500, "st": 5, "v": 40, "u": "€", "es": ["Valor medio de una sesión", "Cambiadlo por vuestra cifra real."], "en": ["Average value of a session", "Replace with your real figure."]}, {"k": "hrs", "g": "s", "mn": 0, "mx": 160, "st": 5, "v": 35, "u": "h", "es": ["Horas al mes de teléfono, WhatsApp y confirmaciones", "Tiempo de vuestro equipo en esto."], "en": ["Hours per month on phone, WhatsApp and confirmations", "Your team’s time spent on this."]}, {"k": "hcost", "g": "d", "mn": 10, "mx": 30, "st": 1, "v": 15, "u": "€", "es": ["Coste por hora de recepción", "≈ 1.450 € brutos/mes con Seguridad Social."], "en": ["Front-desk cost per hour", "≈ €1,450 gross/month with social security."]}, {"k": "cuota", "g": "s", "mn": 90, "mx": 900, "st": 10, "v": 240, "u": "€", "es": ["Cuota mensual del asistente", "Borrador: el precio se acuerda con vosotros."], "en": ["Assistant monthly fee", "Draft: the price is agreed with you."]}], "hire": false};
+let L='es',cur=0,run=0;
+const $=s=>document.querySelector(s);
+const t=k=>(D.t[L]||{})[k];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,L==='es'?'.':',');
+const IC={chat:'<path d="M4 5h16v11H9l-5 4z"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>',loop:'<path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/>',bell:'<path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.5 3.5 0 0 1 0 7M18 14a5 5 0 0 1 4 6"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',pin:'<path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',euro:'<path d="M17 6.5A7 7 0 1 0 17 17.5M4 10h9M4 14h9"/>',paw:'<circle cx="7" cy="9" r="2"/><circle cx="12" cy="6.5" r="2"/><circle cx="17" cy="9" r="2"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 3-4 2.2C10 20 8 19 8 17z"/>',key:'<circle cx="8" cy="14" r="4"/><path d="M11 11l9-9M16 6l3 3"/>'};
+const svg=(k,c)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"${c?` class="${c}"`:''}>${IC[k]||IC.chat}</svg>`;
+function week(){const W=$('#wk');W.innerHTML='';let open=0;D.days[L].forEach((dn,i)=>{const segs=D.hours[i]||[];segs.forEach(s=>open+=s[1]-s[0]);W.insertAdjacentHTML('beforeend',`<span>${dn}</span><div class="trk">${segs.map(s=>`<i style="left:${s[0]/24*100}%;width:${(s[1]-s[0])/24*100}%"></i>`).join('')}</div>`)});$('#offh').textContent=Math.round(168-open)+' h'}
+function wa(){const u='https://wa.me/34625494511?text='+encodeURIComponent(t('watxt'));$('#wa').href=u;$('#wa2').href=u}
+function play(){run++;const my=run;const c=$('#chat');c.innerHTML='';const ms=D.sc[L][cur].m;let i=0;
+function step(){if(my!==run||i>=ms.length)return;const m=ms[i++];
+const add=()=>{if(my!==run)return;const d=document.createElement('div');
+if(m[0]==='s'){d.className='sys';d.textContent=m[1]}else{d.className='m '+m[0];d.innerHTML=esc(m[2])+`<time>${m[1]}</time>`}
+c.appendChild(d);c.scrollTop=c.scrollHeight;setTimeout(step,m[0]==='u'?900:550)};
+if(m[0]==='b'){const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';c.appendChild(ty);c.scrollTop=c.scrollHeight;setTimeout(()=>{ty.remove();add()},1000)}else add()}
+step()}
+function askq(i){run++;const c=$('#chat');const q=D.faq[L][i];const now=new Date();const hh=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+c.insertAdjacentHTML('beforeend',`<div class="m u">${esc(q[0])}<time>${hh}</time></div>`);c.scrollTop=c.scrollHeight;
+const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';setTimeout(()=>{c.appendChild(ty);c.scrollTop=c.scrollHeight},250);
+setTimeout(()=>{ty.remove();c.insertAdjacentHTML('beforeend',`<div class="m b">${esc(q[1])}<time>${hh}</time></div>`);c.scrollTop=c.scrollHeight},1250)}
+function tabs(){const T=$('#tabs');T.innerHTML='';D.sc[L].forEach((s,i)=>{const b=document.createElement('button');b.className='tab'+(i===cur?' on':'');b.innerHTML=`<b>${esc(s.t)}</b><span>${esc(s.d)}</span>`;b.onclick=()=>{cur=i;tabs();play()};T.appendChild(b)});
+$('#ask').innerHTML=`<span style="font:500 11.5px var(--fm);opacity:.65;width:100%">${esc(t('asklab'))}</span>`+D.faq[L].map((q,i)=>`<button data-q="${i}">${esc(q[0])}</button>`).join('');
+$('#ask').querySelectorAll('button').forEach(b=>b.onclick=()=>askq(+b.dataset.q))}
+function panel(){$('#kpis').innerHTML=D.kpi[L].map(k=>`<div><strong>${esc(k[0])}</strong><small>${esc(k[1])}</small></div>`).join('');
+$('#rows2').innerHTML=D.pan[L].map(r=>`<div class="rw"><time>${r[0]}</time><p>${esc(r[1])}<small>${esc(r[2])}</small></p><span class="st ${r[3]}">${esc(r[4])}</span></div>`).join('')}
+function jobs(){$('#jobs').innerHTML=D.jobs[L].map(j=>`<div class="job rvl">${svg(j[0])}<h3>${esc(j[1])}</h3><p>${esc(j[2])}</p></div>`).join('');
+$('#revs').innerHTML=D.rev.map(r=>`<div class="rev"><div class="stars">★★★★★</div><p>«${esc(r[1][L]||r[1].es)}»</p><small>${esc(r[0])} · Google</small></div>`).join('')}
+const TG={es:{d:'dato',s:'supuesto'},en:{d:'data',s:'assumption'}};
+function rows(){const R=$('#rows'),keep={};R.querySelectorAll('input').forEach(x=>keep[x.id]=x.value);R.innerHTML='';
+D.calc.forEach(r=>{const v=keep[r.k]??r.v;const d=document.createElement('div');d.className='row';
+d.innerHTML=`<label for="${r.k}"><span>${esc(r[L][0])}</span><span class="tag ${r.g}">${TG[L][r.g]}</span></label><div class="ctl"><input type="range" id="${r.k}" min="${r.mn}" max="${r.mx}" step="${r.st}" value="${v}"><span class="val" id="v_${r.k}"></span></div><div class="help">${esc(r[L][1])}</div>`;R.appendChild(d)});
+R.querySelectorAll('input').forEach(x=>x.addEventListener('input',calc));calc()}
+const g=id=>{const e=document.getElementById(id);return e?+e.value:0};
+function calc(){D.calc.forEach(r=>{const el=$('#v_'+r.k);if(el){const u=r.u;el.textContent=(u==='€'?fmt(g(r.k))+' €':u==='%'?g(r.k)+' %':u==='h'?g(r.k)+' h':fmt(g(r.k))+(u?' '+u:''))}});
+const A=g('leads')*g('lost')/100*g('rec')/100*g('conv')/100;const a=A*g('val');
+const B=g('appts')*g('ns')/100*g('nsr')/100;const b=B*g('aval');
+let c=0,cl='';if(D.hire){c=g('puesto')*g('pct')/100;cl=g('pct')+' %'}else{c=g('hrs')*g('hcost');cl=g('hrs')+' h'}
+const q=g('cuota');const mes=a+b+c;const y=(mes-q)*12;
+$('#oy').textContent=fmt(Math.max(y,0));
+$('#l1').textContent=A.toFixed(1)+(L==='es'?' /mes':' /mo');$('#l2').textContent=B.toFixed(1)+(L==='es'?' /mes':' /mo');$('#l3').textContent=cl;$('#l4').textContent='−'+fmt(q)+' €';
+const p=$('#pay');if(mes<=q){p.innerHTML=t('noPay')}else{p.innerHTML=t('pay').replace('{m}',fmt(mes)).replace('{n}',fmt(mes-q))}}
+function apply(){document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(v!=null)e.textContent=v});
+document.querySelectorAll('[data-h]').forEach(e=>{const v=t(e.dataset.h);if(v!=null)e.innerHTML=v});
+document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+week();tabs();panel();jobs();rows();wa();play();obs()}
+function obs(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rvl:not(.in)').forEach(e=>io.observe(e))}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;apply()});
+$('#replay').onclick=play;
+L=(navigator.language||'es').slice(0,2)==='en'?'en':'es';apply();
+</script>
+</body>
+</html>
