@@ -87,13 +87,14 @@ $('#sendIdea').onclick=()=>{
 };
 
 /* ---------- portfolio ---------- */
+const SHOW=['013','184','056','173','094','119','009','026'];
 const FIL=[['all','Todas','All'],['blanca','Blancas','White'],['oscura','Oscuras','Dark'],['madera','Madera','Wood'],['isla','Con isla','Island'],['l','En L','L-shape'],['u','En U','U-shape']];
 let curF='all',order=K.map(k=>k.id);
 const CN={blanca:['blanca','white'],oscura:['oscura','dark'],gris:['gris','grey'],madera:['madera','wood'],color:['color','colour'],isla:['isla','island'],l:['en L','L-shape'],u:['en U','U-shape'],lineal:['lineal','straight'],peninsula:['península','peninsula']};
 function buildPort(){
-  $('#pf').innerHTML=FIL.map(x=>'<button class="chip'+(curF===x[0]?' on':'')+'" data-v="'+x[0]+'">'+L(x[1],x[2])+'</button>').join('');
-  $$('#pf .chip').forEach(b=>b.onclick=()=>{curF=b.dataset.v;buildPort();filt()});
-  if(!$('#grid').children.length){$('#grid').innerHTML=K.map(k=>'<figure data-id="'+k.id+'" data-c="'+k.c+'" data-l="'+k.l+'"><img src="img/k'+k.id+'-s.webp" alt="Cocina Mi Cocina Málaga" loading="lazy" style="aspect-ratio:'+k.r+'"><figcaption><span></span><span></span></figcaption></figure>').join('');$$('#grid figure').forEach(f=>f.onclick=()=>openLb(f.dataset.id))}
+  if($('#pf'))$('#pf').innerHTML=FIL.map(x=>'<button class="chip'+(curF===x[0]?' on':'')+'" data-v="'+x[0]+'">'+L(x[1],x[2])+'</button>').join('');
+  if($('#pf'))$$('#pf .chip').forEach(b=>b.onclick=()=>{curF=b.dataset.v;buildPort();filt()});
+  if(!$('#grid').children.length){$('#grid').innerHTML=SHOW.map(i=>K.find(x=>x.id===i)).map(k=>'<figure data-id="'+k.id+'" data-c="'+k.c+'" data-l="'+k.l+'"><img src="img/k'+k.id+'-s.webp" alt="Cocina Mi Cocina Málaga" loading="lazy" style="aspect-ratio:'+k.r+'"><figcaption><span></span><span></span></figcaption></figure>').join('');$$('#grid figure').forEach(f=>f.onclick=()=>openLb(f.dataset.id))}
   $$('#grid figure').forEach(f=>{const k=K.find(x=>x.id===f.dataset.id);const s=f.querySelectorAll('figcaption span');s[0].textContent=L(CN[k.c][0],CN[k.c][1]);s[1].textContent=L(CN[k.l][0],CN[k.l][1])});
 }
 function filt(){$$('#grid figure').forEach(f=>{const ok=curF==='all'||f.dataset.c===curF||f.dataset.l===curF||(curF==='oscura'&&f.dataset.c==='gris');f.classList.toggle('hide',!ok)})}
@@ -132,7 +133,7 @@ const MS=[
  ['me','¡Ha quedado preciosa! 😍','It looks beautiful! 😍','14:22'],
  ['','¡Qué alegría! ¿Nos dejarías tu opinión en Google? ⭐ Nos ayuda muchísimo.','So happy! Would you leave us a Google review? ⭐ It helps us a lot.','14:25'],
 ];
-function buildMsgs(){$('#msgs').innerHTML=MS.map(m=>'<div class="msg '+m[0]+'">'+L(m[1],m[2])+'<small>'+m[3]+(m[0]?' ✓✓':'')+'</small></div>').join('');lastMs=-1;if(innerWidth<=900)$$('#msgs .msg').forEach(m=>m.classList.add('vis','on'))}
+function buildMsgs(){if(!$('#msgs'))return;$('#msgs').innerHTML=MS.map(m=>'<div class="msg '+m[0]+'">'+L(m[1],m[2])+'<small>'+m[3]+(m[0]?' ✓✓':'')+'</small></div>').join('');lastMs=-1;if(innerWidth<=900)$$('#msgs .msg').forEach(m=>m.classList.add('vis','on'))}
 let lastMs=-1;
 
 /* ---------- assistant ---------- */
@@ -143,9 +144,9 @@ const QA=[
  ['¿Incluís electrodomésticos?','Do you include appliances?','Sí: muebles, electrodomésticos de las principales marcas, encimera (por ejemplo Silestone), fregadero y grifo. Y coordinamos montadores, fontanero y marmolista.','Yes: furniture, appliances from the main brands, worktop (for example Silestone), sink and taps. And we coordinate fitters, plumber and stonemason.'],
  ['¿Qué horario tenéis?','What are your hours?','De lunes a viernes, de 10:00 a 14:00 y de 17:00 a 20:30. Estamos en C. Héroe de Sostoa, 82 (Carretera de Cádiz). ¿Te reservo una cita?','Monday to Friday, 10:00–14:00 and 17:00–20:30. We are at C. Héroe de Sostoa, 82 (Carretera de Cádiz). Shall I book you a visit?'],
 ];
-function buildChat(){$('#cl').innerHTML='<div>'+L('¡Hola! Soy el asistente de Mi Cocina. Pregúntame lo que quieras sobre tu cocina nueva. 👋','Hi! I’m the Mi Cocina assistant. Ask me anything about your new kitchen. 👋')+'</div>';$('#qs').innerHTML=QA.map((q,i)=>'<button data-i="'+i+'">'+L(q[0],q[1])+'</button>').join('');$$('#qs button').forEach(b=>b.onclick=()=>{const q=QA[+b.dataset.i];ask(L(q[0],q[1]),L(q[2],q[3]))})}
+function buildChat(){if(!$('#cl'))return;$('#cl').innerHTML='<div>'+L('¡Hola! Soy el asistente de Mi Cocina. Pregúntame lo que quieras sobre tu cocina nueva. 👋','Hi! I’m the Mi Cocina assistant. Ask me anything about your new kitchen. 👋')+'</div>';$('#qs').innerHTML=QA.map((q,i)=>'<button data-i="'+i+'">'+L(q[0],q[1])+'</button>').join('');$$('#qs button').forEach(b=>b.onclick=()=>{const q=QA[+b.dataset.i];ask(L(q[0],q[1]),L(q[2],q[3]))})}
 function ask(q,a){const cl=$('#cl');cl.insertAdjacentHTML('beforeend','<div class="u"></div>');cl.lastChild.textContent=q;cl.insertAdjacentHTML('beforeend','<div class="t">…</div>');cl.scrollTop=cl.scrollHeight;setTimeout(()=>{cl.lastChild.remove();cl.insertAdjacentHTML('beforeend','<div></div>');cl.lastChild.textContent=a;cl.scrollTop=cl.scrollHeight},700)}
-$('#ci').onsubmit=e=>{e.preventDefault();const v=$('#cin').value.trim();if(!v)return;$('#cin').value='';ask(v,L('En la web final te respondo con toda la información real de Mi Cocina. Si quieres, te paso con María o Manuel Antonio por WhatsApp.','On the final website I answer with all of Mi Cocina’s real information. If you like, I’ll put you through to María or Manuel Antonio on WhatsApp.'))};
+if($('#ci'))$('#ci').onsubmit=e=>{e.preventDefault();const v=$('#cin').value.trim();if(!v)return;$('#cin').value='';ask(v,L('En la web final te respondo con toda la información real de Mi Cocina. Si quieres, te paso con María o Manuel Antonio por WhatsApp.','On the final website I answer with all of Mi Cocina’s real information. If you like, I’ll put you through to María or Manuel Antonio on WhatsApp.'))};
 
 /* ---------- booking ---------- */
 let bd=0,bs=null;
@@ -186,7 +187,7 @@ function frame(){
   // process
   const pp=prog(proc);const max=track.scrollWidth-innerWidth+innerWidth*.04;track.style.transform='translate3d('+(-pp*max).toFixed(1)+'px,0,0)';pbar.style.width=(pp*100)+'%';pn.textContent='0'+Math.min(5,1+Math.floor(pp*4.999));
   // phone
-  if(innerWidth>900){const tp=prog(tuc);const k=Math.min(MS.length-1,Math.floor(tp*(MS.length+.6))-0);if(k!==lastMs){lastMs=k;$$('#msgs .msg').forEach((m,i)=>{m.classList.toggle('vis',i<=k);requestAnimationFrame(()=>m.classList.toggle('on',i<=k))});const st=[0,2,3,4,6];okl.forEach((o,i)=>o.classList.toggle('on',k>=st[i]))}}
+  if(tuc&&innerWidth>900){const tp=prog(tuc);const k=Math.min(MS.length-1,Math.floor(tp*(MS.length+.6))-0);if(k!==lastMs){lastMs=k;$$('#msgs .msg').forEach((m,i)=>{m.classList.toggle('vis',i<=k);requestAnimationFrame(()=>m.classList.toggle('on',i<=k))});const st=[0,2,3,4,6];okl.forEach((o,i)=>o.classList.toggle('on',k>=st[i]))}}
   requestAnimationFrame(frame);
 }
 applyLang();

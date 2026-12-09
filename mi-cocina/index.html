@@ -10,12 +10,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/h-sketch.webp">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <nav class="nav" id="nav"><div class="in">
   <a class="logo" href="#top"><b><span>M</span><span>C</span></b><div>Mi Cocina<small>Málaga</small></div></a>
-  <div class="links"><a href="#imagina" data-en="Design yours">Diseña la tuya</a><a href="#cocinas" data-en="Our kitchens">Cocinas</a><a href="#proceso" data-en="How we work">Cómo trabajamos</a><a href="#opiniones" data-en="Reviews">Opiniones</a><a href="#visita" data-en="Visit us">Visítanos</a></div>
+  <div class="links"><a href="#imagina" data-en="Design yours">Diseña la tuya</a><a href="#cocinas" data-en="Our kitchens">Cocinas</a><a href="#proceso" data-en="How we work">Cómo trabajamos</a><a href="#opiniones" data-en="Reviews">Opiniones</a><a href="#visita" data-en="Visit us">Visítanos</a><a href="../mi-cocina-asistente/?v=1" data-en="Assistant &amp; app">Asistente y app</a></div>
   <div class="r"><div class="lang"><button data-l="es"><span>ES</span></button><button data-l="en"><span>EN</span></button></div><a class="btn" href="#cita" data-en="Book a visit">Pedir cita</a></div>
 </div></nav>
 
@@ -87,9 +87,9 @@
 
 <!-- PORTFOLIO -->
 <section class="port pad" id="cocinas"><div class="wrap">
-  <div class="head"><div><div class="lbl rv"><span class="dots"><i></i><i></i><i></i></span><span data-en="Our kitchens">Nuestras cocinas</span></div><h2 class="rv d1" data-en="Real kitchens, <em>real homes</em>">Cocinas reales, <em>casas reales</em></h2></div>
-  <div class="chips rv d2" id="pf"></div></div>
+  <div class="head"><div><div class="lbl rv"><span class="dots"><i></i><i></i><i></i></span><span data-en="Our kitchens">Nuestras cocinas</span></div><h2 class="rv d1" data-en="Real kitchens, <em>real homes</em>">Cocinas reales, <em>casas reales</em></h2></div></div>
   <div class="grid" id="grid"></div>
+  <p class="more rv"><a href="https://www.google.com/maps/search/?api=1&query=Mi+Cocina+H%C3%A9roe+de+Sostoa+82+M%C3%A1laga" target="_blank" rel="noopener" data-en="More kitchens on their Google profile →">Más cocinas en su perfil de Google →</a></p>
   <p class="note" data-en="Photos from the Mi Cocina Google profile. On the final website, each kitchen will have its own page with materials and details.">Fotos del perfil de Google de Mi Cocina. En la web final, cada cocina tendrá su ficha con materiales y detalles.</p>
 </div></section>
 <div class="lb" id="lb"><button class="x" aria-label="Cerrar">✕</button><button class="p" aria-label="Anterior">‹</button><img alt=""><button class="n" aria-label="Siguiente">›</button></div>
@@ -114,33 +114,12 @@
   <div class="mq" id="mq1"></div><div class="mq rev" id="mq2"></div>
 </section>
 
-<!-- TU COCINA EN WHATSAPP (automatización) -->
-<section id="tucocina"><div class="st"><div class="wrap g">
-  <div>
-    <div class="lbl"><span class="dots"><i></i><i></i><i></i></span><span data-en="Your kitchen, step by step">Tu cocina, paso a paso</span></div>
-    <h2 data-en="Your customers always know <em>how their kitchen is going</em>">Tus clientes siempre saben <em>cómo va su cocina</em></h2>
-    <p class="lead" style="margin-top:20px" data-en="No more «when are the fitters coming?» calls. Each step reaches the customer's WhatsApp automatically, and you only step in when needed.">Se acabaron las llamadas de «¿cuándo vienen los montadores?». Cada paso le llega al cliente por WhatsApp de forma automática y vosotros solo intervenís cuando hace falta.</p>
-    <div class="ok" id="okl">
-      <div><i>1</i><span data-en="Measuring confirmed with day and time">Medición confirmada con día y hora</span></div>
-      <div><i>2</i><span data-en="3D design and quote sent as a PDF">Diseño 3D y presupuesto enviados en PDF</span></div>
-      <div><i>3</i><span data-en="Notice when the kitchen leaves the workshop">Aviso cuando la cocina sale de fábrica</span></div>
-      <div><i>4</i><span data-en="Fitting date and team, the day before">Fecha y equipo de montaje, el día antes</span></div>
-      <div><i>5</i><span data-en="A request for a Google review when it's finished">Petición de reseña en Google al terminar</span></div>
-    </div>
-    <p style="margin-top:22px;font-size:.82rem;color:var(--mut)" data-en="Automation by Nokoko · works with your current WhatsApp">Automatización de Nokoko · funciona con vuestro WhatsApp actual</p>
-  </div>
-  <div class="phone"><div class="scr"><div class="wa-h"><i><span>M</span><span>C</span></i><div><b>Mi Cocina</b><small data-en="online">en línea</small></div></div><div class="msgs" id="msgs"></div></div></div>
-</div></div></section>
-
-<!-- ASISTENTE -->
-<section class="asis pad"><div class="wrap g">
-  <div><div class="lbl rv"><span class="dots"><i></i><i></i><i></i></span><span data-en="24/7 assistant">Asistente 24 h</span></div>
-  <h2 class="rv d1" data-en="It answers for you, <em>even at night</em>">Responde por vosotros, <em>también de noche</em></h2>
-  <p class="lead rv d2" style="margin-top:20px" data-en="A trained assistant with Mi Cocina's real information: delivery times, financing, measuring, opening hours… In Spanish and in English. When it's a real customer, it passes them to you with all the details.">Un asistente entrenado con la información real de Mi Cocina: plazos, financiación, medición, horario… En español y en inglés. Cuando es un cliente de verdad, os lo pasa con todos los datos.</p>
-  <p class="rv d3" style="margin-top:16px;font-size:.84rem;color:var(--mut)" data-en="Try it: tap a question.">Pruébalo: pulsa una pregunta.</p></div>
-  <div class="chat rv d1"><div class="h"><i>MC</i><div><b data-en="Mi Cocina assistant">Asistente de Mi Cocina</b><small data-en="● replies instantly">● responde al momento</small></div></div>
-    <div class="cl" id="cl"></div><div class="qs" id="qs"></div>
-    <form class="ci" id="ci"><input id="cin" placeholder="Escribe tu pregunta…" data-en-ph="Type your question…" autocomplete="off"><button aria-label="Enviar">➤</button></form></div>
+<!-- ENLACE A LA PROPUESTA DEL ASISTENTE -->
+<section class="tz"><div class="wrap in">
+  <div><div class="lbl"><span class="dots"><i></i><i></i><i></i></span><span data-en="Beyond the website">Más allá de la web</span></div>
+  <h2 data-en="Someone answering <em>every message</em>, 24 hours a day">Alguien que contesta <em>cada mensaje</em>, las 24 horas</h2>
+  <p data-en="A WhatsApp assistant that answers customers, books measuring visits and warns them of every step, plus an app for the team to record measurements. See how much time and money it can save you.">Un asistente de WhatsApp que atiende a los clientes, agenda mediciones y les avisa de cada paso, y una app para que el equipo anote las mediciones. Mira cuánto tiempo y dinero puede ahorraros.</p></div>
+  <a class="btn light" href="../mi-cocina-asistente/?v=1"><span data-en="See the assistant and the app">Ver el asistente y la app</span> <span class="ar">→</span></a>
 </div></section>
 
 <!-- CITA -->
@@ -169,14 +148,36 @@
 <section class="prop pad"><div class="wrap">
   <div class="lbl" style="color:rgba(255,255,255,.6);justify-content:center;display:flex"><span class="dots"><i></i><i></i><i></i></span><span data-en="Website proposal">Propuesta de web</span></div>
   <h2 data-en="María, Manuel Antonio: <em>this is how your website could be</em>">María, Manuel Antonio: <em>así podría ser vuestra web</em></h2>
-  <p data-en="I made it with your real kitchens from Google and what your 330 customers say about you. It includes the kitchen designer, online booking, the 24/7 assistant and automatic WhatsApp notices. All of it is adjustable: we'll go through it together on Wednesday the 9th.">La he preparado con vuestras cocinas reales de Google y con lo que dicen de vosotros vuestros 330 clientes. Incluye el diseñador de cocinas, la cita online, el asistente 24 h y los avisos automáticos por WhatsApp. Todo se puede ajustar: lo vemos juntos el miércoles 9.</p>
-  <a class="btn light" href="https://wa.me/34625494511?text=Hola%20Romeo%2C%20he%20visto%20la%20nueva%20propuesta%20para%20Mi%20Cocina" target="_blank" rel="noopener"><span data-en="Talk to Romeo on WhatsApp">Hablar con Romeo por WhatsApp</span> <span class="ar">→</span></a>
+  <p data-en="I made it with your real kitchens from Google and what your 330 customers say about you. It includes the kitchen designer, real kitchens and online booking. The WhatsApp assistant and the team app are in the second proposal. All of it is adjustable.">La he preparado con vuestras cocinas reales de Google y con lo que dicen de vosotros vuestros 330 clientes. Incluye el diseñador de cocinas, las cocinas reales y la cita online. El asistente de WhatsApp y la app para el equipo están en la segunda propuesta. Todo se puede ajustar.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn lghost" href="../mi-cocina-asistente/?v=1"><span data-en="See the assistant and the app">Ver el asistente y la app</span> <span class="ar">→</span></a><a class="btn light" href="https://wa.me/34625494511?text=Hola%20Romeo%2C%20he%20visto%20la%20nueva%20propuesta%20para%20Mi%20Cocina" target="_blank" rel="noopener"><span data-en="Talk to Romeo on WhatsApp">Hablar con Romeo por WhatsApp</span> <span class="ar">→</span></a></div>
 </div></section>
+<!-- nokoko:privacidad -->
+<section class="nk-priv" aria-label="Privacidad">
+<style>
+.nk-priv{max-width:1100px;margin:0 auto;padding:44px 22px 28px;box-sizing:border-box;font-size:15px;line-height:1.55}
+.nk-priv .nk-in{display:flex;gap:16px;align-items:flex-start;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent);border-radius:18px;padding:20px 22px}
+.nk-priv .nk-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,currentColor 9%,transparent)}
+.nk-priv .nk-ic svg{width:20px;height:20px}
+.nk-priv b{display:block;font-size:16px;margin-bottom:4px}
+.nk-priv p{margin:0;opacity:.82;max-width:72ch}
+@media (max-width:480px){.nk-priv{padding:32px 16px 20px;font-size:14px}.nk-priv .nk-in{padding:16px;gap:12px}.nk-priv .nk-ic{width:34px;height:34px}}
+</style>
+<div class="nk-in">
+<span class="nk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
+<div><b class="nk-t">Propuesta privada</b><p class="nk-p">Esta página es un boceto preparado solo para vosotros. No aparece en Google ni está enlazada desde ninguna otra web: solo se puede abrir con el enlace privado que os hemos enviado, así que únicamente la veis vosotros y quien la ha creado. No la compartimos con nadie; si vosotros reenviáis el enlace, quien lo reciba también podrá verla.</p></div>
+</div>
+<script>
+(function(){var T={es:["Propuesta privada","Esta página es un boceto preparado solo para vosotros. No aparece en Google ni está enlazada desde ninguna otra web: solo se puede abrir con el enlace privado que os hemos enviado, así que únicamente la veis vosotros y quien la ha creado. No la compartimos con nadie; si vosotros reenviáis el enlace, quien lo reciba también podrá verla."],en:["Private proposal","This page is a draft made only for you. It isn't on Google or linked from any other website: it can only be opened with the private link we sent you, so only you and its creator can see it. We don't share it with anyone; if you forward the link, whoever receives it will be able to see it too."]};
+var s=document.currentScript.closest('.nk-priv');function u(){var l=(document.documentElement.lang||'es').slice(0,2)==='en'?'en':'es';s.querySelector('.nk-t').textContent=T[l][0];s.querySelector('.nk-p').textContent=T[l][1];s.setAttribute('aria-label',l==='en'?'Privacy':'Privacidad');}
+u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();
+</script>
+</section>
+<!-- /nokoko:privacidad -->
 <footer><div class="wrap g"><div><a class="logo" href="#top"><b><span>M</span><span>C</span></b><div>Mi Cocina<small>Málaga</small></div></a><p style="margin-top:14px;max-width:40ch" data-en="Bespoke kitchens in Málaga. Design, manufacturing and fitting.">Cocinas a medida en Málaga. Diseño, fabricación y montaje.</p></div>
 <div>C. Héroe de Sostoa, 82<br>29002 Málaga<br><a href="tel:+34636982179">636 98 21 79</a></div>
 <div data-en="Draft proposal by Nokoko · nokoko.es<br>Not the official website">Boceto de propuesta de Nokoko · nokoko.es<br>No es la web oficial</div></div></footer>
 <div class="pill"><span data-en="Draft proposal · by Nokoko">Boceto de propuesta · por Nokoko</span><a href="https://wa.me/34625494511?text=Hola%20Romeo%2C%20he%20visto%20la%20nueva%20propuesta%20para%20Mi%20Cocina" target="_blank" rel="noopener" data-en="I'm interested">Me interesa</a></div>
 <div class="modal" id="modal"><div class="box"><div class="okc">✓</div><h3 id="mt1"></h3><p id="mt2"></p><pre id="mpre" hidden></pre><button class="btn" id="mok" data-en="Got it">Entendido</button></div></div>
 <script src="../local5/lenis.min.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body></html>

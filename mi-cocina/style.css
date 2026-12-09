@@ -264,3 +264,13 @@ footer .logo{color:#fff}
 #hero .wash{position:absolute;inset:0;background:linear-gradient(90deg,rgba(238,241,244,.94) 0%,rgba(238,241,244,.7) 34%,rgba(238,241,244,0) 62%);pointer-events:none}
 @media(max-width:700px){#hero .wash{background:linear-gradient(0deg,rgba(238,241,244,.95) 0%,rgba(238,241,244,.75) 45%,rgba(238,241,244,0) 75%)}}
 @media(max-width:700px){#hero .hint{display:none}}
+.port .head{margin-bottom:26px}
+.port .more{margin-top:22px;text-align:center;font-size:.9rem;font-weight:600}
+.port .more a{border-bottom:1px solid var(--line);padding-bottom:2px}
+.tz{background:var(--dark);color:#fff;padding:clamp(56px,8vw,96px) 0}
+.tz .in{display:flex;align-items:center;justify-content:space-between;gap:36px;flex-wrap:wrap}
+.tz .in>div{max-width:680px}
+.tz .lbl{color:rgba(255,255,255,.6)}
+.tz h2{font-size:clamp(1.9rem,4vw,3.2rem);margin-bottom:16px}
+.tz p{color:rgba(255,255,255,.72);max-width:58ch}
+@media(max-width:600px){.grid{columns:2 140px;column-gap:8px}.grid figure{margin-bottom:8px;border-radius:10px}.grid figcaption{display:none}.tz .btn{width:100%;justify-content:center}.prop .btn{white-space:normal}}
