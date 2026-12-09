@@ -270,6 +270,58 @@ footer{padding:22px 0 100px;font-size:13px;opacity:.75}
 <div><a class="btn" id="wa" style="background:var(--hl);color:var(--ink)" data-t="ctab"></a></div>
 </div></div></section>
 
+<!-- nokoko:oferta -->
+<section id="oferta" class="nko" aria-label="Oferta">
+<style>
+.nko{background:var(--bg,#fff);color:var(--ink,#111);font-family:var(--ft,system-ui),system-ui,sans-serif;padding:64px 0 56px;line-height:1.5}
+.nko *{box-sizing:border-box}.nko p,.nko h2,.nko h3,.nko span,.nko b,.nko small,.nko div,.nko button{text-transform:none;background-image:none}
+.nko .w{max-width:1120px;margin:0 auto;padding:0 20px}
+.nko .eb{font:500 12px/1.3 var(--fm,ui-monospace),monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--acc,#06c);margin-bottom:12px}
+.nko h2{font:var(--dw,700) clamp(26px,6vw,42px)/1.1 var(--fd,var(--ft,system-ui)),system-ui;letter-spacing:-.015em;margin:0 0 14px;max-width:24ch;color:var(--ink,#111)}
+.nko .sub{font-size:16.5px;opacity:.82;max-width:64ch;margin:0 0 26px}
+.nko .grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.nko .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:980px){.nko .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.nko .c{background:var(--card,#fff);border:1px solid var(--line,rgba(0,0,0,.12));border-radius:var(--r2,16px);padding:16px 16px 18px;position:relative}
+.nko .c b{display:block;font:600 16px/1.25 var(--ft,system-ui),system-ui;margin:0 0 6px;padding-right:0}
+.nko .c span{font-size:14px;opacity:.78;display:block}
+.nko .c.hi{border-color:var(--acc,#06c);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc,#06c) 18%,transparent)}
+.nko .tag{display:inline-block;font:500 10.5px/1 var(--fm,ui-monospace),monospace;text-transform:uppercase!important;letter-spacing:.06em;background:var(--acc,#06c);color:var(--onacc,#fff);border-radius:99px;padding:5px 9px;margin-bottom:10px}
+.nko .pk{margin-top:34px}
+.nko .pk h3{font:600 20px/1.2 var(--ft,system-ui),system-ui;margin:0 0 12px}
+.nko .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.nko .tabs button{flex:1 1 0;min-width:96px;min-height:46px;border:1.5px solid var(--line,rgba(0,0,0,.16));background:var(--card,#fff);color:var(--ink,#111);border-radius:99px;font:600 15px var(--ft,system-ui),system-ui;cursor:pointer;padding:0 14px}
+.nko .tabs button.on{background:var(--ink,#111);color:var(--bg,#fff);border-color:var(--ink,#111)}
+.nko .box{background:var(--card,#fff);border:1px solid var(--line,rgba(0,0,0,.12));border-radius:var(--r,18px);padding:18px 18px 8px}
+.nko .box p{margin:0 0 12px;font-size:15px;opacity:.85}
+.nko .box ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.nko .box li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line,rgba(0,0,0,.16));font-size:14.5px}
+.nko .box li i{flex:none;width:20px;height:20px;border-radius:50%;background:var(--acc,#06c);color:var(--onacc,#fff);display:grid;place-items:center;font:700 12px/1 system-ui;font-style:normal;margin-top:1px}
+.nko .box li.off{opacity:.38}.nko .box li.off i{background:transparent;color:inherit;border:1px solid currentColor}
+.nko .note{font-size:13px;opacity:.7;margin:16px 0 0;max-width:80ch}
+</style>
+<div class="w">
+<div class="eb" data-o="eb"></div>
+<h2 data-o="h2"></h2>
+<p class="sub" data-o="sub"></p>
+<div class="grid" id="nkoG"></div>
+<div class="pk"><h3 data-o="pkh"></h3><div class="tabs" id="nkoT"></div><div class="box" id="nkoB"></div></div>
+<p class="note" data-o="note"></p>
+</div>
+<script>
+(()=>{const D={"t": {"eb": ["Más que un asistente", "More than an assistant"], "h2": ["Un sistema completo para Clínica NeoPostural, no un chatbot", "A complete system for Clínica NeoPostural, not a chatbot"], "sub": ["Cada módulo recupera dinero o libera tiempo con vuestros pacientes. Los marcados son los que más encajan con vuestro caso; se activan solo los que os sirvan.", "Every module recovers money or frees time with your patients. The highlighted ones fit your case best; you only switch on what is useful."], "pkh": ["Tres formas de empezar", "Three ways to start"], "note": ["El alcance y el precio se ajustan a lo que necesitéis y se concretan por mensaje, sin compromiso. Las apps funcionan desde el navegador y se añaden a la pantalla de inicio del móvil, sin pasar por las tiendas de aplicaciones.", "Scope and price adapt to what you need and are agreed by message, no commitment. The apps run in the browser and are added to the phone’s home screen, with no app-store step."]}, "rec": ["Recomendado", "Recommended"], "hi": ["rm", "re", "ap"], "m": [{"id": "as", "t": ["Asistente 24 h por WhatsApp y llamadas", "24/7 WhatsApp and call assistant"], "d": ["Contesta al momento, resuelve las dudas habituales y deja la cita hecha. Pasa a una persona solo lo que lo necesita.", "Replies instantly, handles the usual questions and books the slot. Hands over to a person only what needs one."]}, {"id": "rm", "t": ["Recordatorios que evitan huecos vacíos", "Reminders that stop empty slots"], "d": ["Confirma el día antes y, si alguien no puede venir, ofrece ese hueco a otra persona.", "Confirms the day before and, if someone cannot come, offers that slot to someone else."]}, {"id": "re", "t": ["Altas y seguimiento de pacientes", "Discharge and follow-up"], "d": ["Escribe a quien dejó el tratamiento a medias y hace seguimiento tras el alta.", "Messages those who left treatment half-way and follows up after discharge."]}, {"id": "pr", "t": ["Seguimiento de presupuestos sin respuesta", "Follow-up on unanswered quotes"], "d": ["Escribe a quien dijo «me lo pienso» en el momento justo, con su propio presupuesto delante.", "Messages those who said “I’ll think about it” at the right time, with their own quote in front."]}, {"id": "rv", "t": ["Reseñas de Google en piloto automático", "Google reviews on autopilot"], "d": ["Pide la opinión tras cada visita a quien salió contento y avisa al equipo si alguien no lo estuvo.", "Asks for a review after each visit from those who left happy and alerts the team if someone did not."]}, {"id": "ap", "t": ["App con pautas y ejercicios", "Exercise plan app"], "d": ["El paciente recibe su pauta y sus ejercicios en el móvil y el fisio ve si los cumple.", "The patient gets their plan and exercises on the phone and the physio sees if they are followed."]}, {"id": "pc", "t": ["Portal del cliente", "Customer portal"], "d": ["Cada cliente ve sus citas y documentos y escribe con texto, voz o foto; todo queda guardado en su ficha.", "Each customer sees their appointments and documents and writes by text, voice or photo; everything is saved in their file."]}, {"id": "vz", "t": ["Recepcionista de voz con IA", "AI voice receptionist"], "d": ["Atiende las llamadas cuando el equipo está ocupado o ha cerrado. Se valora según el volumen de llamadas.", "Answers calls when the team is busy or closed. Scoped by call volume."]}, {"id": "in", "t": ["Informe mensual de retorno", "Monthly return report"], "d": ["Un panel con lo que se ha recuperado cada mes, para ver si se paga solo con vuestros propios datos.", "A dashboard with what was recovered each month, so you can see whether it pays for itself with your own data."]}], "p": [{"id": "e", "t": ["Esencial", "Essential"], "d": ["Para empezar a recuperar lo que hoy se pierde.", "To start recovering what is lost today."], "m": ["as", "rm", "rv", "in"]}, {"id": "p", "t": ["Pro", "Pro"], "d": ["El sistema completo con una app a vuestra medida y la web como escaparate.", "The complete system with an app tailored to you and the web as a showcase."], "m": ["as", "rm", "re", "pr", "rv", "ap", "in"]}, {"id": "t", "t": ["Total", "Total"], "d": ["Todo lo anterior más portal del cliente, voz y software a medida de vuestro mayor dolor.", "Everything above plus customer portal, voice and software built around your biggest pain."], "m": ["as", "rm", "re", "pr", "rv", "ap", "pc", "vz", "in"]}]};const S=document.getElementById('oferta');let L='es',cur='p';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function draw(){L=(document.documentElement.lang||'es').slice(0,2)==='en'?'en':'es';const i=L==='es'?0:1;
+S.querySelectorAll('[data-o]').forEach(e=>e.textContent=D.t[e.dataset.o][i]);
+document.getElementById('nkoG').innerHTML=D.m.map(m=>`<div class="c${D.hi.includes(m.id)?' hi':''}">${D.hi.includes(m.id)?`<span class="tag">${D.rec[i]}</span>`:''}<b>${esc(m.t[i])}</b><span>${esc(m.d[i])}</span></div>`).join('');
+document.getElementById('nkoT').innerHTML=D.p.map(p=>`<button type="button" data-p="${p.id}" class="${p.id===cur?'on':''}">${esc(p.t[i])}</button>`).join('');
+const P=D.p.find(p=>p.id===cur);
+document.getElementById('nkoB').innerHTML=`<p>${esc(P.d[i])}</p><ul>${D.m.map(m=>`<li class="${P.m.includes(m.id)?'':'off'}"><i>${P.m.includes(m.id)?'✓':''}</i><span>${esc(m.t[i])}</span></li>`).join('')}</ul>`;
+S.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{cur=b.dataset.p;draw()})}
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});draw()})();
+</script>
+</section>
+<!-- /nokoko:oferta -->
 <!-- nokoko:privacidad -->
 <section class="nk-priv" aria-label="Privacidad">
 <style>
