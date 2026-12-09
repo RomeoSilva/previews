@@ -90,3 +90,4 @@ body{background:#fff}
 @media(max-width:900px){.h2:after{background:linear-gradient(180deg,rgba(15,15,16,.72),rgba(15,15,16,.62))}}
 @media(prefers-reduced-motion:reduce){.h2:before{animation:none}}
 .res .pay{color:var(--lime);font-size:.9rem;font-weight:600}.res .r1:first-child b{color:var(--lime)}
+.mv{margin-top:22px;font-weight:700;font-size:.9rem;color:var(--mag)}.rng{height:28px}

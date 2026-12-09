@@ -15,11 +15,11 @@ $('#mok').onclick=()=>modal.classList.remove('open');modal.onclick=e=>{if(e.targ
 const C=[
  {k:'h',es:'Horas a la semana en avisos, llamadas repetidas y apuntar cosas',en:'Hours a week on notices, repeated calls and note-taking',min:0,max:40,step:1,v:15,u:'h'},
  {k:'e',es:'Coste de una hora de trabajo del equipo',en:'Cost of one hour of team work',min:8,max:30,step:1,v:14,u:'€'},
- {k:'m',es:'Consultas a la semana que hoy no se contestan a tiempo (fuera de horario o llamadas perdidas)',en:'Enquiries a week that are not answered in time today (outside hours or missed calls)',min:0,max:40,step:1,v:8,u:''},
+ {k:'m',es:'Consultas a la semana que hoy no se contestan a tiempo (fuera de horario o llamadas perdidas)',en:'Enquiries a week that are not answered in time today (outside hours or missed calls)',min:0,max:40,step:1,v:6,u:''},
  {k:'r',es:'De ellas, las que el asistente recupera',en:'Of those, the ones the assistant wins back',min:0,max:100,step:5,v:40,u:'%'},
  {k:'c',es:'De las recuperadas, las que acaban comprando',en:'Of the recovered ones, those who end up buying',min:0,max:50,step:1,v:10,u:'%'},
  {k:'p',es:'Presupuestos al mes que se quedan sin respuesta',en:'Quotes a month that get no reply',min:0,max:60,step:1,v:20,u:''},
- {k:'s',es:'De ellos, los que se cierran con seguimiento automático',en:'Of those, the ones closed with automatic follow-up',min:0,max:30,step:1,v:5,u:'%'},
+ {k:'s',es:'De ellos, los que se cierran con seguimiento automático',en:'Of those, the ones closed with automatic follow-up',min:0,max:30,step:1,v:2,u:'%'},
  {k:'t',es:'Lo que deja cada cliente de cocina',en:'What each kitchen customer brings in',min:2000,max:15000,step:500,v:5500,u:'€'},
  {k:'q',es:'Cuota mensual de ejemplo del asistente y la app',en:'Example monthly fee for the assistant and app',min:0,max:800,step:25,v:250,u:'€',fee:1}
 ];
