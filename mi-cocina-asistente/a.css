@@ -83,3 +83,9 @@ body{background:#fff}
 .docs i{flex:none;min-width:34px;height:30px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.66rem}
 .two .phone .msg{font-size:.76rem;padding:8px 10px 5px}
 .two .phone{aspect-ratio:9/19.5}
+.h2{position:relative;overflow:hidden;isolation:isolate}
+.h2:before{content:"";position:absolute;inset:0;z-index:-2;background:url(../mi-cocina/img/k128.webp) 60% 55%/cover no-repeat;animation:hz 22s ease-in-out infinite alternate}
+.h2:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,15,16,.9) 0%,rgba(15,15,16,.55) 50%,rgba(15,15,16,.08) 100%)}
+@keyframes hz{to{transform:scale(1.07)}}
+@media(max-width:900px){.h2:after{background:linear-gradient(180deg,rgba(15,15,16,.72),rgba(15,15,16,.62))}}
+@media(prefers-reduced-motion:reduce){.h2:before{animation:none}}
