@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://propuestas.nokoko.es/mi-cocina-asistente/share.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../mi-cocina/style.css?v=2"><link rel="stylesheet" href="a.css?v=4">
+<link rel="stylesheet" href="../mi-cocina/style.css?v=2"><link rel="stylesheet" href="a.css?v=5">
 </head>
 <body>
 <nav class="nav solid" id="nav"><div class="in">
@@ -38,14 +38,16 @@
 <section class="pad calc" id="calc"><div class="wrap g">
   <div>
     <div class="lbl"><span class="dots"><i></i><i></i><i></i></span><span data-en="Savings calculator">Calculadora de ahorro</span></div>
-    <h2 data-en="Change the numbers. <em>They are yours.</em>">Cambia las cifras. <em>Son vuestras.</em></h2>
-    <p class="lead" data-en="Every figure marked «assumption» is a guess of mine, not a fact about Mi Cocina. Put in the real ones and the result will be real. It is an estimate, never a guaranteed result.">Todas las cifras marcadas como «supuesto» son una suposición mía, no un dato de Mi Cocina. Poned las reales y el resultado será real. Es una estimación, nunca un resultado garantizado.</p>
+    <h2 data-en="Every customer who stays is <em>5,500 €</em>">Cada cliente que se queda son <em>5.500 €</em></h2>
+    <p class="lead" data-en="A kitchen brings in about 5,500 € (assumption, adjustable). The question is how many slip away today for not answering in time, for no follow-up and for the hours lost on notices. Figures marked «assumption» are mine, not Mi Cocina data: put in the real ones and the result will be real. It is an estimate, never a guaranteed result.">Una cocina deja unos 5.500 € (suposición, ajustable). La pregunta es cuántas se escapan hoy por no contestar a tiempo, por no hacer seguimiento y por las horas que se van en avisos. Las cifras marcadas «supuesto» son mías, no datos de Mi Cocina: poned las reales y el resultado será real. Es una estimación, nunca un resultado garantizado.</p>
     <div class="ctl" id="ctl"></div>
   </div>
   <div class="res">
+    <div class="r1"><small data-en="Customers that stop slipping away (estimate)">Clientes que dejan de escaparse (estimación)</small><b id="rK">0</b><span data-en="kitchens a year">cocinas al año</span></div>
+    <div class="r1"><small data-en="Turnover from those customers (estimate)">Facturación de esos clientes (estimación)</small><b id="rF">0</b><span data-en="€ per year">€ al año</span></div>
     <div class="r1"><small data-en="Staff time freed up (estimate)">Tiempo del equipo liberado (estimación)</small><b id="rT">0</b><span data-en="€ per year">€ al año</span></div>
-    <div class="r1"><small data-en="Turnover that stops being lost (estimate)">Facturación que deja de perderse (estimación)</small><b id="rF">0</b><span data-en="€ per year">€ al año</span></div>
-    <div class="r2"><small data-en="Time freed minus the example fee">Tiempo liberado menos la cuota de ejemplo</small><b id="rN">0</b><span data-en="€ per year, with no extra sales">€ al año, sin contar ventas extra</span></div>
+    <div class="r2"><small data-en="Total, minus the example fee">Total, menos la cuota de ejemplo</small><b id="rN">0</b><span data-en="€ per year">€ al año</span></div>
+    <p class="pay" id="rP"></p>
     <p id="rNote"></p>
   </div>
 </div></section>
@@ -144,5 +146,5 @@ u();new MutationObserver(u).observe(document.documentElement,{attributes:true,at
 <div>C. Héroe de Sostoa, 82<br>29002 Málaga<br><a href="tel:+34636982179">636 98 21 79</a></div>
 <div data-en="Draft proposal by Nokoko · nokoko.es<br>Not the official website. Example data, made up.">Boceto de propuesta de Nokoko · nokoko.es<br>No es la web oficial. Datos de ejemplo, inventados.</div></div></footer>
 <div class="modal" id="modal"><div class="box"><div class="okc">✓</div><h3 id="mt1"></h3><p id="mt2"></p><pre id="mpre" hidden></pre><button class="btn" id="mok" data-en="Got it">Entendido</button></div></div>
-<script src="a.js?v=1"></script>
+<script src="a.js?v=2"></script>
 </body></html>

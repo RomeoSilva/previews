@@ -89,3 +89,4 @@ body{background:#fff}
 @keyframes hz{to{transform:scale(1.07)}}
 @media(max-width:900px){.h2:after{background:linear-gradient(180deg,rgba(15,15,16,.72),rgba(15,15,16,.62))}}
 @media(prefers-reduced-motion:reduce){.h2:before{animation:none}}
+.res .pay{color:var(--lime);font-size:.9rem;font-weight:600}.res .r1:first-child b{color:var(--lime)}

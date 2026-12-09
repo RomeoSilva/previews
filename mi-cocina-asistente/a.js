@@ -13,13 +13,15 @@ $('#mok').onclick=()=>modal.classList.remove('open');modal.onclick=e=>{if(e.targ
 
 /* ---- calculadora ---- */
 const C=[
- {k:'h',es:'Horas a la semana en avisos y llamadas repetidas',en:'Hours a week on repeated calls and notices',min:0,max:30,step:1,v:8,sup:1,u:'h'},
- {k:'e',es:'Coste de una hora de trabajo del equipo',en:'Cost of one hour of team work',min:8,max:30,step:1,v:13,sup:1,u:'€',note:1},
- {k:'m',es:'Mensajes a la semana que llegan fuera de horario',en:'Messages a week outside opening hours',min:0,max:40,step:1,v:6,sup:1,u:''},
- {k:'r',es:'De ellos, los que se pierden por no contestar a tiempo',en:'Of those, the ones lost by not answering in time',min:0,max:100,step:5,v:15,sup:1,u:'%'},
- {k:'c',es:'De los rescatados, los que acaban comprando',en:'Of the rescued ones, those who end up buying',min:0,max:50,step:1,v:10,sup:1,u:'%'},
- {k:'t',es:'Importe medio de una cocina',en:'Average amount of a kitchen',min:2000,max:15000,step:500,v:6000,sup:1,u:'€'},
- {k:'q',es:'Cuota mensual de ejemplo del asistente y la app',en:'Example monthly fee for the assistant and app',min:0,max:800,step:25,v:250,sup:1,u:'€',fee:1}
+ {k:'h',es:'Horas a la semana en avisos, llamadas repetidas y apuntar cosas',en:'Hours a week on notices, repeated calls and note-taking',min:0,max:40,step:1,v:15,u:'h'},
+ {k:'e',es:'Coste de una hora de trabajo del equipo',en:'Cost of one hour of team work',min:8,max:30,step:1,v:14,u:'€'},
+ {k:'m',es:'Consultas a la semana que hoy no se contestan a tiempo (fuera de horario o llamadas perdidas)',en:'Enquiries a week that are not answered in time today (outside hours or missed calls)',min:0,max:40,step:1,v:8,u:''},
+ {k:'r',es:'De ellas, las que el asistente recupera',en:'Of those, the ones the assistant wins back',min:0,max:100,step:5,v:40,u:'%'},
+ {k:'c',es:'De las recuperadas, las que acaban comprando',en:'Of the recovered ones, those who end up buying',min:0,max:50,step:1,v:10,u:'%'},
+ {k:'p',es:'Presupuestos al mes que se quedan sin respuesta',en:'Quotes a month that get no reply',min:0,max:60,step:1,v:20,u:''},
+ {k:'s',es:'De ellos, los que se cierran con seguimiento automático',en:'Of those, the ones closed with automatic follow-up',min:0,max:30,step:1,v:5,u:'%'},
+ {k:'t',es:'Lo que deja cada cliente de cocina',en:'What each kitchen customer brings in',min:2000,max:15000,step:500,v:5500,u:'€'},
+ {k:'q',es:'Cuota mensual de ejemplo del asistente y la app',en:'Example monthly fee for the assistant and app',min:0,max:800,step:25,v:250,u:'€',fee:1}
 ];
 const V={};C.forEach(c=>V[c.k]=c.v);
 function buildCtl(){
@@ -27,9 +29,11 @@ function buildCtl(){
  $$('#ctl input').forEach(i=>i.oninput=()=>{V[i.dataset.k]=+i.value;calc()});calc()}
 function calc(){
  C.forEach(c=>{const e=$('#v_'+c.k);if(e)e.textContent=(c.u==='€'?fmt(V[c.k])+' €':V[c.k]+(c.u?' '+c.u:''))});
- const t=V.h*52*V.e,f=V.m*52*(V.r/100)*(V.c/100)*V.t,n=t-V.q*12;
- $('#rT').textContent=fmt(t)+' €';$('#rF').textContent=fmt(f)+' €';$('#rN').textContent=(n<0?'−':'')+fmt(Math.abs(n))+' €';
- $('#rNote').textContent=L('Cálculo: horas × 52 semanas × coste/hora. Facturación: mensajes × 52 × % perdidos × % que compra × importe. No son datos de Mi Cocina: son suposiciones que podéis cambiar. El resultado real depende de vuestros datos y no está garantizado.','Calculation: hours × 52 weeks × cost per hour. Turnover: messages × 52 × % lost × % who buy × amount. These are not Mi Cocina data: they are assumptions you can change. The real result depends on your data and is not guaranteed.')}
+ const t=V.h*52*V.e,k1=V.m*52*(V.r/100)*(V.c/100),k2=V.p*12*(V.s/100),k=k1+k2,f=k*V.t,fee=V.q*12,tot=t+f;
+ $('#rT').textContent=fmt(t)+' €';$('#rK').textContent=(Math.round(k*10)/10).toLocaleString(LANG==='en'?'en-GB':'es-ES');$('#rF').textContent=fmt(f)+' €';$('#rN').textContent=fmt(tot-fee)+' €';
+ const need=V.t>0?fee/V.t:0;
+ $('#rP').textContent=L(need<=1?'La cuota de ejemplo ('+fmt(fee)+' €/año) se paga con una sola cocina al año.':'La cuota de ejemplo ('+fmt(fee)+' €/año) se paga con '+(Math.round(need*10)/10)+' cocinas al año.',need<=1?'The example fee ('+fmt(fee)+' €/year) is paid back by a single kitchen a year.':'The example fee ('+fmt(fee)+' €/year) is paid back by '+(Math.round(need*10)/10)+' kitchens a year.');
+ $('#rNote').textContent=L('Tiempo: horas × 52 × coste/hora. Clientes: consultas × 52 × % recuperado × % que compra, más presupuestos × 12 × % cerrado. Facturación: clientes × lo que deja cada uno. No son datos de Mi Cocina: son suposiciones que podéis cambiar con vuestras cifras reales; el resultado real depende de ellas y no está garantizado.','Time: hours × 52 × cost/hour. Customers: enquiries × 52 × % won back × % who buy, plus quotes × 12 × % closed. Turnover: customers × what each one brings in. These are not Mi Cocina data: they are assumptions you can change with your real figures; the real result depends on them and is not guaranteed.')}
 
 /* ---- asistente ---- */
 const MS=[
