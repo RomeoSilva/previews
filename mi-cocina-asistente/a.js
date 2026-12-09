@@ -59,29 +59,6 @@ $('#wi').onsubmit=e=>{e.preventDefault();const v=$('#win').value.trim();if(!v)re
 
 /* ---- apps ---- */
 $$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));$('#pc').classList.toggle('on',b.dataset.t==='c');$('#pe').classList.toggle('on',b.dataset.t==='e')});
-const TL=[['d','Medición confirmada','Measuring confirmed'],['d','Diseño 3D y presupuesto aprobados','3D design and quote approved'],['n','En fábrica · sale el jueves','In the workshop · leaves on Thursday'],['','Montaje: David y su equipo','Fitting: David and his team'],['','Reseña en Google','Google review']];
-function buildTl(){$('#tl').innerHTML=TL.map((s,i)=>'<div class="'+s[0]+'"><i>'+(s[0]==='d'?'✓':i+1)+'</i><span>'+L(s[1],s[2])+'</span></div>').join('')}
-const CK=[['Pilar o columna','Pillar or column'],['Techo desnivelado','Uneven ceiling'],['Toma de agua','Water point'],['Desagüe','Drain'],['Gas','Gas'],['Campana a exterior','Hood to outside']];const on=new Set(['Techo desnivelado','Toma de agua']);
-function buildChk(){$('#chk').innerHTML=CK.map(c=>'<button class="'+(on.has(c[0])?'on':'')+'" data-k="'+c[0]+'">'+L(c[0],c[1])+'</button>').join('');$$('#chk button').forEach(b=>b.onclick=()=>{on.has(b.dataset.k)?on.delete(b.dataset.k):on.add(b.dataset.k);buildChk();plan()})}
-function plan(){const A=+$('#mA').value||0,B=+$('#mB').value||0,H=+$('#mH').value||0,V=+$('#mV').value||0;
- const bad=(H<1800||H>4000)||(V>=H)||A<500||B<500||A>9000||B>9000;
- $('#mV').classList.toggle('bad',V>=H&&H>0);$('#mH').classList.toggle('bad',H<1800||H>4000);
- const mx=Math.max(A,B,1),s=170/mx,w=A*s,h=B*s,x=(300-w)/2,y=(200-h)/2+4;
- let sv='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#fff" stroke="#121212" stroke-width="2"/>';
- sv+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="14" fill="#8cc63f" opacity=".85"/><rect x="'+x+'" y="'+y+'" width="14" height="'+h+'" fill="#8cc63f" opacity=".85"/>';
- if(on.has('Pilar o columna'))sv+='<rect x="'+(x+w-24)+'" y="'+(y+h-24)+'" width="18" height="18" fill="#555"/>';
- if(on.has('Toma de agua'))sv+='<circle cx="'+(x+w*.5)+'" cy="'+(y+7)+'" r="5" fill="#3b82f6"/>';
- if(on.has('Desagüe'))sv+='<circle cx="'+(x+w*.5+16)+'" cy="'+(y+7)+'" r="4" fill="#64748b"/>';
- if(on.has('Gas'))sv+='<circle cx="'+(x+w*.8)+'" cy="'+(y+7)+'" r="4" fill="#f39200"/>';
- sv+='<text x="150" y="'+(y-3)+'" font-size="11" text-anchor="middle" fill="#121212" font-family="Inter">'+A+' mm</text>';
- sv+='<text x="'+(x-4)+'" y="'+(y+h/2)+'" font-size="11" text-anchor="end" fill="#121212" font-family="Inter" transform="rotate(-90 '+(x-4)+' '+(y+h/2)+')">'+B+' mm</text>';
- $('#mplan').innerHTML=sv;
- let msg='';if(V>=H&&H>0)msg=L('La ventana no puede estar más alta que el techo.','The window can’t be higher than the ceiling.');else if(H<1800||H>4000)msg=L('Altura de techo fuera de lo normal: revisa la cifra.','Ceiling height looks off: check the figure.');else if(A<500||B<500||A>9000||B>9000)msg=L('Pared fuera de lo normal: revisa la cifra.','Wall length looks off: check the figure.');
- let w2=$('#wn');if(!w2){w2=document.createElement('div');w2.id='wn';w2.className='warn';$('#chk').after(w2)}w2.textContent=msg;return !msg}
-['#mA','#mB','#mH','#mV'].forEach(s=>$(s).oninput=plan);
-$('#sv').onclick=()=>{if(!plan()){demo(L('Revisa una cifra','Check a figure'),L('Hay una medida que parece rara; corrígela antes de guardar.','One figure looks odd; fix it before saving.'));return}
- const A=$('#mA').value,B=$('#mB').value,H=$('#mH').value,V=$('#mV').value;
- demo(L('Medición guardada','Measurement saved'),L('Llega a diseño y a taller a la vez, y el cliente recibe este aviso:','It reaches design and the workshop at once, and the customer gets this notice:'),L('Hola Laura 👋 Medición hecha ✅\nPared A '+A+' mm · Pared B '+B+' mm · techo '+H+' mm · ventana a '+V+' mm.\nMaría te enseña el diseño 3D en cuanto lo tenga.','Hi Laura 👋 Measuring done ✅\nWall A '+A+' mm · Wall B '+B+' mm · ceiling '+H+' mm · window at '+V+' mm.\nMaría will show you the 3D design as soon as it is ready.'))};
-function render(){buildCtl();buildMsgs();buildTl();buildChk();plan()}
+function render(){buildCtl();buildMsgs();window.APPS&&APPS.render()}
 applyLang();
 })();

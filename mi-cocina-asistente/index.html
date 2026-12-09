@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://propuestas.nokoko.es/mi-cocina-asistente/share.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../mi-cocina/style.css?v=2"><link rel="stylesheet" href="a.css?v=6">
+<link rel="stylesheet" href="../mi-cocina/style.css?v=2"><link rel="stylesheet" href="a.css?v=9">
 </head>
 <body>
 <nav class="nav solid" id="nav"><div class="in">
@@ -77,36 +77,15 @@
   <p class="lead" data-en="One for your customers, with everything about their kitchen and what they have to do. One for your team, to take measurements on site. Both work from the phone, with no installation: you open them from a link or from an icon on the screen.">Una para vuestros clientes, con todo lo de su cocina y lo que tienen que hacer. Otra para el equipo, para tomar las mediciones en la casa. Las dos funcionan desde el móvil, sin instalar nada: se abren desde un enlace o desde un icono en la pantalla.</p>
   <div class="tabs" id="tabs"><button class="on" data-t="c" data-en="Customer app">App del cliente</button><button data-t="e" data-en="Team app · measuring">App del equipo · mediciones</button></div>
 
-  <div class="pane on" id="pc"><div class="phone ap"><div class="scr appc">
-    <div class="ah"><div><small data-en="Your kitchen">Tu cocina</small><b>Laura G. · C. Larios</b></div><i class="av">LG</i></div>
-    <div class="prog"><div class="pb"><i style="width:60%"></i></div><small data-en="Step 3 of 5 · In the workshop">Paso 3 de 5 · En fábrica</small></div>
-    <div class="tl" id="tl"></div>
-    <div class="todo"><b data-en="What you have to do">Lo que tienes que hacer</b>
-      <label><input type="checkbox" checked> <span data-en="Choose the handles">Elegir los tiradores</span></label>
-      <label><input type="checkbox"> <span data-en="Leave access to the building free on the 15th">Dejar libre el acceso al edificio el día 15</span></label>
-      <label><input type="checkbox"> <span data-en="Confirm the fitting time">Confirmar la hora del montaje</span></label></div>
-    <div class="docs"><div><i>PDF</i><span data-en="3D design and quote">Diseño 3D y presupuesto</span></div><div><i>15</i><span data-en="Fitting · David and his team, 9:00">Montaje · David y su equipo, 9:00</span></div></div>
-    <div class="dock"><span data-en="Documents">Documentos</span><span data-en="Messages">Mensajes</span><span data-en="Call us">Llámanos</span></div>
-  </div></div>
+  <div class="pane on" id="pc"><div class="phone ap"><div class="scr appc" id="appC"></div></div>
   <div class="side"><h3 data-en="What the customer sees">Lo que ve el cliente</h3>
-    <ul><li data-en="Where their kitchen is, in plain words, with no calls.">Dónde está su cocina, en claro y sin llamadas.</li><li data-en="Their 3D design, the quote and the contract in one place.">Su diseño 3D, el presupuesto y el contrato en un solo sitio.</li><li data-en="What they have to do and by when (handles, access, time).">Lo que tiene que hacer y para cuándo (tiradores, acceso, hora).</li><li data-en="Who is coming on the day, with a name and a phone number.">Quién viene el día del montaje, con nombre y teléfono.</li><li data-en="After-sales: they report an issue with a photo.">Postventa: avisa de una incidencia con una foto.</li></ul>
-    <p class="tip" data-en="Example with made-up data. In the real one you would see your customers' own data.">Ejemplo con datos inventados. En la real se verían los datos de vuestros propios clientes.</p></div></div>
+    <ul><li data-en="Where their kitchen is, step by step, with dates and no calls.">Dónde está su cocina, paso a paso, con fechas y sin llamadas.</li><li data-en="The measurement the team took, drawn on a plan, in their own file.">La medición que tomó el equipo, dibujada en un plano, en su propia ficha.</li><li data-en="They choose handles and colours from the phone and it is saved.">Elige tiradores y colores desde el móvil y queda guardado.</li><li data-en="They write to the team by text, voice note or photo: it is transcribed and filed.">Escribe al equipo con texto, nota de voz o foto: se transcribe y queda archivado.</li><li data-en="Their 3D design, quote and contract in one place, and who is coming on the day.">Su diseño 3D, presupuesto y contrato en un sitio, y quién viene el día del montaje.</li><li data-en="After-sales: they report an issue with a photo or a voice note.">Postventa: avisa de una incidencia con foto o nota de voz.</li></ul>
+    <p class="tip" data-en="Try it: tap the tabs, tick the tasks, write or dictate a message. Example with made-up data.">Pruébalo: toca las pestañas, marca las tareas, escribe o dicta un mensaje. Ejemplo con datos inventados.</p></div></div>
 
-  <div class="pane" id="pe"><div class="phone ap"><div class="scr appe">
-    <div class="ah"><div><small data-en="New measurement">Nueva medición</small><b>Laura G. · C. Larios</b></div><i class="av">MA</i></div>
-    <div class="mpl"><svg id="mplan" viewBox="0 0 300 200"></svg></div>
-    <div class="mf">
-      <label><span data-en="Wall A (mm)">Pared A (mm)</span><input id="mA" type="number" inputmode="numeric" value="3600"></label>
-      <label><span data-en="Wall B (mm)">Pared B (mm)</span><input id="mB" type="number" inputmode="numeric" value="2400"></label>
-      <label><span data-en="Ceiling height (mm)">Altura de techo (mm)</span><input id="mH" type="number" inputmode="numeric" value="2540"></label>
-      <label><span data-en="Window from the floor (mm)">Ventana desde el suelo (mm)</span><input id="mV" type="number" inputmode="numeric" value="1050"></label>
-    </div>
-    <div class="chk" id="chk"></div>
-    <button class="btn sv" id="sv"><span data-en="Save measurement">Guardar medición</span></button>
-  </div></div>
-  <div class="side"><h3 data-en="What the team gets">Lo que gana el equipo</h3>
-    <ul><li data-en="Measurements typed once, on site, with the plan drawn at the same time.">Las mediciones se escriben una vez, en la casa, con el plano dibujándose a la vez.</li><li data-en="A checklist of the usual traps: pillars, uneven ceilings, water and drain, gas.">Una lista de las trampas habituales: pilares, techos desnivelados, agua y desagüe, gas.</li><li data-en="They reach the design and the workshop at once, with no rewriting and no lost photos.">Llegan a diseño y a taller a la vez, sin pasar a limpio y sin fotos perdidas.</li><li data-en="Warning if a figure looks odd (for example, a window higher than the ceiling).">Aviso si una cifra parece rara (por ejemplo, una ventana más alta que el techo).</li><li data-en="The customer gets «measuring done» automatically.">El cliente recibe «medición hecha» automáticamente.</li></ul>
-    <p class="tip" data-en="Try it: change a figure and the plan updates.">Pruébalo: cambia una cifra y el plano se actualiza.</p></div></div>
+  <div class="pane" id="pe"><div class="phone ap"><div class="scr appe" id="appE"></div></div>
+  <div class="side"><h3 data-en="The complete measurement, in the phone">La medición completa, en el móvil</h3>
+    <ul><li data-en="7 kitchen layouts (straight, L, U, galley, island, peninsula, open plan) and the plan is drawn as you type.">7 tipos de cocina (lineal, L, U, paralela, isla, península, abierta) y el plano se dibuja mientras escribes.</li><li data-en="Every opening: windows, doors, pillars, radiators, shutter box, fuse box, with wall, distance and height.">Todos los huecos: ventanas, puertas, pilares, radiadores, caja de persiana, cuadro eléctrico, con pared, distancia y altura.</li><li data-en="Water, drain, gas, hood outlet, sockets, dishwasher and washer points: where they are and whether they have to move.">Agua, desagüe, gas, salida de humos, enchufes, tomas de lavavajillas y lavadora: dónde están y si hay que moverlas.</li><li data-en="Appliances with their variants, worktop, units and finishes, ready for design.">Electrodomésticos con sus variantes, encimera, muebles y acabados, listos para diseño.</li><li data-en="Free text boxes, quick notes, photos and voice notes that are transcribed live and saved with the job.">Cajas de texto libres, notas rápidas, fotos y notas de voz que se transcriben en directo y se guardan con la obra.</li><li data-en="Warnings for odd figures: window above the ceiling, room not square (diagonal), island gap too tight.">Avisos si una cifra no cuadra: ventana más alta que el techo, estancia sin escuadra (diagonal), pasillo de isla justo.</li></ul>
+    <p class="tip" data-en="Try it: change the layout, add an opening, dictate a note. Voice dictation uses your browser; the real version would keep the audio and transcribe it with a speech service.">Pruébalo: cambia el tipo de cocina, añade un hueco, dicta una nota. El dictado usa tu navegador; la versión real guardaría el audio y lo transcribiría con un servicio de voz.</p></div></div>
 </div></section>
 
 <section class="pad go"><div class="wrap">
@@ -147,5 +126,5 @@ u();new MutationObserver(u).observe(document.documentElement,{attributes:true,at
 <div>C. Héroe de Sostoa, 82<br>29002 Málaga<br><a href="tel:+34636982179">636 98 21 79</a></div>
 <div data-en="Draft proposal by Nokoko · nokoko.es<br>Not the official website. Example data, made up.">Boceto de propuesta de Nokoko · nokoko.es<br>No es la web oficial. Datos de ejemplo, inventados.</div></div></footer>
 <div class="modal" id="modal"><div class="box"><div class="okc">✓</div><h3 id="mt1"></h3><p id="mt2"></p><pre id="mpre" hidden></pre><button class="btn" id="mok" data-en="Got it">Entendido</button></div></div>
-<script src="a.js?v=3"></script>
+<script src="apps.js?v=2"></script><script src="a.js?v=4"></script>
 </body></html>
