@@ -10,10 +10,11 @@ function setLang(l){L=l;document.documentElement.lang=l;
 $$('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.l)})});
 /* cálculo */
 function vals(){var g={};$$('.ins input').forEach(function(i){g[i.dataset.id]=parseFloat(i.value)});return g}
-function f(g){var ty=C.ty,P=[],a,b;
+function f(g){var ty=C.ck||C.ty,P=[],a,b;
  if(ty==='rest'){a=g.p*g.m/100*g.d;b=g.p*2.5*g.d*52/60;P=[['Ventas recuperadas','Recovered sales',a*52*g.t],['Horas de teléfono liberadas','Phone hours freed',b*12]]}
- else if(ty==='dental'){a=g.n*48;b=g.c*0.6*3/60*5*48;P=[['Huecos recuperados (50 % de los fallos)','Recovered slots (50% of no-shows)',g.n*0.5*g.v*48],['Tiempo de recepción liberado','Front-desk time freed',b*15],['Presupuestos reactivados (10 %)','Treatment plans reactivated (10%)',g.pr*12*0.1*g.pv]]}
+ else if(ty==='dental'){a=g.n*48;b=g.c*0.6*3/60*5*48;P=[['Huecos recuperados (50 % de los fallos)','Recovered slots (50% of no-shows)',g.n*0.5*g.v*48],['Tiempo de recepción liberado','Front-desk time freed',b*15],[(C.pl3||['Presupuestos reactivados (10 %)'])[0],(C.pl3||[0,'Treatment plans reactivated (10%)'])[1],g.pr*12*0.1*g.pv]]}
  else if(ty==='promo'){a=g.b*g.k*12*0.7;var h1=a*g.mi/60,h2=g.i*12*25/60;b=h1+h2;P=[['Consultas de compradores','Buyer questions',h1*g.h],['Postventa ordenada','Organised after-sales',h2*g.h],['Interesados atendidos fuera de horario','After-hours leads handled',g.l*12*0.3*0.15*g.cv/100*g.mv]]}
+ else if(ty==='academia'){a=g.c*12*g.f/100;b=g.hs*0.6*40;P=[['Matrículas que no se pierden','Enrolments not lost',a*g.r/100*g.cv/100*g.q*g.mm],['Horas de secretaría liberadas','Admin hours freed',b*20]]}
  else if(ty==='inmo'){a=g.l*12*g.f/100;b=g.o*4*8/60*12*0.6;P=[['Operaciones que no se enfrían','Deals that don\'t go cold',a*g.r/100*g.cv/100*g.co],['Llamadas con propietarios','Owner calls',b*20]]}
  else {a=g.pz*12*g.s/100;b=g.ha*0.6*48;P=[['Margen de presupuestos recuperados','Margin from recovered quotes',a*g.rr/100*g.tk*g.mg/100],['Horas de oficina en partes','Office hours on reports',b*20]]}
  var tot=P.reduce(function(s,p){return s+p[2]},0);return {a:a,b:b,tot:tot,P:P}}

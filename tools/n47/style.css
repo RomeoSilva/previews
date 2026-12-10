@@ -133,3 +133,4 @@ cite{display:block;font-size:12px;opacity:.6;margin-top:6px;font-style:normal}
 }
 .res li b{font:700 15px var(--bf);margin:0;display:inline;white-space:nowrap}
 .res li span{flex:1}
+.grad{position:absolute;inset:0;background:radial-gradient(120% 80% at 80% 10%,var(--acc) 0%,transparent 55%),radial-gradient(90% 70% at 10% 90%,var(--acc2) 0%,transparent 60%),#121417;display:grid;place-items:center}.grad span{font-family:var(--df);font-weight:var(--dw);font-size:min(46vw,360px);color:rgba(255,255,255,.08);line-height:1}

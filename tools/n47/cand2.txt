@@ -1,0 +1,105 @@
+Madrid|dental|Clínica Dental Navarro Madrid|4,9|990|913642872|dentalnavarro.com
+Madrid|dental|Clínica dental medics Dr. Ferrer|4,9|1608|914418042|dentalmedics.es
+Madrid|dental|Madrid Dental Clinic|4,9|196|919034850|madriddentalclinic.es
+Madrid|dental|Clínica Dental Madrid Río|4,7|326|914757642|clinicadentalmadridrio.com
+Madrid|dental|Clínica Santamaría|4,9|1834|646200877|clinica-santamaria.es
+Madrid|dental|Clínica ArtDental Madrid|4,9|238|914488052|clinicaartdentalmadrid.es
+Madrid|dental|Clínica dental Puerta de Toledo|5,0|662|913663668|dentistasmadridcentro.com
+Madrid|dental|Clínica Dental Ruiz de Gopegui|4,9|709|915741343|clinicaruizdegopegui.com
+Madrid|dental|Clínica Q-Dental|4,9|372|915930265|q-dental.es
+Madrid|dental|Clínica Dental Puerta de Alcalá|4,9|434|915326902|puertadealcalaclinicadental.com
+Madrid|dental|Centro Dental Lavapiés|4,8|533|914686087|centrodentallavapies.com
+Madrid|dental|Clínica Dental Atocha|4,9|249|663781988|clinicadentalatocha.com
+Madrid|dental|Centro Dental Smiling|4,8|222|675827852|clinicasmiling.com
+Madrid|dental|Clínica Dental Odental|4,8|395|640291775|odental.es
+Madrid|dental|Clínica Palma Medicodental|4,9|312|914567630|palmamedicodental.com
+Madrid|dental|Clínica Dental Chamberí SDS|4,8|412|914268071|socialdentalstudio.com
+Madrid|dental|Clínica Ciro|4,8|587|915773944|clinicaciro.es
+Madrid|dental|Clínica Dental Centro Premoden|4,7|329|914507118|centropremoden.com
+Madrid|dental|BordonClinic|4,8|316|914292901|bordonclinic.com
+Valencia|dental|Clínica Dental Lucía Gil|4,9|496|963331288|luciagilclinicadental.com
+Valencia|dental|Clínica Badal|5,0|469|963481642|clinicabadal.es
+Valencia|dental|MIDSA Odontología & Co|4,9|206|692129485|midsa.es
+Valencia|dental|Clínica Dental Alonso Stuyck|5,0|461|963518158|clinicadental-alonsostuyck.com
+Valencia|dental|Clínica Dental CIMEV|5,0|366|610771133|cimev.es
+Valencia|dental|Sala & Moreno Advanced Dentistry|4,9|553|616525865|clinicadentalvalencia.com
+Valencia|dental|Clínica Dental Artesano|4,8|649|960222214|artesanoclinicadental.com
+Valencia|dental|Clínica Dental Blanch|4,9|171|666547392|dentalblanch.es
+Valencia|dental|Clínica Dental Gómez Lacasa|4,9|467|635061043|clinicadentalgomezlacasa.es
+Valencia|dental|Clínica Dental Manzanera|4,9|639|601202189|clinicamanzanera.com
+Valencia|dental|Clínica Dental Doctor Lluch|4,9|619|963678436|clinicadentallluch.com
+Valencia|dental|Clínica Dental Cots|4,8|281|688906856|clinicadentalcots.es
+Madrid|fisio|Fisiotherapy Madrid|5,0|486|695941774|fisiotherapymadrid.com
+Madrid|fisio|Fisioterapia Madrid|4,8|176|914026390|fisioterapia-madrid.com
+Madrid|fisio|eFISIO|4,9|649|910052363|efisio.es
+Madrid|fisio|Rekovery Clinic|4,9|1050|913532323|rekoveryclinic.com
+Madrid|fisio|Clínica de Fisioterapia de Bod|4,8|1047|917581590|fisioterapiadebod.es
+Madrid|fisio|Fisiomoncloa|4,9|466|635804992|fisiomoncloa.es
+Madrid|fisio|Purafisioterapia|5,0|353|910097980|purafisioterapia.com
+Madrid|fisio|Fisiolution|4,8|1521|910740631|fisiolution.com
+Madrid|fisio|EstudioFisio|4,9|200|911455939|estudiofisio.es
+Madrid|fisio|Clínicas H3|4,9|454|606986352|clinicash3.es
+Madrid|vet|Hospital Veterinario Mediterráneo|4,3|3322|915514859|hospitalvetmediterraneo.es
+Madrid|vet|Urgencias Veterinarias Retiro|4,6|2003|915019663|urgenciasveterinariasmadrid.com
+Madrid|vet|Mascotiti Hospital Veterinario|4,4|1650|912404150|mascotiti.es
+Madrid|vet|Hospital Veterinario Azca|4,4|180|911034646|hospitalveterinarioazca.es
+Madrid|vet|Hospital Veterinario Los Pinos|4,6|428|914293502|unavets.com
+Madrid|academia|American Language Academy|4,8|408|914455511|americanlanguage.es
+Madrid|academia|Salón de Idiomas|4,9|662|670741483|salondeidiomas.es
+Madrid|academia|Yes! La Academia|4,9|349|692175578|inglesmadrid.es
+Madrid|academia|Seif English Academy|4,8|264|915487592|idiomasseif.com
+Madrid|academia|Linguaschools Madrid|4,8|217|691513380|linguaschools.com
+Barcelona|fisio|Barcelona Fisioterapia|4,9|209|933533350|barcelona-fisioterapia.com
+Barcelona|fisio|Body Help|4,8|380|600330022|bodyhelp.es
+Barcelona|fisio|Fisioacumedic|4,9|347|613166445|fisioacumedic.com
+Barcelona|fisio|Soma Sport Medical Center|4,9|244|931526223|somabarcelona.com
+Barcelona|fisio|AB Fisioterapia|5,0|241|930170559|abfisioterapia.com
+Barcelona|fisio|Clínica Buenos Aires|4,9|177|633520502|clinicabuenosaires.com
+Sevilla|dental|Clínica Dobleese|5,0|1443|954990453|dobleese.es
+Sevilla|dental|Hefer Clinic|4,9|462|954560733|heferclinic.com
+Sevilla|dental|Orthodontic Area|4,9|742|954980493|orthodonticarea.es
+Sevilla|dental|Clínica Centro Sevilla|4,9|163|954561625|clinicacentrosevilla.com
+Sevilla|dental|Cleardent|4,9|528|954056321|cleardent.es
+Sevilla|dental|Ponce y Carpintero|4,9|913|954417206|ponceycarpintero.com
+Sevilla|dental|Clínica Dentae|4,9|152|955133295|clinicadentae.com
+Sevilla|dental|Clínica Dental Macarena|4,8|316|954900251|clinicadentalmacarena.es
+Sevilla|dental|Implantología Sevilla|4,9|692|954337246|implantessevilla.es
+Sevilla|dental|Clínica Dental Triana|4,9|160|954335013|clinicadentaltriana.com
+Valencia|fisio|AD Fisioterapia Valencia|4,9|931|661892308|adfisioterapiavalencia.com
+Valencia|fisio|Health Valencia Academy|4,9|188|660098990|healthvalenciacademy.es
+Valencia|fisio|ITALAE|5,0|1001|691963274|italae.com
+Valencia|fisio|Clínica Zima|5,0|1311|661894497|clinica-zima.com
+Valencia|fisio|Sinergia Clinic|5,0|303|633765320|sinergiaclinic.com
+Valencia|fisio|Clínica IVEMA|4,9|867|961141117|clinicaivema.com
+Valencia|vet|Clínica Veterinaria Ruzafa|4,8|466|963806851|unavets.com
+Valencia|vet|Canitas Veterinaria|4,9|544|918310010|canitasveterinaria.com
+Valencia|vet|Clínica Veterinaria Avenida Puerto|4,8|581|960626738|veterinariapuerto200.es
+Valencia|vet|Golevet|4,9|623|961335537|golevet.es
+Valencia|vet|El Jardín de Ruzafa Veterinaria|4,8|302|961478583|eljardinderuzafa.com
+Valencia|vet|Clínica Veterinaria Sangüesa|4,8|483|963488282|clinicasangueso.com
+Bilbao|dental|Clínica Santisteban|4,9|909|944443800|clinicasantisteban.com
+Bilbao|dental|Clínica Dental Zabalegui|4,9|370|944231608|ionzabalegui.com
+Bilbao|dental|Ortiz-Vigón|4,9|544|944158902|ortizvigon.com
+Bilbao|dental|Plus Dental Bilbao|4,9|230|623496618|clinicasplusdental.es
+Bilbao|dental|Clínica Dental Eva Berroeta|4,9|288|944167575|clinicaevaberroeta.com
+Bilbao|dental|Centro Dental El Parque|4,9|398|944413300|centrodentalelparque.es
+Bilbao|dental|Clínica Dental Rekalde|4,9|244|944214015|dentalrekalde.es
+Alicante|inmobiliaria|Inmobiliaria Casamayor|4,8|1308|965212424|inmobiliariacasamayor.com
+Alicante|inmobiliaria|WeReal Inmobiliaria|4,9|350|965362858|wereal.es
+Alicante|inmobiliaria|Inmolux|4,9|487|966592994|inmolux.es
+Alicante|inmobiliaria|Inmobiliaria Núcleo|4,7|353|865604769|inmobiliarianucleo.com
+Alicante|inmobiliaria|Tourinmobiliarias|4,9|452|661763248|tourinmobiliarias.com
+Alicante|inmobiliaria|Azulcasa|4,9|367|965122195|azulcasa.es
+Alicante|inmobiliaria|Lufran Inmobiliaria|4,5|308|965505865|inmolufran.com
+Valencia|inmobiliaria|Inmobiliaria RK Igarka|4,9|1200|963288980|inmobiliariaigarka.com
+Valencia|inmobiliaria|Inmobiliaria RK Valencia|4,9|750|963308216|rkvalenciamarket.es
+Valencia|inmobiliaria|Lauria Inmobiliaria|4,7|251|963509287|lauria.es
+Valencia|inmobiliaria|La Casa Agency|4,9|896|960590575|lacasa.net
+Valencia|inmobiliaria|Vivalta Inmobiliaria|4,7|947|963301503|vivalta.es
+Valencia|inmobiliaria|Tu Ilusión Inmobiliaria|4,9|641|963400045|tuilusioninmobiliaria.com
+Valencia|inmobiliaria|The Gior Group|5,0|316|962198535|thegiorgroup.com
+Barcelona|academia|Oxford House BCN|4,5|422|931740062|oxfordhousebcn.com
+Barcelona|academia|BCNLIP Language School|4,5|376|933186591|bcnlip.com
+Barcelona|academia|Parla Language School|4,9|243|934533102|eparla.com
+Barcelona|academia|Olé Languages|4,8|610|937975458|olelanguages.com
+Barcelona|academia|Number 16 School|4,5|396|932206058|number16.com

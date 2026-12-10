@@ -41,8 +41,11 @@ FONT = {
           ('Cinzel','600;700',600),('Bodoni Moda','500;600',600),('Gloock','400',400),('Instrument Serif','400',400),('Prata','400',400),('Tenor Sans','400',400),('Unbounded','600;700',600),('Libre Baskerville','700',700)],
 }
 BODY = {'rest':['Inter','DM Sans','Manrope','Work Sans','Barlow'],'dental':['Inter','DM Sans','Nunito Sans','Figtree'],'prop':['Inter','Manrope','Jost','DM Sans']}
-fam = lambda ty: 'rest' if ty=='rest' else ('dental' if ty=='dental' else 'prop')
+fam = lambda ty: 'rest' if ty=='rest' else ('dental' if ty in ('dental','fisio','vet') else 'prop')
+CK = lambda ty: 'dental' if ty in ('dental','fisio','vet') else ty
+PHDIR='/home/claude/n47/ph'
 counter = {'rest':0,'dental':0,'prop':0}
+if os.environ.get('CSTART'): counter.update(json.loads(os.environ['CSTART']))
 
 def clamp(x,a,b): return max(a,min(b,x))
 
@@ -51,10 +54,10 @@ def prep_images(k, slug):
     d = f'{OUT}/{slug}/img'
     if os.path.isdir(d): shutil.rmtree(d)
     os.makedirs(d)
-    fs = sorted([f for f in os.listdir('/home/claude/n47/ph') if f.startswith(k+'_')])
+    fs = sorted([f for f in os.listdir(PHDIR) if f.startswith(k+'_')])
     ims = []
     for f in fs:
-        im = Image.open('/home/claude/n47/ph/'+f).convert('RGB'); ims.append(im)
+        im = Image.open(PHDIR+'/'+f).convert('RGB'); ims.append(im)
     # héroe: la más apaisada y grande
     def score(im):
         w,h = im.size; return (w>=h*1.1)*2 + (w>=700) + min(w,1400)/1400
@@ -109,14 +112,24 @@ def calc_inputs(ty, v, x):
                 dict(id='m',es='% de llamadas sin coger en hora punta',en='% of calls missed at peak time',min=0,max=50,step=1,val=15,u='%'),
                 dict(id='t',es='Ticket medio del pedido',en='Average order value',min=8,max=60,step=1,val=22,u='€'),
                 dict(id='d',es='Días abiertos a la semana',en='Days open per week',min=1,max=7,step=1,val=days,u='')]
-    if ty=='dental':
+    if ty=='academia':
+        c = int(clamp(round(R/3), 25, 120))
+        return [dict(id='c',es='Consultas de información al mes',en='Information enquiries per month',min=5,max=400,step=5,val=c,u=''),
+                dict(id='f',es='% que llega fuera de horario',en='% arriving after hours',min=0,max=80,step=1,val=40,u='%'),
+                dict(id='r',es='% que se pierde por no contestar rápido',en='% lost without a fast reply',min=0,max=60,step=1,val=20,u='%'),
+                dict(id='cv',es='% de consultas que se matriculan',en='% of enquiries that enrol',min=1,max=60,step=1,val=25,u='%'),
+                dict(id='q',es='Cuota mensual media',en='Average monthly fee',min=20,max=400,step=5,val=70,u='€'),
+                dict(id='mm',es='Meses que dura el curso',en='Months per course',min=1,max=12,step=1,val=9,u=''),
+                dict(id='hs',es='Horas a la semana de secretaría en WhatsApp y cobros',en='Admin hours a week on WhatsApp and fees',min=0,max=40,step=1,val=8,u='h')]
+    if CK(ty)=='dental':
+        vv = {'dental':70,'fisio':45,'vet':55}[ty]; pv={'dental':900,'fisio':250,'vet':120}[ty]
         c = int(clamp(round(R/22), 18, 70)); n = int(clamp(round(c/6), 3, 12))
         if x.get('red') or x.get('locales')==2: c=int(clamp(c*1.3,18,90)); n=int(clamp(n*1.3,3,15))
         return [dict(id='c',es='Llamadas y WhatsApps al día',en='Calls and WhatsApps per day',min=5,max=150,step=1,val=c,u=''),
                 dict(id='n',es='Citas que fallan a la semana',en='Missed appointments per week',min=0,max=40,step=1,val=n,u=''),
-                dict(id='v',es='Valor medio de una cita',en='Average appointment value',min=20,max=300,step=5,val=70,u='€'),
-                dict(id='pr',es='Presupuestos sin aceptar al mes',en='Unaccepted treatment plans per month',min=0,max=60,step=1,val=int(clamp(round(R/80),4,20)),u=''),
-                dict(id='pv',es='Valor medio de un presupuesto',en='Average treatment plan value',min=200,max=6000,step=50,val=900,u='€')]
+                dict(id='v',es='Valor medio de una cita' if ty!='fisio' else 'Valor medio de una sesión',en='Average appointment value',min=20,max=300,step=5,val=vv,u='€'),
+                dict(id='pr',es={'dental':'Presupuestos sin aceptar al mes','fisio':'Tratamientos o bonos sin terminar al mes','vet':'Vacunas y revisiones sin recordar al mes'}[ty],en={'dental':'Unaccepted treatment plans per month','fisio':'Unfinished treatments or packs per month','vet':'Vaccines and check-ups not reminded per month'}[ty],min=0,max=80,step=1,val=int(clamp(round(R/80),4,20)) if ty!='vet' else int(clamp(round(R/20),10,50)),u=''),
+                dict(id='pv',es={'dental':'Valor medio de un presupuesto','fisio':'Valor medio de un bono o tratamiento','vet':'Valor medio de una vacuna o revisión'}[ty],en={'dental':'Average treatment plan value','fisio':'Average pack or treatment value','vet':'Average vaccine or check-up value'}[ty],min=20,max=6000,step=10,val=pv,u='€')]
     if ty=='promo':
         b = 30 if x.get('lujo') else 60
         return [dict(id='b',es='Compradores con vivienda en obra',en='Buyers with a home under construction',min=5,max=400,step=5,val=b,u=''),
@@ -151,7 +164,10 @@ def calc_js_eval(ty, I):
     if ty=='rest':
         miss = g['p']*g['m']/100*g['d']; h = g['p']*2.5*g['d']*52/60
         return miss, h, miss*52*g['t'] + h*12
-    if ty=='dental':
+    if ty=='academia':
+        q = g['c']*12*g['f']/100; h = g['hs']*0.6*40
+        return q, h, q*g['r']/100*g['cv']/100*g['q']*g['mm'] + h*20
+    if CK(ty)=='dental':
         nn = g['n']*48; h = g['c']*0.6*3/60*5*48
         return nn, h, g['n']*0.5*g['v']*48 + h*15 + g['pr']*12*0.1*g['pv']
     if ty=='promo':
@@ -205,6 +221,66 @@ def demo_html(ty, k, name, x, imgs):
                  ('usr','¡Vamos!','On our way!')],
         }
         return S, ['call','wa','wait']
+    if ty=='fisio':
+        S = {
+         'wa':[('sys','WhatsApp · miércoles 21:40 (centro cerrado)','WhatsApp · Wednesday 9:40 pm (clinic closed)'),
+               ('usr','Hola, tengo una contractura en la espalda, ¿tenéis hueco esta semana?','Hi, I have a back contracture, any slots this week?'),
+               ('bot',f'¡Hola! Soy el asistente de {nm}. Mañana tengo hueco a las 10:30, 11:30 o 12:30. ¿Cuál te viene mejor?',f'Hi! I\'m {nm}\'s assistant. Tomorrow I have 10:30, 11:30 or 12:30. Which suits you?'),
+               ('usr','11:30','11:30'),
+               ('bot','Reservado ✅ Jueves 11:30, primera valoración. Trae ropa cómoda; te lo recuerdo mañana.','Booked ✅ Thursday 11:30, first assessment. Wear comfy clothes; I\'ll remind you tomorrow.'),
+               ('ticket','Nueva sesión · jueves 11:30|Reservada a las 21:41 sin que el fisio dejara la camilla','New session · Thursday 11:30|Booked at 9:41 pm without the physio leaving the table')],
+         'rem':[('bot','Hola Marta 👋 Mañana a las 17:00 tienes tu sesión. ¿La confirmas?','Hi Marta 👋 Your session is tomorrow at 5 pm. Can you confirm?'),
+                ('usr','No puedo, me ha surgido algo','I can\'t, something came up'),
+                ('bot','Sin problema. ¿Lunes 10:00 o martes 18:00?','No problem. Monday 10:00 or Tuesday 18:00?'),
+                ('usr','El lunes','Monday'),
+                ('bot','Cambiado ✅ Y tu hueco de mañana se lo ofrezco ya a la lista de espera.','Moved ✅ And I\'m offering tomorrow\'s slot to the waitlist right now.'),
+                ('ticket','Hueco recuperado · jueves 17:00|Lo coge otro paciente en 4 minutos','Slot recovered · Thursday 5 pm|Taken by another patient in 4 minutes')],
+         'pres':[('sys','Paciente con 3 sesiones pendientes del bono, sin venir desde hace 3 semanas','Patient with 3 sessions left on the pack, no visit in 3 weeks'),
+                 ('bot','Hola Javier, ¿qué tal la rodilla? Te quedan 3 sesiones del bono; ¿te reservo el jueves a las 18:00 para seguir?','Hi Javier, how\'s the knee? You have 3 sessions left on your pack; shall I book Thursday at 6 pm?'),
+                 ('usr','Sí, perfecto','Yes, perfect'),
+                 ('bot','Reservado ✅ Nos vemos el jueves.','Booked ✅ See you Thursday.'),
+                 ('ticket','Tratamiento recuperado|Paciente que iba a abandonar vuelve el jueves','Treatment recovered|Patient about to drop out comes back Thursday')],
+        }
+        return S, ['wa','rem','pres']
+    if ty=='vet':
+        S = {
+         'wa':[('sys','WhatsApp · miércoles 21:40 (clínica cerrada)','WhatsApp · Wednesday 9:40 pm (clinic closed)'),
+               ('usr','Hola, quería cita para vacunar a mi perra Luna','Hi, I\'d like to book a vaccine for my dog Luna'),
+               ('bot',f'¡Hola! Soy el asistente de {nm}. Mañana tengo hueco a las 10:30, 11:30 o 12:30. ¿Cuál te viene mejor?',f'Hi! I\'m {nm}\'s assistant. Tomorrow I have 10:30, 11:30 or 12:30. Which suits you?'),
+               ('usr','12:30','12:30'),
+               ('bot','Reservado ✅ Jueves 12:30, vacuna de Luna. Trae la cartilla; te lo recuerdo mañana.','Booked ✅ Thursday 12:30, Luna\'s vaccine. Bring her health card; I\'ll remind you tomorrow.'),
+               ('ticket','Nueva cita · jueves 12:30|Vacuna · reservada sin que recepción tocara el teléfono','New appointment · Thursday 12:30|Vaccine · booked without the front desk')],
+         'rem':[('bot','Hola Marta 👋 Mañana a las 17:00 tenéis la revisión de Simba. ¿La confirmas?','Hi Marta 👋 Simba\'s check-up is tomorrow at 5 pm. Can you confirm?'),
+                ('usr','No puedo, ¿se puede cambiar?','I can\'t, can we move it?'),
+                ('bot','Claro. ¿Lunes 10:00 o martes 18:00?','Sure. Monday 10:00 or Tuesday 18:00?'),
+                ('usr','Martes','Tuesday'),
+                ('bot','Cambiado ✅ Y el hueco de mañana se lo ofrezco a la lista de espera.','Moved ✅ And tomorrow\'s slot goes to the waitlist.'),
+                ('ticket','Hueco recuperado · jueves 17:00|Lo coge otro cliente en 6 minutos','Slot recovered · Thursday 5 pm|Taken by another client in 6 minutes')],
+         'pres':[('sys','Recordatorio automático · vacuna anual','Automatic reminder · annual vaccine'),
+                 ('bot','Hola Javier, a Toby le toca la vacuna anual este mes 🐶 ¿Te va bien el sábado a las 11:00?','Hi Javier, Toby\'s annual vaccine is due this month 🐶 Does Saturday at 11:00 work?'),
+                 ('usr','Sí, perfecto','Yes, perfect'),
+                 ('bot','Reservado ✅ Te recuerdo la cita el viernes.','Booked ✅ I\'ll remind you on Friday.'),
+                 ('ticket','Vacuna recordada y reservada|Visita que sin aviso se habría olvidado','Vaccine reminded and booked|A visit that would have been forgotten')],
+        }
+        return S, ['wa','rem','pres']
+    if ty=='academia':
+        S = {
+         'info':[('sys','WhatsApp · martes 22:05','WhatsApp · Tuesday 10:05 pm'),
+                 ('usr','Hola, ¿tenéis clases para mi hijo de 12 años? Tarde, a ser posible','Hi, do you have classes for my 12-year-old? Afternoons if possible'),
+                 ('bot',f'¡Hola! Soy el asistente de {nm}. Para su edad hay grupos lunes y miércoles a las 17:30 o martes y jueves a las 18:30. ¿Le reservo una clase de prueba gratis?',f'Hi! I\'m {nm}\'s assistant. For his age there are groups Mon & Wed at 17:30 or Tue & Thu at 18:30. Shall I book a free trial class?'),
+                 ('usr','Sí, el martes','Yes, Tuesday'),
+                 ('bot','Reservada ✅ Martes 18:30, clase de prueba. Os lo recuerdo el mismo día por la mañana.','Booked ✅ Tuesday 18:30, trial class. I\'ll remind you that morning.'),
+                 ('ticket','Clase de prueba agendada|Consulta de las 22:05 atendida al momento','Trial class booked|10:05 pm enquiry answered instantly')],
+         'cuota':[('bot','Hola Laura 👋 Te recordamos que la cuota de diciembre vence el día 5. Puedes pagarla aquí en un clic.','Hi Laura 👋 A reminder that December\'s fee is due on the 5th. You can pay here in one click.'),
+                  ('usr','Pagado, gracias','Paid, thanks'),
+                  ('bot','¡Recibido! ✅ Recibo enviado a tu correo.','Received! ✅ Receipt sent to your email.'),
+                  ('ticket','Cuota cobrada sin llamadas|Secretaría no ha tenido que perseguir el pago','Fee collected with no calls|Admin didn\'t have to chase the payment')],
+         'aviso':[('sys','Aviso masivo a las familias del grupo B1','Group notice to B1 families'),
+                  ('bot','Hola familias 👋 Mañana la clase de las 18:30 pasa al aula 3. Hay examen de prueba el viernes; los resultados llegarán por aquí.','Hi families 👋 Tomorrow\'s 18:30 class moves to room 3. Mock exam on Friday; results will arrive here.'),
+                  ('usr','¡Gracias!','Thanks!'),
+                  ('ticket','24 familias avisadas en 1 segundo|Sin listas de difusión ni mensajes uno a uno','24 families notified in 1 second|No broadcast lists or one-by-one messages')],
+        }
+        return S, ['info','cuota','aviso']
     if ty=='dental':
         S = {
          'wa':[('sys','WhatsApp · miércoles 21:40 (clínica cerrada)','WhatsApp · Wednesday 9:40 pm (clinic closed)'),
@@ -313,7 +389,7 @@ def build(k):
     v = RAW[k]
     f = fam(ty); i = counter[f]; counter[f]+=1
     bg,sf,ink,acc,acc2 = PAL[f][i % len(PAL[f])]
-    dfont = FONT[f][i % len(FONT[f])]; bfont = BODY[f][i % len(BODY[f])]
+    dfont = FONT[f][(i + i//len(PAL[f])) % len(FONT[f])]; bfont = BODY[f][(i + i//len(PAL[f])) % len(BODY[f])]
     if k in DAYS: x = dict(x, days=DAYS[k])
     os.makedirs(f'{OUT}/{slug}', exist_ok=True)
     hero, imgs = prep_images(k, slug)
@@ -343,14 +419,17 @@ def build(k):
     tiles = ''.join(f'<div class="tile"><b class="cnt" data-k="{j}">0</b><small>{t(a_,b_)}</small><em>{t("estimado","estimate")}</em></div>' for j,(a_,b_) in enumerate(TT['tiles']))
     calc = ''.join(f'''<label class="inp"><span>{t(q["es"],q["en"])} <em class="sup">{t("supuesto","assumption")}</em></span><div class="rr"><input type="range" min="{q["min"]}" max="{q["max"]}" step="{q["step"]}" value="{q["val"]}" data-id="{q["id"]}"><output>{q["val"]}{q["u"]}</output></div></label>''' for q in I)
     rv = ''.join(f'<blockquote>«{esc(r)}»<cite>{t("Reseña en Google","Google review")}</cite></blockquote>' for r in revs)
-    rvsec = f'<section class="rv reveal"><h2>{t("Lo que ya dicen de vosotros","What people already say about you")}</h2><p class="rate">★ {v["rating"]} · {fmt(v["reviews"])} {t("reseñas en Google","Google reviews")}</p>{rv}<p class="note">{t("Con tanto cliente contento, cada llamada o mensaje sin contestar pesa más.","With this many happy customers, every unanswered call or message matters more.")}</p></section>' if revs else ''
+    rvsec = f'<section class="rv reveal"><h2>{t("Lo que ya dicen de vosotros","What people already say about you")}</h2><p class="rate">★ {v["rating"]} · {fmt(v["reviews"])} {t("reseñas en Google","Google reviews")}</p>{rv}<p class="note">{t("Con tanto cliente contento, cada llamada o mensaje sin contestar pesa más.","With this many happy customers, every unanswered call or message matters more.")}</p></section>'
     watxt_es = f'Hola Romeo, he visto la propuesta para {name} y me gustaría verlo en una llamada.'
     watxt_en = f'Hi Romeo, I saw the proposal for {name} and would like to go through it on a call.'
-    cfg = dict(ty=ty, name=name, demos={kk: S[kk] for kk in S}, inputs=I, wa=WA_ROMEO, watxt={'es':watxt_es,'en':watxt_en})
+    PL3={'dental':['Presupuestos reactivados (10 %)','Treatment plans reactivated (10%)'],'fisio':['Tratamientos y bonos recuperados (10 %)','Treatments and packs recovered (10%)'],'vet':['Vacunas y revisiones recordadas (10 %)','Vaccines and check-ups reminded (10%)']}.get(ty)
+    cfg = dict(ty=ty, ck=CK(ty), pl3=PL3, name=name, demos={kk: S[kk] for kk in S}, inputs=I, wa=WA_ROMEO, watxt={'es':watxt_es,'en':watxt_en})
     gfonts = f'https://fonts.googleapis.com/css2?family={dfont[0].replace(" ","+")}:wght@{dfont[1]}&family={bfont.replace(" ","+")}:wght@400;500;600;700&display=swap'
     hero_bg = f'img/{imgs[0]}' if imgs else ''
+    herohtml = f'<picture><source media="(max-width:700px)" srcset="{hero_bg}m.webp"><img src="{hero_bg}.webp" alt="" fetchpriority="high"></picture>' if imgs else f'<div class="grad"><span>{esc(initials)}</span></div>'
+    preload = f'<link rel="preload" as="image" href="{hero_bg}m.webp" media="(max-width:700px)">' if imgs else ''
     big = f'≈ {fmt(tot)} €/año'
-    share_line = {'rest':'en pedidos que hoy se escapan por teléfono','dental':'en citas, huecos y tiempo de recepción','promo':'en tiempo de oficina e interesados atendidos','inmo':'en leads y tiempo recuperados','reforma':'en presupuestos y partes de obra'}[ty]
+    share_line = {'fisio':'en sesiones, huecos y tiempo de recepción','vet':'en citas, vacunas y tiempo de recepción','academia':'en matrículas y tiempo de secretaría','rest':'en pedidos que hoy se escapan por teléfono','dental':'en citas, huecos y tiempo de recepción','promo':'en tiempo de oficina e interesados atendidos','inmo':'en leads y tiempo recuperados','reforma':'en presupuestos y partes de obra'}[ty]
     ogdesc = f'{big} {share_line} (estimado). Demo y calculadora con vuestros datos.'
     page = f'''<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -359,12 +438,12 @@ def build(k):
 <meta property="og:image" content="https://propuestas.nokoko.es/{slug}/img/share.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{bg}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="{gfonts}" rel="stylesheet">
-<link rel="preload" as="image" href="{hero_bg}m.webp" media="(max-width:700px)">
+{preload}
 <style>:root{{--bg:{bg};--sf:{sf};--ink:{ink};--acc:{acc};--acc2:{acc2};--df:'{dfont[0]}',system-ui,sans-serif;--dw:{dfont[2]};--bf:'{bfont}',system-ui,sans-serif;--line:{"rgba(255,255,255,.12)" if dark else "rgba(0,0,0,.09)"};--mut:{"rgba(255,255,255,.66)" if dark else "rgba(0,0,0,.6)"};--onacc:{"#111" if dark else "#fff"}}}
 {CSS}</style></head>
 <body class="{ty} {"dark" if dark else "light"}">
 <header class="top"><div class="brand"><span class="mono">{esc(initials)}</span><span class="bn">{esc(name)}</span></div><div class="lang"><button type="button" data-l="es" class="on">ES</button><button type="button" data-l="en">EN</button></div></header>
-<section class="hero"><div class="hbg"><picture><source media="(max-width:700px)" srcset="{hero_bg}m.webp"><img src="{hero_bg}.webp" alt="" fetchpriority="high"></picture></div>
+<section class="hero"><div class="hbg">{herohtml}</div>
 <div class="hin"><p class="eye">{t(TT["eyebrow"][0].format(n=esc(name)), TT["eyebrow"][1].format(n=esc(name)))}</p><h1>{t(*x.get('h1',TT["h1"]))}</h1><p class="sub">{t(*TT["sub"])}</p>
 <a class="btn" href="#demo">{t("Ver la demo","See the demo")} ↓</a></div></section>
 <section class="report reveal" id="reporte"><div class="rh"><h2>{t("Reporte rápido","Quick report")}</h2><span class="chip">{t("con supuestos marcados","with marked assumptions")}</span></div>

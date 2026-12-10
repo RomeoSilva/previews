@@ -115,3 +115,40 @@ T['reforma'] = dict(
         ('Pro', 'Pro', [('Todo lo de Esencial', 'Everything in Essential'), ('App de obra: fichajes, partes, fotos y materiales', 'Site app: clock-in, reports, photos and materials'), ('Portal del cliente «Tu reforma»', 'Client portal “Your renovation”'), ('Recepcionista de voz IA', 'AI voice receptionist')]),
         ('Total', 'Total', [('Todo lo de Pro', 'Everything in Pro'), ('Costes y horas por obra en tiempo real', 'Real-time costs and hours per job'), ('Proveedores, pedidos y facturación', 'Suppliers, orders and invoicing'), ('Software a medida para vuestra forma de trabajar', 'Custom software for how you work')])],
 )
+
+import copy
+T['fisio'] = copy.deepcopy(T['dental'])
+T['fisio'].update(
+  h1=('Las sesiones que no vienen y los WhatsApps de las 22:00 también son dinero.','Missed sessions and 10 pm WhatsApps are money too.'),
+  sub=('Un asistente que da citas por WhatsApp y teléfono a cualquier hora, recuerda cada sesión el día antes, rellena los huecos y avisa a quien deja el tratamiento a medias.',
+       'An assistant that books sessions by WhatsApp and phone at any hour, sends reminders, refills gaps and follows up with patients who drop treatment halfway.'),
+  tiles=[('sesiones/año que fallan sin avisar','sessions/year missed without notice'),('horas/año de recepción al teléfono','hours/year of front desk on the phone'),('€/año de ahorro y huecos recuperados','€/year saved and slots recovered')],
+  hoy=[('El fisio deja la camilla para contestar el teléfono o el WhatsApp','The physio leaves the treatment table to answer the phone or WhatsApp'),('Fuera de horario nadie contesta y el paciente busca otro centro','After hours nobody answers and the patient goes elsewhere'),('Pacientes que dejan el tratamiento a medias y nadie les escribe','Patients who drop treatment halfway and nobody follows up')],
+  con=[('Da, cambia y confirma sesiones 24 h con vuestra agenda real','Books, moves and confirms sessions 24/7 with your real calendar'),('Recordatorio el día antes: si cancelan, el hueco se ofrece a otro paciente','Reminder the day before: if they cancel, the slot goes to someone else'),('Seguimiento automático de bonos y tratamientos sin terminar','Automatic follow-up on packs and unfinished treatments')],
+  tabs=[('Cita por WhatsApp','WhatsApp booking'),('Recordatorio','Reminder'),('Tratamientos','Treatments')])
+T['vet'] = copy.deepcopy(T['dental'])
+T['vet'].update(
+  h1=('Las vacunas que nadie recuerda y los WhatsApps de las 22:00 también son dinero.','Forgotten vaccines and 10 pm WhatsApps are money too.'),
+  sub=('Un asistente que da citas por WhatsApp y teléfono, recuerda vacunas y revisiones a cada dueño y deja a recepción libre para atender a quien está en la clínica.',
+       'An assistant that books by WhatsApp and phone, reminds every owner about vaccines and check-ups, and frees the front desk for whoever is in the clinic.'),
+  tiles=[('citas/año que fallan sin avisar','appointments/year missed'),('horas/año de recepción al teléfono','hours/year of front desk on the phone'),('€/año de ahorro y visitas recuperadas','€/year saved and visits recovered')],
+  hoy=[('Recepción atiende teléfono, WhatsApp y mostrador a la vez','The front desk juggles phone, WhatsApp and the counter'),('Las vacunas anuales dependen de que el dueño se acuerde','Annual vaccines depend on the owner remembering'),('Fuera de horario nadie contesta y el dueño llama a otra clínica','After hours nobody answers and owners call another clinic')],
+  con=[('Da, cambia y confirma citas 24 h con vuestra agenda real','Books, moves and confirms appointments 24/7'),('Recordatorio automático de vacunas, desparasitaciones y revisiones','Automatic vaccine, deworming and check-up reminders'),('Recepción libre para atender a quien está en la clínica','Front desk free for whoever is in the clinic')],
+  tabs=[('Cita por WhatsApp','WhatsApp booking'),('Recordatorio','Reminder'),('Vacunas','Vaccines')])
+for k in ('fisio','vet'):
+    T[k]['demo_t']=('Pruébalo: alguien escribe a las 21:40','Try it: someone texts at 9:40 pm')
+T['academia'] = dict(
+  eyebrow=('Propuesta privada para {n}','Private proposal for {n}'),
+  h1=('La familia que pregunta por un curso a las 22:00 se apunta donde le contestan primero.','The family asking about a course at 10 pm signs up wherever answers first.'),
+  sub=('Un asistente que contesta al momento sobre cursos, horarios y niveles, agenda la clase de prueba y se encarga de recordatorios de cuotas y avisos a familias.',
+       'An assistant that instantly answers about courses, timetables and levels, books the trial class and handles fee reminders and family notices.'),
+  tiles=[('consultas/año que llegan fuera de horario','enquiries/year arriving after hours'),('horas/año de secretaría en WhatsApp y cobros','admin hours/year on WhatsApp and fees'),('€/año en matrículas y tiempo recuperados','€/year in enrolments and time recovered')],
+  hoy=[('Las consultas llegan por la noche y se contestan al día siguiente','Enquiries arrive at night and get answered the next day'),('Secretaría pasa horas con cuotas, faltas y cambios de horario','Admin spends hours on fees, absences and timetable changes'),('Los avisos a familias se mandan uno a uno','Notices to families are sent one by one')],
+  con=[('Respuesta al momento con cursos, niveles y horarios reales','Instant replies with real courses, levels and timetables'),('Clase de prueba agendada sola y recordada el día antes','Trial class booked automatically and reminded the day before'),('Recordatorio de cuotas y avisos a familias automáticos','Automatic fee reminders and family notices')],
+  demo_t=('Pruébalo: una madre escribe a las 22:05','Try it: a parent texts at 10:05 pm'),
+  tabs=[('Consulta','Enquiry'),('Cuotas','Fees'),('Avisos','Notices')],
+  calc_t=('Calculadora con vuestros números','Calculator with your numbers'),
+  plan=[('Esencial','Essential',[('Asistente de WhatsApp que informa y agenda clase de prueba','WhatsApp assistant that informs and books trial classes'),('Recordatorios de cuotas y clases','Fee and class reminders'),('Panel de consultas y matrículas','Enquiries and enrolments dashboard')]),
+        ('Pro','Pro',[('Todo lo de Esencial','Everything in Essential'),('Recepcionista de voz IA','AI voice receptionist'),('App de familias: horarios, faltas, notas y avisos','Family app: timetable, absences, grades and notices'),('Reactivación de antiguos alumnos','Win-back of former students')]),
+        ('Total','Total',[('Todo lo de Pro','Everything in Pro'),('App del profesorado: asistencia y grupos','Teacher app: attendance and groups'),('Cobros y facturación conectados','Connected billing and invoicing'),('Software a medida para varios centros','Custom software for several centres')])],
+)
