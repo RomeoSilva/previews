@@ -1,0 +1,5 @@
+## 🆕 9-dic 23:55 Dubái · OFERTA AMPLIADA + 105 PROSPECTOS NUEVOS (pedido de Romeo 23:16)
+- **Bloque «Más que un asistente»** (9 módulos: asistente, reactivación, recordatorios, presupuestos, reseñas, app del equipo, portal cliente, panel, integraciones; 3 paquetes Esencial/Pro/Total, sin precios en la página) añadido a **165 bocetos**; clasificado por sector; QA 360/390/430 ES+EN: 0 fallos; en vivo (commit dee9302). Motor: tools/retorno/inject_oferta.py. Precios de paquetes (propuesta mía, sin confirmar): Esencial 1.500 € + 150/mes · Pro 3.190 € + 260/mes · Total 5.500 € + 450/mes (+IVA).
+- **105 prospectos nuevos** (dental, fisio, vet, academias, inmobiliarias; Madrid, Barcelona, Valencia, Sevilla, Bilbao, Alicante) → clientes/prospectos-105-nuevos-10-dic.md. Pendiente por cada uno: comprobar equipo/oferta de empleo, sacar reseñas/fotos de Maps, brief y boceto (primero los ~30 con móvil).
+- **Volumen 70/día:** WhatsApp ≤15/día (cuenta restringida); resto por email/Instagram. Hay ~114 bocetos sin enviar + 105 nuevos = ~220 propuestas ≈ 3 días a 70/día.
+
