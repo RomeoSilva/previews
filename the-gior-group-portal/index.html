@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Portal del propietario · The Gior Group</title>
+<meta property="og:title" content="Portal del propietario · The Gior Group">
+<meta property="og:description" content="Así vería cada propietario la venta de su casa, en su móvil y sin descargar nada. Propuesta privada de Nokoko.">
+<meta name="theme-color" content="#0d0d0c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0c;--ink:#f3efe6;--mut:rgba(243,239,230,.62);--line:rgba(243,239,230,.12);--gold:#c8a96a;--gold2:#e7d3a3;--card:#161614;--paper:#f7f4ee;--pink:#1a1a18}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden}
+.serif{font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:.01em}
+.bar{font-size:.74rem;text-align:center;padding:.55rem 1rem;color:var(--gold2);border-bottom:1px solid var(--line);letter-spacing:.06em}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.25rem;max-width:1120px;margin:0 auto}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.25rem;letter-spacing:.32em;text-transform:uppercase}
+.logo small{display:block;font-family:Inter;font-size:.58rem;letter-spacing:.28em;color:var(--gold)}
+.chip{font-size:.7rem;border:1px solid var(--line);border-radius:99px;padding:.35rem .7rem;color:var(--mut)}
+.hero{max-width:1120px;margin:0 auto;padding:2.2rem 1.25rem 2.5rem;display:grid;gap:2.2rem}
+.k{color:var(--gold);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
+h1{font-size:clamp(2.4rem,10vw,4.6rem);line-height:1;margin:.7rem 0 1rem}
+h1 em{font-style:italic;color:var(--gold2)}
+.lead{color:var(--mut);font-size:1.04rem;max-width:34rem}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}.pills span{font-size:.78rem;border:1px solid var(--line);padding:.4rem .75rem;border-radius:99px}
+/* phone */
+.phone{width:min(330px,88vw);margin:0 auto;border-radius:44px;padding:11px;background:linear-gradient(160deg,#2b2a27,#0a0a09);box-shadow:0 40px 80px -30px rgba(200,169,106,.35),0 0 0 1px rgba(255,255,255,.06) inset;position:relative}
+.screen{border-radius:34px;overflow:hidden;background:var(--paper);color:#1d1c19;height:640px;display:flex;flex-direction:column;position:relative}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#0a0a09;border-radius:20px;z-index:5}
+.sbar{height:40px;flex:0 0 auto}
+.ph{padding:0 18px 10px;flex:0 0 auto}
+.ph .b{font-family:'Cormorant Garamond',serif;letter-spacing:.26em;font-size:.82rem;text-transform:uppercase;color:#7b6334}
+.ph h3{font-family:'Cormorant Garamond',serif;font-size:1.55rem;line-height:1.05;margin-top:2px}
+.ph p{font-size:.72rem;color:#6d685e}
+.tabs{display:flex;gap:6px;padding:0 14px 10px;overflow-x:auto;flex:0 0 auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;border:1px solid #ddd5c5;background:#fff;border-radius:99px;padding:.42rem .75rem;font:600 .72rem Inter;color:#4d483f;cursor:pointer}
+.tabs button.on{background:#1d1c19;color:#f3efe6;border-color:#1d1c19}
+.body{flex:1;overflow-y:auto;padding:4px 14px 18px}
+.pane{display:none;animation:fi .35s ease}.pane.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.villa{height:120px;border-radius:18px;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55)),linear-gradient(135deg,#d9c7a2 0%,#b99a62 35%,#7a8b8a 70%,#3f5a63 100%);position:relative;margin-bottom:10px;overflow:hidden}
+.villa:before{content:"";position:absolute;left:14%;right:14%;bottom:22px;height:46px;background:#f7f4ee;opacity:.9;border-radius:4px 4px 0 0;box-shadow:0 -18px 0 -6px rgba(247,244,238,.75)}
+.villa:after{content:"";position:absolute;left:24%;right:24%;bottom:30px;height:14px;background:repeating-linear-gradient(90deg,#3f5a63 0 14px,transparent 14px 24px);opacity:.55}
+.villa span{position:absolute;left:12px;bottom:8px;color:#fff;font-size:.7rem;font-weight:600;z-index:2}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st div{background:#fff;border:1px solid #ebe4d6;border-radius:14px;padding:10px}
+.st b{display:block;font-size:1.25rem}.st small{font-size:.66rem;color:#6d685e;line-height:1.2;display:block}
+.st i{font-style:normal;font-size:.64rem;color:#3f7a4f;font-weight:700}
+.card{background:#fff;border:1px solid #ebe4d6;border-radius:14px;padding:11px;margin-top:8px}
+.card h4{font-size:.76rem;margin-bottom:6px}
+.spark{display:flex;align-items:flex-end;gap:4px;height:58px}
+.spark i{flex:1;background:linear-gradient(180deg,#c8a96a,#7b6334);border-radius:4px 4px 2px 2px;height:var(--h)}
+.ax{display:flex;justify-content:space-between;font-size:.58rem;color:#8c867a;margin-top:4px}
+.v{display:grid;grid-template-columns:40px 1fr;gap:8px;align-items:start;padding:9px 0;border-bottom:1px solid #efe9dd}.v:last-child{border:0}
+.v .d{background:#1d1c19;color:#f3efe6;border-radius:10px;text-align:center;font-size:.6rem;line-height:1.15;padding:6px 0}.v .d b{display:block;font-size:.95rem}
+.v p{font-size:.73rem}.v small{font-size:.64rem;color:#8c867a}
+.tag{display:inline-block;font-size:.58rem;font-weight:700;padding:2px 7px;border-radius:99px;margin-left:4px;vertical-align:1px}
+.g{background:#e3f1e6;color:#2f6a40}.y{background:#f8efd9;color:#8a6420}.r{background:#f6e2df;color:#93392d}
+.of{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #efe9dd}.of:last-child{border:0}
+.of b{font-size:.95rem}.of small{display:block;font-size:.64rem;color:#8c867a}
+.tl{position:relative;padding-left:18px}.tl:before{content:"";position:absolute;left:5px;top:4px;bottom:4px;width:2px;background:#e4dccb}
+.tl div{position:relative;padding:0 0 12px}.tl div:before{content:"";position:absolute;left:-17px;top:4px;width:10px;height:10px;border-radius:50%;background:#c8a96a;box-shadow:0 0 0 3px #f7f4ee}
+.tl div.next:before{background:#1d1c19}
+.tl b{font-size:.74rem;display:block}.tl span{font-size:.68rem;color:#6d685e}
+.wa{background:#e7ddd0;border-radius:14px;padding:10px;margin-top:2px}
+.bub{background:#fff;border-radius:10px 10px 10px 2px;padding:9px 10px;font-size:.7rem;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.bub .t{text-align:right;font-size:.56rem;color:#8c867a;margin-top:3px}
+.mini{font-size:.62rem;color:#8c867a;text-align:center;margin-top:8px}
+.agent{display:flex;gap:8px;align-items:center;background:#1d1c19;color:#f3efe6;border-radius:14px;padding:9px 11px;margin-top:10px}
+.agent .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#c8a96a,#7b6334);display:grid;place-items:center;font-weight:700;font-size:.7rem}
+.agent p{font-size:.68rem;line-height:1.3}.agent a{margin-left:auto;background:#25d366;color:#fff;font-size:.62rem;font-weight:700;padding:6px 9px;border-radius:99px;text-decoration:none}
+.hint{text-align:center;font-size:.74rem;color:var(--mut);margin-top:.9rem}
+section.blk{max-width:1120px;margin:0 auto;padding:3.2rem 1.25rem}
+h2{font-size:clamp(1.9rem,7vw,3rem);line-height:1.05;margin-bottom:1.3rem}
+.steps{display:grid;gap:12px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:20px;padding:1.1rem 1.1rem 1.2rem;background:var(--card);counter-increment:s;position:relative}
+.step:before{content:"0" counter(s);font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold);display:block;line-height:1}
+.step b{display:block;margin:.3rem 0 .2rem}.step span{color:var(--mut);font-size:.92rem}
+.msg{margin-top:.8rem;background:#0b141a;border-radius:14px;padding:.7rem;font-size:.78rem}
+.msg .bb{background:#005c4b;color:#e9edef;border-radius:10px 10px 2px 10px;padding:.55rem .65rem;margin-left:auto;max-width:92%}
+.msg .bb u{color:#53bdeb}
+.code{display:flex;gap:6px;margin-top:.8rem}.code i{flex:1;height:42px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:1.1rem;color:var(--gold2)}
+.gain{display:grid;gap:12px}
+.gain div{border-top:1px solid var(--line);padding-top:1rem}
+.gain b{font-family:'Cormorant Garamond',serif;font-size:1.5rem;display:block;color:var(--gold2)}
+.gain span{color:var(--mut);font-size:.93rem}
+.team{display:grid;gap:12px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.1rem}
+.tcard h3{font-size:1.05rem;margin-bottom:.4rem}.tcard ul{list-style:none;display:grid;gap:.35rem;color:var(--mut);font-size:.9rem}.tcard li:before{content:"— ";color:var(--gold)}
+.conn{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.conn span{border:1px dashed rgba(200,169,106,.5);color:var(--gold2);border-radius:99px;padding:.4rem .8rem;font-size:.8rem}
+.cta{text-align:center}
+.cta p{color:var(--mut);max-width:32rem;margin:0 auto 1.4rem}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#141310;font-weight:700;text-decoration:none;padding:1rem 1.5rem;border-radius:14px}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:.4rem}
+footer{text-align:center;color:var(--mut);font-size:.75rem;padding:2rem 1.25rem 3rem;border-top:1px solid var(--line)}
+footer a{color:var(--gold2)}
+.note{font-size:.72rem;color:var(--mut);text-align:center;margin-top:.6rem}
+.rv{opacity:0;transform:translateY(16px);transition:.8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media(min-width:820px){.hero{grid-template-columns:1.05fr .95fr;align-items:center;padding-top:3.5rem}.steps,.gain{grid-template-columns:repeat(3,1fr)}.team{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style></head><body>
+<div class="bar">PROPUESTA PRIVADA PARA THE GIOR GROUP · PREPARADA POR NOKOKO</div>
+<header><div class="logo">The Gior Group<small>Portal del propietario</small></div><span class="chip">Demo con datos de ejemplo</span></header>
+
+<section class="hero">
+ <div>
+  <p class="k">Para Jose · The Gior Group</p>
+  <h1 class="serif">Cada propietario, <em>al tanto de su venta</em> sin llamar a nadie.</h1>
+  <p class="lead">Un enlace privado con vuestra marca, que se abre en el móvil sin descargar ninguna app. El propietario ve cómo va su anuncio, las visitas, las ofertas y el siguiente paso. Pulsa las pestañas del móvil para verlo.</p>
+  <div class="pills"><span>Sin app</span><span>Con vuestra marca</span><span>Se actualiza solo</span><span>Resumen semanal automático</span></div>
+ </div>
+ <div>
+  <div class="phone rv"><div class="screen"><div class="notch"></div><div class="sbar"></div>
+   <div class="ph"><div class="b">The Gior Group</div><h3>Villa Tajo</h3><p>Cabanyal, Valencia · 1.100.000 € · 5 hab · 272 m²</p></div>
+   <div class="tabs" role="tablist">
+    <button class="on" data-p="p1">Resumen</button><button data-p="p2">Visitas</button><button data-p="p3">Ofertas</button><button data-p="p4">Próximos pasos</button><button data-p="p5">Informe semanal</button>
+   </div>
+   <div class="body">
+    <div class="pane on" id="p1">
+     <div class="villa"><span>En venta desde el 3 de noviembre · día 38</span></div>
+     <div class="st">
+      <div><b>4.812</b><small>visitas al anuncio en los portales</small><i>▲ 18 % esta semana</i></div>
+      <div><b>37</b><small>contactos de interesados</small><i>▲ 6 esta semana</i></div>
+      <div><b>9</b><small>visitas hechas al inmueble</small><i>2 esta semana</i></div>
+      <div><b>2</b><small>ofertas recibidas</small><i>1 en negociación</i></div>
+     </div>
+     <div class="card"><h4>Visitas al anuncio por semana</h4><div class="spark"><i style="--h:30%"></i><i style="--h:44%"></i><i style="--h:52%"></i><i style="--h:61%"></i><i style="--h:72%"></i><i style="--h:100%"></i></div><div class="ax"><span>S1</span><span>S2</span><span>S3</span><span>S4</span><span>S5</span><span>Hoy</span></div></div>
+     <div class="agent"><div class="av">LM</div><p><b>Laura, vuestra agente</b><br>Responde en menos de 2 h</p><a href="#" onclick="return false">WhatsApp</a></div>
+    </div>
+    <div class="pane" id="p2">
+     <div class="v"><div class="d"><b>07</b>DIC</div><div><p>Pareja con 2 hijos, de Madrid <span class="tag g">Muy interesados</span></p><small>«Les encantó la terraza y la luz. Preguntan por colegios cercanos y quieren una segunda visita.»</small></div></div>
+     <div class="v"><div class="d"><b>05</b>DIC</div><div><p>Inversor extranjero <span class="tag y">Dudas de precio</span></p><small>«Ve el precio algo alto para la zona. Compara con Villa Arenas.»</small></div></div>
+     <div class="v"><div class="d"><b>29</b>NOV</div><div><p>Familia local <span class="tag r">Descartado</span></p><small>«Buscan garaje para 2 coches.»</small></div></div>
+     <div class="v"><div class="d"><b>22</b>NOV</div><div><p>Pareja joven <span class="tag y">Pendiente de hipoteca</span></p><small>«Volverán a llamar cuando tengan la tasación del banco.»</small></div></div>
+    </div>
+    <div class="pane" id="p3">
+     <div class="card" style="margin-top:0">
+      <div class="of"><div><b>1.040.000 €</b><small>Pareja de Madrid · 9 dic</small></div><span class="tag y">En negociación</span></div>
+      <div class="of"><div><b>965.000 €</b><small>Inversor · 2 dic</small></div><span class="tag r">Rechazada</span></div>
+     </div>
+     <div class="card"><h4>Precio de salida frente a la mejor oferta</h4><p style="font-size:.72rem">1.100.000 € → 1.040.000 € <b>(−5,5 %)</b></p><p style="font-size:.66rem;color:#6d685e;margin-top:4px">Media de la zona en anuncios parecidos: −6 % sobre el precio de salida (dato de ejemplo).</p></div>
+    </div>
+    <div class="pane" id="p4">
+     <div class="tl">
+      <div class="next"><b>Sáb 13 dic · 11:00</b><span>Segunda visita de la pareja de Madrid</span></div>
+      <div><b>Lun 15 dic</b><span>Respuesta a la contraoferta de 1.070.000 €</span></div>
+      <div><b>Mié 17 dic</b><span>Revisión de precio con Laura (si no hay acuerdo)</span></div>
+      <div><b>Ene</b><span>Nuevas fotos y vídeo con dron para los portales</span></div>
+     </div>
+     <div class="card"><h4>Documentación</h4><p style="font-size:.7rem">✅ Nota simple · ✅ Certificado energético · ⏳ Cédula de habitabilidad</p></div>
+    </div>
+    <div class="pane" id="p5">
+     <div class="wa"><div class="bub"><b>The Gior Group · Resumen semanal</b><br>Hola Carmen 👋 Esta semana en Villa Tajo:<br>• 1.024 visitas al anuncio (+18 %)<br>• 6 contactos nuevos y 2 visitas<br>• Nueva oferta: 1.040.000 € (en negociación)<br>• Próximo paso: segunda visita el sábado a las 11:00<br><br>Todo el detalle en tu portal 👉 <u>thegiorgroup.com/portal/villa-tajo</u><div class="t">Lun 08:00 ✓✓</div></div></div>
+     <p class="mini">Se envía solo cada lunes. Vuestro equipo no escribe nada.</p>
+    </div>
+   </div>
+  </div></div>
+  <p class="hint">Toca las pestañas del móvil ↑</p>
+ </div>
+</section>
+
+<section class="blk">
+ <p class="k">Cómo entra el propietario</p>
+ <h2 class="serif">Tres toques y está dentro</h2>
+ <div class="steps">
+  <div class="step rv"><b>Recibe un WhatsApp al firmar el encargo</b><span>Con vuestro nombre y su enlace privado. No tiene que descargar nada.</span>
+   <div class="msg"><div class="bb">Hola Carmen, soy Laura de The Gior Group. Aquí tienes tu portal para seguir la venta de Villa Tajo: <u>thegiorgroup.com/portal/villa-tajo</u></div></div></div>
+  <div class="step rv"><b>Entra con un código de un solo uso</b><span>Le llega por SMS. Solo él ve su inmueble, sin contraseñas que recordar.</span>
+   <div class="code"><i>4</i><i>8</i><i>2</i><i>9</i><i>1</i><i>6</i></div></div>
+  <div class="step rv"><b>Lo guarda en la pantalla de inicio</b><span>Queda como una app más con vuestro logo, y cada lunes le llega el resumen.</span></div>
+ </div>
+</section>
+
+<section class="blk">
+ <p class="k">Qué ganáis vosotros</p>
+ <h2 class="serif">Menos llamadas, más exclusivas</h2>
+ <div class="gain">
+  <div class="rv"><b>Menos «¿cómo va lo mío?»</b><span>El propietario ve el estado de su venta sin tener que llamar a la agente.</span></div>
+  <div class="rv"><b>Bajadas de precio sin discusión</b><span>Cuando toca revisar el precio, el propietario ya ha visto las visitas y las ofertas con sus propios ojos.</span></div>
+  <div class="rv"><b>Argumento para captar exclusivas</b><span>«Con nosotros sigues tu venta en directo»: algo que pocas agencias ofrecen y que podéis enseñar en la primera reunión.</span></div>
+ </div>
+</section>
+
+<section class="blk">
+ <p class="k">Cómo se monta</p>
+ <h2 class="serif">Con lo que ya usáis</h2>
+ <div class="team">
+  <div class="tcard rv"><h3>Lo que hace vuestro equipo</h3><ul><li>Apunta la visita y su comentario en el CRM, como ahora</li><li>Registra las ofertas</li><li>Nada más: el portal y el resumen se actualizan solos</li></ul></div>
+  <div class="tcard rv"><h3>Lo que hacemos nosotros</h3><ul><li>Conectamos vuestro CRM y los datos de los portales</li><li>Diseñamos el portal con vuestra marca</li><li>Configuramos el resumen semanal por WhatsApp o email</li></ul></div>
+ </div>
+ <div class="conn"><span>Vuestro CRM</span><span>Idealista</span><span>Fotocasa</span><span>WhatsApp</span><span>Email</span></div>
+ <p class="note" style="text-align:left">Qué se conecta exactamente depende del programa que uséis; lo confirmamos en una llamada de 10 minutos antes de presupuestar.</p>
+</section>
+
+<section class="blk cta">
+ <h2 class="serif">¿Lo vemos con uno de vuestros inmuebles?</h2>
+ <p>En 10 minutos os enseñamos el portal montado con una de vuestras casas reales.</p>
+ <a class="btn" href="https://wa.me/34625494511?text=Hola%2C%20soy%20Jose%20de%20The%20Gior%20Group.%20He%20visto%20el%20portal%20del%20propietario%20y%20me%20gustar%C3%ADa%20verlo%20con%20uno%20de%20nuestros%20inmuebles." target="_blank" rel="noopener">Quiero verlo con una casa nuestra</a>
+ <a class="btn g" href="https://nokoko.es/?utm_source=propuesta&amp;utm_campaign=the-gior-group-portal" target="_blank" rel="noopener">Ver nokoko.es</a>
+ <p class="note">Inmueble real de vuestra web. Visitas, ofertas, nombres y cifras son de ejemplo para enseñar cómo funciona.</p>
+</section>
+<footer>Demo preparada por <a href="https://nokoko.es">Nokoko</a> para The Gior Group. Propuesta privada, no publicada.</footer>
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}));
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body></html>
