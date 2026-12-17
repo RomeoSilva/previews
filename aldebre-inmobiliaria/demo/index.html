@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Aldebre · Demo de automatización con IA · Nokoko</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1a24;--card:#162433;--line:#24384b;--tx:#e8eef4;--mu:#8ea3b6;--ac:#f2a93b;--ok:#3ccf8e;--wa:#0b141a;--wab:#005c4b;--wai:#202c33}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h1{font:800 clamp(22px,4vw,34px)/1.15 Manrope,sans-serif}
+h1 em{font-style:normal;color:var(--ac)}
+.sub{color:var(--mu);font-size:14px;margin-top:6px}
+.tag{font-size:12px;color:var(--mu);border:1px solid var(--line);border-radius:99px;padding:4px 10px;white-space:nowrap}
+.tabs{display:flex;gap:8px;margin:16px 0;overflow-x:auto}
+.tabs button{flex:1;min-width:120px;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:12px 10px;font:700 14px Manrope,sans-serif;cursor:pointer}
+.tabs button span{display:block;font:400 12px Inter;color:var(--mu)}
+.tabs button.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:14px}
+.intro b{color:var(--ac)}
+.grid{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}
+.phone{background:var(--wa);border-radius:28px;border:8px solid #1d262c;overflow:hidden;height:600px;display:flex;flex-direction:column}
+.ph-top{background:var(--wai);padding:10px 14px;display:flex;align-items:center;gap:10px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--ac);color:#1a1a1a;display:grid;place-items:center;font:800 15px Manrope}
+.ph-top b{font-size:14px;display:block}.ph-top small{color:#8696a0;font-size:12px}
+.chat{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px;background:#0b141a}
+.m{max-width:84%;padding:7px 10px 18px;border-radius:9px;font-size:14px;position:relative;white-space:pre-line;animation:in .25s ease}
+.m i{position:absolute;right:8px;bottom:3px;font-size:10.5px;color:#a5b3bb;font-style:normal}
+.m.c{align-self:flex-end;background:var(--wab)}
+.m.b{align-self:flex-start;background:var(--wai)}
+.m.f{align-self:flex-end;background:var(--wab);display:flex;gap:8px;align-items:center}
+.m .doc{background:#0006;border-radius:6px;padding:6px 8px;font-size:13px}
+.sysm{align-self:center;background:#182229;color:#8696a0;font-size:12px;border-radius:8px;padding:4px 10px}
+.typing{align-self:flex-start;background:var(--wai);border-radius:9px;padding:9px 12px}
+.typing span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:#8696a0;animation:bl 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25}}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.back{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;min-height:600px;display:flex;flex-direction:column}
+.back h3{font:800 16px Manrope;margin-bottom:4px}.back .hint{color:var(--mu);font-size:13px;margin-bottom:12px}
+.log{display:flex;flex-direction:column;gap:10px;flex:1}
+.ev{display:flex;gap:12px;background:#0f1d2a;border:1px solid var(--line);border-radius:12px;padding:10px 12px;animation:in .3s ease}
+.ev .ic{flex:0 0 34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:17px;background:#1f3245}
+.ev b{display:block;font-size:14px}.ev small{color:var(--mu);font-size:13px;display:block}
+.ev .src{font-size:11px;color:var(--ac);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.ev.big{border-color:var(--ok)}
+.card{background:#0b1620;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;margin-top:6px;font-size:13px;color:#c9d6e2}
+.card div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #1c2c3b;padding:3px 0}.card div:last-child{border:0}
+.card span{color:var(--mu)}
+.ck{color:var(--ok)}.miss{color:#ff8a7a}
+.ctrl{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.ctrl button{background:var(--ac);color:#1b1305;border:0;border-radius:10px;padding:11px 16px;font:800 14px Manrope;cursor:pointer}
+.ctrl button.sec{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.ctrl .stp{color:var(--mu);font-size:13px;align-self:center;margin-left:auto}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.res div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.res b{font:800 20px Manrope;color:var(--ac);display:block}.res small{color:var(--mu);font-size:12.5px}
+footer{margin-top:22px;color:var(--mu);font-size:12.5px;line-height:1.6}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.phone{height:520px;border-width:6px}.back{min-height:0}.res{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header><div><h1>Aldebre · <em>así trabajaría la IA</em> dentro de vuestra inmobiliaria</h1>
+<p class="sub">A la izquierda, lo que ve vuestro cliente. A la derecha, lo que pasa solo por detrás: Inmovilla, agenda, correo y documentos.</p></div>
+<span class="tag">Demo de Nokoko · datos de ejemplo</span></header>
+<div class="tabs" id="tabs"></div>
+<div class="intro" id="intro"></div>
+<div class="grid">
+ <div class="phone"><div class="ph-top"><div class="av" id="av">A</div><div><b id="pht">Aldebre Inmobiliaria</b><small id="phs">en línea</small></div></div><div class="chat" id="chat"></div></div>
+ <div class="back"><h3 id="bt">Lo que pasa por detrás</h3><p class="hint" id="bh"></p><div class="log" id="log"></div>
+  <div class="ctrl"><button id="nx">Siguiente paso ▶</button><button class="sec" id="au">Reproducir todo</button><button class="sec" id="rs">Reiniciar</button><span class="stp" id="stp"></span></div></div>
+</div>
+<div class="res" id="res"></div>
+<footer>Demostración preparada por Nokoko para Aldebre Inmobiliaria. Clientes, inmuebles, nombres y horarios son de ejemplo. En el proyecto real se conecta a vuestro Inmovilla (API REST oficial con vuestro token), vuestro WhatsApp, vuestro correo, vuestra agenda y vuestra carpeta de documentos. Los datos se quedan en vuestras cuentas.</footer>
+</div>
+<script>
+const S={
+com:{t:'Comercial',s:'Leads 24 h y visitas',av:'A',pt:'Aldebre Inmobiliaria',ps:'en línea',
+intro:'<b>Miércoles, 23:14.</b> La oficina cerró a las 19:30. Entra un interesado por un piso de La Jota que ha visto en un portal. Hoy esperaría a mañana; aquí se atiende al momento.',
+bh:'Cada respuesta del cliente se convierte en datos dentro de Inmovilla.',
+res:[['< 1 min','primera respuesta, también de noche y en fin de semana'],['0 h','de comercial para filtrar y agendar esta visita'],['−no-shows','recordatorio 24 h y 2 h antes con botón de confirmar']],
+st:[
+{s:'Miércoles 23:14'},
+{c:'Hola, he visto el piso de 3 habitaciones en La Jota en idealista. ¿Sigue disponible?',t:'23:14'},
+{b:'¡Hola! Soy el asistente de Aldebre 😊 Sí, sigue disponible: 3 hab., 2 baños, 92 m², ascensor, 168.000 €.\n\nPara enseñarte lo que mejor encaja, ¿me dices tu nombre y si sería para vivir tú?',t:'23:14',e:[['💬','WhatsApp','Lead nuevo fuera de horario','Origen detectado: idealista · ref. ejemplo AL-2231']]},
+{c:'Soy Laura. Sí, para vivir con mi pareja. Tenemos 170.000 como mucho',t:'23:15'},
+{b:'Gracias, Laura. ¿Necesitaríais hipoteca? Si es así, ¿ya tenéis estudio del banco?',t:'23:15'},
+{c:'Sí, hipoteca. Aún no hemos ido al banco',t:'23:16',e:[['👤','Inmovilla','Cliente creado: Laura (ejemplo)','',[['Tipo','Comprador · vivienda habitual'],['Presupuesto','≤ 170.000 €'],['Financiación','Hipoteca · sin estudio'],['Zona','La Jota']]]]},
+{b:'Perfecto. Además de este piso tengo otro que os puede encajar:\n🏠 Vadorrey · 3 hab. · 85 m² · 159.000 €\n\n¿Os gustaría ver los dos el mismo día? Tengo huecos:\n• Jueves 17:00\n• Viernes 10:30\n• Viernes 18:00',t:'23:16',e:[['🔎','Inmovilla','Demanda creada y cruzada con la cartera','2 inmuebles encajan (La Jota y Vadorrey)']]},
+{c:'Jueves a las 17:00 genial',t:'23:17'},
+{b:'¡Hecho! ✅ Jueves a las 17:00, empezando en La Jota. Te acompañará David.\nMañana te escribo para confirmar. Y si queréis, os ponemos en contacto con nuestro asesor hipotecario para que vayáis con el estudio hecho. ¿Te interesa?',t:'23:17',e:[['📅','Agenda','Visita agendada: jueves 17:00','Agenda de David · 2 inmuebles · ruta La Jota → Vadorrey'],['🔔','Aviso al comercial','David recibe un resumen por WhatsApp','«Laura, comprador, 170k, hipoteca sin estudio. Jueves 17:00»']]},
+{c:'Sí, por favor',t:'23:18',e:[['📝','Inmovilla','Nota y tarea creadas','Tarea: llamar mañana por la financiación (oportunidad de comisión extra)'],['✅','Resultado','Lead cualificado y visita cerrada en 4 minutos','Sin que nadie del equipo tocara el móvil',1]]},
+{s:'Miércoles 17:00 (24 h antes)'},
+{b:'Hola Laura 👋 Te recuerdo la visita de mañana jueves a las 17:00 en La Jota. ¿Nos confirmas?',t:'17:00'},
+{c:'Confirmado 👍',t:'17:04',e:[['✔️','Agenda','Visita confirmada','Si no confirma, avisa al comercial y ofrece cambiar de hora']]},
+{s:'Jueves 19:30 (después de la visita)'},
+{b:'¡Gracias por venir, Laura! ¿Qué os pareció? Del 1 al 5, ¿cuánto os encajó cada piso?',t:'19:30'},
+{c:'El de La Jota un 5, nos encantó',t:'19:42',e:[['🔥','Inmovilla','Interés alto en La Jota','Aviso a David para llamar hoy y preparar oferta',1]]}
+]},
+adm:{t:'Administrativo',s:'Documentos y compañero IA',av:'A',pt:'Aldebre Inmobiliaria',ps:'en línea',
+intro:'<b>Una venta en marcha.</b> El propietario manda los documentos por WhatsApp como le va bien. La IA los lee, los archiva en su expediente y avisa de lo que falta. Después, un comercial le pregunta al «compañero IA».',
+bh:'Expediente de venta · Calle ejemplo, 14 (La Jota)',
+res:[['0 min','clasificando y archivando documentos'],['Siempre al día','checklist de cada operación sin perseguir a nadie'],['10 s','para encontrar cualquier documento o dato']],
+st:[
+{s:'Lunes 11:20'},
+{c:'Buenos días, os mando lo que me pidió David',t:'11:20'},
+{f:'📄 DNI_Antonio.jpg',t:'11:20'},
+{f:'📄 nota_simple.pdf',t:'11:21'},
+{f:'📄 recibo_IBI_2026.pdf',t:'11:21',e:[['🤖','IA documental','3 documentos leídos y clasificados','',[['DNI','<span class="ck">✓ válido hasta 2031</span>'],['Nota simple','<span class="ck">✓ sin cargas</span>'],['IBI 2026','<span class="ck">✓ pagado</span>']]]]},
+{b:'¡Gracias, Antonio! Recibido y archivado ✅\nSolo nos falta el certificado energético. ¿Lo tienes o quieres que te pasemos un técnico?',t:'11:21',e:[['📁','Carpeta del expediente','Archivado en /Ventas/2026/Calle ejemplo 14','Nombres de archivo ordenados · copia en Inmovilla'],['📋','Checklist','Faltan 1 de 6 documentos','',[['Escritura','<span class="ck">✓</span>'],['DNI','<span class="ck">✓</span>'],['Nota simple','<span class="ck">✓</span>'],['IBI','<span class="ck">✓</span>'],['Comunidad al corriente','<span class="ck">✓</span>'],['Cert. energético','<span class="miss">✗ pedido</span>']]]]},
+{c:'Pasadme el técnico',t:'11:24',e:[['📧','Correo','Email al técnico con los datos del piso','Y recordatorio automático en 3 días si sigue faltando']]},
+{s:'Martes 9:40 · WhatsApp interno de David'},
+{c:'¿Qué falta para firmar arras en la de calle ejemplo 14?',t:'9:40'},
+{b:'Solo el certificado energético (el técnico va el jueves). Todo lo demás está ✅\nTe paso la nota simple por si la necesitas 👇',t:'9:40'},
+{b:'📄 nota_simple_calle_ejemplo_14.pdf',t:'9:40',e:[['🧠','Compañero IA','Respuesta con datos de Inmovilla + carpeta','David no ha tenido que buscar en ningún sitio',1]]},
+{c:'Prepárame el contrato de arras con 10.000 € de señal',t:'9:41'},
+{b:'Borrador listo con vuestra plantilla, datos de comprador y vendedor rellenos 👇 Revísalo antes de enviarlo.\n📄 arras_borrador.docx',t:'9:42',e:[['✍️','Plantillas','Borrador de arras generado','Con vuestra plantilla · siempre lo revisa una persona · listo para firma digital',1]]}
+]},
+mkt:{t:'Marketing',s:'Captación y difusión',av:'D',pt:'David (comercial)',ps:'chat con el asistente',
+intro:'<b>Entra un piso nuevo en Inmovilla.</b> Normalmente hay que redactar el anuncio, el post, avisar a los compradores que encajan… Aquí lo prepara la IA en segundos y el equipo solo revisa.',
+bh:'Del alta en Inmovilla a todos los canales.',
+res:[['1 alta','→ anuncio, post, guion de reel y avisos'],['Más rápido','los compradores que encajan se enteran el primer día'],['Más reseñas','petición automática al cerrar cada operación']],
+st:[
+{s:'Viernes 10:05'},
+{b:'🏠 Nuevo inmueble en Inmovilla: Vadorrey · 2 hab. · 70 m² · reformado · 149.000 €\n¿Preparo el lanzamiento?',t:'10:05',e:[['🏷️','Inmovilla','Inmueble dado de alta','Fotos, planos y características leídos automáticamente']]},
+{c:'Sí',t:'10:06'},
+{b:'✍️ Descripción para portales:\n«Luminoso 2 dormitorios totalmente reformado en Vadorrey, a dos pasos del parque del Agua…»\n\n📱 Post de Instagram y guion de reel de 20 s listos para revisar.',t:'10:06',e:[['✍️','IA de contenido','Anuncio + post + guion de reel','En vuestro tono, con vuestras fotos · se aprueban con un clic']]},
+{b:'🔎 He encontrado 7 compradores con demanda activa que encajan (2 hab., Vadorrey/Jesús, hasta 155.000 €). ¿Les aviso?',t:'10:07',e:[['🎯','Inmovilla','Cruce con demandas: 7 coincidencias','Demandas leídas por la API de Inmovilla']]},
+{c:'Avísales',t:'10:07',e:[['📲','WhatsApp','7 avisos personalizados enviados','«Hola Marta, acaba de entrar un piso que encaja con lo que buscas…»'],['📅','Agenda','3 visitas pedidas en la primera hora','Agendadas solas en los huecos libres',1]]},
+{s:'Un mes después · operación cerrada'},
+{b:'🎉 Operación cerrada en la calle ejemplo 14. Le he enviado a Antonio el enlace para dejar reseña en Google y la encuesta de satisfacción.',t:'12:00',e:[['⭐','Reseñas','Petición de reseña enviada','Seguimos sumando a las 766 reseñas de Google'],['📰','Newsletter','Borrador mensual listo','Pisos nuevos + artículo del blog · se envía a vuestra base de clientes',1]]},
+{b:'📊 Informe semanal para Antonio (propietario) enviado: 2 visitas, 1 oferta, 41 contactos en portales.',t:'12:01',e:[['📊','Informe al propietario','Cada lunes, automático','Menos llamadas de «¿cómo va lo mío?»']]}
+]}};
+let cur='com',i=0,timer=null,busy=false;
+const $=id=>document.getElementById(id);
+function tabs(){$('tabs').innerHTML=Object.entries(S).map(([k,v])=>`<button data-k="${k}" class="${k==cur?'on':''}">${v.t}<span>${v.s}</span></button>`).join('');
+ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;reset();tabs()})}
+function reset(){busy=false;clearInterval(timer);timer=null;$('au').textContent='Reproducir todo';i=0;const v=S[cur];
+ $('intro').innerHTML=v.intro;$('bh').textContent=v.bh;$('av').textContent=v.av;$('pht').textContent=v.pt;$('phs').textContent=v.ps;
+ $('chat').innerHTML='';$('log').innerHTML='';$('res').innerHTML=v.res.map(r=>`<div><b>${r[0]}</b><small>${r[1]}</small></div>`).join('');stp()}
+function stp(){$('stp').textContent=`Paso ${i} de ${S[cur].st.length}`;$('nx').disabled=i>=S[cur].st.length}
+function ev(e){let [ic,src,t,d,card,big]=e;if(typeof card==="number"){big=card;card=null}const el=document.createElement('div');el.className='ev'+(big?' big':'');
+ el.innerHTML=`<div class="ic">${ic}</div><div style="flex:1"><span class="src">${src}</span><b>${t}</b>${d?`<small>${d}</small>`:''}${card?`<div class="card">${card.map(r=>`<div><span>${r[0]}</span><b style="font-size:13px;display:inline">${r[1]}</b></div>`).join('')}</div>`:''}</div>`;
+ $('log').prepend(el)}
+function step(){const v=S[cur];if(busy||i>=v.st.length)return;const s=v.st[i++],ch=$('chat');
+ const add=()=>{let el=document.createElement('div');
+  if(s.s){el.className='sysm';el.textContent=s.s}
+  else if(s.f){el.className='m f';el.innerHTML=`<span class="doc">${s.f}</span><i>${s.t} ✓✓</i>`}
+  else{el.className='m '+(s.c?'c':'b');el.innerHTML=`${s.c||s.b}<i>${s.t}${s.c?' ✓✓':''}</i>`}
+  ch.appendChild(el);ch.scrollTop=ch.scrollHeight;(s.e||[]).forEach((e,k)=>setTimeout(()=>ev(e),250+k*350))};
+ if(s.b){const t=document.createElement('div');t.className='typing';t.innerHTML='<span></span><span></span><span></span>';ch.appendChild(t);ch.scrollTop=ch.scrollHeight;busy=true;setTimeout(()=>{t.remove();add();busy=false},700)}else add();
+ stp();if(i>=v.st.length&&timer){clearInterval(timer);timer=null;$('au').textContent='Reproducir todo'}}
+$('nx').onclick=step;$('rs').onclick=reset;
+$('au').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('au').textContent='Reproducir todo';return}
+ if(i>=S[cur].st.length)reset();step();timer=setInterval(step,2300);$('au').textContent='Pausa'};
+tabs();reset();
+</script></body></html>
