@@ -1,0 +1,3 @@
+(()=>{const d=document.getElementById('d'),b=[...document.querySelectorAll('.bl button')];const f=n=>n.toLocaleString('es-ES',{maximumFractionDigits:0,useGrouping:'always'})+' €';
+const v=e=>{const x=C[e.dataset.i];b.forEach(k=>k.classList.toggle('on',k===e));d.innerHTML='';const s=document.createElement('strong');s.textContent=x[0]+', '+f(x[1]);const p=document.createElement('p');p.textContent=x[2]+(x[2].endsWith('…')?' ':'. ')+(e.classList.contains('yo')?'Os lo compraron a vosotros.':'Se lo compraron a '+x[3]+'.');d.append(s,p)};
+b.forEach(e=>{e.onclick=()=>v(e);e.onmouseenter=()=>v(e)});const o=b.find(e=>e.classList.contains('yo'))||b[0];v(o)})();
